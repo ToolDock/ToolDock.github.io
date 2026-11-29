@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-11-29", id: "pdf2img", kind: "fix", text: "PDF変換の2つのツールで、スマホのアプリ内ブラウザ（Googleアプリなど）で保存できなかったのを直しました。スマホでは共有の画面から「ファイルに保存」「画像を保存」を選べます" },
   { date: "2026-11-29", id: "img2pdf", kind: "new", text: "画像をPDFに変換するツールと、PDFを画像に変換するツールを公開。iPhoneの写真（HEIC）もそのまま入り、ファイルはサーバーに送らずブラウザの中だけで変換します" },
   { date: "2026-11-28", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ2026に当せん番号チェッカーを追加。買った券の組と番号を今のうちに入れておけば、12月31日の抽せんのあとにページを開くだけで当たりが分かります" },
   { date: "2026-11-26", id: "prospi", kind: "update", text: "スマホで見やすく：ページの見出しとパンくずを低くしてツールが早く見えるように。iPhoneで入力欄をタップしたときに画面が勝手に拡大されないように" },

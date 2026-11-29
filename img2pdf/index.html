@@ -143,7 +143,7 @@
 <ol>
     <li>「画像を選ぶ」から画像を選びます（パソコンなら、ここに画像を落としても入ります）。続けて選べば、あとに足されます。</li>
     <li>並び順がそのままPDFのページ順になります。「←」「→」で順番を変え、「回転」で向きを直します。パソコンでは、画像をつかんで動かすこともできます。</li>
-    <li>用紙・余白・画質を選び、「PDFを作る」を押すと、PDFを保存するボタンが出ます。</li>
+    <li>用紙・余白・画質を選び、「PDFを作る」を押すと、PDFを保存するボタンが出ます。スマホでは共有の画面が開くので、「"ファイル"に保存」などを選んでください。</li>
 </ol>
 
 <h2>画像はどこにも送りません</h2>
@@ -180,6 +180,7 @@ A. <a href="/pdf2img/">PDFを画像に変換（PDF → JPEG・PNG）</a>を使�
 </article>
 
 <script src="/js/vendor/pdf-lib.min.js"></script>
+<script src="/js/save-file.js"></script>
 <script>
 "use strict";
 (function () {
@@ -324,8 +325,10 @@ A. <a href="/pdf2img/">PDFを画像に変換（PDF → JPEG・PNG）</a>を使�
             const bytes = await pdf.save();
             const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
             const base = items.length === 1 ? items[0].name.replace(/\.[^.]+$/, "") : "images";
+            const pdfBlob = new Blob([bytes], { type: "application/pdf" });
             const a = document.createElement("a");
             a.href = url; a.download = base + ".pdf";
+            a.addEventListener("click", (e) => { if (TDSave.mobile()) { e.preventDefault(); TDSave.save([{ blob: pdfBlob, name: base + ".pdf" }]); } });
             a.textContent = "PDFを保存する（" + items.length + "ページ・" + (bytes.length < 1048576 ? Math.max(1, Math.round(bytes.length / 1024)) + "KB" : (bytes.length / 1048576).toFixed(1) + "MB") + "）";
             $("done").appendChild(a);
             status("できました。");
