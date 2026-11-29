@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>画像をPDFに変換｜JPEG・PNG・HEIC（iPhoneの写真）をまとめて1つのPDFに・アップロード不要 - ToolDock</title>
+<meta name="description" content="JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる無料ツール。並べ替え・回転、A4や画像に合わせた用紙、余白と画質を選べます。画像はブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。">
+<link rel="canonical" href="https://tooldock.github.io/img2pdf/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="画像をPDFに変換｜JPEG・PNG・HEIC（iPhoneの写真）をまとめて1つのPDFに・アップロード不要 | ToolDock">
+<meta property="og:description" content="JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる無料ツール。並べ替え・回転、A4や画像に合わせた用紙、余白と画質を選べます。画像はブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。">
+<meta property="og:url" content="https://tooldock.github.io/img2pdf/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/img2pdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "img2pdf"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; }
+    .container { max-width: 1100px; margin: 0 auto 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); padding: 20px; margin-bottom: 20px; }
+
+    .drop {
+        display: block; border: 2px dashed var(--line-input); background: var(--surface-2);
+        padding: 28px 16px; text-align: center; cursor: pointer; font-weight: 700;
+    }
+    .drop.over { border-color: var(--c); background: #eef2ff; }
+    .drop small { display: block; font-weight: 400; font-size: var(--fs-s); margin-top: 6px; }
+    .drop input { display: none; }
+
+    .opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 16px 0 0; }
+    .opts label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: var(--fs-s); }
+    .opts select {
+        padding: 8px 10px; border: 1px solid var(--line-input); border-radius: var(--r-ctl);
+        background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+    }
+
+    .list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .list li { border: 1px solid var(--line); background: var(--surface); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .list li.dragging { opacity: .4; }
+    .list .th { height: 140px; display: flex; align-items: center; justify-content: center; background: var(--surface-2); }
+    .list .th canvas { max-width: 100%; max-height: 140px; }
+    .list .nm { font-size: var(--fs-xs); word-break: break-all; line-height: 1.4; }
+    .list .no { font-weight: 700; font-size: var(--fs-s); }
+    .list .bt { display: flex; gap: 4px; }
+    .list .bt button { flex: 1; padding: 6px 0; border: 1px solid var(--line-input); border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-s); cursor: pointer; }
+    .list .bt button:disabled { opacity: .35; cursor: default; }
+
+    .run { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+    .main-btn { padding: 12px 28px; border: 0; border-radius: var(--r-ctl); background: var(--c); color: #fff; font: inherit; font-weight: 700; font-size: var(--fs-b); cursor: pointer; }
+    .main-btn:disabled { opacity: .45; cursor: default; }
+    .sub-btn { padding: 10px 16px; border: 1px solid var(--line-input); border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+    .status { margin: 10px 0 0; font-weight: 700; min-height: 1.5em; }
+    .status.err { color: #b91c1c; }
+    .done a { display: inline-block; margin-top: 8px; padding: 12px 22px; background: #15803d; color: #fff; font-weight: 700; text-decoration: none; border-radius: var(--r-ctl); }
+
+    @media (max-width: 600px) {
+        body { padding-left: 12px; padding-right: 12px; }
+        .card { padding: 14px; }
+        .list { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .list .th { height: 110px; }
+        .list .th canvas { max-height: 110px; }
+    }
+</style>
+</head>
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=work">業務</a> <span class="bc-sep">›</span> <span>画像をPDFに変換（JPEG・PNG・HEIC）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "業務", "item": "https://tooldock.github.io/category/?cat=work"}, {"@type": "ListItem", "position": 3, "name": "画像をPDFに変換（JPEG・PNG・HEIC）", "item": "https://tooldock.github.io/img2pdf/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+    <div class="td-banner">
+      <h1>画像をPDFに変換（JPEG・PNG・HEIC）</h1>
+      <p class="description">
+          JPEG・PNG・HEIC（iPhoneの写真）を、並べた順に1つのPDFにまとめます。
+          画像はこの端末のブラウザの中だけで変換し、どこにも送りません。
+      </p>
+    </div>
+
+    <div class="card">
+        <label class="drop" id="drop">
+            画像を選ぶ（ここに落としてもOK）
+            <small>JPEG・PNG・HEIC・WebP・GIF。何枚でも選べます</small>
+            <input type="file" id="file" accept="image/*,.heic,.heif" multiple>
+        </label>
+
+        <ul class="list" id="list"></ul>
+
+        <div class="opts">
+            <label>用紙
+                <select id="paper">
+                    <option value="a4">A4（画像の向きに合わせて縦・横）</option>
+                    <option value="a4p">A4 縦</option>
+                    <option value="a4l">A4 横</option>
+                    <option value="fit">画像の大きさに合わせる</option>
+                </select>
+            </label>
+            <label>余白
+                <select id="margin">
+                    <option value="0">なし</option>
+                    <option value="20" selected>小（約7mm）</option>
+                    <option value="40">大（約14mm）</option>
+                </select>
+            </label>
+            <label>画質
+                <select id="quality">
+                    <option value="high">高画質（ファイルは大きめ）</option>
+                    <option value="std" selected>標準</option>
+                    <option value="small">軽く（メール・提出向け）</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="run">
+            <button type="button" class="main-btn" id="make" disabled>PDFを作る</button>
+            <button type="button" class="sub-btn" id="clear" hidden>全部消す</button>
+        </div>
+        <p class="status" id="status"></p>
+        <div class="done" id="done"></div>
+    </div>
+
+</div>
+
+<article class="tool-article">
+
+<h2>使い方</h2>
+<ol>
+    <li>「画像を選ぶ」から画像を選びます（パソコンなら、ここに画像を落としても入ります）。続けて選べば、あとに足されます。</li>
+    <li>並び順がそのままPDFのページ順になります。「←」「→」で順番を変え、「回転」で向きを直します。パソコンでは、画像をつかんで動かすこともできます。</li>
+    <li>用紙・余白・画質を選び、「PDFを作る」を押すと、PDFを保存するボタンが出ます。</li>
+</ol>
+
+<h2>画像はどこにも送りません</h2>
+<p>
+    変換はすべて、いま見ているブラウザの中で行います。画像をサーバーに送らないので、
+    住民票・保険証・給与明細・契約書の写真のように、人に見られたくないものでも安心して使えます。
+    ページを開いたあとは、機内モードにしても変換できます。
+</p>
+
+<h2>iPhoneの写真（HEIC）をPDFにする</h2>
+<p>
+    iPhoneのカメラで撮った写真は、HEIC（ヒーク）という形式で保存されていることがあります。
+    このツールはHEICもそのまま読み込めるので、JPEGに直してから入れる必要はありません。
+    iPhoneでは「画像を選ぶ」→「写真ライブラリ」から、何枚でもまとめて選べます。
+</p>
+
+<h2>用紙・余白・画質の選び方</h2>
+<ul>
+    <li><strong>A4（画像の向きに合わせて）</strong>：横長の画像は横向きのA4、縦長は縦向きのA4に入れます。印刷や提出にはこれがおすすめです。</li>
+    <li><strong>画像の大きさに合わせる</strong>：余白なしにすれば、画像がそのまま1ページになります。スクリーンショットをまとめるときに向いています。</li>
+    <li><strong>軽く</strong>：画像を小さめにして、ファイルの大きさを抑えます。メールで送る・提出サイトの容量制限があるときに使ってください。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 何枚まで入れられますか？</strong><br>
+A. 決まった上限はありません。ただ、スマホで100枚を超えるとメモリが足りず止まることがあります。そのときは何回かに分けてください。</p>
+<p><strong>Q. 透明な部分のあるPNGはどうなりますか？</strong><br>
+A. 透明な部分は白になります。</p>
+<p><strong>Q. 写真が横向きになってしまいます。</strong><br>
+A. 画像の下の「回転」を押すと、90度ずつ回せます。</p>
+<p><strong>Q. 逆に、PDFを画像にしたいときは？</strong><br>
+A. <a href="/pdf2img/">PDFを画像に変換（PDF → JPEG・PNG）</a>を使ってください。</p>
+
+</article>
+
+<script src="/js/vendor/pdf-lib.min.js"></script>
+<script>
+"use strict";
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const A4 = [595.28, 841.89];
+    const Q = { high: [4000, 0.92], std: [2480, 0.85], small: [1600, 0.72] };
+    let items = [];   /* { name, img(ImageBitmap|HTMLImageElement|canvas), w, h, rot } */
+    let dragFrom = -1;
+    let busy = false;
+
+    const isHeic = (f) => /heic|heif/i.test(f.type) || /\.(heic|heif)$/i.test(f.name);
+
+    function loadScript(src) {
+        return new Promise((ok, ng) => {
+            const s = document.createElement("script");
+            s.src = src; s.onload = ok; s.onerror = () => ng(new Error("部品を読み込めませんでした"));
+            document.head.appendChild(s);
+        });
+    }
+
+    function imgFromBlob(blob) {
+        return new Promise((ok, ng) => {
+            const url = URL.createObjectURL(blob);
+            const im = new Image();
+            im.onload = () => { ok(im); };
+            im.onerror = () => { URL.revokeObjectURL(url); ng(new Error("読み込めない画像です")); };
+            im.src = url;
+        });
+    }
+
+    async function decode(file) {
+        try {
+            return await imgFromBlob(file);          /* Safari は HEIC もそのまま読める */
+        } catch (e) {
+            if (!isHeic(file)) throw e;
+        }
+        if (!window.heic2any) await loadScript("/js/vendor/heic2any.min.js");
+        let out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.95 });
+        if (Array.isArray(out)) out = out[0];
+        return imgFromBlob(out);
+    }
+
+    async function addFiles(files) {
+        files = Array.from(files).filter((f) => f.type.startsWith("image/") || isHeic(f));
+        if (!files.length) return;
+        busy = true; refreshButtons();
+        let n = 0, bad = [];
+        for (const f of files) {
+            n++;
+            status("読み込み中… " + n + " / " + files.length + (isHeic(f) ? "（HEICは少し時間がかかります）" : ""));
+            try {
+                const img = await decode(f);
+                items.push({ name: f.name, img, w: img.naturalWidth, h: img.naturalHeight, rot: 0 });
+                render();
+            } catch (e) {
+                bad.push(f.name);
+            }
+        }
+        busy = false;
+        status(bad.length ? "読み込めなかった画像：" + bad.join("、") : "", bad.length > 0);
+        render();
+    }
+
+    function status(t, err) { const s = $("status"); s.textContent = t; s.className = "status" + (err ? " err" : ""); }
+
+    /* 回転を反映した canvas に描く（maxSide で縮める） */
+    function drawTo(it, maxSide) {
+        const r = it.rot % 360, side = r === 90 || r === 270;
+        const W = side ? it.h : it.w, H = side ? it.w : it.h;
+        const k = Math.min(1, maxSide / Math.max(W, H));
+        const cw = Math.max(1, Math.round(W * k)), ch = Math.max(1, Math.round(H * k));
+        const c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        const g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, cw, ch);
+        g.translate(cw / 2, ch / 2);
+        g.rotate(r * Math.PI / 180);
+        const dw = it.w * k, dh = it.h * k;
+        g.drawImage(it.img, -dw / 2, -dh / 2, dw, dh);
+        return c;
+    }
+
+    function render() {
+        const ul = $("list");
+        ul.textContent = "";
+        items.forEach((it, i) => {
+            const li = document.createElement("li");
+            li.draggable = true;
+            li.addEventListener("dragstart", () => { dragFrom = i; li.classList.add("dragging"); });
+            li.addEventListener("dragend", () => li.classList.remove("dragging"));
+            li.addEventListener("dragover", (e) => { if (dragFrom >= 0) e.preventDefault(); });
+            li.addEventListener("drop", (e) => {
+                if (dragFrom < 0) return;
+                e.preventDefault(); e.stopPropagation();
+                const [m] = items.splice(dragFrom, 1); items.splice(i, 0, m); dragFrom = -1; render();
+            });
+            const th = document.createElement("div"); th.className = "th";
+            th.appendChild(drawTo(it, 300));
+            const no = document.createElement("div"); no.className = "no"; no.textContent = (i + 1) + "ページ目";
+            const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = it.name;
+            const bt = document.createElement("div"); bt.className = "bt";
+            const mk = (label, fn, dis) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.disabled = !!dis; b.addEventListener("click", fn); bt.appendChild(b); };
+            mk("←", () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; render(); }, i === 0);
+            mk("回転", () => { it.rot = (it.rot + 90) % 360; render(); });
+            mk("→", () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; render(); }, i === items.length - 1);
+            mk("消す", () => { items.splice(i, 1); render(); });
+            li.append(th, no, nm, bt);
+            ul.appendChild(li);
+        });
+        $("done").textContent = "";
+        refreshButtons();
+    }
+
+    function refreshButtons() {
+        $("make").disabled = busy || !items.length;
+        $("clear").hidden = !items.length;
+    }
+
+    async function make() {
+        busy = true; refreshButtons();
+        $("done").textContent = "";
+        try {
+            const [maxSide, q] = Q[$("quality").value];
+            const paper = $("paper").value, m = Number($("margin").value);
+            const pdf = await PDFLib.PDFDocument.create();
+            for (let i = 0; i < items.length; i++) {
+                status("PDFを作っています… " + (i + 1) + " / " + items.length);
+                await new Promise((r) => setTimeout(r, 0));
+                const c = drawTo(items[i], maxSide);
+                const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
+                const jpg = await pdf.embedJpg(await blob.arrayBuffer());
+                const land = c.width > c.height;
+                let pw, ph;
+                if (paper === "fit") { const k = 842 / Math.max(c.width, c.height); pw = c.width * k + m * 2; ph = c.height * k + m * 2; }
+                else if (paper === "a4l" || (paper === "a4" && land)) { pw = A4[1]; ph = A4[0]; }
+                else { pw = A4[0]; ph = A4[1]; }
+                const page = pdf.addPage([pw, ph]);
+                const k = Math.min((pw - m * 2) / c.width, (ph - m * 2) / c.height);
+                const w = c.width * k, h = c.height * k;
+                page.drawImage(jpg, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+            }
+            const bytes = await pdf.save();
+            const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+            const base = items.length === 1 ? items[0].name.replace(/\.[^.]+$/, "") : "images";
+            const a = document.createElement("a");
+            a.href = url; a.download = base + ".pdf";
+            a.textContent = "PDFを保存する（" + items.length + "ページ・" + (bytes.length < 1048576 ? Math.max(1, Math.round(bytes.length / 1024)) + "KB" : (bytes.length / 1048576).toFixed(1) + "MB") + "）";
+            $("done").appendChild(a);
+            status("できました。");
+        } catch (e) {
+            status("PDFを作れませんでした：" + e.message, true);
+        }
+        busy = false; refreshButtons();
+    }
+
+    $("file").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+    const drop = $("drop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { if (dragFrom < 0) { e.preventDefault(); drop.classList.add("over"); } }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
+    drop.addEventListener("drop", (e) => { if (dragFrom < 0) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
+    $("make").addEventListener("click", make);
+    $("clear").addEventListener("click", () => { items = []; render(); status(""); });
+    ["paper", "margin", "quality"].forEach((id) => $(id).addEventListener("change", () => { $("done").textContent = ""; }));
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/todolist/" class="related-tool-card"><h3>Todoリスト</h3><p>期限と優先度をつけて、やることを管理できるTodoリスト。登録不要で使えます。</p></a>
+<a href="/genkoyosi/" class="related-tool-card"><h3>Web原稿用紙エディタ</h3><p>縦書き・横書きに対応した原稿用紙エディタ。字下げや句読点の処理は自動、そのまま印刷もできます。</p></a>
+<a href="/timer/" class="related-tool-card"><h3>Webタイマー・ストップウォッチ</h3><p>1分・3分・5分などをワンタッチで測れるタイマーとストップウォッチ。</p></a>
+<a href="/makejson/" class="related-tool-card"><h3>JSON成形・圧縮ツール</h3><p>JSONの整形・圧縮・検証ができるツール。エラー箇所も分かります。</p></a>
+<a href="/pdf2img/" class="related-tool-card"><h3>PDFを画像に変換（JPEG・PNG）</h3><p>PDFをページごとにJPEG・PNGの画像に。解像度を選べ、全ページをzipでまとめて保存。PDFはサーバーに送りません。</p></a>
+<a href="/seiki/" class="related-tool-card"><h3>正規表現テスター</h3><p>正規表現（Regex）のマッチ箇所をリアルタイムでハイライト表示して確認できるツール。</p></a>
+<a href="/qr/" class="related-tool-card"><h3>QRコード作成ツール</h3><p>URL・Wi-Fi・メール・電話・連絡先などのQRコードを作成。PNGとSVGで保存できます。</p></a>
+<a href="/counter/" class="related-tool-card"><h3>文字数カウント</h3><p>原稿用紙換算・全角半角の内訳・X(Twitter)の文字数まで数えられる文字数カウンター。</p></a>
+<a href="/ai-checker/" class="related-tool-card"><h3>『AIっぽさ』チェッカー</h3><p>AIで書いた文章のAIっぽさを％で表示。AIっぽい言い回し・文末の繰り返し・読点の多さなどに印を付け、直し方を示します。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

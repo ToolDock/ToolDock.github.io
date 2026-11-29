@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDFを画像に変換｜PDFをJPEG・PNGに、ページごとに保存・アップロード不要 - ToolDock</title>
+<meta name="description" content="PDFをページごとにJPEG・PNGの画像に変換する無料ツール。解像度を選べて、全ページをまとめてzipで保存できます。PDFはブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。">
+<link rel="canonical" href="https://tooldock.github.io/pdf2img/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="PDFを画像に変換｜PDFをJPEG・PNGに、ページごとに保存・アップロード不要 | ToolDock">
+<meta property="og:description" content="PDFをページごとにJPEG・PNGの画像に変換する無料ツール。解像度を選べて、全ページをまとめてzipで保存できます。PDFはブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。">
+<meta property="og:url" content="https://tooldock.github.io/pdf2img/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/pdf2img.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "pdf2img"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; }
+    .container { max-width: 1100px; margin: 0 auto 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); padding: 20px; margin-bottom: 20px; }
+
+    .drop {
+        display: block; border: 2px dashed var(--line-input); background: var(--surface-2);
+        padding: 28px 16px; text-align: center; cursor: pointer; font-weight: 700;
+    }
+    .drop.over { border-color: var(--c); background: #eef2ff; }
+    .drop small { display: block; font-weight: 400; font-size: var(--fs-s); margin-top: 6px; }
+    .drop input { display: none; }
+
+    .opts { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 16px 0 0; align-items: flex-end; }
+    .opts label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: var(--fs-s); }
+    .opts select, .opts input {
+        padding: 8px 10px; border: 1px solid var(--line-input); border-radius: var(--r-ctl);
+        background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+    }
+    #range { width: 10em; }
+
+    .file-meta { margin: 12px 0 0; font-weight: 700; }
+
+    .run { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+    .main-btn { padding: 12px 28px; border: 0; border-radius: var(--r-ctl); background: var(--c); color: #fff; font: inherit; font-weight: 700; font-size: var(--fs-b); cursor: pointer; }
+    .main-btn:disabled { opacity: .45; cursor: default; }
+    .zip-btn { padding: 12px 22px; border: 0; border-radius: var(--r-ctl); background: #15803d; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .status { margin: 10px 0 0; font-weight: 700; min-height: 1.5em; }
+    .status.err { color: #b91c1c; }
+
+    .pages { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .pages li { border: 1px solid var(--line); padding: 8px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); }
+    .pages img { width: 100%; height: 200px; object-fit: contain; background: var(--surface-2); }
+    .pages .no { font-weight: 700; font-size: var(--fs-s); }
+    .pages a { display: block; text-align: center; padding: 6px 0; border: 1px solid var(--line-input); border-radius: var(--r-ctl); color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
+
+    @media (max-width: 600px) {
+        body { padding-left: 12px; padding-right: 12px; }
+        .card { padding: 14px; }
+        .pages { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .pages img { height: 150px; }
+    }
+</style>
+</head>
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=work">業務</a> <span class="bc-sep">›</span> <span>PDFを画像に変換（JPEG・PNG）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "業務", "item": "https://tooldock.github.io/category/?cat=work"}, {"@type": "ListItem", "position": 3, "name": "PDFを画像に変換（JPEG・PNG）", "item": "https://tooldock.github.io/pdf2img/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+    <div class="td-banner">
+      <h1>PDFを画像に変換（JPEG・PNG）</h1>
+      <p class="description">
+          PDFをページごとにJPEG・PNGの画像にします。全ページをまとめてzipでも保存できます。
+          PDFはこの端末のブラウザの中だけで変換し、どこにも送りません。
+      </p>
+    </div>
+
+    <div class="card">
+        <label class="drop" id="drop">
+            PDFを選ぶ（ここに落としてもOK）
+            <small>1つのPDFを、ページごとの画像にします</small>
+            <input type="file" id="file" accept="application/pdf,.pdf">
+        </label>
+        <p class="file-meta" id="meta"></p>
+
+        <div class="opts">
+            <label>形式
+                <select id="fmt">
+                    <option value="jpeg">JPEG（写真・ファイルが軽い）</option>
+                    <option value="png">PNG（文字・図がくっきり）</option>
+                </select>
+            </label>
+            <label>解像度
+                <select id="dpi">
+                    <option value="96">低（96dpi・画面で見る）</option>
+                    <option value="150" selected>標準（150dpi）</option>
+                    <option value="300">高（300dpi・印刷向け）</option>
+                </select>
+            </label>
+            <label>ページ（空なら全部）
+                <input type="text" id="range" placeholder="例：1-3,5" inputmode="numeric">
+            </label>
+        </div>
+
+        <div class="run">
+            <button type="button" class="main-btn" id="make" disabled>画像にする</button>
+            <button type="button" class="zip-btn" id="zip" hidden>まとめて保存（zip）</button>
+        </div>
+        <p class="status" id="status"></p>
+        <ul class="pages" id="pages"></ul>
+    </div>
+
+</div>
+
+<article class="tool-article">
+
+<h2>使い方</h2>
+<ol>
+    <li>「PDFを選ぶ」からPDFを選びます（パソコンなら、ここにPDFを落としても入ります）。</li>
+    <li>形式（JPEG・PNG）と解像度を選びます。一部のページだけ欲しいときは「1-3,5」のようにページを入れます。</li>
+    <li>「画像にする」を押すと、ページごとの画像が並びます。1枚ずつ「保存」するか、「まとめて保存（zip）」で全部を保存します。</li>
+</ol>
+
+<h2>PDFはどこにも送りません</h2>
+<p>
+    変換はすべて、いま見ているブラウザの中で行います。PDFをサーバーに送らないので、
+    契約書・請求書・成績表のように、人に見られたくない書類でも安心して使えます。
+</p>
+
+<h2>JPEGとPNG、解像度の選び方</h2>
+<ul>
+    <li><strong>JPEG</strong>：ファイルが軽く、写真の多いPDFに向いています。SNSやLINEに送るならこちら。</li>
+    <li><strong>PNG</strong>：文字や線がにじまず、くっきり残ります。そのぶんファイルは大きくなります。</li>
+    <li><strong>解像度</strong>：画面で見るだけなら低〜標準、印刷するなら高（300dpi）を選んでください。A4を300dpiにすると、1ページが約2480×3508ピクセルになります。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<p><strong>Q. パスワードのかかったPDFは？</strong><br>
+A. 開くときにパスワードを聞かれるので、入れれば変換できます。</p>
+<p><strong>Q. iPhoneで画像を写真アプリに入れるには？</strong><br>
+A. 「保存」を押して開いた画像を長押しし、「"写真"に追加」を選んでください。</p>
+<p><strong>Q. ページが多いPDFでも大丈夫ですか？</strong><br>
+A. 数百ページでも変換できますが、高解像度だとスマホではメモリが足りず止まることがあります。そのときは解像度を下げるか、ページを分けてください。</p>
+<p><strong>Q. 逆に、画像をPDFにしたいときは？</strong><br>
+A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使ってください。</p>
+
+</article>
+
+<script src="/js/vendor/pdfjs/pdf.min.js"></script>
+<script>
+"use strict";
+(function () {
+    const $ = (id) => document.getElementById(id);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "/js/vendor/pdfjs/pdf.worker.min.js";
+    let doc = null, baseName = "page", outs = [], busy = false;
+
+    function status(t, err) { const s = $("status"); s.textContent = t; s.className = "status" + (err ? " err" : ""); }
+
+    function parseRange(s, max) {
+        s = s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[－〜~ー]/g, "-").replace(/[、，]/g, ",").replace(/\s/g, "");
+        if (!s) return Array.from({ length: max }, (_, i) => i + 1);
+        const set = new Set();
+        for (const part of s.split(",")) {
+            if (!part) continue;
+            const m = part.match(/^(\d+)(?:-(\d*))?$/);
+            if (!m) return null;
+            const a = Number(m[1]), b = m[2] === undefined ? a : (m[2] === "" ? max : Number(m[2]));
+            for (let p = Math.max(1, Math.min(a, b)); p <= Math.min(max, Math.max(a, b)); p++) set.add(p);
+        }
+        return [...set].sort((x, y) => x - y);
+    }
+
+    async function open(file) {
+        if (!file) return;
+        clearOut();
+        doc = null; $("make").disabled = true;
+        $("meta").textContent = "";
+        baseName = file.name.replace(/\.pdf$/i, "") || "page";
+        status("読み込み中…");
+        try {
+            const task = pdfjsLib.getDocument({
+                data: new Uint8Array(await file.arrayBuffer()),
+                cMapUrl: "/js/vendor/pdfjs/cmaps/", cMapPacked: true,
+                standardFontDataUrl: "/js/vendor/pdfjs/standard_fonts/"
+            });
+            task.onPassword = (cb, reason) => {
+                const pw = prompt(reason === 2 ? "パスワードが違います。もう一度入れてください" : "このPDFにはパスワードがかかっています。パスワードを入れてください");
+                if (pw === null) { task.destroy(); status("パスワードが入らなかったので、開けませんでした。", true); }
+                else cb(pw);
+            };
+            doc = await task.promise;
+            $("meta").textContent = file.name + "（" + doc.numPages + "ページ）";
+            $("make").disabled = false;
+            status("");
+        } catch (e) {
+            if (!/destroy|Worker was destroyed/i.test(String(e && e.message))) status("PDFを開けませんでした。壊れているか、PDFではないファイルかもしれません。", true);
+        }
+    }
+
+    function clearOut() {
+        outs.forEach((o) => URL.revokeObjectURL(o.url));
+        outs = [];
+        $("pages").textContent = "";
+        $("zip").hidden = true;
+    }
+
+    async function make() {
+        if (!doc || busy) return;
+        const pages = parseRange($("range").value, doc.numPages);
+        if (!pages || !pages.length) { status("ページは「1-3,5」のように入れてください。", true); return; }
+        busy = true; $("make").disabled = true;
+        clearOut();
+        const fmt = $("fmt").value, scale = Number($("dpi").value) / 72;
+        const mime = fmt === "png" ? "image/png" : "image/jpeg", ext = fmt === "png" ? "png" : "jpg";
+        const pad = String(doc.numPages).length;
+        try {
+            for (let i = 0; i < pages.length; i++) {
+                const p = pages[i];
+                status("変換中… " + (i + 1) + " / " + pages.length);
+                const page = await doc.getPage(p);
+                let vp = page.getViewport({ scale });
+                /* 1辺が大きすぎるとスマホで描けないので抑える */
+                const lim = 8000 / Math.max(vp.width, vp.height);
+                if (lim < 1) vp = page.getViewport({ scale: scale * lim });
+                const c = document.createElement("canvas");
+                c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+                const g = c.getContext("2d");
+                g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+                await page.render({ canvasContext: g, viewport: vp }).promise;
+                const blob = await new Promise((r) => c.toBlob(r, mime, 0.9));
+                c.width = c.height = 0;
+                page.cleanup();
+                const name = baseName + "_" + String(p).padStart(pad, "0") + "." + ext;
+                const url = URL.createObjectURL(blob);
+                outs.push({ name, blob, url });
+                const li = document.createElement("li");
+                const im = document.createElement("img"); im.src = url; im.alt = p + "ページ目";
+                const no = document.createElement("div"); no.className = "no"; no.textContent = p + "ページ目（" + (blob.size / 1024 < 1024 ? Math.round(blob.size / 1024) + "KB" : (blob.size / 1048576).toFixed(1) + "MB") + "）";
+                const a = document.createElement("a"); a.href = url; a.download = name; a.textContent = "保存";
+                li.append(im, no, a);
+                $("pages").appendChild(li);
+            }
+            status(pages.length + "ページを画像にしました。");
+            $("zip").hidden = outs.length < 2;
+        } catch (e) {
+            status("変換の途中で止まりました：" + e.message, true);
+        }
+        busy = false; $("make").disabled = false;
+    }
+
+    async function zip() {
+        $("zip").disabled = true;
+        try {
+            if (!window.JSZip) await new Promise((ok, ng) => { const s = document.createElement("script"); s.src = "/js/vendor/jszip.min.js"; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
+            status("zipにまとめています…");
+            const z = new JSZip();
+            outs.forEach((o) => z.file(o.name, o.blob));
+            const blob = await z.generateAsync({ type: "blob", compression: "STORE" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob); a.download = baseName + "_images.zip";
+            document.body.appendChild(a); a.click(); a.remove();
+            status("zipを保存しました。");
+        } catch (e) {
+            status("zipを作れませんでした。", true);
+        }
+        $("zip").disabled = false;
+    }
+
+    $("file").addEventListener("change", (e) => { open(e.target.files[0]); e.target.value = ""; });
+    const drop = $("drop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); open(e.dataTransfer.files[0]); });
+    $("make").addEventListener("click", make);
+    $("zip").addEventListener("click", zip);
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/todolist/" class="related-tool-card"><h3>Todoリスト</h3><p>期限と優先度をつけて、やることを管理できるTodoリスト。登録不要で使えます。</p></a>
+<a href="/genkoyosi/" class="related-tool-card"><h3>Web原稿用紙エディタ</h3><p>縦書き・横書きに対応した原稿用紙エディタ。字下げや句読点の処理は自動、そのまま印刷もできます。</p></a>
+<a href="/timer/" class="related-tool-card"><h3>Webタイマー・ストップウォッチ</h3><p>1分・3分・5分などをワンタッチで測れるタイマーとストップウォッチ。</p></a>
+<a href="/makejson/" class="related-tool-card"><h3>JSON成形・圧縮ツール</h3><p>JSONの整形・圧縮・検証ができるツール。エラー箇所も分かります。</p></a>
+<a href="/img2pdf/" class="related-tool-card"><h3>画像をPDFに変換（JPEG・PNG・HEIC）</h3><p>JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる。並べ替え・回転・用紙と画質を選べ、画像はサーバーに送りません。</p></a>
+<a href="/seiki/" class="related-tool-card"><h3>正規表現テスター</h3><p>正規表現（Regex）のマッチ箇所をリアルタイムでハイライト表示して確認できるツール。</p></a>
+<a href="/qr/" class="related-tool-card"><h3>QRコード作成ツール</h3><p>URL・Wi-Fi・メール・電話・連絡先などのQRコードを作成。PNGとSVGで保存できます。</p></a>
+<a href="/counter/" class="related-tool-card"><h3>文字数カウント</h3><p>原稿用紙換算・全角半角の内訳・X(Twitter)の文字数まで数えられる文字数カウンター。</p></a>
+<a href="/ai-checker/" class="related-tool-card"><h3>『AIっぽさ』チェッカー</h3><p>AIで書いた文章のAIっぽさを％で表示。AIっぽい言い回し・文末の繰り返し・読点の多さなどに印を付け、直し方を示します。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

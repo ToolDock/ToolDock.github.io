@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-11-29", id: "img2pdf", kind: "new", text: "画像をPDFに変換するツールと、PDFを画像に変換するツールを公開。iPhoneの写真（HEIC）もそのまま入り、ファイルはサーバーに送らずブラウザの中だけで変換します" },
   { date: "2026-11-28", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ2026に当せん番号チェッカーを追加。買った券の組と番号を今のうちに入れておけば、12月31日の抽せんのあとにページを開くだけで当たりが分かります" },
   { date: "2026-11-26", id: "prospi", kind: "update", text: "スマホで見やすく：ページの見出しとパンくずを低くしてツールが早く見えるように。iPhoneで入力欄をタップしたときに画面が勝手に拡大されないように" },
   { date: "2026-11-24", id: "prospi", kind: "new", text: "プロスピA風の選手画像ジェネレーターを公開。写真の選手をサイトの中で自動で切り抜き、メダル・スピリッツ・能力の枠つきの縦長画像を作れます" },
@@ -345,6 +346,25 @@ window.TOOLS = [
     seoDesc: "JSONを読みやすく整形（フォーマット）したり、余分な空白を削って圧縮（ミニファイ）できる無料ツール。構文エラーがある場合はその箇所を確認できます。データはブラウザ内だけで処理され、送信されません。",
     category: "work",
     url: "/makejson/"
+  },
+
+  {
+    id: "img2pdf",
+    title: "画像をPDFに変換（JPEG・PNG・HEIC）",
+    desc: "JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる。並べ替え・回転・用紙と画質を選べ、画像はサーバーに送りません。",
+    seoTitle: "画像をPDFに変換｜JPEG・PNG・HEIC（iPhoneの写真）をまとめて1つのPDFに・アップロード不要",
+    seoDesc: "JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる無料ツール。並べ替え・回転、A4や画像に合わせた用紙、余白と画質を選べます。画像はブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。",
+    category: "work",
+    url: "/img2pdf/"
+  },
+  {
+    id: "pdf2img",
+    title: "PDFを画像に変換（JPEG・PNG）",
+    desc: "PDFをページごとにJPEG・PNGの画像に。解像度を選べ、全ページをzipでまとめて保存。PDFはサーバーに送りません。",
+    seoTitle: "PDFを画像に変換｜PDFをJPEG・PNGに、ページごとに保存・アップロード不要",
+    seoDesc: "PDFをページごとにJPEG・PNGの画像に変換する無料ツール。解像度を選べて、全ページをまとめてzipで保存できます。PDFはブラウザの中だけで変換し、サーバーに送りません。登録不要・回数制限なし。",
+    category: "work",
+    url: "/pdf2img/"
   },
 
   {
