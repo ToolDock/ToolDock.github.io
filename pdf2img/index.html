@@ -71,6 +71,11 @@
         .pages { grid-template-columns: repeat(2, 1fr); gap: 8px; }
         .pages img { height: 150px; }
     }
+    .switch { display: flex; margin: 0 0 16px; border: 1px solid var(--c); border-radius: var(--r-ctl); overflow: hidden; max-width: 520px; }
+    .switch a, .switch span { flex: 1; text-align: center; padding: 10px 8px; font-weight: 700; text-decoration: none; }
+    .switch span { background: var(--c); color: #fff; }
+    .switch a { background: var(--surface); color: var(--c); }
+    .switch a:hover { background: var(--surface-2); }
 </style>
 </head>
 <body>
@@ -88,6 +93,8 @@
           PDFはこの端末のブラウザの中だけで変換し、どこにも送りません。
       </p>
     </div>
+
+    <nav class="switch" aria-label="変換の向き"><a href="/img2pdf/">画像 → PDF</a><span>PDF → 画像</span></nav>
 
     <div class="card">
         <label class="drop" id="drop">
