@@ -132,7 +132,7 @@
 <ol>
     <li>「PDFを選ぶ」からPDFを選びます（パソコンなら、ここにPDFを落としても入ります）。</li>
     <li>形式（JPEG・PNG）と解像度を選びます。一部のページだけ欲しいときは「1-3,5」のようにページを入れます。</li>
-    <li>「画像にする」を押すと、ページごとの画像が並びます。1枚ずつ「保存」するか、「まとめて保存（zip）」で全部を保存します。</li>
+    <li>「画像にする」を押すと、ページごとの画像が並びます。1枚ずつ「保存」するか、「まとめて保存」で全部を保存します。パソコンではzipに、スマホでは共有の画面が開くので「画像を保存」を選ぶと、写真アプリに全部入ります。</li>
 </ol>
 
 <h2>PDFはどこにも送りません</h2>
@@ -152,7 +152,7 @@
 <p><strong>Q. パスワードのかかったPDFは？</strong><br>
 A. 開くときにパスワードを聞かれるので、入れれば変換できます。</p>
 <p><strong>Q. iPhoneで画像を写真アプリに入れるには？</strong><br>
-A. 「保存」を押して開いた画像を長押しし、「"写真"に追加」を選んでください。</p>
+A. 「保存」か「まとめて保存」を押すと共有の画面が開くので、「画像を保存」を選んでください。</p>
 <p><strong>Q. ページが多いPDFでも大丈夫ですか？</strong><br>
 A. 数百ページでも変換できますが、高解像度だとスマホではメモリが足りず止まることがあります。そのときは解像度を下げるか、ページを分けてください。</p>
 <p><strong>Q. 逆に、画像をPDFにしたいときは？</strong><br>
@@ -161,10 +161,12 @@ A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使っ
 </article>
 
 <script src="/js/vendor/pdfjs/pdf.min.js"></script>
+<script src="/js/save-file.js"></script>
 <script>
 "use strict";
 (function () {
     const $ = (id) => document.getElementById(id);
+    if (TDSave.mobile() && navigator.canShare) document.getElementById("zip").textContent = "まとめて保存";
     pdfjsLib.GlobalWorkerOptions.workerSrc = "/js/vendor/pdfjs/pdf.worker.min.js";
     let doc = null, baseName = "page", outs = [], busy = false;
 
@@ -251,6 +253,7 @@ A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使っ
                 const im = document.createElement("img"); im.src = url; im.alt = p + "ページ目";
                 const no = document.createElement("div"); no.className = "no"; no.textContent = p + "ページ目（" + (blob.size / 1024 < 1024 ? Math.round(blob.size / 1024) + "KB" : (blob.size / 1048576).toFixed(1) + "MB") + "）";
                 const a = document.createElement("a"); a.href = url; a.download = name; a.textContent = "保存";
+                a.addEventListener("click", (e) => { if (TDSave.mobile()) { e.preventDefault(); TDSave.save([{ blob, name }]); } });
                 li.append(im, no, a);
                 $("pages").appendChild(li);
             }
@@ -263,6 +266,12 @@ A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使っ
     }
 
     async function zip() {
+        /* スマホで共有シートが使えれば、zip にせず全部の画像をそのまま渡す（「画像を保存」で写真に入る） */
+        if (TDSave.mobile() && TDSave.canShare(outs)) {
+            const r = await TDSave.save(outs);
+            if (r === "shared") status("保存しました。");
+            return;
+        }
         $("zip").disabled = true;
         try {
             if (!window.JSZip) await new Promise((ok, ng) => { const s = document.createElement("script"); s.src = "/js/vendor/jszip.min.js"; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
@@ -270,9 +279,7 @@ A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使っ
             const z = new JSZip();
             outs.forEach((o) => z.file(o.name, o.blob));
             const blob = await z.generateAsync({ type: "blob", compression: "STORE" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob); a.download = baseName + "_images.zip";
-            document.body.appendChild(a); a.click(); a.remove();
+            await TDSave.save([{ blob, name: baseName + "_images.zip" }]);
             status("zipを保存しました。");
         } catch (e) {
             status("zipを作れませんでした。", true);
