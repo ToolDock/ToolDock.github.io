@@ -17,6 +17,7 @@ https://tooldock.github.io/h_roulette/
 https://tooldock.github.io/hakidasi/
 https://tooldock.github.io/hakohige/
 https://tooldock.github.io/i_roulette/
+https://tooldock.github.io/img2pdf/
 https://tooldock.github.io/insubunkai/
 https://tooldock.github.io/kings/
 https://tooldock.github.io/kintoku/
@@ -35,6 +36,7 @@ https://tooldock.github.io/nouryoku-pitcher/
 https://tooldock.github.io/nouryoku/
 https://tooldock.github.io/ode/
 https://tooldock.github.io/omikuji/
+https://tooldock.github.io/pdf2img/
 https://tooldock.github.io/player/
 https://tooldock.github.io/privacy/
 https://tooldock.github.io/prospi/
