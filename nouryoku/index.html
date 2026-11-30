@@ -36,6 +36,7 @@
 <meta name="keywords" content="パワプロ,パワプロ風,能力画像,能力メーカー,能力作成ツール,画像作成,ジェネレーター,自己紹介,選手カード,特殊能力,野手,画像生成,無料">
 
 <style>
+.field-grid[hidden]{ display:none; }
 *{ box-sizing:border-box; }
 
 :root{
@@ -247,6 +248,25 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
     </div>
 
     <div class="field-grid">
+        <div class="field">
+            <label for="p-bio-mode">1段目に出すもの</label>
+            <select id="p-bio-mode">
+                <option value="stat" selected>成績</option>
+                <option value="desc">説明文</option>
+            </select>
+        </div>
+    </div>
+    <div class="field-grid" id="descFields" hidden>
+        <div class="field">
+            <label for="p-desc-label">見出し</label>
+            <input type="text" id="p-desc-label" value="説明" maxlength="6">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+            <label for="p-desc">説明文</label>
+            <input type="text" id="p-desc" value="" maxlength="30" placeholder="例：チームを救う切り札">
+        </div>
+    </div>
+    <div class="field-grid" id="statFields">
         <div class="field">
             <label for="p-avg">打率</label>
             <input type="text" id="p-avg" value=".285" maxlength="5">
@@ -1148,7 +1168,14 @@ function renderCard() {
     var bodyBottom = Math.max(gridBottom, statBottom) + 20;
     var H = bodyBottom + 10;
 
-    var bio1 = L.bio1Vals.map(function (b) {
+    /* 1段目：成績か説明文か */
+    var descMode = document.getElementById("p-bio-mode").value === "desc";
+    document.getElementById("statFields").hidden = descMode;
+    document.getElementById("descFields").hidden = !descMode;
+    var bio1Label = descMode ? labelVal("p-desc-label", "説明") : labelVal("label-bio1", "成績");
+    var bio1 = descMode
+        ? '<text data-squeeze="0.92" data-max="' + (L.bioRow1.x + L.bioRow1.w - 16 - L.bio2Val1.x) + '" x="' + L.bio2Val1.x + '" y="' + (L.bio1Label.y + L.bio1Label.h / 2 + 9) + '" font-size="26" font-weight="700" fill="#3370C0" font-family="&quot;M PLUS 1p&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,sans-serif">' + esc(document.getElementById("p-desc").value.trim()) + '</text>'
+        : L.bio1Vals.map(function (b) {
         var spans = b.keys.map(function (k, i) {
             var t = unitTspans(i === 0 ? b.pre : "", document.getElementById("p-" + k).value.trim());
             return i === 0 ? t : t.replace("<tspan", '<tspan dx="' + (b.gap || 0) + '"');
@@ -1197,7 +1224,7 @@ function renderCard() {
 
         /* 成績・フォーム・投打（2段のパネル） */
         '<rect x="' + L.bioRow1.x + '" y="' + L.bioRow1.y + '" width="' + L.bioRow1.w + '" height="' + L.bioRow1.h + '" rx="14" fill="#ffffff" stroke="#BCE3F1" stroke-width="4"/>' +
-        labelPill(L.bio1Label.x, L.bio1Label.y, L.bio1Label.w, L.bio1Label.h, labelVal("label-bio1", "成績"), 17) +
+        labelPill(L.bio1Label.x, L.bio1Label.y, L.bio1Label.w, L.bio1Label.h, bio1Label, 17) +
         bio1 +
 
         '<rect x="' + L.bioRow2.x + '" y="' + L.bioRow2.y + '" width="' + L.bioRow2.w + '" height="' + L.bioRow2.h + '" rx="14" fill="#ffffff" stroke="#BCE3F1" stroke-width="4"/>' +

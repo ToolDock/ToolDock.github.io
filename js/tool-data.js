@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-11-30", id: "nouryoku", kind: "update", text: "能力画像ジェネレーター（野手・投手）で、いちばん上の成績欄を説明文に切り替えられるように。見出しも自由に変えられます" },
   { date: "2026-11-29", id: "pdf2img", kind: "fix", text: "PDF変換の2つのツールで、スマホのアプリ内ブラウザ（Googleアプリなど）で保存できなかったのを直しました。スマホでは共有の画面から「ファイルに保存」「画像を保存」を選べます" },
   { date: "2026-11-29", id: "img2pdf", kind: "new", text: "画像をPDFに変換するツールと、PDFを画像に変換するツールを公開。iPhoneの写真（HEIC）もそのまま入り、ファイルはサーバーに送らずブラウザの中だけで変換します" },
   { date: "2026-11-28", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ2026に当せん番号チェッカーを追加。買った券の組と番号を今のうちに入れておけば、12月31日の抽せんのあとにページを開くだけで当たりが分かります" },
