@@ -201,6 +201,10 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
                 <label><input type="checkbox" id="p-color-red"> 赤（先発）</label>
                 <label><input type="checkbox" id="p-color-pink"> ピンク（中継ぎ）</label>
             </div>
+            <div class="name-color-picks">
+                <label><input type="checkbox" id="p-color-byclick"> 選んだ順に左から並べる</label>
+                <input type="hidden" id="p-color-seq" value="">
+            </div>
         </div>
         <div class="field">
             <label for="p-teamcolor">球団旗の色（画像未指定時）</label>
@@ -432,7 +436,7 @@ var customAbNextId = 1;
 var CUSTOM_AB_STORAGE_KEY = "tooldock:" + CURRENT_TOOL + ":customAbilities";
 
 /* 実機のスクリーンショット通りの並び（上段: チャンス/対左投手/キャッチャー/ケガしにくさ、
-   下段: 盗塁/走塁/送球/回復）。キャッチャーは守備位置が捕手のときだけ表示する。 */
+   下段: 盗塁/走塁/送球/回復）。キャッチャーは守備位置かサブポジションに捕手があるときだけ表示する。 */
 var SUB_ABILITIES = [
     { id: "sub-chance", label: "チャンス", promote: { S: "勝負師" } },
     { id: "sub-vsleft", label: "対左投手", promote: { S: "左腕キラー" } },
@@ -903,6 +907,16 @@ var POS_COLOR_KEY = { "一": "yellow", "二": "yellow", "三": "yellow", "遊": 
 var NAME_PLATE_COLORS = { yellow: "#FBEA55", water: "#6FD2EC", green: "#7FD06C", red: "#FF8C8F", pink: "#F8BED9" };
 var NAME_COLOR_PRIORITY = { red: 0, pink: 1, water: 2, yellow: 3, green: 4 };
 var PITCHER_COLORS = { red: true, pink: true };
+/* 色のチェックを入れた順を控える（「選んだ順に左から並べる」用） */
+Object.keys(NAME_COLOR_PRIORITY).forEach(function (k) {
+    var el = document.getElementById("p-color-" + k);
+    el && el.addEventListener("change", function () {
+        var seqEl = document.getElementById("p-color-seq");
+        var seq = seqEl.value.split(",").filter(function (x) { return x && x !== k; });
+        if (el.checked) seq.push(k);
+        seqEl.value = seq.join(",");
+    });
+});
 function buildNamePlateColors() {
     var checked = Object.keys(NAME_COLOR_PRIORITY).filter(function (k) {
         var el = document.getElementById("p-color-" + k);
@@ -914,6 +928,12 @@ function buildNamePlateColors() {
     });
     var mainKey = POS_COLOR_KEY[document.getElementById("p-pos").value];
     if (checked.length === 0) checked.push(mainKey || "yellow");
+    /* 「選んだ順に左から並べる」：チェックを入れた順（p-color-seq に控える）のまま並べる */
+    if (document.getElementById("p-color-byclick").checked) {
+        var seq = document.getElementById("p-color-seq").value.split(",").filter(function (k) { return checked.indexOf(k) >= 0; });
+        checked.forEach(function (k) { if (seq.indexOf(k) < 0) seq.push(k); });
+        return seq.slice(0, NAME_COLOR_MAX).map(function (k) { return NAME_PLATE_COLORS[k]; });
+    }
     checked.sort(function (a, b) {
         /* 投手の色と野手の色が混ざるときは、投手の色が先 */
         if (!!PITCHER_COLORS[a] !== !!PITCHER_COLORS[b]) return PITCHER_COLORS[a] ? -1 : 1;
@@ -928,12 +948,12 @@ function buildNamePlateColors() {
 
 /* ---- 特殊能力バッジの中身を組み立てる ----
    実機同様、S昇格で専用名が付くものは金特と同じ色（タグ無し）で表示する。
-   キャッチャーは守備位置が捕手以外のとき、背景だけの空欄にする。 */
+   キャッチャーは守備位置にもサブポジションにも捕手が無いとき、背景だけの空欄にする。 */
 function buildSubBadges() {
     var badges = [];
     var pos = document.getElementById("p-pos").value;
     SUB_ABILITIES.forEach(function (a) {
-        if (a.requiresPos && a.requiresPos !== pos) {
+        if (a.requiresPos && a.requiresPos !== pos && document.getElementById("p-subpos").value.indexOf(a.requiresPos) < 0) {
             badges.push({ type: "blank" });
             return;
         }
@@ -1220,7 +1240,10 @@ function renderCard() {
         /* 守備位置 */
         labelPill(L.posLabel.x, L.posLabel.y, L.posLabel.w, L.posLabel.h, labelVal("label-pos", "守備位置"), 17) +
         '<text data-fit="' + (L.posValue.w - 10) + '" x="' + L.posValue.x + '" y="' + (L.posValue.y + L.posValue.h / 2 + 9) + '" font-size="27" font-weight="800" fill="#3370C0" font-family="&quot;M PLUS 1p&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,sans-serif">' + esc(pos) +
-            (subClean ? '<tspan dx="12" font-size="21" font-weight="700" fill="#5A7598">' + esc(subClean) + '</tspan>' : '') + '</text>' +
+            Array.from(subClean).map(function (c, i) {
+                /* サブポジションどうしの間も、実機と同じく少し空ける */
+                return '<tspan dx="' + (i === 0 ? 12 : 5) + '" font-size="21" font-weight="700" fill="#5A7598">' + esc(c) + '</tspan>';
+            }).join("") + '</text>' +
 
         /* 成績・フォーム・投打（2段のパネル） */
         '<rect x="' + L.bioRow1.x + '" y="' + L.bioRow1.y + '" width="' + L.bioRow1.w + '" height="' + L.bioRow1.h + '" rx="14" fill="#ffffff" stroke="#BCE3F1" stroke-width="4"/>' +
