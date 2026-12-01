@@ -334,6 +334,9 @@
         ta.value = full();
         ta.rows = Math.min(8, ta.value.split("\n").length);
         box.hidden = false;
+        /* スマホで行が折り返しても、全文が見える高さにする */
+        ta.style.height = "auto";
+        ta.style.height = (ta.scrollHeight + 2) + "px";
       }
     };
   }

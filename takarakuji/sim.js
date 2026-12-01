@@ -653,9 +653,11 @@ function run() {
     const won = tiers.map((t, i) => (hits[i] > 0 ? `${t.name}×${comma(hits[i])}` : "")).filter(Boolean);
     shareText = `🎫 ${lot.name}を${how}${comma(n)}${word}（${yen(cost)}）買ってみた結果\n`
         + `当せん：${won.length ? won.join("、") : "なし"}\n`
-        + `当せん金 ${yen(win)}／収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）`;
+        + `当せん金 ${yen(win)}／収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）\n`
+        + (lot.id.startsWith("nenmatsu") ? "#年末ジャンボ #年末ジャンボシミュレーター" : "#宝くじシミュレーター");
     if (window.TDShare) {
-        if (!shareBox) shareBox = TDShare.attach($("tierNote"), () => shareText);
+        /* 結果の数字のすぐ下に出す（表の下だと、スマホでは見つけてもらえない） */
+        if (!shareBox) shareBox = TDShare.attach(document.querySelector("#result .stats") || $("tierNote"), () => shareText);
         shareBox.update();
     }
 }
