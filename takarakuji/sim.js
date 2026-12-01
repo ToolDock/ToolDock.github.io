@@ -649,6 +649,16 @@ function run() {
 
     $("result").hidden = false;
 
+    /* 結果の数字の下に、小さくページのURLを入れる（スクリーンショットで共有されたとき、どこのサイトか分かるように） */
+    const stats = document.querySelector("#result .stats");
+    if (stats && !document.getElementById("tkUrl")) {
+        const u = document.createElement("p");
+        u.id = "tkUrl";
+        u.style.cssText = "margin:6px 0 0;text-align:right;font-size:12px;letter-spacing:.02em";
+        u.textContent = "tooldock.github.io" + location.pathname;
+        stats.insertAdjacentElement("afterend", u);
+    }
+
     /* 共有の文章 */
     const won = tiers.map((t, i) => (hits[i] > 0 ? `${t.name}×${comma(hits[i])}` : "")).filter(Boolean);
     shareText = `🎫 ${lot.name}を${how}${comma(n)}${word}（${yen(cost)}）買ってみた結果\n`
@@ -657,7 +667,7 @@ function run() {
         + (lot.id.startsWith("nenmatsu") ? "#年末ジャンボ #年末ジャンボシミュレーター" : "#宝くじシミュレーター");
     if (window.TDShare) {
         /* 結果の数字のすぐ下に出す（表の下だと、スマホでは見つけてもらえない） */
-        if (!shareBox) shareBox = TDShare.attach(document.querySelector("#result .stats") || $("tierNote"), () => shareText);
+        if (!shareBox) shareBox = TDShare.attach($("tkUrl") || $("tierNote"), () => shareText);
         shareBox.update();
     }
 }
