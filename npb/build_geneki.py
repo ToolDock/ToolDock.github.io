@@ -4,6 +4,8 @@
     python3 npb/build_geneki.py --data npb/data --league war/league.json --out geneki-draft
 
 - 移籍の一覧は npb/data/geneki_draft.json（手で入れる。毎年12月の開催日に、その年の分を足す）
+- 年ごとのページ（/geneki-draft/2026/ など）も書く。開催の年は翌年の開幕前（build_draft.RESULT_UNTIL）まで
+  「結果一覧」（移籍前の成績だけ）にし、その日からの最初の更新で自動で「答え合わせ」に切り替わる
 - 選手は在籍者名簿（npb/data/register.json）の「人」に、名前と「指名の年に元の球団にいたこと」で結びつける。
   成績・簡易WARはドラフト答え合わせ（build_draft.py）と同じ集計を使う
 - 移籍前は、移籍の年までの3シーズン。移籍後は、移籍の翌年から最新のシーズンまで（移籍先を出た後も含む）
@@ -121,6 +123,25 @@ def points(done, latest):
     return pts
 
 
+def rows(ms, has_page):
+    out = []
+    for m in ms:
+        a, b = m["after"], m["before"]
+        per = "".join(f'<span class="ys">{y % 100:02d}年 {w:.1f}</span>' for y, w in m["after_seasons"])
+        cls = "" if a["years"] else ' class="none"'
+        out.append(
+            f'<tr{cls}><td class="nm" data-v="{esc(m["name"])}">{name_link(m, has_page)}'
+            + ('<span class="tag">2巡目</span>' if m["round"] == 2 else "")
+            + f'<span class="mv">{esc(m["from"])}→<b>{esc(m["to"])}</b></span></td>'
+            f'<td data-v="{esc(m["pos"])}">{esc(m["pos"])}</td>'
+            f'<td class="war" data-v="{a["war"] if a["years"] else -999}">{war_cell(a, a["years"], m["after_ra9"] if m["pit"] else None)}</td>'
+            f'<td class="n" data-v="{b["war"] if b["years"] else -999}">{war_cell(b, b["years"], m["before_ra9"] if m["pit"] else None)}</td>'
+            f'<td data-v="{a["war"] if a["years"] else -999}">{esc(bd.stat_text(a) if a["years"] else "一軍出場なし")}'
+            f'{f"<div class=yss>{per}</div>" if len(m["after_seasons"]) > 1 else ""}</td>'
+            f'<td class="sub" data-v="{b["war"] if b["years"] else -999}">{esc(bd.stat_text(b) if b["years"] else "一軍出場なし")}</td></tr>')
+    return "\n".join(out)
+
+
 def build(moves, by_pid, people, has_page, latest):
     for ms in moves.values():
         for m in ms:
@@ -183,24 +204,6 @@ def build(moves, by_pid, people, has_page, latest):
         f'<td>{best_cell(v["best"])}</td></tr>'
         for i, (t, v) in enumerate(ledger, 1))
 
-    def rows(ms):
-        out = []
-        for m in ms:
-            a, b = m["after"], m["before"]
-            per = "".join(f'<span class="ys">{y % 100:02d}年 {w:.1f}</span>' for y, w in m["after_seasons"])
-            cls = "" if a["years"] else ' class="none"'
-            out.append(
-                f'<tr{cls}><td class="nm" data-v="{esc(m["name"])}">{name_link(m, has_page)}'
-                + ('<span class="tag">2巡目</span>' if m["round"] == 2 else "")
-                + f'<span class="mv">{esc(m["from"])}→<b>{esc(m["to"])}</b></span></td>'
-                f'<td data-v="{esc(m["pos"])}">{esc(m["pos"])}</td>'
-                f'<td class="war" data-v="{a["war"] if a["years"] else -999}">{war_cell(a, a["years"], m["after_ra9"] if m["pit"] else None)}</td>'
-                f'<td class="n" data-v="{b["war"] if b["years"] else -999}">{war_cell(b, b["years"], m["before_ra9"] if m["pit"] else None)}</td>'
-                f'<td data-v="{a["war"] if a["years"] else -999}">{esc(bd.stat_text(a) if a["years"] else "一軍出場なし")}'
-                f'{f"<div class=yss>{per}</div>" if len(m["after_seasons"]) > 1 else ""}</td>'
-                f'<td class="sub" data-v="{b["war"] if b["years"] else -999}">{esc(bd.stat_text(b) if b["years"] else "一軍出場なし")}</td></tr>')
-        return "\n".join(out)
-
     groups = []
     upcoming = ""
     for y in sorted(moves, reverse=True):
@@ -215,13 +218,14 @@ def build(moves, by_pid, people, has_page, latest):
             w = sum(m["after"]["war"] for m in ms if m["pid"])
             label_small = f"・移籍後のWAR合計 {w:.1f}"
         groups.append((y, ms, label_small))
-    year_nav = '<ul class="years teams">' + "".join(f'<li><a href="#y-{y}">{y}年</a></li>' for y, _, _ in groups) + "</ul>"
+    year_nav = '<ul class="years teams">' + "".join(f'<li><a href="/geneki-draft/{y}/">{y}年</a></li>' for y in sorted(moves, reverse=True)) + "</ul>"
     tbodies = "\n".join(
-        f'<tbody id="y-{y}"><tr class="tm"><th colspan="6"><span>{y}年の現役ドラフト'
-        f'<small>{len(ms)}人{small}</small></span></th></tr>\n{rows(sorted(ms, key=lambda m: -m["after"]["war"] if m["after"]["years"] else 999))}\n</tbody>'
+        f'<tbody id="y-{y}"><tr class="tm"><th colspan="6"><span><a href="/geneki-draft/{y}/">{y}年の現役ドラフト</a>'
+        f'<small>{len(ms)}人{small}</small></span></th></tr>\n{rows(sorted(ms, key=lambda m: -m["after"]["war"] if m["after"]["years"] else 999), has_page)}\n</tbody>'
         for y, ms, small in groups)
 
     body = f"""
+{now_box(moves)}
 <p class="lead">現役ドラフトは、出場機会の少ない選手に移籍のチャンスを与えるため、{first}年に始まった制度です。毎年12月、12球団が2人以上の選手を候補に出し合い、1人ずつ指名して獲得します。このページでは、これまでに移籍した{len(done)}人について、移籍前（移籍の年までの{BEFORE_YEARS}年間）と移籍後の一軍成績・簡易WARを比べ、移籍が「当たり」だったかを振り返ります。成績は{latest}年シーズンまでの一軍公式戦の合計です。</p>
 
 <div class="cards">
@@ -280,6 +284,128 @@ def build(moves, by_pid, people, has_page, latest):
                     footer=FOOTER).replace("</style>", CSS + "</style>", 1)
 
 
+def now_box(moves, year=None):
+    """今年の現役ドラフトが「結果一覧」の間（翌年の開幕前まで）、今年のページへの案内を出す"""
+    y = max(moves)
+    if y == year or not bd.result_mode(y):
+        return ""
+    sub = (f"移籍した{len(moves[y])}人と、移籍前3年の一軍成績" if moves[y]
+           else "12月の開催日に、移籍した選手をまとめます")
+    return (f'<a class="now-box" href="/geneki-draft/{y}/"><b>{y}年の現役ドラフト 結果はこちら</b>'
+            f'<span>{sub}</span></a>')
+
+
+def year_nav(moves, year):
+    return ('<ul class="years"><li><a href="/geneki-draft/">まとめ</a></li>' + "".join(
+        f'<li><span>{y}</span></li>' if y == year else f'<li><a href="/geneki-draft/{y}/">{y}</a></li>'
+        for y in sorted(moves, reverse=True)) + "</ul>")
+
+
+def list_rows(ms, has_page):
+    """結果一覧（移籍後の成績がまだ無い間）：移籍前3年の成績だけを並べる"""
+    out = []
+    order = {t: i for i, t in enumerate(bd.TEAM_ORDER)}
+    for m in sorted(ms, key=lambda m: order.get(m["to"], 99)):
+        b = m["before"]
+        out.append(
+            f'<tr><td data-v="{order.get(m["to"], 99)}">{bd.team_link(m["to"])}</td>'
+            f'<td class="nm" data-v="{esc(m["name"])}">{name_link(m, has_page)}'
+            + ('<span class="tag">2巡目</span>' if m["round"] == 2 else "")
+            + f'</td><td data-v="{esc(m["from"])}">{esc(m["from"])}</td>'
+            f'<td data-v="{esc(m["pos"])}">{esc(m["pos"])}</td>'
+            f'<td class="n" data-v="{b["war"] if b["years"] else -999}">{war_cell(b, b["years"], m["before_ra9"] if m["pit"] else None)}</td>'
+            f'<td class="sub">{esc(bd.stat_text(b) if b["years"] else "一軍出場なし")}</td></tr>')
+    return "\n".join(out)
+
+
+RA9_NOTE = '投手のWARの下の（　）は、実際の失点から計算した「防御率ベース」のWARです（<a href="/geneki-draft/#ra9">理由</a>）。'
+
+
+def year_page(y, moves, has_page, latest):
+    ms = moves[y]
+    nav = year_nav(moves, y)
+    if bd.result_mode(y):
+        if not ms:
+            body = f"""
+{nav}
+<p class="lead">{y}年のプロ野球の現役ドラフトは、12月に行われます。結果が出たら、移籍した選手と、移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
+<p class="note">・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
+"""
+        else:
+            pit = sum(m["pos"] == "投手" for m in ms)
+            best = max(ms, key=lambda m: m["before"]["war"] if m["before"]["years"] else -99)
+            body = f"""
+{nav}
+<p class="lead">{y}年のプロ野球の現役ドラフトで移籍した{len(ms)}人の一覧です。移籍先の球団ごとに、元の球団と、移籍前3年間（{y - BEFORE_YEARS + 1}〜{y}年）の一軍成績・簡易WARを並べています。</p>
+
+<div class="cards">
+  <div class="card"><div class="k">移籍した選手</div><div class="v">{len(ms)}人</div><div class="s">投手 {pit}人・野手 {len(ms) - pit}人</div></div>
+  <div class="card"><div class="k">2巡目の指名</div><div class="v">{sum(m["round"] == 2 for m in ms)}人</div><div class="s">&nbsp;</div></div>
+  <div class="card"><div class="k">移籍前3年のWARトップ</div><div class="v">{esc(disp(best["name"]))}</div><div class="s">{esc(move_text(best))} ・WAR {best["before"]["war"]:.1f}</div></div>
+</div>
+
+<h2>{y}年 現役ドラフトの結果（移籍先の球団順）</h2>
+<p class="note">表の見出しを押すと並べ替えられます。{RA9_NOTE}</p>
+<div class="tbl-wrap"><table class="sortable" id="picks">
+<thead><tr><th data-k>移籍先</th><th data-k>選手</th><th data-k>元の球団</th><th data-k>守備</th><th data-k class="n">移籍前3年WAR</th><th>移籍前3年の一軍成績</th></tr></thead>
+<tbody>
+{list_rows(ms, has_page)}
+</tbody></table></div>
+
+<p class="note">・{y + 1}年のシーズンが始まる前に、このページは移籍した選手のその後（移籍後の一軍成績と簡易WAR）を振り返る「答え合わせ」に切り替わります。<br>
+・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
+"""
+        names = "・".join(f'{disp(m["name"])}（{move_text(m)}）' for m in ms[:3])
+        title = f"{y}年 現役ドラフト 結果一覧｜移籍した選手と移籍前の成績・WAR"
+        desc = (f"{y}年のプロ野球の現役ドラフトの結果一覧。"
+                + (f"移籍した{len(ms)}人（{names}など）の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめています。" if ms
+                   else "12月の開催日に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。"))
+        return bd.shell(title, desc, f"/geneki-draft/{y}/", f"{y}年 現役ドラフト 結果一覧",
+                        "移籍した選手と、移籍前3年間の一軍成績をまとめています", body, "geneki-draft",
+                        crumb=f"{y}年", footer=FOOTER).replace("</style>", CSS + "</style>", 1)
+
+    # 答え合わせ（翌年の開幕前から）
+    ok = [m for m in ms if m["pid"]]
+    played = [m for m in ok if m["after"]["years"]]
+    good = [m for m in ok if m["good"]]
+    tops = sorted(played, key=lambda m: -m["after"]["war"])
+    total = sum(m["after"]["war"] for m in ok)
+    tail = ("移籍後のシーズンはこれからです。シーズンが始まると、成績が毎日更新されます。" if y >= latest
+            else f"移籍後の成績は{latest}年シーズンまでの一軍公式戦の合計です。")
+    top_card = ((esc(move_text(tops[0])) + f' ・WAR {tops[0]["after"]["war"]:.1f}') if tops else "")
+    sorted_ms = sorted(ms, key=lambda m: -m["after"]["war"] if m["after"]["years"] else 999)
+    body = f"""
+{nav}
+<p class="lead">{y}年の現役ドラフトで移籍した{len(ms)}人の、移籍前（移籍の年までの{BEFORE_YEARS}年間）と移籍後の一軍成績・簡易WARを比べます。{tail}</p>
+
+<div class="cards">
+  <div class="card"><div class="k">移籍した選手</div><div class="v">{len(ms)}人</div><div class="s">うち投手 {sum(m["pos"] == "投手" for m in ms)}人</div></div>
+  <div class="card"><div class="k">移籍後に一軍に出場</div><div class="v">{len(played)}人</div><div class="s">{len(played) * 100 // max(1, len(ms))}%</div></div>
+  <div class="card"><div class="k">移籍後のWAR合計</div><div class="v">{total:.1f}</div><div class="s">WAR{GOOD_WAR:.0f}以上のシーズンあり {len(good)}人</div></div>
+  <div class="card"><div class="k">移籍後のWARトップ</div><div class="v">{esc(disp(tops[0]["name"])) if tops else "―"}</div><div class="s">{top_card}</div></div>
+</div>
+
+<h2>{y}年 現役ドラフトで移籍した選手とその後</h2>
+<p class="note">表の見出しを押すと並べ替えられます。「移籍前3年」は、移籍の年までの3シーズンの合計です。{RA9_NOTE}</p>
+<div class="tbl-wrap"><table class="sortable" id="picks">
+<thead><tr><th data-k>選手（元の球団→移籍先）</th><th data-k>守備</th><th data-k class="n">移籍後WAR</th><th data-k class="n">移籍前3年WAR</th><th data-k>移籍後の一軍成績</th><th data-k>移籍前3年の一軍成績</th></tr></thead>
+<tbody>
+{rows(sorted_ms, has_page)}
+</tbody></table></div>
+
+<p class="note">・簡易WARは、打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、守備の上手さ（UZR）や球場の補正は入っていません（<a href="/war/">計算方法</a>）。<br>
+・移籍後の成績には、移籍先から別の球団に移った後の成績も含めています。<br>
+・ほかの年の現役ドラフトと、球団別の損得は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
+"""
+    top_txt = "・".join(f'{disp(m["name"])}（{m["after"]["war"]:.1f}）' for m in tops[:3])
+    title = f"{y}年 現役ドラフト答え合わせ｜移籍した選手のその後・移籍前後の成績とWAR"
+    desc = (f"{y}年のプロ野球の現役ドラフトで移籍した{len(ms)}人の、移籍前と移籍後の一軍成績・簡易WARを比較。"
+            + (f"移籍後のWARトップは{top_txt}。" if top_txt else "移籍後の成績は、シーズンが始まると毎日更新されます。"))
+    return bd.shell(title, desc, f"/geneki-draft/{y}/", f"{y}年 現役ドラフト答え合わせ",
+                    "移籍した選手の「移籍前」と「移籍後」を、一軍の成績と簡易WARで比べます", body, "geneki-draft",
+                    crumb=f"{y}年", footer=FOOTER).replace("</style>", CSS + "</style>", 1)
+
+
 CSS = """
 .cnt{ margin-left:2px; font-size:0.74rem; color:var(--ink-mute); font-weight:400; }
 .yss{ margin-top:2px; }
@@ -307,6 +433,9 @@ def main(argv=None):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
+    for y in moves:
+        (out / str(y)).mkdir(exist_ok=True)
+        (out / str(y) / "index.html").write_text(year_page(y, moves, has_page, latest), encoding="utf-8")
     print(f"geneki-draft: {sum(len(v) for v in moves.values())}人（〜{latest}年の成績）")
     return 0
 

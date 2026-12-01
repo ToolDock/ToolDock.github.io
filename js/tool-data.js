@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-01", id: "geneki-draft", kind: "update", text: "現役ドラフト答え合わせに、年ごとのページを追加。2026年のページは、12月の開催日から開幕前まで、移籍した選手と移籍前3年の成績をまとめる「結果一覧」になります" },
   { date: "2026-12-01", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ・宝くじシミュレーターの「買ってみた結果」をX・LINEでシェアするボタンを、結果のすぐ下に移しました。ハッシュタグ付きで投稿できます" },
   { date: "2026-11-30", id: "nouryoku", kind: "fix", text: "能力画像（野手）：サブポジションの字の間を空けるように。サブポジションに捕手があればキャッチャーの欄を出すように。選手名プレートの色を「選んだ順に左から並べる」こともできるように（ピンク→赤など）" },
   { date: "2026-11-30", id: "nouryoku", kind: "update", text: "能力画像ジェネレーター（野手・投手）で、いちばん上の成績欄を説明文に切り替えられるように。見出しも自由に変えられます" },
