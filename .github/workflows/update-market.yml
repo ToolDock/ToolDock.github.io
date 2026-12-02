@@ -45,21 +45,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 米国の取引時間中なら止める
+        # 予約が何時間も遅れると、米国の取引時間中（日本の深夜）に動き、途中の値を「終値」として載せてしまう（2026-12-02）。
+        # その日の取引が終わるまで（東部時間の平日 9:20〜16:20）は、取りに行かない
+        id: hours
+        run: |
+          open=$(python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; t=datetime.now(ZoneInfo('America/New_York')); m=t.hour*60+t.minute; print(1 if t.weekday()<5 and 9*60+20<=m<16*60+20 else 0)")
+          echo "open=$open" >> "$GITHUB_OUTPUT"
+          if [ "$open" = "1" ]; then echo "米国の取引時間中なので、今回は更新しません。"; fi
+
       - uses: actions/setup-python@v5
+        if: steps.hours.outputs.open != '1'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: ${{ env.SRC_DIR }}/requirements.txt
 
       - name: 依存をインストール
+        if: steps.hours.outputs.open != '1'
         run: pip install -r "$SRC_DIR/requirements.txt"
 
       - name: いまの日付を控える
+        if: steps.hours.outputs.open != '1'
         id: before
         run: |
           echo "session=$(python3 -c "import json;print(json.load(open('$OUT_DIR/market.json')).get('session',''))" 2>/dev/null)" >> "$GITHUB_OUTPUT"
 
       - name: データを取得してビルド
+        if: steps.hours.outputs.open != '1'
         working-directory: ${{ env.SRC_DIR }}
         run: |
           python build_static.py \
@@ -68,6 +81,7 @@ jobs:
             --out "${{ github.workspace }}/${{ env.OUT_DIR }}"
 
       - name: 新しい日か確かめる
+        if: steps.hours.outputs.open != '1'
         # 予約や Apps Script から動いたとき、取れた日が前と同じなら（もう更新済み、または米国が休場）、何もしない。
         # 手で動かしたとき（force にチェック）は、同じ日でも作り直す
         id: fresh
@@ -82,7 +96,7 @@ jobs:
           fi
 
       - name: SNSの共有カード（OGP）とパンくずをHTMLに書き込む
-        if: steps.fresh.outputs.skip != '1'
+        if: steps.hours.outputs.open != '1' && steps.fresh.outputs.skip != '1'
         # 作り直したページにはOGPが無いので書き足す（SNSはJavaScriptを動かさないため）
         run: python scripts/static_html.py "$OUT_DIR"
 
