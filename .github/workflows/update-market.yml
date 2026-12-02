@@ -47,10 +47,10 @@ jobs:
 
       - name: 米国の取引時間中なら止める
         # 予約が何時間も遅れると、米国の取引時間中（日本の深夜）に動き、途中の値を「終値」として載せてしまう（2026-12-02）。
-        # その日の取引が終わるまで（東部時間の平日 9:20〜16:20）は、取りに行かない
+        # その日の取引が終わるまで（東部時間の平日 9:20〜16:05）は、取りに行かない。Apps Script は日本時間 6:10 から呼ぶ
         id: hours
         run: |
-          open=$(python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; t=datetime.now(ZoneInfo('America/New_York')); m=t.hour*60+t.minute; print(1 if t.weekday()<5 and 9*60+20<=m<16*60+20 else 0)")
+          open=$(python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; t=datetime.now(ZoneInfo('America/New_York')); m=t.hour*60+t.minute; print(1 if t.weekday()<5 and 9*60+20<=m<16*60+5 else 0)")
           echo "open=$open" >> "$GITHUB_OUTPUT"
           if [ "$open" = "1" ]; then echo "米国の取引時間中なので、今回は更新しません。"; fi
 
