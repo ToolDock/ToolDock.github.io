@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-03", id: "fukugyo", kind: "fix", text: "副業の判定ツール：所得が少なく1年の所得税が0円になる人（学生など）は、副業が20万円を超えていても「申告の義務なし（天引き分は還付申告で戻せる）」と出るように。住民税がかからない所得のときの住民税の申告も見直しました" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の確定申告・住民税の判定ツールを学生にも対応。アルバイトが本業で、ブログ・フリマ・クラウドソーシングなどをしている人も判定できます" },
   { date: "2026-12-03", id: "fukugyo", kind: "new", text: "会社員の副業で、確定申告と住民税の申告が要るかを判定するツールを公開（2026年分）。20万円ルールの落とし穴、増える税金の目安、住民税の納め方までわかります" },
   { date: "2026-12-01", id: "geneki-draft", kind: "update", text: "現役ドラフト答え合わせに、年ごとのページを追加。2026年のページは、12月の開催日から開幕前まで、移籍した選手と移籍前3年の成績をまとめる「結果一覧」になります" },

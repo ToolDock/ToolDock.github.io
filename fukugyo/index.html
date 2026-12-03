@@ -184,7 +184,8 @@ body{
 <tr><td data-l="副業の種類">アルバイト・パート（給与）</td><td data-l="所得税の確定申告が要らない条件">副業先の給与の<strong>収入</strong>（経費は引けない）と、ほかの副業の所得の合計が<strong>20万円以下</strong></td><td data-l="住民税">給与は、勤め先から市区町村に届くので、ふつうは別に申告しなくてよい</td></tr>
 </tbody>
 </table>
-<p>本業の給与が2,000万円を超える人は、副業の額にかかわらず確定申告が必要です。</p>
+<p>本業の給与が2,000万円を超える人は、副業の額にかかわらず確定申告が必要です。<br>
+逆に、副業が20万円を超えていても、所得が少なく<strong>1年の所得税が0円</strong>になる人（学生など）は、申告の義務はありません。天引きされた所得税があれば、申告すると戻ってきます（還付申告）。</p>
 
 <h2>「20万円以下なら申告不要」の落とし穴</h2>
 <ul>
@@ -283,7 +284,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
             var adj = income > 25000000 ? 0 : tj <= 2000000 ? Math.min(50000, tj) * 0.05 : Math.max(50000 - (tj - 2000000), 50000) * 0.05;
             jtax = Math.floor(Math.max(0, tj * 0.10 - adj) / 100) * 100 + 5000;
         }
-        return { itax: itax, jtax: jtax };
+        return { itax: itax, jtax: jtax, income: income };
     }
 
     function yen(x) { return Math.round(x).toLocaleString("ja-JP") + "円"; }
@@ -304,9 +305,12 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         var base = k === "zatsu" ? zatsu : sub;             /* 20万円の判定に使う額 */
         var label = k === "zatsu" ? "副業の所得（売上−経費）" : "副業先の給与の収入";
 
-        /* 所得税の確定申告 */
+        var t0 = taxes(main, 0, 0, student), t1 = taxes(main, sub, zatsu, student);
+
+        /* 所得税の確定申告。1年の所得税が0円なら、20万円を超えていても申告の義務はない（天引きされた分を戻すなら還付申告） */
         var needTax, why;
         if (main > 20000000) { needTax = true; why = "本業の給与が2,000万円を超えるため、確定申告が必要です。"; }
+        else if (base > 200000 && t1.itax === 0 && !other) { needTax = false; why = label + "は20万円を超えていますが、所得が少なく1年の所得税が0円になるので、申告の義務はありません。" + (k === "kyuyo" ? "副業先で引かれた所得税は、申告すれば戻ってきます（還付申告）。" : "報酬から所得税が引かれていれば、申告すると戻ってきます（還付申告）。"); }
         else if (base > 200000) { needTax = true; why = label + "が" + man(base) + "で、20万円を超えています。"; }
         else if (other && base > 0) { needTax = true; why = "ほかの理由で確定申告をするので、20万円以下の副業の" + (k === "zatsu" ? "所得" : "給与") + "も含めて申告します。"; }
         else if (base > 0) { needTax = false; why = label + "が" + man(base) + "で、20万円以下です。"; }
@@ -318,6 +322,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         /* 住民税の申告 */
         var needRes, whyR;
         if (needTax) { needRes = false; whyR = "確定申告をすれば、その内容が市区町村に届くので、別に申告しなくてよいです。"; }
+        else if ((zatsu > 0 || sub > 0) && t1.income <= 450000) { needRes = false; whyR = "所得の合計が45万円以下で住民税がかからないので、多くの市区町村では申告しなくてよいです（国民健康保険や証明書のために申告を求める市区町村もあります）。"; }
         else if (k === "zatsu" && zatsu > 0) { needRes = true; whyR = "住民税には20万円ルールがありません。副業の所得を、3月15日までに市区町村へ申告します。"; }
         else if (k === "kyuyo" && sub > 0) { needRes = false; whyR = "副業先の給与は、勤め先から市区町村に報告されるので、ふつうは申告しなくてよいです。"; }
         else { needRes = false; whyR = "副業の所得がないので、申告は要りません。"; }
@@ -326,11 +331,10 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         $("wRes").textContent = whyR;
 
         /* 増える税金 */
-        var t0 = taxes(main, 0, 0, student), t1 = taxes(main, sub, zatsu, student);
         var di = t1.itax - t0.itax, dj = t1.jtax - t0.jtax;
         var itaxLabel = "副業で増える所得税（年額）";
         if (!needTax && k === "zatsu") { di = 0; itaxLabel = "副業で増える所得税（申告しないので0円）"; }
-        else if (!needTax && k === "kyuyo") { di = Math.round(sub * 0.03063); itaxLabel = "副業先の給与から引かれる所得税（約3%の目安）"; }
+        else if (!needTax && k === "kyuyo") { di = Math.round(sub * 0.03063); itaxLabel = "副業先の給与から引かれる所得税（約3%の目安" + (t1.itax === 0 ? "・申告すれば戻る）" : "）"); }
         var rows = [
             [itaxLabel, "+" + yen(di)],
             ["副業で増える住民税（年額・2027年6月から）", "+" + yen(dj)],
@@ -347,6 +351,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         /* やること */
         var todo = [];
         if (needTax) todo.push("2027年2月16日〜3月15日に確定申告をする（e-Tax ならスマホからでも出せます）。");
+        else if (base > 200000 && t1.itax === 0) todo.push("申告の義務はありませんが、バイト代や報酬から所得税が引かれていれば、確定申告（還付申告）で戻せます。還付申告は5年前の分までさかのぼって出せます。");
         if (needRes) todo.push("3月15日までに、住んでいる市区町村へ住民税の申告をする（申告書は市区町村のサイトか窓口で）。");
         if (k === "zatsu" && zatsu > 0) todo.push("住民税の納め方は、確定申告書の第二表（住民税の申告書にも同じ欄があることが多いです）で「給与・公的年金等以外の所得に係る住民税の徴収方法」を選びます。「自分で納付」（普通徴収）を選ぶと、副業の分は自宅に届く納付書で払います。");
         if (k === "kyuyo" && sub > 0) {
