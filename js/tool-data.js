@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["kintoku", "nouryoku", "shippo", "satei", "mylife-start"
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「納める税金が残るか」の計算の流れ（所得→所得控除→税率→天引き額と比べる）と、学生の計算例を追加" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「確定申告の義務がある人」を追加。会社員・2か所以上の給与・フリーランス・年金・株やFXなどの場合と、義務がなくても税金が戻る還付申告をまとめました" },
   { date: "2026-12-03", id: "fukugyo", kind: "fix", text: "副業の判定ツール：所得が少なく1年の所得税が0円になる人（学生など）は、副業が20万円を超えていても「申告の義務なし（天引き分は還付申告で戻せる）」と出るように。住民税がかからない所得のときの住民税の申告も見直しました" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の確定申告・住民税の判定ツールを学生にも対応。アルバイトが本業で、ブログ・フリマ・クラウドソーシングなどをしている人も判定できます" },
