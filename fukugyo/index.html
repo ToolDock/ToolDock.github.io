@@ -88,6 +88,15 @@ body{
 .tool-article table{ width:100%; border-collapse:collapse; font-size:.92rem; }
 .tool-article th, .tool-article td{ border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
 .tool-article th{ background:var(--surface-2); }
+/* スマホでは、判定のしくみの表を1行ずつのカードにする（3列だと右の列が細くはみ出すため） */
+@media (max-width:600px){
+    .tool-article table.rule thead{ display:none; }
+    .tool-article table.rule, .tool-article table.rule tbody, .tool-article table.rule tr, .tool-article table.rule td{ display:block; width:auto; }
+    .tool-article table.rule tr{ border:1px solid var(--line); margin-bottom:10px; }
+    .tool-article table.rule td{ border:0; border-top:1px solid var(--line-soft); }
+    .tool-article table.rule td:first-child{ border-top:0; background:var(--surface-2); font-weight:700; }
+    .tool-article table.rule td:not(:first-child)::before{ content:attr(data-l); display:block; font-size:.78rem; font-weight:700; color:#5c6470; }
+}
 </style>
 </head>
 
@@ -168,11 +177,11 @@ body{
 <article class="tool-article">
 
 <h2>判定のしくみ（2026年分）</h2>
-<table>
+<table class="rule">
 <thead><tr><th>副業の種類</th><th>所得税の確定申告が要らない条件</th><th>住民税</th></tr></thead>
 <tbody>
-<tr><td>業務委託・ブログなど（雑所得・事業所得）</td><td>副業の<strong>所得</strong>（売上−経費）が<strong>20万円以下</strong></td><td>20万円以下でも、市区町村への住民税の申告が必要</td></tr>
-<tr><td>アルバイト・パート（給与）</td><td>副業先の給与の<strong>収入</strong>（経費は引けない）と、ほかの副業の所得の合計が<strong>20万円以下</strong></td><td>給与は、勤め先から市区町村に届くので、ふつうは別に申告しなくてよい</td></tr>
+<tr><td data-l="副業の種類">業務委託・ブログなど（雑所得・事業所得）</td><td data-l="所得税の確定申告が要らない条件">副業の<strong>所得</strong>（売上−経費）が<strong>20万円以下</strong></td><td data-l="住民税">20万円以下でも、市区町村への住民税の申告が必要</td></tr>
+<tr><td data-l="副業の種類">アルバイト・パート（給与）</td><td data-l="所得税の確定申告が要らない条件">副業先の給与の<strong>収入</strong>（経費は引けない）と、ほかの副業の所得の合計が<strong>20万円以下</strong></td><td data-l="住民税">給与は、勤め先から市区町村に届くので、ふつうは別に申告しなくてよい</td></tr>
 </tbody>
 </table>
 <p>本業の給与が2,000万円を超える人は、副業の額にかかわらず確定申告が必要です。</p>
