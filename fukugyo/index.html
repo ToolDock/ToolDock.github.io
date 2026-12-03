@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>副業の確定申告・住民税の申告が必要か判定【2026年分】20万円ルールと増える税金の目安 - ToolDock</title>
+<meta name="description" content="会社員の副業で、確定申告と住民税の申告が必要かを判定する無料ツール（2026年分・2027年2〜3月の申告向け）。業務委託・ブログなどの雑所得と、アルバイト（給与）の違い、20万円ルールの落とし穴、増える所得税・住民税の目安、住民税の納め方（普通徴収・特別徴収）までわかります。">
+<link rel="canonical" href="https://tooldock.github.io/fukugyo/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="副業の確定申告・住民税の申告が必要か判定【2026年分】20万円ルールと増える税金の目安 | ToolDock">
+<meta property="og:description" content="会社員の副業で、確定申告と住民税の申告が必要かを判定する無料ツール（2026年分・2027年2〜3月の申告向け）。業務委託・ブログなどの雑所得と、アルバイト（給与）の違い、20万円ルールの落とし穴、増える所得税・住民税の目安、住民税の納め方（普通徴収・特別徴収）までわかります。">
+<meta property="og:url" content="https://tooldock.github.io/fukugyo/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/fukugyo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "fukugyo"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+}
+.container{
+    max-width:900px;
+    margin:0 auto;
+    background:var(--surface);
+    --pad:28px;
+    padding:var(--pad);
+    border:1px solid var(--line);
+}
+.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px 18px; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f .in{ display:flex; align-items:center; gap:6px; }
+.f input[type="number"]{
+    width:100%; min-width:0; font:inherit; font-size:1rem; padding:7px 9px;
+    border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; text-align:right;
+}
+.f .unit{ white-space:nowrap; font-size:.9rem; }
+.f .hint{ font-size:.78rem; color:#5c6470; margin:3px 0 0; }
+.seg{ display:flex; flex-wrap:wrap; gap:6px; }
+.seg label{ flex:1 1 200px; display:flex; gap:6px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); cursor:pointer; font-weight:400; font-size:.9rem; line-height:1.5; margin:0; }
+.seg label:has(input:checked){ border-color:var(--c); background:color-mix(in srgb, var(--c) 7%, #fff); }
+.seg input{ accent-color:var(--c); margin-top:4px; }
+.seg b{ display:block; font-size:.95rem; }
+.check{ display:flex; gap:6px; align-items:flex-start; font-size:.9rem; cursor:pointer; font-weight:400 !important; }
+.check input{ accent-color:var(--c); margin-top:5px; }
+.box{ margin-top:16px; }
+[hidden]{ display:none !important; }
+
+.result{ margin:22px 0 0; padding:18px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.judge{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+.card{ background:#fff; border:1px solid var(--line); padding:12px 14px; }
+.card .k{ font-size:.85rem; font-weight:700; }
+.card .v{ font-size:1.5rem; font-weight:800; margin:2px 0; }
+.card .v.need{ color:#b91c1c; }
+.card .v.ok{ color:#15803d; }
+.card .why{ font-size:.85rem; margin:0; }
+.money{ width:100%; border-collapse:collapse; margin-top:14px; font-size:.92rem; }
+.money th, .money td{ padding:6px 8px; border-bottom:1px solid var(--line-soft); text-align:left; }
+.money td{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.money tr.sum th, .money tr.sum td{ font-weight:800; border-top:1px solid var(--ink); }
+.todo{ margin:14px 0 0; padding-left:1.3em; }
+.todo li{ margin:4px 0; }
+.note{ font-size:.82rem; color:#5c6470; margin:12px 0 0; }
+
+@media (max-width:600px){
+    body{ padding:12px; }
+    .container{ --pad:18px; }
+    .card .v{ font-size:1.3rem; }
+}
+.tool-article table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+.tool-article th, .tool-article td{ border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+.tool-article th{ background:var(--surface-2); }
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=tax">税金</a> <span class="bc-sep">›</span> <span>副業の確定申告・住民税 判定（2026年分）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "税金", "item": "https://tooldock.github.io/category/?cat=tax"}, {"@type": "ListItem", "position": 3, "name": "副業の確定申告・住民税 判定（2026年分）", "item": "https://tooldock.github.io/fukugyo/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+<div class="td-banner">
+    <h1>副業の確定申告・住民税の申告が必要か判定（2026年分）</h1>
+    <p>会社員の副業について、確定申告と住民税の申告が要るか、増える税金はいくらか、住民税をどう払うかを判定します。2027年2月16日〜3月15日に申告する、2026年1〜12月の分です。</p>
+</div>
+
+<form id="form" autocomplete="off" onsubmit="return false">
+<div class="grid">
+    <div class="f">
+        <label for="main">本業の給与の年収（額面）</label>
+        <div class="in"><input type="number" id="main" min="0" step="1" value="400" inputmode="decimal"><span class="unit">万円</span></div>
+        <p class="hint">会社で年末調整を受けている給与。源泉徴収票の「支払金額」です。</p>
+    </div>
+</div>
+
+<div class="box f">
+    <span class="label">副業の種類</span>
+    <div class="seg">
+        <label><input type="radio" name="kind" value="zatsu" checked><span><b>業務委託・ブログ・ネット販売など</b>雑所得・事業所得（クラウドソーシング、アフィリエイト、YouTube、せどりなど）</span></label>
+        <label><input type="radio" name="kind" value="kyuyo"><span><b>アルバイト・パート</b>給与（副業先でも給料として受け取り、源泉徴収票が出るもの）</span></label>
+    </div>
+</div>
+
+<div class="grid box" id="zatsuBox">
+    <div class="f">
+        <label for="sales">副業の売上（1年分）</label>
+        <div class="in"><input type="number" id="sales" min="0" step="0.1" value="30" inputmode="decimal"><span class="unit">万円</span></div>
+    </div>
+    <div class="f">
+        <label for="cost">経費（1年分）</label>
+        <div class="in"><input type="number" id="cost" min="0" step="0.1" value="5" inputmode="decimal"><span class="unit">万円</span></div>
+        <p class="hint">副業のために使ったお金（道具・通信費の副業分・手数料など）。</p>
+    </div>
+</div>
+
+<div class="grid box" id="kyuyoBox" hidden>
+    <div class="f">
+        <label for="sub">副業先の給与の年収（額面）</label>
+        <div class="in"><input type="number" id="sub" min="0" step="0.1" value="30" inputmode="decimal"><span class="unit">万円</span></div>
+        <p class="hint">交通費を除いた額。経費は引けません。</p>
+    </div>
+</div>
+
+<div class="box f">
+    <label class="check"><input type="checkbox" id="other"> 医療費控除・ふるさと納税（寄付先6自治体以上）・住宅ローン控除の1年目などで、どのみち確定申告をする</label>
+</div>
+</form>
+
+<section class="result" aria-live="polite">
+    <div class="judge">
+        <div class="card"><div class="k">所得税の確定申告</div><div class="v" id="jTax"></div><p class="why" id="wTax"></p></div>
+        <div class="card"><div class="k">住民税の申告（市区町村へ）</div><div class="v" id="jRes"></div><p class="why" id="wRes"></p></div>
+    </div>
+    <table class="money" id="money"></table>
+    <ul class="todo" id="todo"></ul>
+</section>
+<p class="note">一般的な税率で計算した目安です。本業は会社員（社会保険に加入・年末調整あり）、扶養家族なしで計算しています。生命保険料控除・iDeCo などは含めていません。正確な税額は、税務署・市区町村・税理士にご確認ください。</p>
+
+</div>
+
+<article class="tool-article">
+
+<h2>判定のしくみ（2026年分）</h2>
+<table>
+<thead><tr><th>副業の種類</th><th>所得税の確定申告が要らない条件</th><th>住民税</th></tr></thead>
+<tbody>
+<tr><td>業務委託・ブログなど（雑所得・事業所得）</td><td>副業の<strong>所得</strong>（売上−経費）が<strong>20万円以下</strong></td><td>20万円以下でも、市区町村への住民税の申告が必要</td></tr>
+<tr><td>アルバイト・パート（給与）</td><td>副業先の給与の<strong>収入</strong>（経費は引けない）と、ほかの副業の所得の合計が<strong>20万円以下</strong></td><td>給与は、勤め先から市区町村に届くので、ふつうは別に申告しなくてよい</td></tr>
+</tbody>
+</table>
+<p>本業の給与が2,000万円を超える人は、副業の額にかかわらず確定申告が必要です。</p>
+
+<h2>「20万円以下なら申告不要」の落とし穴</h2>
+<ul>
+<li><strong>住民税には20万円ルールがない</strong>：所得税の確定申告が要らなくても、副業の所得は市区町村に申告する必要があります（申告の期限は確定申告と同じ3月15日）。</li>
+<li><strong>ほかの理由で確定申告をするなら、20万円以下の副業も含める</strong>：医療費控除やふるさと納税（6自治体以上・ワンストップ特例を使わない場合）で確定申告をするときは、副業の所得も全部書く必要があります。</li>
+<li><strong>アルバイトは「所得」ではなく「収入」で見る</strong>：給与の副業は、経費を引く前の金額で20万円を判定します。</li>
+</ul>
+
+<h2>住民税の払い方（普通徴収・特別徴収）</h2>
+<p>住民税は、本業の会社が給与から差し引いて払う「特別徴収」がふつうです。副業の分も合わせて計算され、会社に届く住民税の通知に含まれます。</p>
+<ul>
+<li><strong>業務委託・ブログなど（雑所得・事業所得）</strong>：確定申告書の第二表（住民税に関する事項）で「給与・公的年金等以外の所得に係る住民税の徴収方法」の<strong>「自分で納付」（普通徴収）</strong>を選ぶと、副業の分は自宅に届く納付書で自分で払えます。多くの市区町村の住民税の申告書にも、同じ欄があります。</li>
+<li><strong>アルバイト・パート（給与）</strong>：給与の住民税は、原則として本業の給与と合わせて特別徴収になります。多くの市区町村では「自分で納付」を選べません。</li>
+</ul>
+<p>副業を始める前に、勤め先の就業規則で副業が認められているかを確かめておきましょう。</p>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 申告の期間はいつですか？</strong><br>
+A. 2026年分の確定申告は、2027年2月16日（火）〜3月15日（月）です。住民税の申告も3月15日までです。</p>
+<p><strong>Q. 雑所得と事業所得はどう違いますか？</strong><br>
+A. 売上が300万円以下で帳簿を付けていない副業は、ふつう雑所得です。事業として帳簿を付けて青色申告をすると、最大65万円の控除が使える場合があります。このツールでは控除を入れずに計算しています。</p>
+<p><strong>Q. 株・FX・暗号資産の利益は？</strong><br>
+A. 株の利益は、源泉徴収ありの特定口座なら申告しなくてよいのがふつうです。FX は申告分離課税（約20%）、暗号資産は雑所得として扱います。このツールでは計算していません。</p>
+<p><strong>Q. アルバイトの副業で、申告すると税金が戻ることはありますか？</strong><br>
+A. 副業先の給与からは、少し高めの率で所得税が引かれていることが多いので、確定申告すると一部が戻ることがあります。</p>
+<p><strong>Q. 入力した内容は保存されますか？</strong><br>
+A. このブラウザの中だけに保存されます。サーバーには送信されません。</p>
+
+<h2>関連するツール</h2>
+<p><a href="/tedori/">手取り計算（2026年）</a>・<a href="/zeikin-calendar/">税金の締め切りカレンダー</a>・<a href="/nenshu-kabe/">年収の壁チェッカー</a></p>
+
+<h2>免責事項</h2>
+<p class="note">2026年分の所得税（基礎控除・給与所得控除の改正後）と、2027年度の住民税（所得割10%・均等割5,000円）で計算した目安です。社会保険料は本業の給与から協会けんぽの全国平均で見積もっています。実際の税額や申告の要否は、税務署・市区町村・税理士にご確認ください。</p>
+
+</article>
+
+<script>
+"use strict";
+(function () {
+    var STORE = "tooldock:fukugyo:v1";
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* 2026年分の税（/tedori/ と同じ式） */
+    var PENSION = 0.0915, SHIEN = 0.00115, KOYO = 0.005, KENPO = 0.099;
+    function kyuyo(s) {
+        if (s <= 2200000) return Math.min(s, 740000);
+        var a = s < 6600000 ? Math.floor(s / 4000) * 4000 : s;
+        if (s <= 3600000) return a * 0.3 + 80000;
+        if (s <= 6600000) return a * 0.2 + 440000;
+        if (s <= 8500000) return s * 0.1 + 1100000;
+        return 1950000;
+    }
+    function kisoIncome(x) {
+        if (x <= 4890000) return 1040000;
+        if (x <= 6550000) return 670000;
+        if (x <= 23500000) return 620000;
+        if (x <= 24000000) return 480000;
+        if (x <= 24500000) return 320000;
+        if (x <= 25000000) return 160000;
+        return 0;
+    }
+    function kisoJumin(x) {
+        if (x <= 24000000) return 430000;
+        if (x <= 24500000) return 290000;
+        if (x <= 25000000) return 150000;
+        return 0;
+    }
+    function incomeTax(t) {
+        var r = t <= 1950000 ? t * 0.05 : t <= 3300000 ? t * 0.10 - 97500 : t <= 6950000 ? t * 0.20 - 427500
+            : t <= 9000000 ? t * 0.23 - 636000 : t <= 18000000 ? t * 0.33 - 1536000 : t <= 40000000 ? t * 0.40 - 2796000 : t * 0.45 - 4796000;
+        return Math.floor(Math.max(0, r) * 1.021 / 100) * 100;
+    }
+    function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+    function shaho(main) {
+        if (main <= 0) return 0;
+        var m = main / 12, hm = clamp(m, 58000, 1390000);
+        return Math.round(hm * KENPO / 2 * 12 + hm * SHIEN * 12 + clamp(m, 88000, 650000) * PENSION * 12 + main * KOYO);
+    }
+    /* 給与（本業＋給与の副業）と、雑所得から、所得税・住民税（所得割＋均等割） */
+    function taxes(main, subSalary, zatsu) {
+        var sal = main + subSalary;
+        var income = Math.max(0, sal - kyuyo(sal)) + Math.max(0, zatsu);
+        var sh = shaho(main);
+        var itax = incomeTax(Math.floor(Math.max(0, income - kisoIncome(income) - sh) / 1000) * 1000);
+        var jtax = 0;
+        if (income > 450000) {
+            var tj = Math.floor(Math.max(0, income - kisoJumin(income) - sh) / 1000) * 1000;
+            var adj = income > 25000000 ? 0 : tj <= 2000000 ? Math.min(50000, tj) * 0.05 : Math.max(50000 - (tj - 2000000), 50000) * 0.05;
+            jtax = Math.floor(Math.max(0, tj * 0.10 - adj) / 100) * 100 + 5000;
+        }
+        return { itax: itax, jtax: jtax };
+    }
+
+    function yen(x) { return Math.round(x).toLocaleString("ja-JP") + "円"; }
+    function man(x) { return (Math.round(x / 1000) / 10).toLocaleString("ja-JP") + "万円"; }
+    function num(id) { return Math.max(0, Number($(id).value) || 0) * 10000; }
+    function kind() { return document.querySelector('input[name="kind"]:checked').value; }
+
+    function render() {
+        var k = kind();
+        $("zatsuBox").hidden = k !== "zatsu";
+        $("kyuyoBox").hidden = k !== "kyuyo";
+        var main = num("main"), other = $("other").checked;
+        var zatsu = k === "zatsu" ? Math.max(0, num("sales") - num("cost")) : 0;
+        var sub = k === "kyuyo" ? num("sub") : 0;
+        var base = k === "zatsu" ? zatsu : sub;             /* 20万円の判定に使う額 */
+        var label = k === "zatsu" ? "副業の所得（売上−経費）" : "副業先の給与の収入";
+
+        /* 所得税の確定申告 */
+        var needTax, why;
+        if (main > 20000000) { needTax = true; why = "本業の給与が2,000万円を超えるため、確定申告が必要です。"; }
+        else if (base > 200000) { needTax = true; why = label + "が" + man(base) + "で、20万円を超えています。"; }
+        else if (other && base > 0) { needTax = true; why = "ほかの理由で確定申告をするので、20万円以下の副業の" + (k === "zatsu" ? "所得" : "給与") + "も含めて申告します。"; }
+        else if (base > 0) { needTax = false; why = label + "が" + man(base) + "で、20万円以下です。"; }
+        else { needTax = false; why = "副業の" + (k === "zatsu" ? "所得" : "給与") + "がありません。"; }
+        $("jTax").textContent = needTax ? "必要" : "不要";
+        $("jTax").className = "v " + (needTax ? "need" : "ok");
+        $("wTax").textContent = why;
+
+        /* 住民税の申告 */
+        var needRes, whyR;
+        if (needTax) { needRes = false; whyR = "確定申告をすれば、その内容が市区町村に届くので、別に申告しなくてよいです。"; }
+        else if (k === "zatsu" && zatsu > 0) { needRes = true; whyR = "住民税には20万円ルールがありません。副業の所得を、3月15日までに市区町村へ申告します。"; }
+        else if (k === "kyuyo" && sub > 0) { needRes = false; whyR = "副業先の給与は、勤め先から市区町村に報告されるので、ふつうは申告しなくてよいです。"; }
+        else { needRes = false; whyR = "副業の所得がないので、申告は要りません。"; }
+        $("jRes").textContent = needRes ? "必要" : "不要";
+        $("jRes").className = "v " + (needRes ? "need" : "ok");
+        $("wRes").textContent = whyR;
+
+        /* 増える税金 */
+        var t0 = taxes(main, 0, 0), t1 = taxes(main, sub, zatsu);
+        var di = t1.itax - t0.itax, dj = t1.jtax - t0.jtax;
+        var itaxLabel = "副業で増える所得税（年額）";
+        if (!needTax && k === "zatsu") { di = 0; itaxLabel = "副業で増える所得税（申告しないので0円）"; }
+        else if (!needTax && k === "kyuyo") { di = Math.round(sub * 0.03063); itaxLabel = "副業先の給与から引かれる所得税（約3%の目安）"; }
+        var rows = [
+            [itaxLabel, "+" + yen(di)],
+            ["副業で増える住民税（年額・2027年6月から）", "+" + yen(dj)],
+            ["合計", "+" + yen(di + dj), "sum"]
+        ];
+        var tb = $("money"); tb.textContent = "";
+        rows.forEach(function (r) {
+            var tr = document.createElement("tr"); if (r[2]) tr.className = r[2];
+            var th = document.createElement("th"); th.textContent = r[0];
+            var td = document.createElement("td"); td.textContent = r[1];
+            tr.append(th, td); tb.appendChild(tr);
+        });
+
+        /* やること */
+        var todo = [];
+        if (needTax) todo.push("2027年2月16日〜3月15日に確定申告をする（e-Tax ならスマホからでも出せます）。");
+        if (needRes) todo.push("3月15日までに、住んでいる市区町村へ住民税の申告をする（申告書は市区町村のサイトか窓口で）。");
+        if (k === "zatsu" && zatsu > 0) todo.push("住民税の納め方は、確定申告書の第二表（住民税の申告書にも同じ欄があることが多いです）で「給与・公的年金等以外の所得に係る住民税の徴収方法」を選びます。「自分で納付」（普通徴収）を選ぶと、副業の分は自宅に届く納付書で払います。");
+        if (k === "kyuyo" && sub > 0) {
+            todo.push("給与の副業の住民税は、原則として本業の給与と合わせて会社から差し引かれます（多くの市区町村では「自分で納付」を選べません）。");
+            if (needTax) todo.push("副業先の源泉徴収票を手元に用意します。副業先で引かれた所得税は、確定申告で精算されます（戻ることもあります）。");
+        }
+        if (!todo.length) todo.push("今のところ、するべき申告はありません。");
+        var ul = $("todo"); ul.textContent = "";
+        todo.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+
+        try {
+            localStorage.setItem(STORE, JSON.stringify({ main: $("main").value, kind: k, sales: $("sales").value, cost: $("cost").value, sub: $("sub").value, other: $("other").checked }));
+        } catch (e) { /* 保存できなくても使える */ }
+    }
+
+    try {
+        var s = JSON.parse(localStorage.getItem(STORE) || "null");
+        if (s) {
+            ["main", "sales", "cost", "sub"].forEach(function (id) { if (s[id] !== undefined) $(id).value = s[id]; });
+            if (s.kind) { var r = document.querySelector('input[name="kind"][value="' + s.kind + '"]'); if (r) r.checked = true; }
+            $("other").checked = !!s.other;
+        }
+    } catch (e) { /* 壊れていれば初期値 */ }
+    $("form").addEventListener("input", render);
+    $("form").addEventListener("change", render);
+    render();
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/nenshu-kabe/" class="related-tool-card"><h3>年収の壁チェッカー（2026年）</h3><p>年収を入れると、所得税・住民税・扶養・社会保険の「年収の壁」のどれを超えるかが分かるツール。</p></a>
+<a href="/zeikin-calendar/" class="related-tool-card"><h3>税金の締め切りカレンダー（2026〜2027年）</h3><p>年末調整・ふるさと納税・確定申告など、個人の税金と書類の締め切りを時期順にまとめた一覧。</p></a>
+<a href="/nencho/" class="related-tool-card"><h3>年末調整の還付金シミュレーター（2026年分）</h3><p>年収と引かれた所得税・控除を入れると、年末調整で戻る所得税の目安と、178万円の壁などの減税分が分かるツール。</p></a>
+<a href="/tedori/" class="related-tool-card"><h3>手取り計算（2026年）</h3><p>年収（額面）から、社会保険料・所得税・住民税を引いた手取りの目安を出すツール。年収別の早見表つき。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

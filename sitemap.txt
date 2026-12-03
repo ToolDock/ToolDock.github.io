@@ -9,6 +9,7 @@ https://tooldock.github.io/crystal-banno/
 https://tooldock.github.io/crystal/
 https://tooldock.github.io/draft/
 https://tooldock.github.io/eikan-kintoku/
+https://tooldock.github.io/fukugyo/
 https://tooldock.github.io/fukuri/
 https://tooldock.github.io/geneki-draft/
 https://tooldock.github.io/genkoyosi/
