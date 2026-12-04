@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に「チー・ポン・カンは何が違う？」の節を追加（牌の絵と、ひと目でわかる表）" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：「鳴くってなに？」に、チーとポンのちがいをまとめた表を追加" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：用語一覧の「手牌」を、トランプの手札にたとえて説明。本文の手牌にもリンクを付けました" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：本文の専門用語（手・ツモ・ロン・リーチなど）に、説明している節や用語一覧へのリンクを付けました" },
