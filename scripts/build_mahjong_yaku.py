@@ -588,7 +588,8 @@ def auto_ruby(body):
 
 # ---- 本文の専門用語に、説明のある場所へのリンクを付ける ----
 # 役・基本の節に説明があるものはその節へ、それ以外は用語一覧の行（#w-番号）へ。
-# 同じ段落（p・li・表のマス）の中では、その用語の最初の1回だけ。見出し・目次・牌の絵・用語一覧の表の中と、説明している節そのものの中には付けない。
+# 同じ段落（p・li・表のマス）の中では、その用語の最初の1回だけ。見出し・目次・牌の絵・用語一覧の「用語」の列と、説明している節（用語一覧ならその行）そのものの中には付けない。
+# 用語一覧の「意味」の列には付ける（2026-12：持ち主の希望。雀頭などを探しに行かなくて済むように）。
 SECTION_LINKS = {
     "riichi": ["立直", "リーチ"], "ippatsu": ["一発"], "tsumo": ["門前清自摸和"],
     "tanyao": ["断幺九", "タンヤオ"], "pinfu": ["平和", "ピンフ"], "iipeikou": ["一盃口", "イーペーコー"],
@@ -672,6 +673,10 @@ def link_terms(body):
                 closing, name = m.group(1) == "/", m.group(2).lower()
                 if not closing and name in ("p", "li", "td", "figcaption"):
                     seen = set()
+                if not closing and name == "tr":
+                    im = re.search(r'id="([^"]+)"', part)
+                    if im:
+                        cur = im.group(1)
                 if not closing and name in ("section", "h2"):
                     im = re.search(r'id="([^"]+)"', part)
                     if name == "section" or im:
@@ -681,7 +686,7 @@ def link_terms(body):
                         skip_depth += -1 if closing else (0 if part.endswith("/>") else 1)
                         if skip_depth == 0:
                             skip_name = None
-                elif not closing and (name in SKIP or (name == "table" and 'id="words-table"' in part)):
+                elif not closing and (name in SKIP or (name == "td" and 'class="w"' in part)):
                     skip_name, skip_depth = name, 1
             out.append(part)
             continue
