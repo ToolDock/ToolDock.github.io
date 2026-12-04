@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場の段位認定を30問に（むずかしいで28問以上正解なら十段）。途中でやめても「続きから再開」できるように" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場の段位を「10問1セットの段位認定」に。正解数と難易度でその回の段位が決まります（むずかしいで8問以上正解なら十段）" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場にホームを追加：難易度を選んで出題開始、これまでの戦績、正解でポイントがたまる段位（10級〜十段）" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場：牌を選んで「解答する」で答え合わせ、「次の問題へ」で新しい問題のページへ。問題ごとに番号が付き、同じ番号で同じ問題を解き直せます" },
