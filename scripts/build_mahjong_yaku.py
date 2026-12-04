@@ -41,9 +41,12 @@ def tile(d, suit):
             f'<span class="s">{name}</span></span>')
 
 
+MELD_LABELS = {"チー", "ポン", "カン", "明槓", "加槓", "暗槓"}
+
+
 def hand(spec, caption=None):
     """'*234m 234m (ポン)555z' → 牌の列"""
-    groups = []
+    groups, melds = [], []
     for tok in spec.split():
         hl = tok.startswith("*")
         tok = tok.lstrip("*")
@@ -54,7 +57,12 @@ def hand(spec, caption=None):
         suit = tok[-1]
         tiles = "".join(tile(d, suit) for d in tok[:-1])
         lab = f'<span class="lab">{html.escape(label)}</span>' if label else ""
-        groups.append(f'<span class="g{" hl" if hl else ""}"><span class="ts">{tiles}</span>{lab}</span>')
+        g = f'<span class="g{" hl" if hl else ""}"><span class="ts">{tiles}</span>{lab}</span>'
+        # 鳴いたまとまりは、実際の卓と同じように右はしに寄せる（手の牌があるときだけ）
+        (melds if label in MELD_LABELS else groups).append(g)
+    if groups and melds:
+        melds[0] = melds[0].replace('<span class="g', '<span class="g meld-first', 1)
+    groups += melds
     cap = f'<figcaption>{ruby(caption)}</figcaption>' if caption else ""
     return f'<figure class="hand">{"".join(groups)}{cap}</figure>'
 
@@ -427,7 +435,7 @@ YAKU = [
      "4組とアタマの<strong>全部</strong>に、1・9・{字牌|ジハイ}のどれかを入れる役です。ふつうは「チャンタ」と呼びます。",
      ["4組とアタマのすべてに、1か9か字牌が入っている（例：一二三萬、七八九筒、東東東）"],
      ["「どれか1組」ではなく「全部」です。1組でも四五六のようなまとまりがあるとダメ。", "字牌を使わずに全部に1か9が入ると、{純全帯幺九|ジュンチャンタイヤオチュー}（3翻）になります。", "鳴くと1翻になります。"]),
-    ("toitoi", "対々和", "トイトイホー", "2翻", "ok", "*(ポン)222m *555p *(ポン)888s *666z 99m", "4組とも同じ牌3枚（ポンで作ってよい）",
+    ("toitoi", "対々和", "トイトイホー", "2翻", "ok", "*555p *666z 99m *(ポン)222m *(ポン)888s", "4組とも同じ牌3枚（ポンで作ってよい）",
      "4組すべてを「同じ牌3枚」で作る役です。ふつうは「トイトイ」と呼びます。ポンで作れます。",
      ["4組がすべて「同じ牌3枚」（{刻子|コーツ}）", "ポンで作ってよい"],
      ["<strong>ポンで作った手は、トイトイにはなりますが、{三暗刻|サンアンコー}にはなりません。</strong>（{暗刻|アンコー}はポンでは作れないため）"]),
