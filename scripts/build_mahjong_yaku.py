@@ -447,7 +447,6 @@ def build():
     miss = ('<section class="sec" id="miss"><h2>よくある勘違い</h2><ul class="miss">'
             + "".join(f"<li><strong>「{ruby(q)}」</strong><br>{ruby(a)}</li>" for q, a in MISS) + "</ul></section>")
     words = ('<section class="sec" id="words"><h2>用語の読み方一覧</h2>'
-             '<div class="filter"><input type="search" id="q2" placeholder="用語や読み方で探す（例：槓、メンゼン）" aria-label="用語を探す"></div>'
              '<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
              + "".join(f'<tr><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for w, y, m in words_rows())
              + "</tbody></table></section>")
