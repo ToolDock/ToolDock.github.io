@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：運しだいの役に「運ゲーです。出来たらラッキー。」、東風戦と半荘の違い（半荘のほうが2倍長い）、三人麻雀は早く終わるのも魅力、を追加" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に、何を目指すゲームか・勝ち負けと点数の目安・流局（ノーテン罰符・途中流局）・慣れに合わせた立ち回り（降りる・押し引き）・初心者が気をつけることを追加。「鳴くとリーチできず役なしになる」を牌の絵で説明" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座の四暗刻に、シャンポン待ちと単騎待ちの違い（四暗刻単騎はロンでも四暗刻・ダブル役満のルールが多い）を牌の絵つきで追加" },
   { date: "2026-12-04", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座を、「鳴くってなに？」から読めるように作り直し。役ごとに牌の絵の例（役の部分を赤枠）と条件・まちがえやすいところを1つずつ説明し、目次・三人麻雀の場合・すべての用語のふりがなを追加" },
