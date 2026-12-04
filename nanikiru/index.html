@@ -53,14 +53,13 @@ body{
 .tile.p .n, .tile.p .s{ color:#1d4fbf; }
 .tile.s .n, .tile.s .s{ color:#15803d; }
 .tile.z .n{ font-size:24px; }
-.tile.z.haku .n{ display:block; width:20px; height:26px; border:2px solid #1d4fbf; border-radius:3px; }
+.tile.z.haku .n{ color:#64748b; }
 .tile.z.hatsu .n{ color:#15803d; }
 .tile.z.chun .n{ color:#c0262d; }
 .tile.small{ width:26px; height:36px; border-bottom-width:3px; border-radius:4px; cursor:default; }
 .tile.small .n{ font-size:13px; }
 .tile.small .s{ font-size:9px; margin-top:1px; }
 .tile.small.z .n{ font-size:16px; }
-.tile.small.z.haku .n{ width:13px; height:17px; }
 button.tile:hover{ transform:translateY(-3px); }
 .tile.picked{ transform:translateY(-8px); box-shadow:0 0 0 2px var(--c); }
 .tile.drawn{ margin-left:10px; }
@@ -101,7 +100,6 @@ button.tile:hover{ transform:translateY(-3px); }
     .container{ --pad:14px; }
     .tile{ width:calc((100vw - 110px) / 14); max-width:30px; height:40px; }
     .tile .n{ font-size:15px; } .tile .s{ font-size:9px; } .tile.z .n{ font-size:18px; }
-    .tile.z.haku .n{ width:14px; height:19px; }
     .tile.drawn{ margin-left:5px; }
     .hand{ gap:2px; }
     .palette{ grid-template-columns:repeat(9, 1fr); }
@@ -249,7 +247,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         } else {
             const h = i - 27;
             if (h === 4) el.classList.add("haku"); if (h === 5) el.classList.add("hatsu"); if (h === 6) el.classList.add("chun");
-            n.textContent = h === 4 ? "" : HONOR[h];
+            n.textContent = HONOR[h];
             el.append(n);
         }
         el.setAttribute("aria-label", tileName(i));

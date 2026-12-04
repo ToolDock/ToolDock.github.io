@@ -32,7 +32,7 @@ def tile(d, suit):
     if suit == "z":
         h = int(d) - 1
         cls = ["z"] + (["haku"] if h == 4 else ["hatsu"] if h == 5 else ["chun"] if h == 6 else [])
-        face = "" if h == 4 else HONOR[h]
+        face = HONOR[h]
         return f'<span class="t {" ".join(cls)}" aria-label="{HONOR[h]}"><span class="n">{face}</span></span>'
     name, c = SUIT[suit]
     n = int(d)
@@ -79,7 +79,7 @@ BASICS = [
 {hand("123456789s", "{索子|ソーズ}：竹の模様（このページでは緑の数字）")}
 <h4>文字の牌（{{字牌|ジハイ}}）：7種類</h4>
 {hand("1234z", "{東|トン}・{南|ナン}・{西|シャー}・{北|ペー}（{風牌|カゼハイ}）")}
-{hand("567z", "{白|ハク}・{發|ハツ}・{中|チュン}（{三元牌|サンゲンパイ}）。白は何も書かれていない牌")}
+{hand("567z", "{白|ハク}・{發|ハツ}・{中|チュン}（{三元牌|サンゲンパイ}）。本物の白は何も書かれていない牌ですが、このページでは「白」と書いています")}
 <p class="note">このページの牌は、見分けやすいように文字で描いたものです。実際の牌の絵とは違います。</p>
 """),
     ("flow", "ゲームの流れ", """
