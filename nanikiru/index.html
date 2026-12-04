@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>麻雀 何切る練習ツール（初心者向け）｜シャンテン数・受け入れ枚数と狙える役がわかる - ToolDock</title>
+<meta name="description" content="麻雀の「何を切るか」を練習できる無料ツール。ランダムに配られる手牌か、自分の手牌を入れて1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役や、鳴いても役が残るかのヒントつき。">
+<link rel="canonical" href="https://tooldock.github.io/nanikiru/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="麻雀 何切る練習ツール（初心者向け）｜シャンテン数・受け入れ枚数と狙える役がわかる | ToolDock">
+<meta property="og:description" content="麻雀の「何を切るか」を練習できる無料ツール。ランダムに配られる手牌か、自分の手牌を入れて1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役や、鳴いても役が残るかのヒントつき。">
+<meta property="og:url" content="https://tooldock.github.io/nanikiru/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/nanikiru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "nanikiru"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+}
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+
+/* 牌（文字と枠で描く） */
+.tile{
+    position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    width:38px; height:52px; box-sizing:border-box; margin:0; padding:0;
+    background:linear-gradient(#fffef8, #f3efe2); border:1px solid #b8b09a; border-bottom:4px solid #8fa7a0; border-radius:5px;
+    font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight:700; line-height:1; color:#1c1d1f;
+    cursor:pointer; user-select:none; -webkit-user-select:none; font-size:0;
+}
+.tile .n{ font-size:19px; }
+.tile .s{ font-size:12px; margin-top:3px; }
+.tile.m .s{ color:#c0262d; }
+.tile.p .n, .tile.p .s{ color:#1d4fbf; }
+.tile.s .n, .tile.s .s{ color:#15803d; }
+.tile.z .n{ font-size:24px; }
+.tile.z.haku .n{ display:block; width:20px; height:26px; border:2px solid #1d4fbf; border-radius:3px; }
+.tile.z.hatsu .n{ color:#15803d; }
+.tile.z.chun .n{ color:#c0262d; }
+.tile.small{ width:26px; height:36px; border-bottom-width:3px; border-radius:4px; cursor:default; }
+.tile.small .n{ font-size:13px; }
+.tile.small .s{ font-size:9px; margin-top:1px; }
+.tile.small.z .n{ font-size:16px; }
+.tile.small.z.haku .n{ width:13px; height:17px; }
+button.tile:hover{ transform:translateY(-3px); }
+.tile.picked{ transform:translateY(-8px); box-shadow:0 0 0 2px var(--c); }
+.tile.drawn{ margin-left:10px; }
+
+.hand{ display:flex; flex-wrap:wrap; gap:3px; align-items:flex-end; min-height:62px; padding:8px 0; }
+.bar{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 12px; }
+.bar label{ font-size:.88rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.bar select{ font:inherit; font-size:16px; padding:5px 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.btn{ padding:9px 18px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.tabs{ display:flex; gap:6px; margin:0 0 14px; }
+.tabs button{ flex:1; padding:9px 6px; border:1px solid var(--c); background:#fff; color:var(--c); font:inherit; font-weight:700; border-radius:var(--r-ctl); cursor:pointer; }
+.tabs button.on{ background:var(--c); color:#fff; }
+.palette{ display:grid; grid-template-columns:repeat(9, 38px); gap:4px; margin:8px 0; }
+.prompt{ font-weight:700; margin:4px 0 0; }
+.now{ font-size:.92rem; margin:2px 0 0; }
+
+.result{ margin-top:16px; padding:14px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.verdict{ font-size:1.15rem; font-weight:800; margin:0 0 6px; }
+.verdict.good{ color:#15803d; } .verdict.ok{ color:#b45309; } .verdict.bad{ color:#b91c1c; }
+.cmp{ width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem; }
+.cmp th, .cmp td{ border-bottom:1px solid var(--line-soft); padding:6px 6px; text-align:left; vertical-align:middle; }
+.cmp th{ font-size:.8rem; }
+.cmp tr.mine td{ background:#fef3c7; }
+.cmp tr.best td:first-child::after{ content:"最善"; display:block; width:max-content; margin-top:3px; font-size:.68rem; color:#fff; background:#15803d; padding:1px 4px; border-radius:2px; white-space:nowrap; }
+.cmp th{ white-space:nowrap; }
+.cmp .uk{ display:flex; flex-wrap:wrap; gap:2px; align-items:center; }
+.cmp .cnt{ font-weight:700; white-space:nowrap; }
+.hints{ margin:12px 0 0; padding:12px 14px; background:#fff; border:1px solid var(--line); }
+.hints h3{ margin:0 0 6px; font-size:1rem; }
+.hints ul{ margin:0; padding-left:1.2em; }
+.hints li{ margin:3px 0; }
+.note{ font-size:.82rem; color:#5c6470; margin:10px 0 0; }
+[hidden]{ display:none !important; }
+
+@media (max-width:600px){
+    body{ padding:12px; }
+    .container{ --pad:14px; }
+    .tile{ width:calc((100vw - 110px) / 14); max-width:30px; height:40px; }
+    .tile .n{ font-size:15px; } .tile .s{ font-size:9px; } .tile.z .n{ font-size:18px; }
+    .tile.z.haku .n{ width:14px; height:19px; }
+    .tile.drawn{ margin-left:5px; }
+    .hand{ gap:2px; }
+    .palette{ grid-template-columns:repeat(9, 1fr); }
+    .palette .tile{ width:auto; max-width:none; height:44px; }
+    .tile.small{ width:20px; height:28px; }
+    .tile.small .n{ font-size:11px; } .tile.small .s{ font-size:7px; } .tile.small.z .n{ font-size:13px; }
+}
+.tool-article table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+.tool-article th, .tool-article td{ border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+.tool-article th{ background:var(--surface-2); }
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>麻雀 何切る練習（初心者向け）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "麻雀 何切る練習（初心者向け）", "item": "https://tooldock.github.io/nanikiru/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+<div class="td-banner">
+    <h1>麻雀 何切る練習（初心者向け）</h1>
+    <p>手牌から1枚切ると、聴牌に近づいたか（シャンテン数）と、次に何を引けば進むか（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役と、鳴いても役が残るかのヒントつき。</p>
+</div>
+
+<div class="tabs" role="tablist">
+    <button type="button" id="tabQuiz" class="on">ランダムに配る</button>
+    <button type="button" id="tabInput">自分の手牌を入れる</button>
+</div>
+
+<div id="quizBox">
+    <div class="bar">
+        <label>手の進み具合
+            <select id="level">
+                <option value="1">聴牌まであと1枚（1シャンテン）</option>
+                <option value="2" selected>あと2枚（2シャンテン）</option>
+                <option value="3">あと3枚（3シャンテン）</option>
+                <option value="any">ランダム（配られたまま）</option>
+            </select>
+        </label>
+        <button type="button" class="btn" id="deal">次の手を配る</button>
+    </div>
+</div>
+
+<div id="inputBox" hidden>
+    <p class="note" style="margin-top:0">下の牌を押して、14枚になるまで手牌に足してください（13枚でも、その時点の受け入れを表示します）。手牌の牌を押すと外せます。</p>
+    <div class="palette" id="palette"></div>
+    <div class="bar"><button type="button" class="btn sub" id="clear">手牌を空にする</button></div>
+</div>
+
+<div class="bar">
+    <label>場風 <select id="bakaze"><option value="27">東</option><option value="28">南</option></select></label>
+    <label>自風 <select id="jikaze"><option value="27">東</option><option value="28">南</option><option value="29">西</option><option value="30">北</option></select></label>
+</div>
+
+<p class="prompt" id="prompt"></p>
+<div class="hand" id="hand"></div>
+<p class="now" id="now"></p>
+
+<section class="result" id="result" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <p id="verdictSub" style="margin:0;font-size:.92rem"></p>
+    <table class="cmp">
+        <thead><tr><th>切る</th><th>聴牌まで</th><th>受け入れ（次に引くと進む牌）</th></tr></thead>
+        <tbody id="cmpRows"></tbody>
+    </table>
+</section>
+
+<div class="hints" id="hints" hidden>
+    <h3>この手で狙える役・鳴いてよいか</h3>
+    <ul id="hintList"></ul>
+</div>
+<p class="note">受け入れの枚数は、自分の手牌だけを数えた残り枚数です（河やドラ表示牌に見えている牌は引いていません）。役のヒントは形から見た目安です。</p>
+
+</div>
+
+<article class="tool-article">
+
+<h2>使い方</h2>
+<ol>
+<li>「ランダムに配る」では、聴牌まであと何枚の手を配るかを選び、「次の手を配る」を押します。手牌の牌を押すと、その牌を切ります。</li>
+<li>切ると、聴牌に近づいたか・そのままか・遠ざかったかと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。いちばん受け入れが多い切り方に「最善」の印が付きます。</li>
+<li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
+</ol>
+
+<h2>シャンテン数と受け入れ</h2>
+<ul>
+<li><strong>シャンテン数</strong>：聴牌まで、あと何枚有効な牌を引けばよいか。0なら聴牌、1なら「1シャンテン（イーシャンテン）」。手牌から1枚切って、この数字が増えたら「聴牌から遠ざかった」ということです。</li>
+<li><strong>受け入れ（有効牌）</strong>：引くとシャンテン数が1つ減る牌。種類が多く、残り枚数が多いほど、早く聴牌できます。同じシャンテン数なら、受け入れの多い切り方がよい切り方です。</li>
+</ul>
+
+<h2>何切るの基本（初心者向け）</h2>
+<ul>
+<li><strong>孤立した字牌・1と9から切る</strong>：ほかの牌とつながりにくいので、受け入れが少ない牌です。ただし、役牌（三元牌・場風・自風）は、2枚あればポンで役になるので残す価値があります。</li>
+<li><strong>両面（りゃんめん）を残す</strong>：「45」のような形は、3と6の2種類で面子になります。「13」（カンチャン）や「12」（ペンチャン）より受け入れが多い形です。</li>
+<li><strong>くっつきやすい真ん中の牌を大事に</strong>：3〜7の牌は、前後どちらにも伸びるので、面子になりやすい牌です。</li>
+<li><strong>雀頭（アタマ）を1つ確保する</strong>：対子（同じ牌2枚）が無いと、最後に雀頭待ちになりがちです。対子が多すぎるときは、七対子も考えます。</li>
+</ul>
+
+<h2>鳴くかどうかの考え方</h2>
+<p>ポン・チーをすると手は早く進みますが、<strong>鳴いた手には「役」がないと和了れません</strong>。リーチ・門前ツモ・平和・一盃口は、鳴くと消える役です。鳴いても役が残るのは、次のような手です。</p>
+<table>
+<thead><tr><th>鳴いても残る役</th><th>形の目安</th></tr></thead>
+<tbody>
+<tr><td>役牌（白・發・中・場風・自風）</td><td>その牌が2枚あり、ポンすれば1翻</td></tr>
+<tr><td>タンヤオ</td><td>1・9・字牌を使わない手（鳴いてもよい「喰いタン」ありのルールの場合）</td></tr>
+<tr><td>混一色（ホンイツ）・清一色（チンイツ）</td><td>1種類の数牌（＋字牌）だけで作る手。鳴くと1翻下がる</td></tr>
+<tr><td>対々和（トイトイ）</td><td>対子・刻子が4つ以上あり、ポンで揃える手</td></tr>
+<tr><td>三色同順・一気通貫</td><td>鳴くと1翻下がるが、役は残る</td></tr>
+</tbody>
+</table>
+<p>役のない手で鳴くと、聴牌しても和了れません。迷ったら、鳴かずにリーチを目指すのが基本です。</p>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 「最善」以外を切ったら間違いですか？</strong><br>
+A. 受け入れの枚数は「早く聴牌できるか」の目安です。実際には、役・点数・安全度（相手のリーチに降りるか）も考えるので、少し受け入れが減っても、役を作るために残す切り方もあります。</p>
+<p><strong>Q. 赤ドラや河の牌は考えていますか？</strong><br>
+A. 考えていません。受け入れの残り枚数は、自分の手牌にある分だけを引いて数えています。</p>
+<p><strong>Q. 入力した手牌は保存されますか？</strong><br>
+A. 保存していません。ブラウザの中だけで計算し、どこにも送りません。</p>
+
+</article>
+
+<script src="/nanikiru/engine.js"></script>
+<script>
+"use strict";
+(function () {
+    const N = window.Nanikiru;
+    const $ = (id) => document.getElementById(id);
+    const KANJI = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    const HONOR = ["東", "南", "西", "北", "白", "發", "中"];
+    const SUIT = ["萬", "筒", "索"];
+
+    function tileEl(i, tag, small) {
+        const el = document.createElement(tag || "span");
+        if (tag === "button") el.type = "button";
+        el.className = "tile " + (i < 9 ? "m" : i < 18 ? "p" : i < 27 ? "s" : "z") + (small ? " small" : "");
+        const n = document.createElement("span"); n.className = "n";
+        if (i < 27) {
+            n.textContent = i < 9 ? KANJI[i % 9] : String(i % 9 + 1);
+            const s = document.createElement("span"); s.className = "s"; s.textContent = SUIT[Math.floor(i / 9)];
+            el.append(n, s);
+        } else {
+            const h = i - 27;
+            if (h === 4) el.classList.add("haku"); if (h === 5) el.classList.add("hatsu"); if (h === 6) el.classList.add("chun");
+            n.textContent = h === 4 ? "" : HONOR[h];
+            el.append(n);
+        }
+        el.setAttribute("aria-label", tileName(i));
+        el.title = tileName(i);
+        return el;
+    }
+    function tileName(i) { return i < 27 ? (i % 9 + 1) + SUIT[Math.floor(i / 9)] : HONOR[i - 27]; }
+
+    let mode = "quiz";
+    let hand = [];          /* 牌の番号の配列（並べ替え済み）。最後の1枚はツモ牌として少し離して表示 */
+    let drawn = -1;
+    let answered = false;
+
+    function countsOf(arr) { const c = Array(34).fill(0); arr.forEach((x) => c[x]++); return c; }
+
+    function deal() {
+        const want = $("level").value;
+        const wall = [];
+        for (let i = 0; i < 34; i++) for (let k = 0; k < 4; k++) wall.push(i);
+        for (let tries = 0; tries < 4000; tries++) {
+            for (let i = wall.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wall[i], wall[j]] = [wall[j], wall[i]]; }
+            const h = wall.slice(0, 14);
+            const best = N.analyze(countsOf(h))[0].shanten;
+            if (want === "any" ? best >= 0 : best === Number(want)) {
+                drawn = h[13];
+                hand = h.slice(0, 13).sort((a, b) => a - b).concat([drawn]);
+                break;
+            }
+        }
+        answered = false;
+        render();
+    }
+
+    function render() {
+        const box = $("hand"); box.textContent = "";
+        hand.forEach((t, idx) => {
+            const el = tileEl(t, "button");
+            if (mode === "quiz" && idx === hand.length - 1 && hand.length === 14) el.classList.add("drawn");
+            el.addEventListener("click", () => onTile(idx));
+            box.appendChild(el);
+        });
+        const n = hand.length;
+        if (mode === "quiz") {
+            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "何を切りますか？（右端がいま引いた牌）";
+        } else {
+            $("prompt").textContent = n === 14 ? "牌を押すと、その牌を切ったときの結果を出します。" : `手牌 ${n} / 14枚`;
+        }
+        if (n >= 13) {
+            const c = countsOf(hand);
+            const s = n === 14 ? N.analyze(c)[0].shanten : N.shanten(c);
+            $("now").textContent = n === 14 ? (s < 0 ? "この手は和了の形です。" : `いまの手：いちばんよく切ると ${label(s)}`) : `いまの13枚：${label(s)}`;
+            showHints(c);
+            if (n === 13 && mode === "input") showUkeire13(c);
+        } else { $("now").textContent = ""; $("hints").hidden = true; }
+        if (n < 13 || (mode === "quiz" && !answered)) $("result").hidden = true;
+    }
+
+    function label(s) { return s < 0 ? "和了" : s === 0 ? "聴牌" : `${s}シャンテン（聴牌まであと${s}枚）`; }
+
+    function onTile(idx) {
+        if (mode === "input" && hand.length !== 14) { hand.splice(idx, 1); answered = false; render(); return; }
+        if (hand.length !== 14) return;
+        const c = countsOf(hand);
+        const rows = N.analyze(c);
+        const picked = hand[idx];
+        const mine = rows.find((r) => r.tile === picked);
+        const best = rows[0];
+        const before = best.shanten;
+        answered = true;
+        render();
+        document.querySelectorAll("#hand .tile")[idx].classList.add("picked");
+
+        const v = $("verdict");
+        if (mine.shanten > before) { v.className = "verdict bad"; v.textContent = `${tileName(picked)}を切ると、聴牌から遠ざかります（あと${before}枚 → ${mine.shanten}枚）`; }
+        else if (mine.total === best.total) { v.className = "verdict good"; v.textContent = `${tileName(picked)}切りは最善です（受け入れ ${mine.total}枚）`; }
+        else { v.className = "verdict ok"; v.textContent = `${tileName(picked)}切りは、聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
+        const bestTiles = rows.filter((r) => r.shanten === best.shanten && r.total === best.total).map((r) => tileName(r.tile));
+        $("verdictSub").textContent = mine.shanten > before
+            ? `いちばんよいのは ${bestTiles.join("・")} 切り（受け入れ ${best.total}枚）。`
+            : (mine.total === best.total ? (bestTiles.length > 1 ? `同じくらいよい切り方：${bestTiles.join("・")}` : "") : `最善は ${bestTiles.join("・")} 切り（受け入れ ${best.total}枚）。`);
+
+        const tb = $("cmpRows"); tb.textContent = "";
+        rows.forEach((r) => {
+            const tr = document.createElement("tr");
+            if (r.tile === picked) tr.className = "mine";
+            if (r.shanten === best.shanten && r.total === best.total) tr.classList.add("best");
+            const td1 = document.createElement("td"); td1.appendChild(tileEl(r.tile, "span", true));
+            const td2 = document.createElement("td"); td2.style.whiteSpace = "nowrap"; td2.textContent = r.shanten < 0 ? "和了" : r.shanten === 0 ? "聴牌" : "あと" + r.shanten;
+            const td3 = document.createElement("td");
+            const uk = document.createElement("div"); uk.className = "uk";
+            r.tiles.forEach(([t]) => uk.appendChild(tileEl(t, "span", true)));
+            const cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = ` ${r.tiles.length}種${r.total}枚`;
+            uk.appendChild(cnt);
+            td3.appendChild(uk);
+            tr.append(td1, td2, td3); tb.appendChild(tr);
+        });
+        $("result").hidden = false;
+    }
+
+    function showUkeire13(c) {
+        const u = N.ukeire(c);
+        $("verdict").className = "verdict"; $("verdict").textContent = `いまの13枚：${label(u.shanten)}`;
+        $("verdictSub").textContent = u.shanten >= 0 ? `受け入れ ${u.tiles.length}種${u.total}枚` : "";
+        const tb = $("cmpRows"); tb.textContent = "";
+        const tr = document.createElement("tr");
+        const td1 = document.createElement("td"); td1.textContent = "（13枚）";
+        const td2 = document.createElement("td"); td2.style.whiteSpace = "nowrap"; td2.textContent = u.shanten === 0 ? "聴牌" : "あと" + u.shanten;
+        const td3 = document.createElement("td"); const uk = document.createElement("div"); uk.className = "uk";
+        u.tiles.forEach(([t]) => uk.appendChild(tileEl(t, "span", true)));
+        td3.appendChild(uk); tr.append(td1, td2, td3); tb.appendChild(tr);
+        $("result").hidden = false;
+    }
+
+    /* 役のヒント（形から見た目安） */
+    function showHints(c) {
+        const out = [];
+        const yao = N.YAOCHU.reduce((s, i) => s + c[i], 0);
+        const bakaze = Number($("bakaze").value), jikaze = Number($("jikaze").value);
+        const yakuhai = [31, 32, 33, bakaze, jikaze].filter((v, i, a) => a.indexOf(v) === i);
+        const honors = c.slice(27).reduce((a, b) => a + b, 0);
+        const suits = [0, 1, 2].map((s) => c.slice(s * 9, s * 9 + 9).reduce((a, b) => a + b, 0));
+        const maxSuit = Math.max(...suits), ms = suits.indexOf(maxSuit);
+        const pairs = c.filter((x) => x >= 2).length, trips = c.filter((x) => x >= 3).length;
+        let canNaki = false;
+
+        const yk = yakuhai.filter((i) => c[i] >= 2);
+        if (yk.length) { out.push(`<b>役牌</b>：${yk.map((i) => tileName(i) + (c[i] >= 3 ? "（刻子）" : "（対子）")).join("・")}。${yk.some((i) => c[i] === 2) ? "ポンすれば役が付くので、鳴いても大丈夫です。" : "すでに刻子なので、ほかを鳴いても役が残ります。"}`); canNaki = true; }
+        if (yao === 0) { out.push("<b>タンヤオ</b>：1・9・字牌がありません。喰いタンありなら、鳴いても役が残ります。"); canNaki = true; }
+        else if (yao <= 2) out.push(`<b>タンヤオ</b>：1・9・字牌があと${yao}枚。これを切っていけば狙えます。`);
+        if (maxSuit + honors >= 10 && honors > 0 && maxSuit < 14) { out.push(`<b>混一色（ホンイツ）</b>：${SUIT[ms]}子と字牌で${maxSuit + honors}枚。ほかの色を切れば狙えます（鳴いても役が残ります）。`); if (maxSuit + honors >= 12) canNaki = true; }
+        if (maxSuit >= 11) { out.push(`<b>清一色（チンイツ）</b>：${SUIT[ms]}子が${maxSuit}枚。ほかを切っていけば、高い手になります。`); canNaki = true; }
+        if (pairs >= 5) out.push(`<b>七対子（チートイツ）</b>：対子が${pairs}組。鳴かずに、あと${Math.max(0, 7 - pairs)}組そろえる手です。`);
+        if (pairs + trips >= 4 && pairs >= 3) { out.push(`<b>対々和（トイトイ）</b>：対子・刻子が多い手です。ポンで刻子を集めれば、鳴いても役が残ります。`); canNaki = true; }
+        for (let s = 0; s < 3; s++) {
+            const seen = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((k) => c[s * 9 + k]).length;
+            if (seen >= 7) out.push(`<b>一気通貫（イッツー）</b>：${SUIT[s]}子の1〜9のうち${seen}種類があります。`);
+        }
+        for (let k = 0; k <= 6; k++) {
+            let have = 0;
+            for (let s = 0; s < 3; s++) for (let d = 0; d < 3; d++) if (c[s * 9 + k + d]) have++;
+            if (have >= 7) out.push(`<b>三色同順</b>：${k + 1}${k + 2}${k + 3}の形が、3色で${have} / 9枚あります。`);
+        }
+        out.push(canNaki ? "<b>鳴き</b>：上の役を狙うなら、ポン・チーしても和了れます（その役が完成するように鳴きましょう）。"
+            : "<b>鳴き</b>：鳴いても残る役が見当たりません。鳴かずに聴牌してリーチ（門前なら役がなくても和了れます）を目指しましょう。");
+        const ul = $("hintList"); ul.innerHTML = out.map((t) => `<li>${t}</li>`).join("");
+        $("hints").hidden = false;
+    }
+
+    /* 入力モード */
+    const pal = $("palette");
+    for (let i = 0; i < 34; i++) {
+        const el = tileEl(i, "button");
+        el.addEventListener("click", () => {
+            if (hand.length >= 14) return;
+            if (hand.filter((x) => x === i).length >= 4) return;
+            hand.push(i); hand.sort((a, b) => a - b); answered = false; render();
+        });
+        pal.appendChild(el);
+        if (i === 26) { /* 字牌は新しい行に */ }
+    }
+    function setMode(m) {
+        mode = m;
+        $("tabQuiz").classList.toggle("on", m === "quiz");
+        $("tabInput").classList.toggle("on", m === "input");
+        $("quizBox").hidden = m !== "quiz";
+        $("inputBox").hidden = m !== "input";
+        if (m === "quiz") deal(); else { hand = []; answered = false; render(); }
+    }
+    $("tabQuiz").addEventListener("click", () => setMode("quiz"));
+    $("tabInput").addEventListener("click", () => setMode("input"));
+    $("deal").addEventListener("click", deal);
+    $("clear").addEventListener("click", () => { hand = []; answered = false; render(); });
+    $("level").addEventListener("change", deal);
+    ["bakaze", "jikaze"].forEach((id) => $(id).addEventListener("change", () => { if (hand.length >= 13) showHints(countsOf(hand)); }));
+    deal();
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/kyudan-clicker/" class="related-tool-card"><h3>球団経営クリッカー</h3><p>球場をタップしてファンを増やす、ドット絵の野球クリッカーゲーム。施設・試合・優勝・殿堂・実績とやり込み要素たっぷり。球団名とユニフォームの色も決められます。</p></a>
+<a href="/mylife-start/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 始め方・アピールポイント</h3><p>経歴・ドラフト順位・アピールポイント・ウィークポイントによる初期能力とボーナスの解説です。</p></a>
+<a href="/eikan-kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 栄冠ナイン 金特の取り方一覧</h3><p>栄冠ナインの金特の取り方と、金特持ちの転生選手（OB・プロ・コラボ）65人の一覧。金特からも選手からも検索できます。</p></a>
+<a href="/shippo/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 尻尾 入手方法一覧</h3><p>尻尾12種の入手方法とオススメ度。9個でMAXになるので、あと何個かも分かります。</p></a>
+<a href="/crystal-banno/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 万能クリスタル（小）（大）入手方法一覧</h3><p>万能クリスタル（小）9通りと（大）の入手方法を、チェックしながら管理できる一覧。</p></a>
+<a href="/crystal/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
+<a href="/kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
+<a href="/satei/" class="related-tool-card"><h3>パワプロ2026-2027 査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
+<a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
+<a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/stamen/" class="related-tool-card"><h3>パワプロ風 スタメン画像ジェネレーター</h3><p>名前・守備位置・調子を入れるだけで、パワプロ風のスターティングオーダーを画像・GIFアニメ・動画にできます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

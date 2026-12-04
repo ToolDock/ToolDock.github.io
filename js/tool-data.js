@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-04", id: "nanikiru", kind: "new", text: "麻雀の何切る練習ツールを公開（初心者向け）。1枚切ると、聴牌に近づいたか（シャンテン数）と受け入れ枚数をほかの切り方と比べて表示し、狙える役と鳴いてよいかもヒントで出します" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「納める税金が残るか」の計算の流れ（所得→所得控除→税率→天引き額と比べる）と、学生の計算例を追加" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「確定申告の義務がある人」を追加。会社員・2か所以上の給与・フリーランス・年金・株やFXなどの場合と、義務がなくても税金が戻る還付申告をまとめました" },
   { date: "2026-12-03", id: "fukugyo", kind: "fix", text: "副業の判定ツール：所得が少なく1年の所得税が0円になる人（学生など）は、副業が20万円を超えていても「申告の義務なし（天引き分は還付申告で戻せる）」と出るように。住民税がかからない所得のときの住民税の申告も見直しました" },
@@ -657,6 +658,15 @@ window.TOOLS = [
     themeColor: "#2563eb",
     category: "game",
     url: "/satei/"
+  },
+  {
+    id: "nanikiru",
+    title: "麻雀 何切る練習（初心者向け）",
+    desc: "手牌から何を切るかを練習。切るとシャンテン数と受け入れ枚数をほかの切り方と比べて表示し、狙える役と鳴いてよいかもヒントで出します。",
+    seoTitle: "麻雀 何切る練習ツール（初心者向け）｜シャンテン数・受け入れ枚数と狙える役がわかる",
+    seoDesc: "麻雀の「何を切るか」を練習できる無料ツール。ランダムに配られる手牌か、自分の手牌を入れて1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役や、鳴いても役が残るかのヒントつき。",
+    category: "game",
+    url: "/nanikiru/"
   },
   {
     id: "prospi",
