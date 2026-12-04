@@ -118,6 +118,15 @@ button.tile:hover{ transform:translateY(-3px); }
 .btn.skip{ padding:6px 14px; font-size:.88rem; }
 .score .best{ color:var(--muted, #666); }
 .bar select{ max-width:100%; }
+.settings{ margin:0 0 12px; font-size:.9rem; }
+.settings summary{ cursor:pointer; font-weight:700; color:var(--muted, #555); margin-bottom:8px; }
+.answer-btns{ display:flex; gap:8px; align-items:center; margin-left:auto; }
+.qhead{ margin:0 0 4px; font-size:.85rem; color:var(--muted, #666); }
+.answer-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:10px 0 4px; padding:10px 12px; border:2px dashed var(--line-input); border-radius:var(--r-ctl); }
+.answer-bar .choice{ margin:0; font-size:.95rem; }
+.btn.answer{ font-size:1.05rem; padding:11px 26px; }
+.btn.answer:disabled{ opacity:.45; cursor:default; }
+.tile.chosen{ transform:translateY(-8px); box-shadow:0 0 0 3px #f59e0b; }
 .next-wrap{ margin:12px 0; text-align:center; }
 .btn.next{ font-size:1.05rem; padding:12px 28px; min-width:60%; }
 .mark{ display:inline-block; min-width:1.6em; text-align:center; margin-right:4px; }
@@ -151,17 +160,6 @@ button.tile:hover{ transform:translateY(-3px); }
         <span class="best">最高 <b id="qBest">0</b> 連続</span>
         <button type="button" class="reset" id="resetScore">記録を消す</button>
     </div>
-    <div class="bar">
-        <label>難しさ
-            <select id="level">
-                <option value="1">やさしい（聴牌まであと1枚）</option>
-                <option value="2" selected>ふつう（あと2枚）</option>
-                <option value="3">むずかしい（あと3枚）</option>
-                <option value="any">ごちゃまぜ</option>
-            </select>
-        </label>
-        <button type="button" class="btn sub skip" id="deal">とばす</button>
-    </div>
 </div>
 
 <div id="inputBox" hidden>
@@ -170,14 +168,31 @@ button.tile:hover{ transform:translateY(-3px); }
     <div class="bar"><button type="button" class="btn sub" id="clear">手牌を空にする</button></div>
 </div>
 
+<details class="settings">
+<summary>設定（難しさ・場風・自風）</summary>
 <div class="bar">
+    <label id="levelLabel">難しさ
+        <select id="level">
+            <option value="1">やさしい（聴牌まであと1枚）</option>
+            <option value="2" selected>ふつう（あと2枚）</option>
+            <option value="3">むずかしい（あと3枚）</option>
+            <option value="any">ごちゃまぜ</option>
+        </select>
+    </label>
     <label>場風 <select id="bakaze"><option value="27">東</option><option value="28">南</option></select></label>
     <label>自風 <select id="jikaze"><option value="27">東</option><option value="28">南</option><option value="29">西</option><option value="30">北</option></select></label>
 </div>
+</details>
 
+<p class="qhead" id="qhead" hidden></p>
 <p class="prompt" id="prompt"></p>
 <div class="hand" id="hand"></div>
 <p class="now" id="now"></p>
+<div class="answer-bar" id="answerBar" hidden>
+    <p class="choice">あなたの解答：<b id="choice">（牌を押して選んでください）</b></p>
+    <span class="answer-btns"><button type="button" class="btn sub skip" id="deal">とばす</button>
+    <button type="button" class="btn answer" id="answer" disabled>解答する</button></span>
+</div>
 
 <section class="result" id="result" hidden aria-live="polite">
     <p class="verdict" id="verdict"></p>
@@ -201,8 +216,8 @@ button.tile:hover{ transform:translateY(-3px); }
 
 <h2>使い方</h2>
 <ol>
-<li>「何切る問題（道場）」では、14枚の手牌が出ます。何を切るか決めて、その牌を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
-<li>切ると、正解（受け入れがいちばん多い切り方）か、惜しい（聴牌までの枚数はそのまま）か、不正解（聴牌から遠ざかる）かと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、どんどん次の問題に進めます。</li>
+<li>「何切る問題（道場）」では、14枚の手牌が出ます。何を切るか決めて牌を押し、「解答する」を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
+<li>切ると、正解（受け入れがいちばん多い切り方）か、惜しい（聴牌までの枚数はそのまま）か、不正解（聴牌から遠ざかる）かと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題のページに進みます。問題には番号が付いていて、同じ番号のページ（アドレス）を開けば、同じ問題をもう一度解けます。</li>
 <li>最初に切った牌で正解数・連続正解を数えます（記録はこの端末のブラウザに残ります）。答えを見たあとに、別の牌を押して比べることもできます。難しさは、聴牌まであと何枚の手を出すかで選べます。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
 </ol>
@@ -282,6 +297,31 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     let drawn = -1;
     let answered = false;
     let firstPick = null;   /* 道場：最初に切った牌だけを採点する */
+    let chosen = -1;        /* 道場：解答する前に選んでいる牌（手牌の何枚目か） */
+
+    /* 問題は番号（?q=）から決まる。同じ番号なら、いつ開いても同じ手牌になる */
+    const params = new URLSearchParams(location.search);
+    const LEVELS = ["1", "2", "3", "any"];
+    let qid = parseInt(params.get("q") || "", 10);
+    const qlv = LEVELS.includes(params.get("lv")) ? params.get("lv") : "2";
+    if (!(qid >= 1 && qid <= 999999)) {
+        qid = 1 + Math.floor(Math.random() * 999999);
+        try { history.replaceState(null, "", `/nanikiru/?q=${qid}&lv=${qlv}`); } catch (e) {}
+    }
+    function rng(seed) {
+        let a = seed >>> 0;
+        return function () {
+            a = (a + 0x6D2B79F5) >>> 0;
+            let t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+    function goNext(lv) {
+        const q = 1 + Math.floor(Math.random() * 999999);
+        location.href = `/nanikiru/?q=${q}&lv=${lv || $("level").value}`;
+    }
 
     /* 記録（この端末のブラウザだけ） */
     const KEY = "tooldock-nanikiru-dojo";
@@ -294,10 +334,11 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
 
     function deal() {
         const want = $("level").value;
+        const rand = rng(qid * 7 + LEVELS.indexOf(want) + 1);
         const wall = [];
         for (let i = 0; i < 34; i++) for (let k = 0; k < 4; k++) wall.push(i);
         for (let tries = 0; tries < 4000; tries++) {
-            for (let i = wall.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wall[i], wall[j]] = [wall[j], wall[i]]; }
+            for (let i = wall.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [wall[i], wall[j]] = [wall[j], wall[i]]; }
             const h = wall.slice(0, 14);
             const rows = N.analyze(countsOf(h));
             const best = rows[0].shanten;
@@ -312,7 +353,9 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         }
         answered = false;
         firstPick = null;
+        chosen = -1;
         $("nextWrap").hidden = true;
+        $("qhead").textContent = `問題番号 ${qid}（${$("level").selectedOptions[0].textContent}）`;
         render();
     }
 
@@ -321,12 +364,13 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         hand.forEach((t, idx) => {
             const el = tileEl(t, "button");
             if (mode === "quiz" && idx === hand.length - 1 && hand.length === 14) el.classList.add("drawn");
+            if (mode === "quiz" && !answered && idx === chosen) el.classList.add("chosen");
             el.addEventListener("click", () => onTile(idx));
             box.appendChild(el);
         });
         const n = hand.length;
         if (mode === "quiz") {
-            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "何を切る？（右はしがいま引いた牌）";
+            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "問題：次の手牌から、何を切りますか？（右はしがいま引いた牌）";
         } else {
             $("prompt").textContent = n === 14 ? "牌を押すと、その牌を切ったときの結果を出します。" : `手牌 ${n} / 14枚`;
         }
@@ -338,6 +382,10 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
             if (n === 13 && mode === "input") showUkeire13(c);
         } else { $("now").textContent = ""; $("hints").hidden = true; }
         if (n < 13 || (mode === "quiz" && !answered)) $("result").hidden = true;
+        $("qhead").hidden = mode !== "quiz";
+        $("answerBar").hidden = !(mode === "quiz" && !answered);
+        $("answer").disabled = chosen < 0;
+        $("choice").textContent = chosen >= 0 ? tileName(hand[chosen]) + " を切る" : "（牌を押して選んでください）";
     }
 
     function label(s) { return s < 0 ? "和了" : s === 0 ? "聴牌" : `${s}シャンテン（聴牌まであと${s}枚）`; }
@@ -345,6 +393,11 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     function onTile(idx) {
         if (mode === "input" && hand.length !== 14) { hand.splice(idx, 1); answered = false; render(); return; }
         if (hand.length !== 14) return;
+        if (mode === "quiz" && !answered) { chosen = idx; render(); return; }
+        judge(idx);
+    }
+
+    function judge(idx) {
         const c = countsOf(hand);
         const rows = N.analyze(c);
         const picked = hand[idx];
@@ -363,9 +416,16 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         else { v.className = "verdict ok"; v.textContent = `${mark}${tileName(picked)}切りは、聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
         if (mode === "quiz" && firstPick === null) {
             firstPick = picked;
-            rec.all++;
-            if (grade === "good") { rec.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); } else rec.run = 0;
-            saveRec(); showRec();
+            const key = qid + ":" + $("level").value;
+            rec.done = Array.isArray(rec.done) ? rec.done : [];
+            if (rec.done.includes(key)) {
+                v.textContent += "（この問題は採点済み）"; showRec();
+            } else {
+                rec.done = rec.done.concat([key]).slice(-200);
+                rec.all++;
+                if (grade === "good") { rec.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); } else rec.run = 0;
+                saveRec(); showRec();
+            }
         }
         if (mode === "quiz" && firstPick !== null && firstPick !== picked) {
             v.textContent += "（採点は最初に切った牌）";
@@ -460,19 +520,23 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         $("tabQuiz").classList.toggle("on", m === "quiz");
         $("tabInput").classList.toggle("on", m === "input");
         $("quizBox").hidden = m !== "quiz";
+        $("levelLabel").hidden = m !== "quiz";
         $("inputBox").hidden = m !== "input";
         $("nextWrap").hidden = true;
+        chosen = -1;
         if (m === "quiz") deal(); else { hand = []; answered = false; render(); }
     }
     $("tabQuiz").addEventListener("click", () => setMode("quiz"));
     $("tabInput").addEventListener("click", () => setMode("input"));
-    function nextQ() { deal(); showRec(); $("quizBox").scrollIntoView({ block: "start", behavior: "smooth" }); }
-    $("deal").addEventListener("click", () => { deal(); showRec(); });
+    function nextQ() { goNext(); }
+    $("deal").addEventListener("click", () => goNext());
+    $("answer").addEventListener("click", () => { if (chosen >= 0) judge(chosen); });
     $("next").addEventListener("click", nextQ);
-    $("resetScore").addEventListener("click", () => { if (!confirm("正解数・連続正解の記録を消しますか？")) return; rec = { ok: 0, all: 0, run: 0, best: 0 }; saveRec(); showRec(); });
+    $("resetScore").addEventListener("click", () => { if (!confirm("正解数・連続正解の記録を消しますか？")) return; rec = { ok: 0, all: 0, run: 0, best: 0, done: [] }; saveRec(); showRec(); });
     $("clear").addEventListener("click", () => { hand = []; answered = false; render(); });
-    $("level").addEventListener("change", deal);
+    $("level").addEventListener("change", () => goNext($("level").value));
     ["bakaze", "jikaze"].forEach((id) => $(id).addEventListener("change", () => { if (hand.length >= 13) showHints(countsOf(hand)); }));
+    $("level").value = qlv;
     showRec();
     deal();
 })();
