@@ -43,7 +43,7 @@
   const MID_GAP_SCREENS = 4;
   const TOOL_MAX = 3;   /* 2026-12：持ち主の了承で2→3 */
   /* 説明の中の枠の数は、説明の長さで決める（画面 MID_MORE_SCREENS 枚ごとに1つ増やし、3つまで）。2026-12：持ち主の了承で3つまで */
-  const MID_MORE_SCREENS = 8;
+  const MID_MORE_SCREENS = 5;   /* 2026-12：8→5（持ち主の了承） */
 
   /* 右レールが出る幅（js/sidebar.js の WIDE と揃える） */
   const RAIL_WIDE = "(min-width: 1200px)";
