@@ -500,12 +500,15 @@
     }
     document.querySelectorAll("[data-ad-spot]").forEach(el => tool.push({ el, y: Y(el), end: Infinity }));
     tool.sort((a, b) => a.y - b.y);
+    /* 長い読み物ページは、data-ad-spot-max="6" のように数を増やせる（2026-12：麻雀の役講座、持ち主の希望で6つ） */
+    const maxEl = document.querySelector("[data-ad-spot-max]");
+    const toolMax = maxEl ? Math.max(1, Math.min(8, parseInt(maxEl.dataset.adSpotMax, 10) || TOOL_MAX)) : TOOL_MAX;
     let last = 0, toolPicks = 0;
     for (const c of tool) {
       if (c.y - last < vh * MID_GAP_SCREENS || c.end - c.y < vh * 0.8) continue;
       picks.push(c.el);
       last = c.y;
-      if (++toolPicks >= TOOL_MAX) break;
+      if (++toolPicks >= toolMax) break;
     }
 
     const art = document.querySelector(".tool-article");
