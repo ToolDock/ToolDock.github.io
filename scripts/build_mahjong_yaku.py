@@ -482,6 +482,9 @@ MISS = [
 ]
 
 
+# 勘違いの目次・見出し用の短い言い方
+SHORT = {'鳴いたあと、リーチしようとしたらできなかった': '鳴いたあとは、リーチできない', 'ポンで同じ牌3枚を3組作ったのに、{三暗刻|サンアンコー}にならない': 'ポンで作っても{三暗刻|サンアンコー}にはならない', '{暗刻|アンコー}3つでシャンポン待ち、ロンしたら三暗刻にならなかった': 'シャンポン待ちをロンすると、三暗刻にならない', '{暗槓|アンカン}したら、もう{門前|メンゼン}じゃないと思っていた': '{暗槓|アンカン}しても{門前|メンゼン}のまま', '鳴いても「{門前清自摸和|メンゼンチンツモホー}（ツモ）」が付くと思っていた': '鳴いたら、ツモの役は付かない', '白を2枚持っているから、役がある': '白・發・中は2枚では役にならない', 'ドラが3枚あるのにアガれない': 'ドラだけではアガれない', '鳴いた手で{聴牌|テンパイ}したのにアガれない': '鳴いた手は「役なし」になりやすい', '待っている牌が出たのに、ロンできない': '自分で捨てた牌ではロンできない（{振聴|フリテン}）'}
+
 def words_rows():
     tsv = Path(__file__).resolve().parent / "mahjong_words.tsv"
     rows = []
@@ -533,27 +536,45 @@ def auto_ruby(body):
 
 
 def build():
-    toc_yaku = "".join(f'<li><a href="#{y[0]}">{ruby("{" + y[1] + "|" + y[2] + "}") if y[2] else ruby(y[1])}</a> <small>{y[3]}</small></li>' for y in YAKU)
-    toc_man = "".join(f'<li><a href="#{y[0]}">{ruby("{" + y[1] + "|" + y[2] + "}")}</a></li>' for y in YAKUMAN)
-    toc_basic = "".join(f'<li><a href="#{b[0]}">{ruby(b[1])}</a></li>' for b in BASICS)
-    toc = f"""<nav class="toc" aria-label="目次">
-<h2 class="toc-h">目次</h2>
-<div class="toc-cols">
-<div><h3>はじめに（基本）</h3><ol>{toc_basic}</ol></div>
-<div><h3>役（1翻〜6翻）</h3><ol>{toc_yaku}</ol></div>
-<div><h3>{ruby("{役満|ヤクマン}")}</h3><ol>{toc_man}</ol>
-<h3>そのほか</h3><ol><li><a href="#sanma">{ruby("{三人麻雀|サンニンマージャン}")}の場合</a></li><li><a href="#miss">よくある勘違い</a></li><li><a href="#words">用語の読み方一覧</a></li></ol></div>
-</div>
-</nav>"""
+    def yname(name, yomi):
+        return ruby("{" + name + "|" + yomi + "}") if yomi else ruby(name)
 
-    basics = "".join(f'<section class="sec" id="{b[0]}"><h2>{ruby(b[1])}</h2>{ruby(b[2])}</section>' for b in BASICS)
+    miss_items = sorted(MISS, key=lambda qa: 0 if "リーチ" in qa[0] and "鳴いた" in qa[0] else 1)
+    chapters = [
+        ("basics", "はじめに（基本）", [(b[0], ruby(b[1])) for b in BASICS]),
+        ("yaku", "役（1翻〜6翻）", [(y[0], yname(y[1], y[2]) + f" <small>{y[3]}</small>") for y in YAKU]),
+        ("yakuman", ruby("{役満|ヤクマン}"), [(y[0], yname(y[1], y[2])) for y in YAKUMAN]),
+        ("sanma", ruby("{三人麻雀|サンニンマージャン}") + "の場合", []),
+        ("miss", "よくある勘違い", [(f"miss-{i}", ruby(SHORT.get(q, q))) for i, (q, _) in enumerate(miss_items, 1)]),
+        ("words", "用語の読み方一覧", []),
+    ]
+    num = {}
+    toc_parts = []
+    for ci, (cid, ctitle, items) in enumerate(chapters, 1):
+        num[cid] = f"{ci}."
+        sub = ""
+        if items:
+            lis = []
+            for si, (sid, stitle) in enumerate(items, 1):
+                num[sid] = f"{ci}-{si}."
+                lis.append(f'<li><a href="#{sid}"><span class="no">{ci}-{si}.</span>{stitle}</a></li>')
+            sub = "<ul>" + "".join(lis) + "</ul>"
+        toc_parts.append(f'<li class="ch"><a href="#{cid}"><span class="no">{ci}.</span>{ctitle}</a>{sub}</li>')
+    toc = ('<nav class="toc" aria-label="目次"><h2 class="toc-h">目次</h2><ul class="toc-list">'
+           + "".join(toc_parts) + "</ul></nav>")
 
-    yaku = ['<h2 class="part" id="yaku">役の説明（1つずつ）</h2><p>点数の重さ（{翻|ハン}）が軽い順に並べています。<a href="#menzen">印の意味</a>：</p>'.replace("{翻|ハン}", ruby("{翻|ハン}")),
+    def h(cid, title, tagname="h2", cls=""):
+        return f'<{tagname}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{num[cid]} {title}</{tagname}>'
+
+    back = '<p class="back"><a href="#top-toc">目次へ戻る</a></p>'
+    basics = [f'<h2 class="part" id="basics">{num["basics"]} はじめに（基本）</h2>']
+    basics += [f'<section class="sec" id="{b[0]}">{h(b[0], ruby(b[1]), "h3", "sub")}{ruby(b[2])}{back}</section>' for b in BASICS]
+
+    yaku = [f'<h2 class="part" id="yaku">{num["yaku"]} 役（1翻〜6翻）</h2><p>点数の重さ（{ruby("{翻|ハン}")}）が軽い順に並べています。<a href="#menzen">印の意味</a>：</p>',
             f'<p>{tag("mz")} {tag("dn")} {tag("ok")}</p>']
     for (yid, name, yomi, han, naki, ex, excap, one, conds, miss) in YAKU:
-        title = ruby("{" + name + "|" + yomi + "}") if yomi else ruby(name)
         yaku.append(f'''<section class="sec yaku" id="{yid}">
-<h3>{title} <span class="han">{han}</span></h3>
+<h3>{num[yid]} {yname(name, yomi)} <span class="han">{han}</span></h3>
 <p class="naki">{tag(naki)}</p>
 <p class="one">{ruby(one)}</p>
 {hand(ex, excap) if ex else ""}
@@ -561,30 +582,32 @@ def build():
 <ul>{"".join(f"<li>{ruby(c)}</li>" for c in conds)}</ul>
 <h4>まちがえやすいところ</h4>
 <ul>{"".join(f"<li>{ruby(m)}</li>" for m in miss)}</ul>
-<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+{back}
 </section>''')
 
-    man = ['<h2 class="part" id="yakuman">' + ruby("{役満|ヤクマン}") + '</h2><p>' + ruby("{役満|ヤクマン}") + 'は、それだけで最高の点数（子なら32,000点、親なら48,000点）になる、とても難しい役です。</p>']
+    man = [f'<h2 class="part" id="yakuman">{num["yakuman"]} {ruby("{役満|ヤクマン}")}</h2><p>' + ruby("{役満|ヤクマン}") + 'は、それだけで最高の点数（子なら32,000点、親なら48,000点）になる、とても難しい役です。</p>']
     for (yid, name, yomi, naki, ex, excap, desc, *more) in YAKUMAN:
         extra = ruby(more[0]()) if more else ""
         man.append(f'''<section class="sec yaku" id="{yid}">
-<h3>{ruby("{" + name + "|" + yomi + "}")}</h3>
+<h3>{num[yid]} {yname(name, yomi)}</h3>
 <p class="naki">{tag(naki)}</p>
 <p>{ruby(desc)}</p>
 {hand(ex, excap) if ex else ""}
 {extra}
-<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+{back}
 </section>''')
 
-    sanma = f'<section class="sec" id="sanma"><h2>{ruby("{三人麻雀|サンニンマージャン}")}の場合</h2>{ruby(SANMA)}</section>'
-    miss = ('<section class="sec" id="miss"><h2>よくある勘違い</h2><ul class="miss">'
-            + "".join(f"<li><strong>「{ruby(q)}」</strong><br>{ruby(a)}</li>" for q, a in MISS) + "</ul></section>")
-    words = ('<section class="sec" id="words"><h2>用語の読み方一覧</h2>'
+    sanma = f'<section class="sec" id="sanma"><h2 class="part">{num["sanma"]} {ruby("{三人麻雀|サンニンマージャン}")}の場合</h2>{ruby(SANMA)}{back}</section>'
+    miss = [f'<h2 class="part" id="miss">{num["miss"]} よくある勘違い</h2>']
+    for i, (q, a) in enumerate(miss_items, 1):
+        sid = f"miss-{i}"
+        miss.append(f'<section class="sec" id="{sid}"><h3 class="sub">{num[sid]} {ruby(SHORT.get(q, q))}</h3>'
+                    f'<p class="q">「{ruby(q)}」</p><p>{ruby(a)}</p>{back}</section>')
+    words = (f'<section class="sec" id="words"><h2 class="part">{num["words"]} 用語の読み方一覧</h2>'
              '<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
              + "".join(f'<tr><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for w, y, m in words_rows())
-             + "</tbody></table></section>")
-    return auto_ruby("\n".join([toc, basics, *yaku, *man, sanma, miss, words]))
-
+             + f"</tbody></table>{back}</section>")
+    return auto_ruby("\n".join([toc, *basics, *yaku, *man, sanma, *miss, words]))
 
 def main():
     s = PAGE.read_text(encoding="utf-8")
