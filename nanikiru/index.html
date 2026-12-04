@@ -121,6 +121,30 @@ button.tile:hover{ transform:translateY(-3px); }
 .settings{ margin:0 0 12px; font-size:.9rem; }
 .settings summary{ cursor:pointer; font-weight:700; color:var(--muted, #555); margin-bottom:8px; }
 .answer-btns{ display:flex; gap:8px; align-items:center; margin-left:auto; }
+.rank-card{ text-align:center; padding:16px 12px 12px; margin:0 0 6px; border-radius:var(--r-ctl); background:linear-gradient(135deg, #1f2937, #374151); color:#fff; }
+.rank-lead{ margin:0; font-size:.85rem; opacity:.85; }
+.rank-name{ margin:2px 0 8px; font-size:2.2rem; font-weight:900; letter-spacing:.08em; color:#fcd34d; }
+.rank-bar{ height:8px; margin:0 auto; max-width:320px; background:rgba(255,255,255,.2); border-radius:99px; overflow:hidden; }
+.rank-bar span{ display:block; height:100%; width:0; background:#fcd34d; }
+.rank-next{ margin:6px 0 0; font-size:.82rem; opacity:.9; }
+.h-sub{ font-size:1.05rem; margin:20px 0 8px; }
+.lv-cards{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+@media (min-width:640px){ .lv-cards{ grid-template-columns:repeat(4, 1fr); } }
+.lv-card{ display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:2px solid var(--line-input); border-radius:var(--r-ctl); cursor:pointer; background:#fff; }
+.lv-card input{ position:absolute; opacity:0; pointer-events:none; }
+.lv-card b{ font-size:1.02rem; } .lv-card span{ font-size:.82rem; color:var(--muted, #666); } .lv-card em{ font-style:normal; font-size:.78rem; font-weight:700; color:#b45309; }
+.lv-card:has(input:checked){ border-color:var(--c); background:#fff5f5; box-shadow:0 0 0 1px var(--c); }
+.start-wrap{ text-align:center; margin:16px 0 4px; }
+.btn.start{ font-size:1.15rem; padding:14px 36px; min-width:70%; }
+.stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; text-align:center; }
+.stats div{ padding:8px 4px; background:#f6f4ee; border-radius:var(--r-ctl); }
+.stats b{ display:block; font-size:1.3rem; } .stats span{ font-size:.75rem; color:var(--muted, #666); }
+.lv-table{ width:100%; border-collapse:collapse; margin:10px 0 0; font-size:.9rem; }
+.lv-table th, .lv-table td{ padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+.reset{ padding:0; border:0; background:none; font:inherit; font-size:.85em; color:var(--muted, #666); text-decoration:underline; cursor:pointer; margin-left:6px; }
+.home-link{ font-weight:700; margin-right:auto; }
+.gain{ margin:8px 0 0; font-weight:700; color:#b45309; }
+.gain.up{ font-size:1.1rem; color:#15803d; }
 .qhead{ margin:0 0 4px; font-size:.85rem; color:var(--muted, #666); }
 .answer-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:10px 0 4px; padding:10px 12px; border:2px dashed var(--line-input); border-radius:var(--r-ctl); }
 .answer-bar .choice{ margin:0; font-size:.95rem; }
@@ -153,12 +177,45 @@ button.tile:hover{ transform:translateY(-3px); }
 </div>
 
 <div id="quizBox">
-    <div class="score" id="score" aria-live="polite">
+    <!-- 道場のホーム（/nanikiru/ だけ。問題のページ ?q= では出さない） -->
+    <div id="home" hidden>
+        <div class="rank-card">
+            <p class="rank-lead">あなたの段位</p>
+            <p class="rank-name" id="hRank">入門</p>
+            <div class="rank-bar"><span id="hBar"></span></div>
+            <p class="rank-next" id="hNext"></p>
+        </div>
+
+        <h2 class="h-sub">難易度を選ぶ</h2>
+        <div class="lv-cards" role="radiogroup" aria-label="難易度">
+            <label class="lv-card"><input type="radio" name="lv" value="1"><b>やさしい</b><span>聴牌まであと1枚</span><em>正解 +1pt</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="2"><b>ふつう</b><span>あと2枚</span><em>正解 +2pt</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="3"><b>むずかしい</b><span>あと3枚</span><em>正解 +3pt</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="any"><b>ごちゃまぜ</b><span>1〜3枚がまざる</span><em>正解 +2pt</em></label>
+        </div>
+        <p class="start-wrap"><button type="button" class="btn start" id="start">出題開始 →</button></p>
+
+        <h2 class="h-sub">これまでの戦績</h2>
+        <div class="stats">
+            <div><b id="sAll">0</b><span>解いた問題</span></div>
+            <div><b id="sRate">-</b><span>正解率</span></div>
+            <div><b id="sRun">0</b><span>連続正解</span></div>
+            <div><b id="sBest">0</b><span>最高連続</span></div>
+        </div>
+        <table class="lv-table">
+            <thead><tr><th>難易度</th><th>正解 / 解いた数</th><th>正解率</th></tr></thead>
+            <tbody id="sLv"></tbody>
+        </table>
+        <p class="note">戦績はこの端末のブラウザに保存されます（どこにも送りません）。<button type="button" class="reset" id="resetScore">戦績を消す</button></p>
+    </div>
+
+    <!-- 問題のページ -->
+    <div class="score" id="score" hidden aria-live="polite">
+        <a href="/nanikiru/" class="home-link">← 道場のホーム</a>
+        <span>段位 <b id="qRank">入門</b></span>
         <span>第<b id="qNo">1</b>問</span>
         <span>正解 <b id="qOk">0</b> / <b id="qAll">0</b></span>
-        <span>連続正解 <b id="qRun">0</b></span>
-        <span class="best">最高 <b id="qBest">0</b> 連続</span>
-        <button type="button" class="reset" id="resetScore">記録を消す</button>
+        <span>連続 <b id="qRun">0</b></span>
     </div>
 </div>
 
@@ -168,10 +225,11 @@ button.tile:hover{ transform:translateY(-3px); }
     <div class="bar"><button type="button" class="btn sub" id="clear">手牌を空にする</button></div>
 </div>
 
+<div id="play">
 <details class="settings">
-<summary>設定（難しさ・場風・自風）</summary>
+<summary>設定（場風・自風）</summary>
 <div class="bar">
-    <label id="levelLabel">難しさ
+    <label id="levelLabel" hidden>難しさ
         <select id="level">
             <option value="1">やさしい（聴牌まであと1枚）</option>
             <option value="2" selected>ふつう（あと2枚）</option>
@@ -197,6 +255,7 @@ button.tile:hover{ transform:translateY(-3px); }
 <section class="result" id="result" hidden aria-live="polite">
     <p class="verdict" id="verdict"></p>
     <p id="verdictSub" style="margin:0;font-size:.92rem"></p>
+    <p class="gain" id="gain" hidden></p>
     <p class="next-wrap" id="nextWrap" hidden><button type="button" class="btn next" id="next">次の問題へ →</button></p>
     <table class="cmp">
         <thead><tr><th>切る</th><th>聴牌まで</th><th>受け入れ（次に引くと進む牌）</th></tr></thead>
@@ -209,6 +268,7 @@ button.tile:hover{ transform:translateY(-3px); }
     <ul id="hintList"></ul>
 </div>
 <p class="note">受け入れの枚数は、自分の手牌だけを数えた残り枚数です（河やドラ表示牌に見えている牌は引いていません）。役のヒントは形から見た目安です。</p>
+</div>
 
 </div>
 
@@ -216,11 +276,23 @@ button.tile:hover{ transform:translateY(-3px); }
 
 <h2>使い方</h2>
 <ol>
-<li>「何切る問題（道場）」では、14枚の手牌が出ます。何を切るか決めて牌を押し、「解答する」を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
-<li>切ると、正解（受け入れがいちばん多い切り方）か、惜しい（聴牌までの枚数はそのまま）か、不正解（聴牌から遠ざかる）かと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題のページに進みます。問題には番号が付いていて、同じ番号のページ（アドレス）を開けば、同じ問題をもう一度解けます。</li>
-<li>最初に切った牌で正解数・連続正解を数えます（記録はこの端末のブラウザに残ります）。答えを見たあとに、別の牌を押して比べることもできます。難しさは、聴牌まであと何枚の手を出すかで選べます。</li>
+<li>道場のホームで難易度（やさしい・ふつう・むずかしい・ごちゃまぜ）を選び、「出題開始」を押します。</li>
+<li>14枚の手牌が出ます。何を切るか決めて牌を押し、「解答する」を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
+<li>正解（受け入れがいちばん多い切り方）・惜しい（聴牌までの枚数はそのまま）・不正解（聴牌から遠ざかる）と、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題に進みます。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
 </ol>
+
+<h2>段位のしくみ</h2>
+<p>正解するとポイントがもらえ、ポイントがたまると段位が上がります（やさしい +1pt、ふつう・ごちゃまぜ +2pt、むずかしい +3pt）。惜しい・不正解は0ptです。</p>
+<table>
+<thead><tr><th>段位</th><th>必要なポイント</th></tr></thead>
+<tbody>
+<tr><td>入門 → 10級〜1級</td><td>5pt で10級、150pt で1級</td></tr>
+<tr><td>初段〜五段</td><td>200pt で初段、500pt で五段</td></tr>
+<tr><td>六段〜十段</td><td>600pt で六段、1200pt で十段</td></tr>
+</tbody>
+</table>
+<p>1つの問題で採点するのは、最初に解答した牌だけです。段位と戦績はこの端末のブラウザに保存され、どこにも送りません。</p>
 
 <h2>シャンテン数と受け入れ</h2>
 <ul>
@@ -303,10 +375,14 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     const params = new URLSearchParams(location.search);
     const LEVELS = ["1", "2", "3", "any"];
     let qid = parseInt(params.get("q") || "", 10);
+    const isHome = !(qid >= 1 && qid <= 999999);
     const qlv = LEVELS.includes(params.get("lv")) ? params.get("lv") : "2";
-    if (!(qid >= 1 && qid <= 999999)) {
-        qid = 1 + Math.floor(Math.random() * 999999);
-        try { history.replaceState(null, "", `/nanikiru/?q=${qid}&lv=${qlv}`); } catch (e) {}
+    if (!isHome) {
+        /* 問題のページは検索に出さない（登録するのはホームの /nanikiru/ だけ） */
+        let m = document.querySelector('meta[name="robots"]');
+        if (!m) { m = document.createElement("meta"); m.name = "robots"; document.head.appendChild(m); }
+        m.content = "noindex, follow";
+        const can = document.querySelector('link[rel="canonical"]'); if (can) can.remove();
     }
     function rng(seed) {
         let a = seed >>> 0;
@@ -325,10 +401,37 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
 
     /* 記録（この端末のブラウザだけ） */
     const KEY = "tooldock-nanikiru-dojo";
-    let rec = { ok: 0, all: 0, run: 0, best: 0 };
+    const blank = () => ({ ok: 0, all: 0, run: 0, best: 0, pts: 0, lv: "2", done: [], byLv: {} });
+    let rec = blank();
     try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && typeof r.all === "number") rec = Object.assign(rec, r); } catch (e) {}
+    if (!rec.byLv || typeof rec.byLv !== "object") rec.byLv = {};
     function saveRec() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
-    function showRec() { $("qNo").textContent = rec.all + (firstPick === null ? 1 : 0); $("qOk").textContent = rec.ok; $("qAll").textContent = rec.all; $("qRun").textContent = rec.run; $("qBest").textContent = rec.best; }
+
+    /* 段位：正解するとポイント（やさしい1・ふつう2・むずかしい3・ごちゃまぜ2）。ポイントで級・段が上がる */
+    const PTS = { "1": 1, "2": 2, "3": 3, "any": 2 };
+    const RANKS = [[0, "入門"], [5, "10級"], [10, "9級"], [20, "8級"], [30, "7級"], [45, "6級"], [60, "5級"], [80, "4級"], [100, "3級"],
+        [125, "2級"], [150, "1級"], [200, "初段"], [260, "二段"], [330, "三段"], [410, "四段"], [500, "五段"], [600, "六段"],
+        [720, "七段"], [850, "八段"], [1000, "九段"], [1200, "十段"]];
+    function rankOf(pts) {
+        let i = 0;
+        while (i + 1 < RANKS.length && pts >= RANKS[i + 1][0]) i++;
+        return { name: RANKS[i][1], from: RANKS[i][0], next: RANKS[i + 1] || null };
+    }
+    const LV_NAME = { "1": "やさしい", "2": "ふつう", "3": "むずかしい", "any": "ごちゃまぜ" };
+    function showRec() {
+        const r = rankOf(rec.pts || 0);
+        $("qRank").textContent = r.name;
+        $("qNo").textContent = rec.all + (firstPick === null ? 1 : 0); $("qOk").textContent = rec.ok; $("qAll").textContent = rec.all; $("qRun").textContent = rec.run;
+        $("hRank").textContent = r.name;
+        $("hBar").style.width = r.next ? Math.round(100 * ((rec.pts || 0) - r.from) / (r.next[0] - r.from)) + "%" : "100%";
+        $("hNext").textContent = r.next ? `${rec.pts || 0}pt ・ ${r.next[1]}まで あと${r.next[0] - (rec.pts || 0)}pt` : `${rec.pts}pt ・ 最高段位です`;
+        $("sAll").textContent = rec.all; $("sRate").textContent = rec.all ? Math.round(100 * rec.ok / rec.all) + "%" : "-";
+        $("sRun").textContent = rec.run; $("sBest").textContent = rec.best;
+        $("sLv").innerHTML = LEVELS.map((lv) => {
+            const x = rec.byLv[lv] || { ok: 0, all: 0 };
+            return `<tr><td>${LV_NAME[lv]}</td><td>${x.ok} / ${x.all}</td><td>${x.all ? Math.round(100 * x.ok / x.all) + "%" : "-"}</td></tr>`;
+        }).join("");
+    }
 
     function countsOf(arr) { const c = Array(34).fill(0); arr.forEach((x) => c[x]++); return c; }
 
@@ -354,6 +457,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         answered = false;
         firstPick = null;
         chosen = -1;
+        $("gain").hidden = true;
         $("nextWrap").hidden = true;
         $("qhead").textContent = `問題番号 ${qid}（${$("level").selectedOptions[0].textContent}）`;
         render();
@@ -423,8 +527,18 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
             } else {
                 rec.done = rec.done.concat([key]).slice(-200);
                 rec.all++;
-                if (grade === "good") { rec.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); } else rec.run = 0;
+                const lv = $("level").value;
+                const bl = rec.byLv[lv] || (rec.byLv[lv] = { ok: 0, all: 0 });
+                bl.all++;
+                const before = rankOf(rec.pts || 0).name;
+                if (grade === "good") { rec.ok++; bl.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); rec.pts = (rec.pts || 0) + PTS[lv]; } else rec.run = 0;
                 saveRec(); showRec();
+                const after = rankOf(rec.pts || 0);
+                const g = $("gain");
+                g.className = "gain" + (after.name !== before ? " up" : "");
+                g.textContent = after.name !== before ? `🎉 昇段！ ${before} → ${after.name}`
+                    : (grade === "good" ? `+${PTS[lv]}pt（${after.name}）` : `0pt（${after.name}）`) + (after.next ? ` ・ ${after.next[1]}まで あと${after.next[0] - rec.pts}pt` : "");
+                g.hidden = false;
             }
         }
         if (mode === "quiz" && firstPick !== null && firstPick !== picked) {
@@ -520,11 +634,14 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         $("tabQuiz").classList.toggle("on", m === "quiz");
         $("tabInput").classList.toggle("on", m === "input");
         $("quizBox").hidden = m !== "quiz";
-        $("levelLabel").hidden = m !== "quiz";
         $("inputBox").hidden = m !== "input";
         $("nextWrap").hidden = true;
+        const home = m === "quiz" && isHome;
+        $("home").hidden = !home;
+        $("score").hidden = !(m === "quiz" && !isHome);
+        $("play").hidden = home;
         chosen = -1;
-        if (m === "quiz") deal(); else { hand = []; answered = false; render(); }
+        if (m === "quiz") { if (!isHome) deal(); } else { hand = []; answered = false; render(); }
     }
     $("tabQuiz").addEventListener("click", () => setMode("quiz"));
     $("tabInput").addEventListener("click", () => setMode("input"));
@@ -532,13 +649,19 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     $("deal").addEventListener("click", () => goNext());
     $("answer").addEventListener("click", () => { if (chosen >= 0) judge(chosen); });
     $("next").addEventListener("click", nextQ);
-    $("resetScore").addEventListener("click", () => { if (!confirm("正解数・連続正解の記録を消しますか？")) return; rec = { ok: 0, all: 0, run: 0, best: 0, done: [] }; saveRec(); showRec(); });
+    $("resetScore").addEventListener("click", () => { if (!confirm("段位と戦績を消しますか？")) return; const lv = rec.lv; rec = blank(); rec.lv = lv; saveRec(); showRec(); });
+    /* ホーム：難易度を選んで出題開始 */
+    document.querySelectorAll('input[name="lv"]').forEach((r) => {
+        r.checked = r.value === (LEVELS.includes(rec.lv) ? rec.lv : "2");
+        r.addEventListener("change", () => { rec.lv = r.value; saveRec(); });
+    });
+    $("start").addEventListener("click", () => { const c = document.querySelector('input[name="lv"]:checked'); goNext(c ? c.value : "2"); });
     $("clear").addEventListener("click", () => { hand = []; answered = false; render(); });
     $("level").addEventListener("change", () => goNext($("level").value));
     ["bakaze", "jikaze"].forEach((id) => $(id).addEventListener("change", () => { if (hand.length >= 13) showHints(countsOf(hand)); }));
     $("level").value = qlv;
     showRec();
-    deal();
+    setMode("quiz");
 })();
 </script>
 
