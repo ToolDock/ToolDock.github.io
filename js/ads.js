@@ -41,7 +41,9 @@
   const MID_MIN_SCREENS = 2;
   /* 機能・表の中の枠どうしの間を、画面の何枚分あけるか。機能・表の中に置く数の上限 */
   const MID_GAP_SCREENS = 4;
-  const TOOL_MAX = 2;
+  const TOOL_MAX = 3;   /* 2026-12：持ち主の了承で2→3 */
+  /* 説明の中の枠の数は、説明の長さで決める（画面 MID_MORE_SCREENS 枚ごとに1つ増やし、3つまで）。2026-12：持ち主の了承で3つまで */
+  const MID_MORE_SCREENS = 8;
 
   /* 右レールが出る幅（js/sidebar.js の WIDE と揃える） */
   const RAIL_WIDE = "(min-width: 1200px)";
@@ -482,7 +484,8 @@
        3. 説明の中：説明が画面 MID_MIN_SCREENS 枚分以上あるとき、説明の高さの30〜70%にある見出しのうち、
           まん中にいちばん近いもの（h2 を優先、無ければ h3）の前に1つだけ
      1と3は白い枠の中には置かず、枠をその手前で2つに切って、あいだ（灰色の地の上）に置く
-     （2026-11-17：説明の中は1つ、機能・表の中は2つまで、そのかわり機能と説明のあいだに1つ） */
+     （2026-11-17：説明の中は1つ、機能・表の中は2つまで、そのかわり機能と説明のあいだに1つ。
+      2026-12：持ち主の了承で、どちらも3つまで。説明の中は長さに応じて MID_MORE_SCREENS 枚ごとに1つ増やす） */
   function mountMidSlot() {
     if (document.querySelector(".td-ad-mid")) return;
 
@@ -525,7 +528,8 @@
         /* ふつうは1つ。とても長い説明だけ、<article class="tool-article" data-ad-mid="3"> のように数を増やせる
            （2026-11-20：積立シミュレーションを1ページにまとめたとき、持ち主の了承で2〜3つ）。
            n 個のときは、説明を n+1 等分した位置にいちばん近い見出しを選ぶ。前後の枠とは画面2枚以上あける */
-        const n = Math.max(1, Math.min(3, parseInt(art.dataset.adMid || "1", 10) || 1));
+        const auto = 1 + Math.floor(height / (vh * MID_MORE_SCREENS));
+        const n = Math.max(1, Math.min(3, parseInt(art.dataset.adMid || "", 10) || auto));
         const span = n === 1 ? 0.2 : 0.5 / (n + 1);
         const used = [];
         for (let k = 1; k <= n; k++) {
