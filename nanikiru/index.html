@@ -121,12 +121,13 @@ button.tile:hover{ transform:translateY(-3px); }
 .settings{ margin:0 0 12px; font-size:.9rem; }
 .settings summary{ cursor:pointer; font-weight:700; color:var(--muted, #555); margin-bottom:8px; }
 .answer-btns{ display:flex; gap:8px; align-items:center; margin-left:auto; }
-.rank-card{ text-align:center; padding:16px 12px 12px; margin:0 0 6px; border-radius:var(--r-ctl); background:linear-gradient(135deg, #1f2937, #374151); color:#fff; }
-.rank-lead{ margin:0; font-size:.85rem; opacity:.85; }
-.rank-name{ margin:2px 0 8px; font-size:2.2rem; font-weight:900; letter-spacing:.08em; color:#fcd34d; }
-.rank-bar{ height:8px; margin:0 auto; max-width:320px; background:rgba(255,255,255,.2); border-radius:99px; overflow:hidden; }
-.rank-bar span{ display:block; height:100%; width:0; background:#fcd34d; }
-.rank-next{ margin:6px 0 0; font-size:.82rem; opacity:.9; }
+.rank-line{ margin:0; }
+.rank-card{ margin:0 0 6px; padding:0 0 12px; border-bottom:1px solid var(--line); }
+.rank-lead{ display:inline; margin:0; font-size:.95rem; font-weight:700; }
+.rank-name{ display:inline; margin:0 0 0 6px; font-size:1.6rem; font-weight:900; color:var(--c); }
+.rank-bar{ height:6px; margin:6px 0 0; background:#eee; border-radius:99px; overflow:hidden; }
+.rank-bar span{ display:block; height:100%; width:0; background:var(--c); }
+.rank-next{ margin:4px 0 0; font-size:.82rem; color:var(--muted, #666); }
 .h-sub{ font-size:1.05rem; margin:20px 0 8px; }
 .lv-cards{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
 @media (min-width:640px){ .lv-cards{ grid-template-columns:repeat(4, 1fr); } }
@@ -180,8 +181,7 @@ button.tile:hover{ transform:translateY(-3px); }
     <!-- 道場のホーム（/nanikiru/ だけ。問題のページ ?q= では出さない） -->
     <div id="home" hidden>
         <div class="rank-card">
-            <p class="rank-lead">あなたの段位</p>
-            <p class="rank-name" id="hRank">入門</p>
+            <p class="rank-line"><span class="rank-lead">あなたの段位</span><span class="rank-name" id="hRank">入門</span></p>
             <div class="rank-bar"><span id="hBar"></span></div>
             <p class="rank-next" id="hNext"></p>
         </div>
