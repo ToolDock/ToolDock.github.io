@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /OGP -->
 <script> const CURRENT_TOOL = "nanikiru";
-/* 出題中（?q= のページ）は、上の広告・タイトル・タブを出さない */
-if (/[?&]q=\d/.test(location.search)) { document.documentElement.setAttribute("data-no-top-ad", ""); document.documentElement.classList.add("nk-playing"); }
+/* 出題中（?q= のページ）は、タイトル・タブを出さない */
+if (/[?&]q=\d/.test(location.search)) { document.documentElement.classList.add("nk-playing"); }
 </script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
@@ -148,6 +148,7 @@ button.tile:hover{ transform:translateY(-3px); }
 .reset{ padding:0; border:0; background:none; font:inherit; font-size:.85em; color:var(--muted, #666); text-decoration:underline; cursor:pointer; margin-left:6px; }
 .btn.quit{ order:9; margin-left:auto; padding:6px 12px; font-size:.85rem; text-decoration:none; }
 html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
+.result-msg{ margin:0 0 10px; padding:10px 12px; border-left:4px solid var(--c); background:#fff5f5; font-weight:700; }
 .gain{ margin:8px 0 0; font-weight:700; color:#b45309; }
 .gain.up{ font-size:1.1rem; color:#15803d; }
 .qhead{ margin:0 0 4px; font-size:.85rem; color:var(--muted, #666); }
@@ -185,19 +186,20 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
     <!-- 道場のホーム（/nanikiru/ だけ。問題のページ ?q= では出さない） -->
     <div id="home" hidden>
         <div class="rank-card">
-            <p class="rank-line"><span class="rank-lead">あなたの段位</span><span class="rank-name" id="hRank">入門</span></p>
-            <div class="rank-bar"><span id="hBar"></span></div>
-            <p class="rank-next" id="hNext"></p>
+            <p class="result-msg" id="hResult" hidden></p>
+            <p class="rank-line"><span class="rank-lead">あなたの最高段位</span><span class="rank-name" id="hRank">なし</span></p>
+            <p class="rank-next" id="hNext">10問の段位認定を受けると、段位がつきます。</p>
         </div>
 
         <h2 class="h-sub">難易度を選ぶ</h2>
         <div class="lv-cards" role="radiogroup" aria-label="難易度">
-            <label class="lv-card"><input type="radio" name="lv" value="1"><b>やさしい</b><span>聴牌まであと1枚</span><em>正解 +1pt</em></label>
-            <label class="lv-card"><input type="radio" name="lv" value="2"><b>ふつう</b><span>あと2枚</span><em>正解 +2pt</em></label>
-            <label class="lv-card"><input type="radio" name="lv" value="3"><b>むずかしい</b><span>あと3枚</span><em>正解 +3pt</em></label>
-            <label class="lv-card"><input type="radio" name="lv" value="any"><b>ごちゃまぜ</b><span>1〜3枚がまざる</span><em>正解 +2pt</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="1"><b>やさしい</b><span>聴牌まであと1枚</span><em>1級まで</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="2"><b>ふつう</b><span>あと2枚</span><em>五段まで</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="3"><b>むずかしい</b><span>あと3枚</span><em>十段まで</em></label>
+            <label class="lv-card"><input type="radio" name="lv" value="any"><b>ごちゃまぜ</b><span>1〜3枚がまざる</span><em>八段まで</em></label>
         </div>
-        <p class="start-wrap"><button type="button" class="btn start" id="start">出題開始 →</button></p>
+        <p class="start-wrap"><button type="button" class="btn start" id="start">段位認定を始める（10問）→</button></p>
+        <p class="note" style="text-align:center;margin-top:0">10問の正解数で、その回の段位が決まります。むずかしいで8問以上正解なら十段。</p>
 
         <h2 class="h-sub">これまでの戦績</h2>
         <div class="stats">
@@ -206,6 +208,11 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
             <div><b id="sRun">0</b><span>連続正解</span></div>
             <div><b id="sBest">0</b><span>最高連続</span></div>
         </div>
+        <h2 class="h-sub">最近の段位認定</h2>
+        <table class="lv-table" id="histTable">
+            <thead><tr><th>日付</th><th>難易度</th><th>正解</th><th>段位</th></tr></thead>
+            <tbody id="sHist"></tbody>
+        </table>
         <table class="lv-table">
             <thead><tr><th>難易度</th><th>正解 / 解いた数</th><th>正解率</th></tr></thead>
             <tbody id="sLv"></tbody>
@@ -216,9 +223,8 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
     <!-- 問題のページ -->
     <div class="score" id="score" hidden aria-live="polite">
         <a href="/nanikiru/" class="btn sub quit">出題を終了する</a>
-        <span>段位 <b id="qRank">入門</b></span>
-        <span>第<b id="qNo">1</b>問</span>
-        <span>正解 <b id="qOk">0</b> / <b id="qAll">0</b></span>
+        <span>段位認定 第<b id="qNo">1</b>問 / 10</span>
+        <span>正解 <b id="qOk">0</b></span>
         <span>連続 <b id="qRun">0</b></span>
     </div>
 </div>
@@ -252,7 +258,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 <p class="now" id="now"></p>
 <div class="answer-bar" id="answerBar" hidden>
     <p class="choice">あなたの解答：<b id="choice">（牌を押して選んでください）</b></p>
-    <span class="answer-btns"><button type="button" class="btn sub skip" id="deal">とばす</button>
+    <span class="answer-btns"><button type="button" class="btn sub skip" id="deal" title="パスした問題は不正解になります">パス</button>
     <button type="button" class="btn answer" id="answer" disabled>解答する</button></span>
 </div>
 
@@ -280,23 +286,31 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 
 <h2>使い方</h2>
 <ol>
-<li>道場のホームで難易度（やさしい・ふつう・むずかしい・ごちゃまぜ）を選び、「出題開始」を押します。</li>
+<li>道場のホームで難易度（やさしい・ふつう・むずかしい・ごちゃまぜ）を選び、「段位認定を始める」を押します。10問出題されます。</li>
 <li>14枚の手牌が出ます。何を切るか決めて牌を押し、「解答する」を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
-<li>正解（受け入れがいちばん多い切り方）・惜しい（聴牌までの枚数はそのまま）・不正解（聴牌から遠ざかる）と、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題に進みます。</li>
+<li>正解（受け入れがいちばん多い切り方）・惜しい（聴牌までの枚数はそのまま）・不正解（聴牌から遠ざかる）と、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題に進みます。10問解き終わると、段位が決まります。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
 </ol>
 
-<h2>段位のしくみ</h2>
-<p>正解するとポイントがもらえ、ポイントがたまると段位が上がります（やさしい +1pt、ふつう・ごちゃまぜ +2pt、むずかしい +3pt）。惜しい・不正解は0ptです。</p>
+<h2>段位認定のしくみ</h2>
+<p>段位は、<strong>10問1セットの段位認定</strong>の結果で決まります。たくさん解けば上がる、というものではありません。</p>
+<ul>
+<li>正解した問題ごとに点がつきます（やさしい1点・ふつう2点・むずかしい3点。ごちゃまぜは、その問題の難しさに応じて1〜3点）。</li>
+<li>10問の合計点で段位が決まります。惜しい・不正解・パスは0点です。</li>
+<li>難易度ごとに、取れる段位の上限があります（やさしいは1級まで、ふつうは五段まで、ごちゃまぜは八段まで、むずかしいは十段まで）。</li>
+<li>ホームの「あなたの最高段位」には、これまでに取ったいちばん高い段位が出ます。</li>
+</ul>
 <table>
-<thead><tr><th>段位</th><th>必要なポイント</th></tr></thead>
+<thead><tr><th>合計点</th><th>段位</th><th>むずかしいなら</th></tr></thead>
 <tbody>
-<tr><td>入門 → 10級〜1級</td><td>5pt で10級、150pt で1級</td></tr>
-<tr><td>初段〜五段</td><td>200pt で初段、500pt で五段</td></tr>
-<tr><td>六段〜十段</td><td>600pt で六段、1200pt で十段</td></tr>
+<tr><td>24点以上</td><td>十段</td><td>8問以上正解</td></tr>
+<tr><td>21点</td><td>八段</td><td>7問正解</td></tr>
+<tr><td>18点</td><td>五段</td><td>6問正解</td></tr>
+<tr><td>12点</td><td>初段</td><td>4問正解</td></tr>
+<tr><td>10点</td><td>1級</td><td>―</td></tr>
+<tr><td>1点</td><td>10級</td><td>―</td></tr>
 </tbody>
 </table>
-<p>1つの問題で採点するのは、最初に解答した牌だけです。段位と戦績はこの端末のブラウザに保存され、どこにも送りません。</p>
 
 <h2>シャンテン数と受け入れ</h2>
 <ul>
@@ -405,36 +419,61 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
 
     /* 記録（この端末のブラウザだけ） */
     const KEY = "tooldock-nanikiru-dojo";
-    const blank = () => ({ ok: 0, all: 0, run: 0, best: 0, pts: 0, lv: "2", done: [], byLv: {} });
+    const blank = () => ({ ok: 0, all: 0, run: 0, best: 0, lv: "2", done: [], byLv: {}, sess: null, hist: [] });
     let rec = blank();
     try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && typeof r.all === "number") rec = Object.assign(rec, r); } catch (e) {}
     if (!rec.byLv || typeof rec.byLv !== "object") rec.byLv = {};
     function saveRec() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
 
-    /* 段位：正解するとポイント（やさしい1・ふつう2・むずかしい3・ごちゃまぜ2）。ポイントで級・段が上がる */
-    const PTS = { "1": 1, "2": 2, "3": 3, "any": 2 };
-    const RANKS = [[0, "入門"], [5, "10級"], [10, "9級"], [20, "8級"], [30, "7級"], [45, "6級"], [60, "5級"], [80, "4級"], [100, "3級"],
-        [125, "2級"], [150, "1級"], [200, "初段"], [260, "二段"], [330, "三段"], [410, "四段"], [500, "五段"], [600, "六段"],
-        [720, "七段"], [850, "八段"], [1000, "九段"], [1200, "十段"]];
-    function rankOf(pts) {
+    /* 段位認定：10問1セット。正解した問題の点（やさしい1・ふつう2・むずかしい3・ごちゃまぜはその問題の難しさ）の合計で段位が決まる。
+       難易度ごとに上限がある（やさしい1級・ふつう五段・ごちゃまぜ八段・むずかしい十段）。むずかしいで8問正解（24点）なら十段 */
+    const SESSION_N = 10;
+    const PTS = { "1": 1, "2": 2, "3": 3 };
+    const RANKS = [[0, "入門"], [1, "10級"], [2, "9級"], [3, "8級"], [4, "7級"], [5, "6級"], [6, "5級"], [7, "4級"], [8, "3級"], [9, "2級"],
+        [10, "1級"], [12, "初段"], [14, "二段"], [16, "三段"], [17, "四段"], [18, "五段"], [19, "六段"], [20, "七段"], [21, "八段"], [22, "九段"], [24, "十段"]];
+    const CAP = { "1": "1級", "2": "五段", "any": "八段", "3": "十段" };
+    function rankIndex(pts, lv) {
         let i = 0;
         while (i + 1 < RANKS.length && pts >= RANKS[i + 1][0]) i++;
-        return { name: RANKS[i][1], from: RANKS[i][0], next: RANKS[i + 1] || null };
+        const cap = RANKS.findIndex((r) => r[1] === CAP[lv]);
+        return Math.min(i, cap);
     }
     const LV_NAME = { "1": "やさしい", "2": "ふつう", "3": "むずかしい", "any": "ごちゃまぜ" };
+    function newSession(lv) { return { lv, n: 0, ok: 0, pts: 0 }; }
     function showRec() {
-        const r = rankOf(rec.pts || 0);
-        $("qRank").textContent = r.name;
-        $("qNo").textContent = rec.all + (firstPick === null ? 1 : 0); $("qOk").textContent = rec.ok; $("qAll").textContent = rec.all; $("qRun").textContent = rec.run;
-        $("hRank").textContent = r.name;
-        $("hBar").style.width = r.next ? Math.round(100 * ((rec.pts || 0) - r.from) / (r.next[0] - r.from)) + "%" : "100%";
-        $("hNext").textContent = r.next ? `${rec.pts || 0}pt ・ ${r.next[1]}まで あと${r.next[0] - (rec.pts || 0)}pt` : `${rec.pts}pt ・ 最高段位です`;
+        const sess = rec.sess || newSession(qlv);
+        $("qNo").textContent = Math.min(SESSION_N, sess.n + (firstPick === null ? 1 : 0)); $("qOk").textContent = sess.ok; $("qRun").textContent = rec.run;
+        const hasBest = typeof rec.bestRank === "number";
+        $("hRank").textContent = hasBest ? RANKS[rec.bestRank][1] : "なし";
+        $("hNext").textContent = hasBest ? (rec.hist && rec.hist[0] ? `前回：${rec.hist[0].rank}（${LV_NAME[rec.hist[0].lv]}・10問中${rec.hist[0].ok}問正解）` : "") : "10問の段位認定を受けると、段位がつきます。";
         $("sAll").textContent = rec.all; $("sRate").textContent = rec.all ? Math.round(100 * rec.ok / rec.all) + "%" : "-";
         $("sRun").textContent = rec.run; $("sBest").textContent = rec.best;
         $("sLv").innerHTML = LEVELS.map((lv) => {
             const x = rec.byLv[lv] || { ok: 0, all: 0 };
             return `<tr><td>${LV_NAME[lv]}</td><td>${x.ok} / ${x.all}</td><td>${x.all ? Math.round(100 * x.ok / x.all) + "%" : "-"}</td></tr>`;
         }).join("");
+        const hist = rec.hist || [];
+        $("histTable").hidden = !hist.length;
+        $("sHist").innerHTML = hist.map((h) => `<tr><td>${h.date}</td><td>${LV_NAME[h.lv]}</td><td>${h.ok} / 10</td><td><b>${h.rank}</b></td></tr>`).join("");
+    }
+    /* 1問ぶん採点（パスは不正解あつかい）。10問目なら認定して true を返す */
+    function scoreOne(good, pts) {
+        if (!rec.sess || rec.sess.n >= SESSION_N || rec.sess.lv !== qlv) rec.sess = newSession(qlv);
+        const sess = rec.sess;
+        sess.n++;
+        rec.all++;
+        const bl = rec.byLv[qlv] || (rec.byLv[qlv] = { ok: 0, all: 0 });
+        bl.all++;
+        if (good) { sess.ok++; sess.pts += pts; rec.ok++; bl.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); } else rec.run = 0;
+        if (sess.n < SESSION_N) { saveRec(); return false; }
+        const ri = rankIndex(sess.pts, qlv);
+        const d = new Date();
+        const prevBest = rec.bestRank;
+        rec.bestRank = typeof prevBest === "number" ? Math.max(prevBest, ri) : ri;
+        rec.hist = [{ date: `${d.getMonth() + 1}/${d.getDate()}`, lv: qlv, ok: sess.ok, rank: RANKS[ri][1] }].concat(rec.hist || []).slice(0, 5);
+        rec.lastResult = { lv: qlv, ok: sess.ok, rank: RANKS[ri][1], newBest: typeof prevBest !== "number" || ri > prevBest };
+        saveRec();
+        return true;
     }
 
     function countsOf(arr) { const c = Array(34).fill(0); arr.forEach((x) => c[x]++); return c; }
@@ -452,7 +491,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
             const tops = rows.filter((r) => r.shanten === best && r.total === rows[0].total).length;
             const worse = rows.some((r) => r.shanten > best || r.total < rows[0].total);
             const okShape = tries > 3000 || (tops <= 3 && worse);
-            if ((want === "any" ? best >= 0 && best <= 3 : best === Number(want)) && okShape) {
+            if ((want === "any" ? best >= 1 && best <= 3 : best === Number(want)) && okShape) {
                 drawn = h[13];
                 hand = h.slice(0, 13).sort((a, b) => a - b).concat([drawn]);
                 break;
@@ -530,19 +569,16 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
                 v.textContent += "（この問題は採点済み）"; showRec();
             } else {
                 rec.done = rec.done.concat([key]).slice(-200);
-                rec.all++;
                 const lv = $("level").value;
-                const bl = rec.byLv[lv] || (rec.byLv[lv] = { ok: 0, all: 0 });
-                bl.all++;
-                const before = rankOf(rec.pts || 0).name;
-                if (grade === "good") { rec.ok++; bl.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); rec.pts = (rec.pts || 0) + PTS[lv]; } else rec.run = 0;
-                saveRec(); showRec();
-                const after = rankOf(rec.pts || 0);
+                const pts = lv === "any" ? Math.max(1, Math.min(3, before)) : PTS[lv];
+                const done = scoreOne(grade === "good", pts);
+                showRec();
                 const g = $("gain");
-                g.className = "gain" + (after.name !== before ? " up" : "");
-                g.textContent = after.name !== before ? `🎉 昇段！ ${before} → ${after.name}`
-                    : (grade === "good" ? `+${PTS[lv]}pt（${after.name}）` : `0pt（${after.name}）`) + (after.next ? ` ・ ${after.next[1]}まで あと${after.next[0] - rec.pts}pt` : "");
+                g.className = "gain" + (done ? " up" : "");
+                g.textContent = done ? `段位認定おわり！ 10問中${rec.sess.ok}問正解 → ${rec.lastResult.rank}${rec.lastResult.newBest ? "（最高段位を更新）" : ""}`
+                    : `段位認定 ${rec.sess.n} / 10問（正解 ${rec.sess.ok}）`;
                 g.hidden = false;
+                if (done) { $("next").textContent = "結果を見る →"; $("next").dataset.home = "1"; }
             }
         }
         if (mode === "quiz" && firstPick !== null && firstPick !== picked) {
@@ -649,8 +685,17 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     }
     $("tabQuiz").addEventListener("click", () => setMode("quiz"));
     $("tabInput").addEventListener("click", () => setMode("input"));
-    function nextQ() { goNext(); }
-    $("deal").addEventListener("click", () => goNext());
+    function nextQ() { if ($("next").dataset.home) location.href = "/nanikiru/"; else goNext(); }
+    $("deal").addEventListener("click", () => {
+        /* パス：不正解として数える（同じ問題を2回数えない） */
+        const key = qid + ":" + $("level").value;
+        rec.done = Array.isArray(rec.done) ? rec.done : [];
+        if (!rec.done.includes(key) && !answered) {
+            rec.done = rec.done.concat([key]).slice(-200);
+            if (scoreOne(false, 0)) { location.href = "/nanikiru/"; return; }
+        }
+        goNext();
+    });
     $("answer").addEventListener("click", () => { if (chosen >= 0) judge(chosen); });
     $("next").addEventListener("click", nextQ);
     $("resetScore").addEventListener("click", () => { if (!confirm("段位と戦績を消しますか？")) return; const lv = rec.lv; rec = blank(); rec.lv = lv; saveRec(); showRec(); });
@@ -659,7 +704,19 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         r.checked = r.value === (LEVELS.includes(rec.lv) ? rec.lv : "2");
         r.addEventListener("change", () => { rec.lv = r.value; saveRec(); });
     });
-    $("start").addEventListener("click", () => { const c = document.querySelector('input[name="lv"]:checked'); goNext(c ? c.value : "2"); });
+    $("start").addEventListener("click", () => {
+        const c = document.querySelector('input[name="lv"]:checked');
+        const lv = c ? c.value : "2";
+        rec.sess = newSession(lv); rec.lastResult = null; saveRec();
+        goNext(lv);
+    });
+    /* ホーム：認定が終わったら結果を出す（1回だけ） */
+    if (isHome && rec.lastResult) {
+        const r = rec.lastResult;
+        $("hResult").textContent = `段位認定の結果：${r.rank}（${LV_NAME[r.lv]}・10問中${r.ok}問正解）${r.newBest ? "　最高段位を更新しました！" : ""}`;
+        $("hResult").hidden = false;
+        rec.lastResult = null; saveRec();
+    }
     $("clear").addEventListener("click", () => { hand = []; answered = false; render(); });
     $("level").addEventListener("change", () => goNext($("level").value));
     ["bakaze", "jikaze"].forEach((id) => $(id).addEventListener("change", () => { if (hand.length >= 13) showHints(countsOf(hand)); }));
