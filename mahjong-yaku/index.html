@@ -35,41 +35,74 @@ body{
     font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
     background:var(--bg);
     color:var(--ink);
-    line-height:1.8;
+    line-height:1.9;
 }
 .container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
-.container h2{ margin-top:36px; font-size:var(--fs-h2); border-bottom:2px solid var(--c); padding-bottom:6px; }
-.container h3{ margin:24px 0 6px; font-size:var(--fs-h3); }
-.toc{ background:var(--surface-2); padding:12px 16px; margin:16px 0; }
-.toc ol{ margin:0; padding-left:1.3em; }
-ruby rt{ font-size:.62em; }
+.container h2{ margin:0 0 10px; font-size:var(--fs-h2); border-bottom:2px solid var(--c); padding-bottom:6px; }
+.container h2.part{ margin-top:44px; font-size:1.4rem; }
+.container h3{ margin:0 0 6px; font-size:1.25rem; }
+.container h4{ margin:16px 0 4px; font-size:1rem; }
+ruby rt{ font-size:.6em; font-weight:400; }
+.sec{ margin:30px 0; }
+.sec.yaku{ border:1px solid var(--line); padding:16px 18px; margin:22px 0; }
+.han{ display:inline-block; margin-left:6px; font-size:.85rem; padding:1px 8px; background:var(--c); color:#fff; border-radius:3px; vertical-align:3px; }
+.one{ font-size:1.02rem; }
+.naki{ margin:2px 0 6px; }
+.back{ text-align:right; margin:8px 0 0; font-size:.85rem; }
 .box{ border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:10px 14px; margin:12px 0; }
-.ex{ font-family:"Noto Serif JP","Hiragino Mincho ProN",serif; font-weight:700; letter-spacing:.05em; }
-table{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 4px; }
-th, td{ border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
-th{ background:var(--surface-2); white-space:nowrap; }
-td.y{ font-weight:700; white-space:nowrap; }
-td.y small{ display:block; font-weight:400; font-size:.78rem; }
-.tag{ display:inline-block; font-size:.75rem; font-weight:700; padding:1px 6px; border-radius:3px; white-space:nowrap; }
+.note{ font-size:.85rem; color:#5c6470; }
+
+/* 目次 */
+.toc{ background:var(--surface-2); padding:14px 16px; margin:16px 0; }
+.toc .toc-h{ font-size:1.05rem; border:0; margin:0 0 6px; padding:0; }
+.toc h3{ font-size:.9rem; margin:8px 0 2px; }
+.toc ol{ margin:0; padding-left:1.4em; }
+.toc li{ margin:1px 0; }
+.toc small{ color:#5c6470; }
+.toc-cols{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:4px 20px; }
+
+/* 牌（文字と枠で描く。/nanikiru/ と同じ見た目） */
+.hand{ display:flex; flex-wrap:wrap; gap:8px 6px; align-items:flex-start; margin:12px 0; padding:12px; background:#f6f4ee; border-radius:6px; }
+.hand figcaption{ flex-basis:100%; font-size:.88rem; margin-top:2px; }
+.g{ display:inline-flex; flex-direction:column; align-items:center; padding:3px; border:3px solid transparent; border-radius:7px; }
+.g.hl{ border-color:#dc2626; background:#fff1f1; }
+.g .ts{ display:inline-flex; gap:2px; }
+.g .lab{ font-size:.72rem; font-weight:700; color:#b91c1c; margin-top:2px; line-height:1.2; }
+.t{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:30px; height:42px; box-sizing:border-box;
+    background:linear-gradient(#fffef8, #f3efe2); border:1px solid #b8b09a; border-bottom:4px solid #8fa7a0; border-radius:4px;
+    font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight:700; line-height:1; color:#1c1d1f; }
+.t .n{ font-size:16px; }
+.t .s{ font-size:10px; margin-top:2px; }
+.t.m .s{ color:#c0262d; }
+.t.p .n, .t.p .s{ color:#1d4fbf; }
+.t.s .n, .t.s .s{ color:#15803d; }
+.t.z .n{ font-size:19px; }
+.t.haku .n{ display:block; width:16px; height:22px; border:2px solid #1d4fbf; border-radius:3px; }
+.t.hatsu .n{ color:#15803d; }
+.t.chun .n{ color:#c0262d; }
+
+.tag{ display:inline-block; font-size:.8rem; font-weight:700; padding:1px 8px; border-radius:3px; white-space:nowrap; background:#eee; }
 .tag.mz{ background:#fee2e2; color:#991b1b; }
 .tag.ok{ background:#dcfce7; color:#166534; }
 .tag.dn{ background:#fef3c7; color:#92400e; }
-.filter{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
-.filter input{ flex:1 1 220px; font:inherit; font-size:16px; padding:7px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); }
-.note{ font-size:.85rem; color:#5c6470; }
+table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0; }
+table.plain th, table.plain td{ border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+table.plain th{ background:var(--surface-2); }
+td.w{ font-weight:700; white-space:nowrap; }
+.miss li{ margin:10px 0; }
+.filter input{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); margin:4px 0 6px; }
 tr[hidden]{ display:none !important; }
 
 @media (max-width:600px){
     body{ padding:12px; }
-    .container{ --pad:16px; }
-    /* 役と用語の表は、1行ずつのカードにする */
-    table.cards thead{ display:none; }
-    table.cards, table.cards tbody, table.cards tr, table.cards td{ display:block; width:auto; }
-    table.cards tr{ border:1px solid var(--line); margin-bottom:10px; }
-    table.cards td{ border:0; border-top:1px solid var(--line-soft); }
-    table.cards td:first-child{ border-top:0; background:var(--surface-2); }
-    table.cards td[data-l]::before{ content:attr(data-l); display:block; font-size:.75rem; font-weight:700; color:#5c6470; }
-    td.y{ white-space:normal; }
+    .container{ --pad:14px; }
+    .sec.yaku{ padding:12px; }
+    .hand{ padding:8px; gap:6px 3px; }
+    .g{ padding:2px; border-width:2px; }
+    .t{ width:22px; height:31px; border-bottom-width:3px; }
+    .t .n{ font-size:12px; } .t .s{ font-size:8px; margin-top:1px; } .t.z .n{ font-size:14px; }
+    .t.haku .n{ width:11px; height:15px; }
+    td.w{ white-space:normal; }
 }
 </style>
 </head>
@@ -82,219 +115,482 @@ tr[hidden]{ display:none !important; }
 
 <div class="container">
 
-<div class="td-banner">
+<div class="td-banner" id="top-toc">
     <h1>麻雀の役一覧と読み方（初心者向け役講座）</h1>
-    <p>麻雀を始めたばかりの人向けに、役が成り立つ条件を、専門用語をなるべく使わずに説明します。読めない用語の読み方一覧と、「鳴いてもいい役・鳴いたらダメな役」の見分け方、よくある勘違いもまとめました。</p>
+    <p>「鳴くってなに？」というところから、役が成り立つ条件を、牌の絵と一緒にやさしく説明します。むずかしい言葉にはすべて読み方をつけています。</p>
 </div>
 
+<!-- YAKU-BODY -->
 <nav class="toc" aria-label="目次">
-<ol>
-<li><a href="#basic">まずはここから：和了（アガリ）の形と「役」</a></li>
-<li><a href="#naki">「鳴く」と「門前（メンゼン）」</a></li>
-<li><a href="#anko">「暗刻（アンコー）」の数え方</a></li>
-<li><a href="#yaku">役の一覧（読み方・鳴いてもいいか）</a></li>
-<li><a href="#yakuman">役満の一覧</a></li>
-<li><a href="#miss">よくある勘違い</a></li>
-<li><a href="#words">用語の読み方一覧</a></li>
-</ol>
+<h2 class="toc-h">目次</h2>
+<div class="toc-cols">
+<div><h3>はじめに（基本）</h3><ol><li><a href="#tiles">麻雀の牌の種類</a></li><li><a href="#flow">ゲームの流れ</a></li><li><a href="#agari">アガリの形と「役」</a></li><li><a href="#naki">「鳴く」ってなに？</a></li><li><a href="#menzen">「<ruby>門前<rt>メンゼン</rt></ruby>」ってなに？</a></li><li><a href="#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby>・ツモ・ロン</a></li><li><a href="#anko">「<ruby>暗刻<rt>アンコー</rt></ruby>」の数え方（<ruby>三暗刻<rt>サンアンコー</rt></ruby>で大事）</a></li></ol></div>
+<div><h3>役（1<ruby>翻<rt>ハン</rt></ruby>〜6<ruby>翻<rt>ハン</rt></ruby>）</h3><ol><li><a href="#riichi"><ruby>立直<rt>リーチ</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#ippatsu"><ruby>一発<rt>イッパツ</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#tsumo"><ruby>門前清自摸和<rt>メンゼンチンツモホー</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#tanyao"><ruby>断幺九<rt>タンヤオチュー</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#pinfu"><ruby>平和<rt>ピンフ</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#iipeikou"><ruby>一盃口<rt>イーペーコー</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#yakuhai"><ruby>役牌<rt>ヤクハイ</rt></ruby></a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#chance">偶然の役（<ruby>嶺上開花<rt>リンシャンカイホー</rt></ruby>・<ruby>槍槓<rt>チャンカン</rt></ruby>・<ruby>海底摸月<rt>ハイテイモーユエ</rt></ruby>・<ruby>河底撈魚<rt>ホーテイラオユイ</rt></ruby>）</a> <small>1<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#double-riichi"><ruby>両立直<rt>ダブルリーチ</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#chiitoitsu"><ruby>七対子<rt>チートイツ</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#sanshoku"><ruby>三色同順<rt>サンショクドウジュン</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#ittsuu"><ruby>一気通貫<rt>イッキツウカン</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#chanta"><ruby>混全帯幺九<rt>ホンチャンタイヤオチュー</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#toitoi"><ruby>対々和<rt>トイトイホー</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#sanankou"><ruby>三暗刻<rt>サンアンコー</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#sanshoku-doukou"><ruby>三色同刻<rt>サンショクドウコー</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#sankantsu"><ruby>三槓子<rt>サンカンツ</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#shousangen"><ruby>小三元<rt>ショウサンゲン</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#honroutou"><ruby>混老頭<rt>ホンロウトウ</rt></ruby></a> <small>2<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#ryanpeikou"><ruby>二盃口<rt>リャンペーコー</rt></ruby></a> <small>3<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#honitsu"><ruby>混一色<rt>ホンイーソー</rt></ruby></a> <small>3<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#junchan"><ruby>純全帯幺九<rt>ジュンチャンタイヤオチュー</rt></ruby></a> <small>3<ruby>翻<rt>ハン</rt></ruby></small></li><li><a href="#chinitsu"><ruby>清一色<rt>チンイーソー</rt></ruby></a> <small>6<ruby>翻<rt>ハン</rt></ruby></small></li></ol></div>
+<div><h3><ruby>役満<rt>ヤクマン</rt></ruby></h3><ol><li><a href="#kokushi"><ruby>国士無双<rt>コクシムソウ</rt></ruby></a></li><li><a href="#suuankou"><ruby>四暗刻<rt>スーアンコー</rt></ruby></a></li><li><a href="#daisangen"><ruby>大三元<rt>ダイサンゲン</rt></ruby></a></li><li><a href="#tsuuiisou"><ruby>字一色<rt>ツーイーソー</rt></ruby></a></li><li><a href="#shousuushii"><ruby>小四喜<rt>ショウスーシー</rt></ruby></a></li><li><a href="#daisuushii"><ruby>大四喜<rt>ダイスーシー</rt></ruby></a></li><li><a href="#ryuuiisou"><ruby>緑一色<rt>リューイーソー</rt></ruby></a></li><li><a href="#chinroutou"><ruby>清老頭<rt>チンロウトウ</rt></ruby></a></li><li><a href="#suukantsu"><ruby>四槓子<rt>スーカンツ</rt></ruby></a></li><li><a href="#chuuren"><ruby>九蓮宝燈<rt>チューレンポウトウ</rt></ruby></a></li><li><a href="#tenhou"><ruby>天和・地和<rt>テンホー・チーホー</rt></ruby></a></li></ol>
+<h3>そのほか</h3><ol><li><a href="#sanma"><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>の場合</a></li><li><a href="#miss">よくある勘違い</a></li><li><a href="#words">用語の読み方一覧</a></li></ol></div>
+</div>
 </nav>
-
-<h2 id="basic">まずはここから：和了（アガリ）の形と「役」</h2>
-<p>麻雀は、手元の13枚に1枚を足した<strong>14枚</strong>で、決まった形を作ると<ruby>和了<rt>ホーラ</rt></ruby>（アガリ）になります。ふつうの形は、次の組み合わせです。</p>
-<div class="box">
-<strong>3枚のまとまり × 4組 ＋ 同じ牌2枚 × 1組 ＝ 14枚</strong><br>
-・3枚のまとまり（<ruby>面子<rt>メンツ</rt></ruby>）は、「同じ数字の3つ続き」（例：<span class="ex">二三四萬</span>）か、「同じ牌3枚」（例：<span class="ex">發發發</span>）<br>
-・同じ牌2枚（<ruby>雀頭<rt>ジャントウ</rt></ruby>、アタマとも言う）は、例：<span class="ex">五五筒</span>
-</div>
-<p>ただし、形がそろうだけでは和了れません。<strong>「役」が最低1つ必要</strong>です。役とは「この形・この条件なら得点になる」という決まりのことで、役が多いほど、また難しい役ほど点数が高くなります。点数の大きさは<ruby>翻<rt>ハン</rt></ruby>という単位で数えます。</p>
-<p>例外の形が2つあります。同じ牌2枚を7組そろえる「<ruby>七対子<rt>チートイツ</rt></ruby>」と、1・9・字牌を1枚ずつ全種類集める「<ruby>国士無双<rt>コクシムソウ</rt></ruby>」です。この2つは、形そのものが役になります。</p>
-<div class="box">
-<strong>ドラは役ではありません。</strong>ドラは点数を増やすおまけで、ドラが何枚あっても、役が無ければ和了れません。
-</div>
-
-<h2 id="naki">「鳴く」と「門前（メンゼン）」</h2>
-<p>ほかの人が捨てた牌をもらって、3枚のまとまりを作ることを「<strong>鳴く</strong>」と言います（<ruby>副露<rt>フーロ</rt></ruby>とも言います）。鳴き方は3つです。</p>
+<section class="sec" id="tiles"><h2>麻雀の牌の種類</h2>
+<p>麻雀は、<ruby>牌<rt>パイ</rt></ruby>と呼ばれる小さな札を使うゲームです。牌は全部で34種類あり、同じ牌が4枚ずつ、合わせて136枚あります。</p>
+<h4>数字の牌（<ruby>数牌<rt>シューパイ</rt></ruby>）：3種類 × 1〜9</h4>
+<figure class="hand"><span class="g"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><figcaption><ruby>萬子<rt>マンズ</rt></ruby>：漢数字と「萬」の字</figcaption></figure>
+<figure class="hand"><span class="g"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><figcaption><ruby>筒子<rt>ピンズ</rt></ruby>：丸い模様（このページでは青い数字）</figcaption></figure>
+<figure class="hand"><span class="g"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><figcaption><ruby>索子<rt>ソーズ</rt></ruby>：竹の模様（このページでは緑の数字）</figcaption></figure>
+<h4>文字の牌（<ruby>字牌<rt>ジハイ</rt></ruby>）：7種類</h4>
+<figure class="hand"><span class="g"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="北"><span class="n">北</span></span></span></span><figcaption><ruby>東<rt>トン</rt></ruby>・<ruby>南<rt>ナン</rt></ruby>・<ruby>西<rt>シャー</rt></ruby>・<ruby>北<rt>ペー</rt></ruby>（<ruby>風牌<rt>カゼハイ</rt></ruby>）</figcaption></figure>
+<figure class="hand"><span class="g"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><figcaption><ruby>白<rt>ハク</rt></ruby>・<ruby>發<rt>ハツ</rt></ruby>・<ruby>中<rt>チュン</rt></ruby>（<ruby>三元牌<rt>サンゲンパイ</rt></ruby>）。白は何も書かれていない牌</figcaption></figure>
+<p class="note">このページの牌は、見分けやすいように文字で描いたものです。実際の牌の絵とは違います。</p>
+</section><section class="sec" id="flow"><h2>ゲームの流れ</h2>
+<ol>
+<li>4人で遊びます。はじめに1人13枚ずつ牌が配られます。これを<ruby>手牌<rt>てはい</rt></ruby>と言います。</li>
+<li>自分の番が来たら、山から1枚引いて（14枚になる）、いらない1枚を捨てます（13枚に戻る）。</li>
+<li>これをくり返して、<ruby>手牌<rt>テハイ</rt></ruby>を決まった形にそろえた人が「<ruby>和了<rt>ホーラ</rt></ruby>（アガリ）」です。点数をもらえます。</li>
+<li>捨てた牌は、自分の前に並べていきます。この場所を<ruby>河<rt>ホー</rt></ruby>と言います。</li>
+</ol>
+</section><section class="sec" id="agari"><h2>アガリの形と「役」</h2>
+<p>アガリの形は、<strong>14枚を「3枚のまとまり4組」と「同じ牌2枚」に分けられる形</strong>です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><figcaption>赤い枠の5つのまとまりで、ちょうど14枚</figcaption></figure>
 <ul>
-<li><strong>チー</strong>：左隣の人が捨てた牌で、3つ続き（例：<span class="ex">三四</span>持ちで<span class="ex">五</span>をもらう）を作る。</li>
-<li><strong>ポン</strong>：誰かが捨てた牌で、同じ牌3枚を作る。</li>
-<li><strong>カン</strong>：同じ牌4枚をそろえる。カンには3種類あり、鳴きになるものと、ならないものがあります（下の表）。</li>
+<li>3枚のまとまり（<ruby>面子<rt>メンツ</rt></ruby>）は、「同じ色の数字の3つ続き」（例：二三四萬）か、「同じ牌3枚」（例：八八八索）。</li>
+<li>同じ牌2枚（<ruby>雀頭<rt>ジャントウ</rt></ruby>、アタマとも言う）が、1組だけ必要です。</li>
 </ul>
-<p>一度も鳴いていない状態を「<ruby>門前<rt>メンゼン</rt></ruby>」と言います。「<ruby>門前清<rt>メンゼンチン</rt></ruby>」も同じ意味で、「鳴かずに、自分で引いた牌だけで作った手」のことです。</p>
-
-<table>
+<div class="box">
+<strong>ここが大事：</strong>形がそろうだけでは、アガれません。<strong>「<ruby>役<rt>ヤク</rt></ruby>」が最低1つ必要</strong>です。<br>
+役とは、「こういう形・こういう条件でそろえたら、得点になる」という決まりのことです。役が無い手は、形がそろってもアガれません。
+</div>
+<p>役には「1<ruby>翻<rt>ハン</rt></ruby>」「2<ruby>翻<rt>ハン</rt></ruby>」…と点数の重さが決まっていて、<ruby>翻<rt>ハン</rt></ruby>が多いほど点数が高くなります。下の章で、役を1つずつ説明します。</p>
+<p><ruby>ドラ<rt>どら</rt></ruby>と呼ばれる「当たりの牌」を持っていると点数が増えますが、<strong>ドラは役ではありません</strong>。ドラだけではアガれません。</p>
+</section><section class="sec" id="naki"><h2>「鳴く」ってなに？</h2>
+<p>ふつうは、自分で山から引いた牌で手をそろえます。ですが、<strong>ほかの人が捨てた牌をもらって、3枚のまとまりを作ることもできます</strong>。これを「鳴く」と言います（<ruby>副露<rt>フーロ</rt></ruby>とも言います）。</p>
+<p>鳴き方は3つあります。</p>
+<h4>チー：3つ続きを作る</h4>
+<p><strong>左どなりの人</strong>が捨てた牌だけもらえます。手の2枚と合わせて、3つ続きを作ります。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span><span class="lab">チー</span></span><figcaption>手に四と五があるとき、左の人が捨てた三をもらって、三四五にする</figcaption></figure>
+<h4>ポン：同じ牌3枚を作る</h4>
+<p><strong>誰が捨てた牌でも</strong>もらえます。手の2枚と合わせて、同じ牌3枚にします。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span><span class="lab">ポン</span></span><figcaption>手に發が2枚あるとき、誰かが捨てた發をもらって、發を3枚にする</figcaption></figure>
+<h4>カン：同じ牌4枚</h4>
+<p>同じ牌を4枚そろえることです。カンをすると、牌を1枚追加で引きます。カンには3種類あり、<a href="#kan">下の表</a>のように「鳴いたことになる」ものと「ならない」ものがあります。</p>
+<h4>鳴いた牌はどうなる？</h4>
+<p>鳴いて作ったまとまりは、手から出して、みんなに見えるように右はしに並べます（「<ruby>晒<rt>さら</rt></ruby>す」と言います）。あとから入れかえることはできません。</p>
+<div class="box">
+<strong>鳴くと…</strong><br>
+・いいこと：手が早くそろう。<br>
+・悪いこと：鳴くと成り立たなくなる役や、点数が下がる役がある。<strong>鳴いた手に役が1つも無いと、アガれない。</strong>
+</div>
+</section><section class="sec" id="menzen"><h2>「<ruby>門前<rt>メンゼン</rt></ruby>」ってなに？</h2>
+<p>一度も鳴いていない状態を「<ruby>門前<rt>メンゼン</rt></ruby>」と言います。「<ruby>門前清<rt>メンゼンチン</rt></ruby>」も同じ意味です。<strong>「自分で引いた牌だけで作った手」</strong>のことです。</p>
+<p>役の中には、<ruby>門前<rt>メンゼン</rt></ruby>でしか成り立たないものがあります（<ruby>立直<rt>リーチ</rt></ruby>・<ruby>平和<rt>ピンフ</rt></ruby>など）。下の役の説明には、それぞれ次の印を付けています。</p>
+<p><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span> 一度でも鳴いたら、その役は付かない<br>
+<span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span> 鳴いても付くが、点数（<ruby>翻<rt>ハン</rt></ruby>）が1つ下がる<br>
+<span class="tag ok">鳴いてもOK</span> 鳴いても付く。点数も同じ</p>
+<h4 id="kan">カンは鳴いたことになる？</h4>
+<table class="plain">
 <thead><tr><th>カンの種類</th><th>どうやって</th><th>鳴いたことになる？</th></tr></thead>
 <tbody>
-<tr><td><ruby>暗槓<rt>アンカン</rt></ruby></td><td>自分で4枚とも引いてそろえる</td><td><span class="tag ok">ならない</span> 門前のまま。リーチもできる</td></tr>
+<tr><td><ruby>暗槓<rt>アンカン</rt></ruby></td><td>4枚とも自分で引いてそろえる</td><td><span class="tag ok">ならない</span><br><ruby>門前<rt>メンゼン</rt></ruby>のまま。リーチもできる</td></tr>
 <tr><td><ruby>明槓<rt>ミンカン</rt></ruby></td><td>手の3枚に、人が捨てた4枚目をもらう</td><td><span class="tag mz">なる</span></td></tr>
 <tr><td><ruby>加槓<rt>カカン</rt></ruby></td><td>ポンした3枚に、自分で引いた4枚目を足す</td><td><span class="tag mz">なる</span>（もとのポンで鳴いている）</td></tr>
 </tbody>
 </table>
-
-<p>鳴くと手は早く進みますが、役によっては<strong>鳴くと成り立たない</strong>もの（門前でだけ成り立つ役）や、<strong>鳴くと翻が1つ下がる</strong>もの（<ruby>喰い下がり<rt>くいさがり</rt></ruby>）があります。下の役の一覧では、それぞれに印を付けています。</p>
-<p><span class="tag mz">門前だけ</span> 鳴いたら成り立たない　<span class="tag dn">鳴くと1翻下がる</span>　<span class="tag ok">鳴いてもOK</span> 翻も変わらない</p>
-
-<h2 id="anko">「暗刻（アンコー）」の数え方</h2>
-<p>同じ牌3枚のまとまり（<ruby>刻子<rt>コーツ</rt></ruby>）のうち、<strong>自分で3枚とも引いてそろえたもの</strong>を<ruby>暗刻<rt>アンコー</rt></ruby>と言います。三暗刻・四暗刻は、この暗刻の数で決まる役です。</p>
-<table>
-<thead><tr><th>同じ牌3枚・4枚の作り方</th><th>暗刻に数える？</th></tr></thead>
-<tbody>
-<tr><td>3枚とも自分で引いた</td><td><span class="tag ok">数える</span>（暗刻）</td></tr>
-<tr><td>暗槓（4枚とも自分で引いてカン）</td><td><span class="tag ok">数える</span></td></tr>
-<tr><td>ポンした（人の捨て牌をもらった）</td><td><span class="tag mz">数えない</span>（明刻＝ミンコー）</td></tr>
-<tr><td>明槓・加槓</td><td><span class="tag mz">数えない</span></td></tr>
-<tr><td><strong>最後の1枚をロンでもらって完成した</strong></td><td><span class="tag mz">数えない</span>（ロンした牌のまとまりは明刻あつかい）</td></tr>
-<tr><td>最後の1枚を自分で引いて（ツモで）完成した</td><td><span class="tag ok">数える</span></td></tr>
-</tbody>
-</table>
-<div class="box">
-とくに間違えやすいのが、最後の行のひとつ上です。例えば、暗刻が2つあり、残りが「<span class="ex">七七萬</span>と<span class="ex">三三索</span>」の待ち（シャンポン待ち）のとき、<span class="ex">七萬</span>を<strong>ロン</strong>すると、<span class="ex">七七七萬</span>は暗刻に数えないので、三暗刻になりません。<strong>ツモ</strong>なら三暗刻です。
-</div>
-
-<h2 id="yaku">役の一覧（読み方・鳴いてもいいか）</h2>
-<p>「翻」は、門前で和了ったときの数です。鳴くと下がる役は、下がった後の翻も書いています。</p>
-<div class="filter"><input type="search" id="q" placeholder="役の名前や読み方で絞り込む（例：トイトイ、三色）" aria-label="役を絞り込む"></div>
-
-<h3>1翻の役</h3>
-<table class="cards yakutable">
-<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
-<tbody>
-<tr><td class="y"><ruby>立直<rt>リーチ</rt></ruby><small>リーチ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">鳴かずに聴牌（あと1枚で和了れる状態）になったら、「リーチ」と宣言して1,000点を出す。以後は手牌を変えられない。</td><td data-l="勘違いしやすい点">暗槓だけなら門前なのでリーチできる。リーチ後は引いた牌が和了り牌でなければそのまま捨てる。</td></tr>
-<tr><td class="y"><ruby>一発<rt>イッパツ</rt></ruby><small>イッパツ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">リーチしてから、次の自分の番までに和了る（その間に誰かが鳴くと消える）。</td><td data-l="勘違いしやすい点">リーチとセット。一発だけでは役にならない。</td></tr>
-<tr><td class="y"><ruby>門前清自摸和<rt>メンゼンチンツモホー</rt></ruby><small>メンゼンツモ／ツモ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">鳴かずに、最後の1枚を自分で引いて（ツモで）和了る。</td><td data-l="勘違いしやすい点">鳴いた手でツモっても、この役は付かない。人の捨て牌での和了（ロン）でも付かない。</td></tr>
-<tr><td class="y"><ruby>断幺九<rt>タンヤオチュー</rt></ruby><small>タンヤオ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span><br><small>（喰いタンありのルール）</small></td><td data-l="成り立つ条件">2〜8の数牌だけで作る。1・9・字牌（東南西北白發中）を1枚も使わない。</td><td data-l="勘違いしやすい点">鳴いてもよいかはルールしだい（多くのネット麻雀は鳴いてもOK）。雀頭も2〜8。</td></tr>
-<tr><td class="y"><ruby>平和<rt>ピンフ</rt></ruby><small>ピンフ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">4組がすべて3つ続き（同じ牌3枚が無い）、雀頭が役牌でない、待ちが「両面（りゃんめん）」（例：<span class="ex">四五</span>で三か六を待つ）。</td><td data-l="勘違いしやすい点">待ちが「間（カンチャン）」「端（ペンチャン）」「単騎」だと付かない。</td></tr>
-<tr><td class="y"><ruby>一盃口<rt>イーペーコー</rt></ruby><small>イーペーコー</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">同じ色・同じ数字の3つ続きを2組作る（例：<span class="ex">二三四萬 二三四萬</span>）。</td><td data-l="勘違いしやすい点">鳴くと消える。2組×2で「二盃口」になる。</td></tr>
-<tr><td class="y"><ruby>役牌<rt>ヤクハイ</rt></ruby><small>白・發・中・場風・自風</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中のどれか、または場風（その局の風）・自風（自分の席の風）を<strong>3枚</strong>そろえる。1組につき1翻。</td><td data-l="勘違いしやすい点">2枚（雀頭）では役にならない。場風と自風が同じ風（例：東場の東家の東）なら2翻。</td></tr>
-<tr><td class="y"><ruby>嶺上開花<rt>リンシャンカイホー</rt></ruby><small>リンシャン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンをしたあとに引く補充の牌で和了る。</td><td data-l="勘違いしやすい点">偶然の役。狙って作るものではない。</td></tr>
-<tr><td class="y"><ruby>槍槓<rt>チャンカン</rt></ruby><small>チャンカン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">ほかの人が加槓（ポンに4枚目を足す）した牌が、自分の和了り牌のときにロンする。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
-<tr><td class="y"><ruby>海底摸月<rt>ハイテイモーユエ</rt></ruby><small>ハイテイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">山の最後の1枚を引いて（ツモで）和了る。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
-<tr><td class="y"><ruby>河底撈魚<rt>ホーテイラオユイ</rt></ruby><small>ホーテイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">最後に捨てられた牌でロンして和了る。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
-</tbody>
-</table>
-
-<h3>2翻の役</h3>
-<table class="cards yakutable">
-<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
-<tbody>
-<tr><td class="y"><ruby>両立直<rt>ダブルリーチ</rt></ruby><small>ダブリー</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">最初の自分の番で、もう聴牌していてリーチする（それまでに誰も鳴いていないこと）。</td><td data-l="勘違いしやすい点">ふつうのリーチの代わりに付く（リーチと合わせて3翻ではなく2翻）。</td></tr>
-<tr><td class="y"><ruby>七対子<rt>チートイツ</rt></ruby><small>チートイ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">同じ牌2枚を7組そろえる（例外の形）。</td><td data-l="勘違いしやすい点">同じ牌4枚を「2組」と数えることはできない。7組すべて違う牌。</td></tr>
-<tr><td class="y"><ruby>三色同順<rt>サンショクドウジュン</rt></ruby><small>三色（サンショク）</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子で、同じ数字の3つ続きを1組ずつ作る（例：<span class="ex">三四五萬 三四五筒 三四五索</span>）。</td><td data-l="勘違いしやすい点">数字が1つでもずれるとダメ。</td></tr>
-<tr><td class="y"><ruby>一気通貫<rt>イッキツウカン</rt></ruby><small>イッツー</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">同じ色で、123・456・789の3組を作る。</td><td data-l="勘違いしやすい点">234・567・789のように区切りがずれるとダメ。</td></tr>
-<tr><td class="y"><ruby>混全帯幺九<rt>ホンチャンタイヤオチュー</rt></ruby><small>チャンタ</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">4組と雀頭のすべてに、1・9・字牌のどれかが入っている（例：<span class="ex">一二三萬 七八九筒 東東東 白白</span>…）。</td><td data-l="勘違いしやすい点">「4組のどれか」ではなく「全部」。1組でも456のようなまとまりがあるとダメ。</td></tr>
-<tr><td class="y"><ruby>対々和<rt>トイトイホー</rt></ruby><small>トイトイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">4組がすべて「同じ牌3枚」。ポンで作ってよい。</td><td data-l="勘違いしやすい点">ポンで作った手は対々和にはなるが、三暗刻にはならない（暗刻はポンでは作れない）。</td></tr>
-<tr><td class="y"><ruby>三暗刻<rt>サンアンコー</rt></ruby><small>サンアンコー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span><br><small>（ただし暗刻3つは自分で）</small></td><td data-l="成り立つ条件">自分で3枚とも引いた「同じ牌3枚」（暗刻）を3組作る。ほかの組は鳴いてもよい。</td><td data-l="勘違いしやすい点"><strong>ポンした3枚は暗刻に数えない。</strong>シャンポン待ちをロンで和了ると、その組は暗刻にならない（<a href="#anko">暗刻の数え方</a>）。暗槓は数える。</td></tr>
-<tr><td class="y"><ruby>三色同刻<rt>サンショクドウコー</rt></ruby><small>サンショクドウコー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">萬子・筒子・索子で、同じ数字の「同じ牌3枚」を1組ずつ作る（例：<span class="ex">五五五萬 五五五筒 五五五索</span>）。</td><td data-l="勘違いしやすい点">めったに出ない。</td></tr>
-<tr><td class="y"><ruby>三槓子<rt>サンカンツ</rt></ruby><small>サンカンツ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンを3回する（暗槓・明槓・加槓どれでもよい）。</td><td data-l="勘違いしやすい点">めったに出ない。</td></tr>
-<tr><td class="y"><ruby>小三元<rt>ショウサンゲン</rt></ruby><small>ショウサンゲン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中のうち2つを3枚ずつ、残り1つを雀頭（2枚）にする。</td><td data-l="勘違いしやすい点">3枚の白・發・中それぞれの役牌（1翻ずつ）も付くので、実質4翻。</td></tr>
-<tr><td class="y"><ruby>混老頭<rt>ホンロウトウ</rt></ruby><small>ホンロートー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">1・9・字牌だけで作る（2〜8を1枚も使わない）。</td><td data-l="勘違いしやすい点">対々和か七対子と必ずいっしょになる。</td></tr>
-</tbody>
-</table>
-
-<h3>3翻・6翻の役</h3>
-<table class="cards yakutable">
-<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
-<tbody>
-<tr><td class="y"><ruby>二盃口<rt>リャンペーコー</rt></ruby><small>3翻</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">一盃口（同じ3つ続き2組）を2つ作る。</td><td data-l="勘違いしやすい点">七対子の形にも見えるが、二盃口のほうが高いので二盃口で数える。</td></tr>
-<tr><td class="y"><ruby>混一色<rt>ホンイーソー</rt></ruby><small>ホンイツ・3翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと2翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子のうち<strong>1色</strong>と、字牌だけで作る。</td><td data-l="勘違いしやすい点">字牌が無ければ清一色になる。鳴いても狙いやすい。</td></tr>
-<tr><td class="y"><ruby>純全帯幺九<rt>ジュンチャンタイヤオチュー</rt></ruby><small>ジュンチャン・3翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと2翻</span></td><td data-l="成り立つ条件">4組と雀頭のすべてに、1か9が入っている（字牌は使わない）。</td><td data-l="勘違いしやすい点">字牌が入るとチャンタ（2翻）になる。</td></tr>
-<tr><td class="y"><ruby>清一色<rt>チンイーソー</rt></ruby><small>チンイツ・6翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと5翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子のうち<strong>1色だけ</strong>で作る（字牌も使わない）。</td><td data-l="勘違いしやすい点">待ちが複雑になりやすい。<a href="/nanikiru/">何切る練習</a>で受け入れを確かめると分かりやすい。</td></tr>
-</tbody>
-</table>
-
-<h2 id="yakuman">役満の一覧</h2>
-<p>役満は、それだけで最高点（子なら32,000点、親なら48,000点）になる、とても難しい役です。</p>
-<table class="cards yakutable">
-<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th></tr></thead>
-<tbody>
-<tr><td class="y"><ruby>国士無双<rt>コクシムソウ</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">1・9・字牌の13種類を1枚ずつと、そのどれか1枚をもう1枚（例外の形）。</td></tr>
-<tr><td class="y"><ruby>四暗刻<rt>スーアンコー</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">自分で引いた「同じ牌3枚」（暗刻）を4組作る。シャンポン待ちをロンで和了ると三暗刻＋対々和になってしまう。</td></tr>
-<tr><td class="y"><ruby>大三元<rt>ダイサンゲン</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中を3枚ずつ、全部そろえる。</td></tr>
-<tr><td class="y"><ruby>字一色<rt>ツーイーソー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">字牌だけで作る。</td></tr>
-<tr><td class="y"><ruby>小四喜<rt>ショウスーシー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">東南西北のうち3つを3枚ずつ、残り1つを雀頭にする。</td></tr>
-<tr><td class="y"><ruby>大四喜<rt>ダイスーシー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">東南西北を3枚ずつ、全部そろえる。</td></tr>
-<tr><td class="y"><ruby>緑一色<rt>リューイーソー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">索子の2・3・4・6・8と發（緑だけの牌）で作る。</td></tr>
-<tr><td class="y"><ruby>清老頭<rt>チンロートー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">1と9の数牌だけで作る。</td></tr>
-<tr><td class="y"><ruby>四槓子<rt>スーカンツ</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンを4回する。</td></tr>
-<tr><td class="y"><ruby>九蓮宝燈<rt>チューレンポートー</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">1色で「1112345678999」＋同じ色の1枚。</td></tr>
-<tr><td class="y"><ruby>天和<rt>テンホー</rt></ruby></td><td data-l="鳴いたら">―</td><td data-l="成り立つ条件">親が、配られた14枚で最初から和了っている。</td></tr>
-<tr><td class="y"><ruby>地和<rt>チーホー</rt></ruby></td><td data-l="鳴いたら">―</td><td data-l="成り立つ条件">子が、最初に引いた1枚で和了る（それまでに誰も鳴いていないこと）。</td></tr>
-</tbody>
-</table>
-
-<h2 id="miss">よくある勘違い</h2>
+</section><section class="sec" id="tenpai"><h2><ruby>聴牌<rt>テンパイ</rt></ruby>・ツモ・ロン</h2>
 <ul>
-<li><strong>「ポンで同じ牌3枚を3組作ったのに、三暗刻にならない」</strong>：三暗刻の「暗」は、自分で引いた（隠れている）という意味です。ポンした組は数えません。ポンで4組そろえた手は、三暗刻ではなく<strong>対々和（トイトイ）</strong>になります。</li>
-<li><strong>「暗刻3つでシャンポン待ち、ロンしたら三暗刻じゃなかった」</strong>：ロンでもらった牌で完成した組は、暗刻に数えません。ツモなら三暗刻です。</li>
-<li><strong>「暗槓したら、もう門前じゃないと思っていた」</strong>：暗槓は人の牌をもらっていないので、門前のままです。リーチもメンゼンツモも付きます。明槓・加槓は鳴いたことになります。</li>
-<li><strong>「鳴いても門前清自摸和（メンゼンツモ）が付くと思っていた」</strong>：「門前清」は「鳴いていない」という意味なので、一度でも鳴いたら付きません。リーチ・平和・一盃口も同じです。</li>
-<li><strong>「白を2枚持っているから役がある」</strong>：役牌は3枚そろって初めて役になります。2枚だけ（雀頭）では役になりません。</li>
-<li><strong>「ドラが3枚あるのに和了れない」</strong>：ドラは役ではありません。役が1つ以上あるときだけ、ドラの分の翻が足されます。</li>
-<li><strong>「鳴いた手で聴牌したのに和了れない」</strong>：鳴いた手は、役牌・タンヤオ・ホンイツ・トイトイなど「鳴いても成り立つ役」が無いと和了れません（<ruby>役無し<rt>やくなし</rt></ruby>）。鳴く前に、どの役で和了るかを決めておきましょう。</li>
-<li><strong>「自分が捨てた牌で待っていたのにロンできない」</strong>：自分の和了り牌を自分で捨てていると、ロンできません（<ruby>振聴<rt>フリテン</rt></ruby>）。ツモなら和了れます。</li>
+<li><strong><ruby>聴牌<rt>テンパイ</rt></ruby></strong>：あと1枚でアガれる状態のこと。その1枚を「待ち」と言います。</li>
+<li><strong><ruby>自摸<rt>ツモ</rt></ruby></strong>：自分で山から引いた牌でアガること。</li>
+<li><strong>ロン（<ruby>栄和<rt>ロンホー</rt></ruby>）</strong>：ほかの人が捨てた牌でアガること。</li>
 </ul>
-
-<h2 id="words">用語の読み方一覧</h2>
-<div class="filter"><input type="search" id="q2" placeholder="用語や読み方で絞り込む（例：槓、メンゼン）" aria-label="用語を絞り込む"></div>
-<table class="cards" id="words-table">
-<thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead>
+<figure class="hand"><span class="g"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><figcaption>この13枚は<ruby>聴牌<rt>テンパイ</rt></ruby>。二三索の両側の一索か四索が来ればアガリ（<ruby>両面<rt>リャンメン</rt></ruby>待ち）</figcaption></figure>
+<p>待ちの形には名前があります。</p>
+<table class="plain">
+<thead><tr><th>待ちの名前</th><th>形</th><th>待っている牌</th></tr></thead>
 <tbody>
-<tr><td class="y">和了</td><td data-l="読み方">ホーラ（アガリ）</td><td data-l="意味">形と役がそろって、和了ること。</td></tr>
-<tr><td class="y">自摸</td><td data-l="読み方">ツモ</td><td data-l="意味">山から牌を引くこと。自分で引いた牌で和了ること。</td></tr>
-<tr><td class="y">栄和</td><td data-l="読み方">ロン（ロンホー）</td><td data-l="意味">ほかの人が捨てた牌で和了ること。</td></tr>
-<tr><td class="y">聴牌</td><td data-l="読み方">テンパイ</td><td data-l="意味">あと1枚で和了れる状態。</td></tr>
-<tr><td class="y">向聴</td><td data-l="読み方">シャンテン</td><td data-l="意味">聴牌まであと何枚か。1向聴（イーシャンテン）は、あと1枚で聴牌。</td></tr>
-<tr><td class="y">面子</td><td data-l="読み方">メンツ</td><td data-l="意味">3枚のまとまり（3つ続き、または同じ牌3枚）。</td></tr>
-<tr><td class="y">雀頭</td><td data-l="読み方">ジャントウ（アタマ）</td><td data-l="意味">和了の形に1組だけ必要な、同じ牌2枚。</td></tr>
-<tr><td class="y">順子</td><td data-l="読み方">シュンツ</td><td data-l="意味">同じ色の3つ続き（例：三四五萬）。</td></tr>
-<tr><td class="y">刻子</td><td data-l="読み方">コーツ</td><td data-l="意味">同じ牌3枚。</td></tr>
-<tr><td class="y">槓子</td><td data-l="読み方">カンツ</td><td data-l="意味">同じ牌4枚（カンしたもの）。</td></tr>
-<tr><td class="y">対子</td><td data-l="読み方">トイツ</td><td data-l="意味">同じ牌2枚。</td></tr>
-<tr><td class="y">塔子</td><td data-l="読み方">ターツ</td><td data-l="意味">あと1枚で3つ続きになる2枚（例：四五、四六）。</td></tr>
-<tr><td class="y">暗刻</td><td data-l="読み方">アンコー</td><td data-l="意味">自分で3枚とも引いた刻子。</td></tr>
-<tr><td class="y">明刻</td><td data-l="読み方">ミンコー</td><td data-l="意味">ポンした刻子や、ロンで完成した刻子。</td></tr>
-<tr><td class="y">門前</td><td data-l="読み方">メンゼン</td><td data-l="意味">一度も鳴いていない状態。</td></tr>
-<tr><td class="y">門前清</td><td data-l="読み方">メンゼンチン</td><td data-l="意味">門前と同じ。鳴かずに自分の引いた牌だけで作った手。</td></tr>
-<tr><td class="y">副露</td><td data-l="読み方">フーロ</td><td data-l="意味">鳴くこと（チー・ポン・明槓・加槓）。</td></tr>
-<tr><td class="y">吃</td><td data-l="読み方">チー</td><td data-l="意味">左隣の捨て牌で3つ続きを作る鳴き。</td></tr>
-<tr><td class="y">碰</td><td data-l="読み方">ポン</td><td data-l="意味">誰かの捨て牌で同じ牌3枚を作る鳴き。</td></tr>
-<tr><td class="y">槓</td><td data-l="読み方">カン</td><td data-l="意味">同じ牌4枚をそろえること。</td></tr>
-<tr><td class="y">暗槓</td><td data-l="読み方">アンカン</td><td data-l="意味">4枚とも自分で引いてするカン。鳴きにならない。</td></tr>
-<tr><td class="y">明槓</td><td data-l="読み方">ミンカン</td><td data-l="意味">手の3枚に人の捨て牌をもらってするカン。鳴きになる。</td></tr>
-<tr><td class="y">加槓</td><td data-l="読み方">カカン</td><td data-l="意味">ポンした3枚に、自分で引いた4枚目を足すカン。</td></tr>
-<tr><td class="y">嶺上牌</td><td data-l="読み方">リンシャンハイ</td><td data-l="意味">カンをしたあとに引く補充の牌。</td></tr>
-<tr><td class="y">両面</td><td data-l="読み方">リャンメン</td><td data-l="意味">四五のような形で、三と六の2種類を待つこと。</td></tr>
-<tr><td class="y">嵌張</td><td data-l="読み方">カンチャン</td><td data-l="意味">四六のような形で、間の五を待つこと。</td></tr>
-<tr><td class="y">辺張</td><td data-l="読み方">ペンチャン</td><td data-l="意味">一二（八九）のような形で、三（七）だけを待つこと。</td></tr>
-<tr><td class="y">単騎</td><td data-l="読み方">タンキ</td><td data-l="意味">1枚だけ残して、同じ牌で雀頭を作るのを待つこと。</td></tr>
-<tr><td class="y">双碰</td><td data-l="読み方">シャンポン</td><td data-l="意味">対子2組のどちらかが3枚になるのを待つこと。</td></tr>
-<tr><td class="y">么九牌</td><td data-l="読み方">ヤオチューハイ</td><td data-l="意味">1・9の数牌と字牌。</td></tr>
-<tr><td class="y">字牌</td><td data-l="読み方">ジハイ</td><td data-l="意味">東・南・西・北・白・發・中。</td></tr>
-<tr><td class="y">数牌</td><td data-l="読み方">シューパイ</td><td data-l="意味">萬子・筒子・索子の1〜9。</td></tr>
-<tr><td class="y">萬子</td><td data-l="読み方">マンズ</td><td data-l="意味">「萬」の字が書かれた数牌。</td></tr>
-<tr><td class="y">筒子</td><td data-l="読み方">ピンズ</td><td data-l="意味">丸が描かれた数牌。</td></tr>
-<tr><td class="y">索子</td><td data-l="読み方">ソーズ</td><td data-l="意味">竹（棒）が描かれた数牌。</td></tr>
-<tr><td class="y">三元牌</td><td data-l="読み方">サンゲンパイ</td><td data-l="意味">白・發・中の3つ。</td></tr>
-<tr><td class="y">白・發・中</td><td data-l="読み方">ハク・ハツ・チュン</td><td data-l="意味">三元牌。3枚そろえると役牌。</td></tr>
-<tr><td class="y">風牌</td><td data-l="読み方">フォンパイ（カゼハイ）</td><td data-l="意味">東・南・西・北。</td></tr>
-<tr><td class="y">東・南・西・北</td><td data-l="読み方">トン・ナン・シャー・ペー</td><td data-l="意味">風牌の読み方。</td></tr>
-<tr><td class="y">場風</td><td data-l="読み方">バカゼ</td><td data-l="意味">その局の風（東場なら東）。3枚で役牌。</td></tr>
-<tr><td class="y">自風</td><td data-l="読み方">ジカゼ</td><td data-l="意味">自分の席の風（親は東）。3枚で役牌。</td></tr>
-<tr><td class="y">親・子</td><td data-l="読み方">オヤ・コ</td><td data-l="意味">親はその局の東家。和了ると点数が1.5倍。それ以外の3人が子。</td></tr>
-<tr><td class="y">翻</td><td data-l="読み方">ハン</td><td data-l="意味">役やドラで増える、点数の単位。</td></tr>
-<tr><td class="y">符</td><td data-l="読み方">フ</td><td data-l="意味">手の形や待ちで決まる、点数のもう1つの単位。</td></tr>
-<tr><td class="y">満貫・跳満・倍満</td><td data-l="読み方">マンガン・ハネマン・バイマン</td><td data-l="意味">高い手の点数の区切り。子なら8,000点・12,000点・16,000点。</td></tr>
-<tr><td class="y">役満</td><td data-l="読み方">ヤクマン</td><td data-l="意味">最高の点数になる役（子32,000点）。</td></tr>
-<tr><td class="y">河</td><td data-l="読み方">ホー</td><td data-l="意味">捨てた牌を並べる場所。</td></tr>
-<tr><td class="y">現物</td><td data-l="読み方">ゲンブツ</td><td data-l="意味">リーチした人がすでに捨てている牌。その人にはロンされない。</td></tr>
-<tr><td class="y">筋</td><td data-l="読み方">スジ</td><td data-l="意味">捨てられた牌から3つ離れた数字（四を捨てていれば一と七）。両面待ちでは当たりにくい。</td></tr>
-<tr><td class="y">振聴</td><td data-l="読み方">フリテン</td><td data-l="意味">自分の和了り牌を自分で捨てていて、ロンできない状態。</td></tr>
-<tr><td class="y">流局</td><td data-l="読み方">リューキョク</td><td data-l="意味">誰も和了らずに、山がなくなって局が終わること。</td></tr>
-<tr><td class="y">喰い下がり</td><td data-l="読み方">クイサガリ</td><td data-l="意味">鳴くと役の翻が1つ下がること。</td></tr>
-<tr><td class="y">喰いタン</td><td data-l="読み方">クイタン</td><td data-l="意味">鳴いて作るタンヤオ。ありのルールが多い。</td></tr>
+<tr><td><ruby>両面<rt>リャンメン</rt></ruby></td><td>四五</td><td>三・六（2種類。いちばんアガりやすい）</td></tr>
+<tr><td><ruby>嵌張<rt>カンチャン</rt></ruby></td><td>四六</td><td>間の五だけ</td></tr>
+<tr><td><ruby>辺張<rt>ペンチャン</rt></ruby></td><td>一二（八九）</td><td>三（七）だけ</td></tr>
+<tr><td><ruby>単騎<rt>タンキ</rt></ruby></td><td>五（1枚）</td><td>同じ五（アタマを作る）</td></tr>
+<tr><td><ruby>双碰<rt>シャンポン</rt></ruby></td><td>二二と八八</td><td>二か八（どちらかを3枚にする）</td></tr>
 </tbody>
 </table>
+</section><section class="sec" id="anko"><h2>「<ruby>暗刻<rt>アンコー</rt></ruby>」の数え方（<ruby>三暗刻<rt>サンアンコー</rt></ruby>で大事）</h2>
+<p>同じ牌3枚のまとまり（<ruby>刻子<rt>コーツ</rt></ruby>）のうち、<strong>3枚とも自分で引いてそろえたもの</strong>を<ruby>暗刻<rt>アンコー</rt></ruby>と言います。<ruby>三暗刻<rt>サンアンコー</rt></ruby>・<ruby>四暗刻<rt>スーアンコー</rt></ruby>は、この<ruby>暗刻<rt>アンコー</rt></ruby>の数で決まる役です。</p>
+<table class="plain">
+<thead><tr><th>同じ牌3枚（4枚）の作り方</th><th><ruby>暗刻<rt>アンコー</rt></ruby>に数える？</th></tr></thead>
+<tbody>
+<tr><td>3枚とも自分で引いた</td><td><span class="tag ok">数える</span></td></tr>
+<tr><td><ruby>暗槓<rt>アンカン</rt></ruby>（4枚とも自分で引いてカン）</td><td><span class="tag ok">数える</span></td></tr>
+<tr><td>ポンした（人が捨てた牌をもらった）</td><td><span class="tag mz">数えない</span></td></tr>
+<tr><td><ruby>明槓<rt>ミンカン</rt></ruby>・<ruby>加槓<rt>カカン</rt></ruby></td><td><span class="tag mz">数えない</span></td></tr>
+<tr><td>最後の1枚を<strong>ロン</strong>でもらって完成した</td><td><span class="tag mz">数えない</span></td></tr>
+<tr><td>最後の1枚を<strong>ツモ</strong>で（自分で引いて）完成した</td><td><span class="tag ok">数える</span></td></tr>
+</tbody>
+</table>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span></span><span class="lab">待ち</span></span><span class="g"><span class="ts"><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span><span class="lab">待ち</span></span><figcaption>二二二萬と五五五筒が<ruby>暗刻<rt>アンコー</rt></ruby>。七索か九筒が来ればアガリ（シャンポン待ち）</figcaption></figure>
+<div class="box">
+上の手で、七索を<strong>ツモ</strong>すると、七七七索も<ruby>暗刻<rt>アンコー</rt></ruby>になって<ruby>三暗刻<rt>サンアンコー</rt></ruby>です。<br>
+ですが、七索を<strong>ロン</strong>すると、七七七索は「人からもらって完成した」ので<ruby>暗刻<rt>アンコー</rt></ruby>に数えず、<ruby>三暗刻<rt>サンアンコー</rt></ruby>になりません。
+</div>
+</section>
+<h2 class="part" id="yaku">役の説明（1つずつ）</h2><p>点数の重さ（<ruby>翻<rt>ハン</rt></ruby>）が軽い順に並べています。<a href="#menzen">印の意味</a>：</p>
+<p><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span> <span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span> <span class="tag ok">鳴いてもOK</span></p>
+<section class="sec yaku" id="riichi">
+<h3><ruby>立直<rt>リーチ</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">鳴かずに<ruby>聴牌<rt>テンパイ</rt></ruby>したら、「リーチ」と宣言する役です。役が無い手でも、リーチすればアガれます。</p>
+<figure class="hand"><span class="g"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><figcaption>鳴かずに<ruby>聴牌<rt>テンパイ</rt></ruby>したら「リーチ」と言う</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない（<ruby>門前<rt>メンゼン</rt></ruby>）</li><li><ruby>聴牌<rt>テンパイ</rt></ruby>している</li><li>宣言して、1,000点を場に出す</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>リーチのあとは、<ruby>手牌<rt>テハイ</rt></ruby>を入れかえられません。引いた牌がアガリの牌でなければ、そのまま捨てます。</li><li><ruby>暗槓<rt>アンカン</rt></ruby>だけなら<ruby>門前<rt>メンゼン</rt></ruby>なので、リーチできます。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="ippatsu">
+<h3><ruby>一発<rt>イッパツ</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">リーチしてから、ぐるっと1周する間（次の自分の番まで）にアガると付く、おまけの役です。</p>
 
-<p class="note">ルールは、日本でいちばん多い「リーチ麻雀」の一般的なものです。赤ドラ・喰いタン・役満の扱いなどは、遊ぶゲームや場所のルールで変わることがあります。</p>
+<h4>成り立つ条件</h4>
+<ul><li>リーチしている</li><li>リーチの宣言から、次の自分の番が終わるまでにアガる</li><li>その間に誰も鳴いていない</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>リーチとセットの役なので、<ruby>一発<rt>イッパツ</rt></ruby>だけではアガれません。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="tsumo">
+<h3><ruby>門前清自摸和<rt>メンゼンチンツモホー</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">鳴かずに作った手で、最後の1枚を自分で引いてアガると付く役です。ふつうは「ツモ」と呼びます。</p>
+
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない（<ruby>門前<rt>メンゼン</rt></ruby>）</li><li>最後の1枚を自分で引いてアガる（<ruby>自摸<rt>ツモ</rt></ruby>）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>鳴いた手でツモってもこの役は付きません。「<ruby>門前清<rt>メンゼンチン</rt></ruby>」は「鳴いていない」という意味です。</li><li>人の捨て牌でアガる（ロン）と付きません。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="tanyao">
+<h3><ruby>断幺九<rt>タンヤオチュー</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">2〜8の数字の牌だけで作る役です。ふつうは「タンヤオ」と呼びます。いちばん作りやすい役の1つです。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span></span></span><figcaption>1・9・<ruby>字牌<rt>ジハイ</rt></ruby>を1枚も使っていない</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>使う牌がすべて2〜8の<ruby>数牌<rt>シューパイ</rt></ruby></li><li>1と9の牌、<ruby>字牌<rt>ジハイ</rt></ruby>（東南西北白發中）を1枚も使わない（アタマも）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>鳴いてもよいかはルールしだいです（「<ruby>喰<rt>く</rt></ruby>いタンあり」なら鳴いてOK。多くのネット麻雀はあり）。</li><li>1・9・<ruby>字牌<rt>ジハイ</rt></ruby>が手にあったら、それから捨てていけば近づきます。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="pinfu">
+<h3><ruby>平和<rt>ピンフ</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">3つ続きだけで作り、<ruby>両面<rt>リャンメン</rt></ruby>（りゃんめん）で待つ手です。点数は低めですが、リーチと組み合わせやすい役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span></span><span class="lab">待ち</span></span><span class="g"><span class="ts"><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><figcaption>全部3つ続きで、最後は五六索の<ruby>両面<rt>リャンメン</rt></ruby>待ち（四索か七索）</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない</li><li>4組がすべて「3つ続き」（同じ牌3枚が無い）</li><li>アタマが<ruby>役牌<rt>ヤクハイ</rt></ruby>（白・發・中・<ruby>場風<rt>バカゼ</rt></ruby>・<ruby>自風<rt>ジカゼ</rt></ruby>）でない</li><li>待ちが<ruby>両面<rt>リャンメン</rt></ruby>（例：五六で四か七を待つ）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>待ちが<ruby>嵌張<rt>カンチャン</rt></ruby>（四六の五待ち）・<ruby>辺張<rt>ペンチャン</rt></ruby>（一二の三待ち）・<ruby>単騎<rt>タンキ</rt></ruby>だと付きません。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="iipeikou">
+<h3><ruby>一盃口<rt>イーペーコー</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">まったく同じ3つ続きを2組作る役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><figcaption>同じ二三四萬が2組</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない</li><li>同じ色・同じ数字の3つ続きが2組（例：二三四萬と二三四萬）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>鳴くと消えます。</li><li>2組×2（4組とも2組ずつ同じ）なら<ruby>二盃口<rt>リャンペーコー</rt></ruby>（3<ruby>翻<rt>ハン</rt></ruby>）になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="yakuhai">
+<h3><ruby>役牌<rt>ヤクハイ</rt></ruby> <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">白・發・中のどれか、または<ruby>場風<rt>バカゼ</rt></ruby>・<ruby>自風<rt>ジカゼ</rt></ruby>の牌を3枚そろえる役です。鳴いて作れるので、初心者にいちばんおすすめの役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><figcaption>白が3枚</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>白・發・中のどれかを3枚（1組につき1<ruby>翻<rt>ハン</rt></ruby>）</li><li>または<ruby>場風<rt>バカゼ</rt></ruby>（その局の風。東場なら東）を3枚</li><li>または<ruby>自風<rt>ジカゼ</rt></ruby>（自分の席の風。親なら東）を3枚</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li><strong>2枚では役になりません。</strong>3枚そろえて初めて役です。2枚持っているときは、誰かが捨てたらポンしましょう。</li><li><ruby>場風<rt>バカゼ</rt></ruby>と<ruby>自風<rt>ジカゼ</rt></ruby>が同じ（例：東場の親の東）なら2<ruby>翻<rt>ハン</rt></ruby>です。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chance">
+<h3>偶然の役（<ruby>嶺上開花<rt>リンシャンカイホー</rt></ruby>・<ruby>槍槓<rt>チャンカン</rt></ruby>・<ruby>海底摸月<rt>ハイテイモーユエ</rt></ruby>・<ruby>河底撈魚<rt>ホーテイラオユイ</rt></ruby>） <span class="han">1<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">狙って作るのではなく、たまたま条件がそろったときに付く役です。</p>
+
+<h4>成り立つ条件</h4>
+<ul><li><ruby>嶺上開花<rt>リンシャンカイホー</rt></ruby>：カンをしたあとに引く追加の牌でアガる</li><li><ruby>槍槓<rt>チャンカン</rt></ruby>：誰かが<ruby>加槓<rt>カカン</rt></ruby>した牌が自分のアガリ牌のときにロンする</li><li><ruby>海底摸月<rt>ハイテイモーユエ</rt></ruby>：山の最後の1枚を引いてアガる</li><li><ruby>河底撈魚<rt>ホーテイラオユイ</rt></ruby>：最後に捨てられた牌でロンする</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>どれも1<ruby>翻<rt>ハン</rt></ruby>。偶然なので、覚えるのは後回しで大丈夫です。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="double-riichi">
+<h3><ruby>両立直<rt>ダブルリーチ</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">最初の自分の番で、もう<ruby>聴牌<rt>テンパイ</rt></ruby>していてリーチする役です。</p>
+
+<h4>成り立つ条件</h4>
+<ul><li>配られた手と最初に引いた1枚で、もう<ruby>聴牌<rt>テンパイ</rt></ruby>している</li><li>最初の番でリーチする（それまでに誰も鳴いていない）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>ふつうのリーチの代わりに付きます（リーチ1<ruby>翻<rt>ハン</rt></ruby>＋ダブルリーチ2<ruby>翻<rt>ハン</rt></ruby>ではなく、合わせて2<ruby>翻<rt>ハン</rt></ruby>）。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chiitoitsu">
+<h3><ruby>七対子<rt>チートイツ</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one">同じ牌2枚を7組そろえる、特別な形の役です。「3枚のまとまり4組＋アタマ」の形でなくてもアガれます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z chun" aria-label="中"><span class="n">中</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><figcaption>同じ牌2枚が7組</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない</li><li>同じ牌2枚の組を7つ（7組すべて違う牌）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>同じ牌4枚を「2組」と数えることはできません。</li><li>2枚の組がたくさんある手は、<ruby>七対子<rt>チートイツ</rt></ruby>を狙うと早いことがあります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="sanshoku">
+<h3><ruby>三色同順<rt>サンショクドウジュン</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">同じ数字の3つ続きを、3つの色でそろえる役です。ふつうは「三色（サンショク）」と呼びます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span></span></span><figcaption>三四五が<ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>でそろっている</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li><ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>で、同じ数字の3つ続きを1組ずつ（例：三四五萬・三四五筒・三四五索）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>数字が1つでもずれるとダメです（三四五萬・四五六筒は×）。</li><li>鳴くと1<ruby>翻<rt>ハン</rt></ruby>になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="ittsuu">
+<h3><ruby>一気通貫<rt>イッキツウカン</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">同じ色で1から9までをつなげる役です。ふつうは「イッツー」と呼びます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span></span><figcaption><ruby>筒子<rt>ピンズ</rt></ruby>で一二三・四五六・七八九</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>同じ色で、123・456・789の3組をそろえる</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>234・567・789のように区切りがずれるとダメです。</li><li>鳴くと1<ruby>翻<rt>ハン</rt></ruby>になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chanta">
+<h3><ruby>混全帯幺九<rt>ホンチャンタイヤオチュー</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">4組とアタマの<strong>全部</strong>に、1・9・<ruby>字牌<rt>ジハイ</rt></ruby>のどれかを入れる役です。ふつうは「チャンタ」と呼びます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><figcaption>どのまとまりにも、1か9か<ruby>字牌<rt>ジハイ</rt></ruby>が入っている</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>4組とアタマのすべてに、1か9か<ruby>字牌<rt>ジハイ</rt></ruby>が入っている（例：一二三萬、七八九筒、東東東）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>「どれか1組」ではなく「全部」です。1組でも四五六のようなまとまりがあるとダメ。</li><li><ruby>字牌<rt>ジハイ</rt></ruby>を使わずに全部に1か9が入ると、<ruby>純全帯幺九<rt>ジュンチャンタイヤオチュー</rt></ruby>（3<ruby>翻<rt>ハン</rt></ruby>）になります。</li><li>鳴くと1<ruby>翻<rt>ハン</rt></ruby>になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="toitoi">
+<h3><ruby>対々和<rt>トイトイホー</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">4組すべてを「同じ牌3枚」で作る役です。ふつうは「トイトイ」と呼びます。ポンで作れます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span></span><span class="lab">ポン</span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span></span><span class="lab">ポン</span></span><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><figcaption>4組とも同じ牌3枚（ポンで作ってよい）</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>4組がすべて「同じ牌3枚」（<ruby>刻子<rt>コーツ</rt></ruby>）</li><li>ポンで作ってよい</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li><strong>ポンで作った手は、トイトイにはなりますが、<ruby>三暗刻<rt>サンアンコー</rt></ruby>にはなりません。</strong>（<ruby>暗刻<rt>アンコー</rt></ruby>はポンでは作れないため）</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="sanankou">
+<h3><ruby>三暗刻<rt>サンアンコー</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">「自分で引いてそろえた同じ牌3枚」（<ruby>暗刻<rt>アンコー</rt></ruby>）を3組作る役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><figcaption>二二二萬・五五五筒・七七七索の3組を、自分で引いてそろえた</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>自分で3枚とも引いた同じ牌3枚（<ruby>暗刻<rt>アンコー</rt></ruby>）が3組</li><li>残りの1組は、鳴いて作ってもよい</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li><strong>ポンした3枚は数えません。</strong>ポンで3組そろえても<ruby>三暗刻<rt>サンアンコー</rt></ruby>にはなりません。</li><li>最後の1枚をロンで完成させた組も、<ruby>暗刻<rt>アンコー</rt></ruby>に数えません（<a href="#anko"><ruby>暗刻<rt>アンコー</rt></ruby>の数え方</a>）。ツモなら数えます。</li><li><ruby>暗槓<rt>アンカン</rt></ruby>（4枚とも自分で引いてカン）は<ruby>暗刻<rt>アンコー</rt></ruby>に数えます。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="sanshoku-doukou">
+<h3><ruby>三色同刻<rt>サンショクドウコー</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">同じ数字の「同じ牌3枚」を、3つの色でそろえる役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z" aria-label="北"><span class="n">北</span></span></span></span><figcaption>三が<ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>で3枚ずつ</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li><ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>で、同じ数字の牌を3枚ずつ</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>めったに出ません。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="sankantsu">
+<h3><ruby>三槓子<rt>サンカンツ</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">カンを3回する役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><figcaption>カンを3回</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>カン（<ruby>暗槓<rt>アンカン</rt></ruby>・<ruby>明槓<rt>ミンカン</rt></ruby>・<ruby>加槓<rt>カカン</rt></ruby>どれでもよい）を3回</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>めったに出ません。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="shousangen">
+<h3><ruby>小三元<rt>ショウサンゲン</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">白・發・中のうち2つを3枚ずつ、残り1つをアタマ（2枚）にする役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span></span><span class="g hl"><span class="ts"><span class="t z chun" aria-label="中"><span class="n">中</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span></span></span><figcaption>白と發を3枚ずつ、中を2枚</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>白・發・中のうち2つを3枚ずつ</li><li>残りの1つを2枚（アタマ）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>3枚の白・發はそれぞれ<ruby>役牌<rt>ヤクハイ</rt></ruby>（1<ruby>翻<rt>ハン</rt></ruby>ずつ）にもなるので、実際は4<ruby>翻<rt>ハン</rt></ruby>になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="honroutou">
+<h3><ruby>混老頭<rt>ホンロウトウ</rt></ruby> <span class="han">2<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p class="one">1・9・<ruby>字牌<rt>ジハイ</rt></ruby>だけで作る役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><figcaption>1・9・<ruby>字牌<rt>ジハイ</rt></ruby>だけで作った</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>2〜8の牌を1枚も使わない（1と9と<ruby>字牌<rt>ジハイ</rt></ruby>だけ）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>形の都合で、<ruby>対々和<rt>トイトイホー</rt></ruby>か<ruby>七対子<rt>チートイツ</rt></ruby>と必ずいっしょになります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="ryanpeikou">
+<h3><ruby>二盃口<rt>リャンペーコー</rt></ruby> <span class="han">3<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p class="one"><ruby>一盃口<rt>イーペーコー</rt></ruby>（同じ3つ続き2組）を2つ作る役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><figcaption>同じ3つ続き2組が、2つ</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>一度も鳴いていない</li><li>同じ3つ続き2組を、2つ</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li><ruby>七対子<rt>チートイツ</rt></ruby>の形にも見えますが、<ruby>二盃口<rt>リャンペーコー</rt></ruby>のほうが高いので<ruby>二盃口<rt>リャンペーコー</rt></ruby>で数えます。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="honitsu">
+<h3><ruby>混一色<rt>ホンイーソー</rt></ruby> <span class="han">3<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">1つの色と<ruby>字牌<rt>ジハイ</rt></ruby>だけで作る役です。ふつうは「ホンイツ」と呼びます。鳴いても作れて点数が高めなので、よく狙われる役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><figcaption><ruby>萬子<rt>マンズ</rt></ruby>と<ruby>字牌<rt>ジハイ</rt></ruby>だけ</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li><ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>のうち1色だけと、<ruby>字牌<rt>ジハイ</rt></ruby>で作る</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>鳴くと2<ruby>翻<rt>ハン</rt></ruby>になります。</li><li><ruby>字牌<rt>ジハイ</rt></ruby>を使わずに1色だけなら<ruby>清一色<rt>チンイーソー</rt></ruby>（6<ruby>翻<rt>ハン</rt></ruby>）です。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="junchan">
+<h3><ruby>純全帯幺九<rt>ジュンチャンタイヤオチュー</rt></ruby> <span class="han">3<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">4組とアタマの全部に、1か9を入れる役です（<ruby>字牌<rt>ジハイ</rt></ruby>は使わない）。ふつうは「ジュンチャン」と呼びます。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span></span></span><figcaption>どのまとまりにも1か9（<ruby>字牌<rt>ジハイ</rt></ruby>なし）</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li>4組とアタマのすべてに、1か9が入っている</li><li><ruby>字牌<rt>ジハイ</rt></ruby>を使わない</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li><ruby>字牌<rt>ジハイ</rt></ruby>が入ると<ruby>混全帯幺九<rt>ホンチャンタイヤオチュー</rt></ruby>（2<ruby>翻<rt>ハン</rt></ruby>）です。</li><li>鳴くと2<ruby>翻<rt>ハン</rt></ruby>になります。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chinitsu">
+<h3><ruby>清一色<rt>チンイーソー</rt></ruby> <span class="han">6<ruby>翻<rt>ハン</rt></ruby></span></h3>
+<p class="naki"><span class="tag dn">鳴いてもOK（1<ruby>翻<rt>ハン</rt></ruby>下がる）</span></p>
+<p class="one">1つの色の数字の牌だけで作る役です。ふつうは「チンイツ」と呼びます。とても点数が高い役です。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><figcaption><ruby>筒子<rt>ピンズ</rt></ruby>だけ</figcaption></figure>
+<h4>成り立つ条件</h4>
+<ul><li><ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>のうち1色だけで作る（<ruby>字牌<rt>ジハイ</rt></ruby>も使わない）</li></ul>
+<h4>まちがえやすいところ</h4>
+<ul><li>鳴くと5<ruby>翻<rt>ハン</rt></ruby>になります。</li><li>待ちが複雑になりやすいので、<a href="/nanikiru/">何切る練習</a>で受け入れを確かめると分かりやすいです。</li></ul>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<h2 class="part" id="yakuman"><ruby>役満<rt>ヤクマン</rt></ruby></h2><p><ruby>役満<rt>ヤクマン</rt></ruby>は、それだけで最高の点数（子なら32,000点、親なら48,000点）になる、とても難しい役です。</p>
+<section class="sec yaku" id="kokushi">
+<h3><ruby>国士無双<rt>コクシムソウ</rt></ruby></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p>1・9・<ruby>字牌<rt>ジハイ</rt></ruby>の13種類を1枚ずつ集め、そのどれかをもう1枚持つ。特別な形。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span></span></span><figcaption>1・9・<ruby>字牌<rt>ジハイ</rt></ruby>の13種類＋1枚</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="suuankou">
+<h3><ruby>四暗刻<rt>スーアンコー</rt></ruby></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p><ruby>暗刻<rt>アンコー</rt></ruby>を4組。シャンポン待ちをロンでアガると、<ruby>三暗刻<rt>サンアンコー</rt></ruby>＋<ruby>対々和<rt>トイトイホー</rt></ruby>になってしまう。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><figcaption>自分で引いた同じ牌3枚が4組</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="daisangen">
+<h3><ruby>大三元<rt>ダイサンゲン</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p>白・發・中を3枚ずつ、全部そろえる。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span></span><span class="g hl"><span class="ts"><span class="t z chun" aria-label="中"><span class="n">中</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><figcaption>白・發・中を全部3枚ずつ</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="tsuuiisou">
+<h3><ruby>字一色<rt>ツーイーソー</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p><ruby>字牌<rt>ジハイ</rt></ruby>だけで作る。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span></span></span><span class="g hl"><span class="ts"><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z haku" aria-label="白"><span class="n"></span></span></span></span><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span></span><figcaption><ruby>字牌<rt>ジハイ</rt></ruby>だけ</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="shousuushii">
+<h3><ruby>小四喜<rt>ショウスーシー</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p>東・南・西・北のうち3つを3枚ずつ、残り1つを2枚（アタマ）。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z" aria-label="北"><span class="n">北</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span></span></span><figcaption>東南西を3枚ずつ、北を2枚</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="daisuushii">
+<h3><ruby>大四喜<rt>ダイスーシー</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p>東・南・西・北を3枚ずつ、全部そろえる。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="東"><span class="n">東</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="南"><span class="n">南</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="西"><span class="n">西</span></span></span></span><span class="g hl"><span class="ts"><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z" aria-label="北"><span class="n">北</span></span></span></span><span class="g"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span></span><figcaption>東南西北を全部3枚ずつ</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="ryuuiisou">
+<h3><ruby>緑一色<rt>リューイーソー</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p><ruby>索子<rt>ソーズ</rt></ruby>の2・3・4・6・8と發（緑だけの牌）で作る。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span></span></span><figcaption><ruby>索子<rt>ソーズ</rt></ruby>の2・3・4・6・8と發だけ</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chinroutou">
+<h3><ruby>清老頭<rt>チンロウトウ</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p>1と9の数字の牌だけで作る。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g hl"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span></span></span><figcaption>1と9だけ</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="suukantsu">
+<h3><ruby>四槓子<rt>スーカンツ</rt></ruby></h3>
+<p class="naki"><span class="tag ok">鳴いてもOK</span></p>
+<p>カンを4回する。</p>
+
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="chuuren">
+<h3><ruby>九蓮宝燈<rt>チューレンポウトウ</rt></ruby></h3>
+<p class="naki"><span class="tag mz">鳴いたら× <ruby>門前<rt>メンゼン</rt></ruby>だけ</span></p>
+<p>1色で「1112345678999」の形＋同じ色の1枚。</p>
+<figure class="hand"><span class="g hl"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="2萬"><span class="n">二</span><span class="s">萬</span></span><span class="t m" aria-label="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="t m" aria-label="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="t m" aria-label="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="t m" aria-label="7萬"><span class="n">七</span><span class="s">萬</span></span><span class="t m" aria-label="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g hl"><span class="ts"><span class="t m" aria-label="5萬"><span class="n">五</span><span class="s">萬</span></span></span></span><figcaption><ruby>萬子<rt>マンズ</rt></ruby>で1112345678999＋1枚</figcaption></figure>
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec yaku" id="tenhou">
+<h3><ruby>天和・地和<rt>テンホー・チーホー</rt></ruby></h3>
+<p class="naki"><span class="tag">―</span></p>
+<p><ruby>天和<rt>テンホー</rt></ruby>：親が、配られた14枚で最初からアガっている。<ruby>地和<rt>チーホー</rt></ruby>：子が、最初に引いた1枚でアガる（それまでに誰も鳴いていない）。</p>
+
+<p class="back"><a href="#top-toc">目次へ戻る</a></p>
+</section>
+<section class="sec" id="sanma"><h2><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>の場合</h2>
+<p>3人で遊ぶ麻雀（<ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>、略して「<ruby>三麻<rt>サンマ</rt></ruby>」）もあります。ネット麻雀でも人気です。4人の麻雀と、主にこんなところが違います（細かいルールはゲームによって違います）。</p>
+<ul>
+<li><strong><ruby>萬子<rt>マンズ</rt></ruby>の2〜8が無い</strong>：<ruby>萬子<rt>マンズ</rt></ruby>は一萬と九萬だけ使います。牌は全部で108枚です。</li>
+<li><strong>チーができない</strong>：鳴けるのはポンとカンだけです。</li>
+<li><strong><ruby>北<rt>ペー</rt></ruby>を抜く</strong>：北を引いたら、横に出して（「<ruby>北抜<rt>ペーぬ</rt></ruby>き」）、代わりに1枚引けるルールが多いです。抜いた北は<ruby>ドラ<rt>どら</rt></ruby>になります。</li>
+<li><strong>点数が高くなりやすい</strong>：牌の種類が少ないので手がそろいやすく、ドラも多いため、高い手が出やすいです。</li>
+</ul>
+<figure class="hand"><span class="g"><span class="ts"><span class="t m" aria-label="1萬"><span class="n">一</span><span class="s">萬</span></span><span class="t m" aria-label="9萬"><span class="n">九</span><span class="s">萬</span></span></span></span><span class="g"><span class="ts"><span class="t p" aria-label="1筒"><span class="n">1</span><span class="s">筒</span></span><span class="t p" aria-label="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="t p" aria-label="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="t p" aria-label="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="t p" aria-label="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="t p" aria-label="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="t p" aria-label="7筒"><span class="n">7</span><span class="s">筒</span></span><span class="t p" aria-label="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="t p" aria-label="9筒"><span class="n">9</span><span class="s">筒</span></span></span></span><span class="g"><span class="ts"><span class="t s" aria-label="1索"><span class="n">1</span><span class="s">索</span></span><span class="t s" aria-label="2索"><span class="n">2</span><span class="s">索</span></span><span class="t s" aria-label="3索"><span class="n">3</span><span class="s">索</span></span><span class="t s" aria-label="4索"><span class="n">4</span><span class="s">索</span></span><span class="t s" aria-label="5索"><span class="n">5</span><span class="s">索</span></span><span class="t s" aria-label="6索"><span class="n">6</span><span class="s">索</span></span><span class="t s" aria-label="7索"><span class="n">7</span><span class="s">索</span></span><span class="t s" aria-label="8索"><span class="n">8</span><span class="s">索</span></span><span class="t s" aria-label="9索"><span class="n">9</span><span class="s">索</span></span></span></span><span class="g"><span class="ts"><span class="t z" aria-label="東"><span class="n">東</span></span><span class="t z" aria-label="南"><span class="n">南</span></span><span class="t z" aria-label="西"><span class="n">西</span></span><span class="t z" aria-label="北"><span class="n">北</span></span><span class="t z haku" aria-label="白"><span class="n"></span></span><span class="t z hatsu" aria-label="發"><span class="n">發</span></span><span class="t z chun" aria-label="中"><span class="n">中</span></span></span></span><figcaption><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>で使う牌（<ruby>萬子<rt>マンズ</rt></ruby>は一と九だけ）</figcaption></figure>
+<h4><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>で変わる役</h4>
+<table class="plain">
+<thead><tr><th>役</th><th><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>では</th></tr></thead>
+<tbody>
+<tr><td><ruby>三色同順<rt>サンショクドウジュン</rt></ruby></td><td><strong>作れません</strong>（<ruby>萬子<rt>マンズ</rt></ruby>の3つ続きが無いため）</td></tr>
+<tr><td><ruby>一気通貫<rt>イッキツウカン</rt></ruby></td><td><ruby>筒子<rt>ピンズ</rt></ruby>か<ruby>索子<rt>ソーズ</rt></ruby>でだけ作れます</td></tr>
+<tr><td><ruby>断幺九<rt>タンヤオチュー</rt></ruby>（タンヤオ）</td><td><ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>の2〜8だけで作ります</td></tr>
+<tr><td><ruby>清一色<rt>チンイーソー</rt></ruby></td><td><ruby>筒子<rt>ピンズ</rt></ruby>か<ruby>索子<rt>ソーズ</rt></ruby>でだけ作れます</td></tr>
+<tr><td><ruby>三色同刻<rt>サンショクドウコー</rt></ruby></td><td>1か9でだけ作れます（一萬・一筒・一索を3枚ずつ、など）</td></tr>
+<tr><td><ruby>混一色<rt>ホンイーソー</rt></ruby>・<ruby>役牌<rt>ヤクハイ</rt></ruby>・<ruby>対々和<rt>トイトイホー</rt></ruby></td><td>4人と同じ。手がそろいやすいので、狙いやすくなります</td></tr>
+</tbody>
+</table>
+<p class="note">北を<ruby>役牌<rt>ヤクハイ</rt></ruby>として使えるか、ツモでアガったときの点数の分け方など、細かいところはゲームごとに違います。遊ぶゲームのルール説明もあわせて見てください。</p>
+</section>
+<section class="sec" id="miss"><h2>よくある勘違い</h2><ul class="miss"><li><strong>「ポンで同じ牌3枚を3組作ったのに、<ruby>三暗刻<rt>サンアンコー</rt></ruby>にならない」</strong><br><ruby>三暗刻<rt>サンアンコー</rt></ruby>の「暗」は「自分で引いた（隠れている）」という意味です。ポンした組は数えません。ポンで4組そろえた手は、<ruby>三暗刻<rt>サンアンコー</rt></ruby>ではなく<ruby>対々和<rt>トイトイホー</rt></ruby>になります。</li><li><strong>「<ruby>暗刻<rt>アンコー</rt></ruby>3つでシャンポン待ち、ロンしたら<ruby>三暗刻<rt>サンアンコー</rt></ruby>にならなかった」</strong><br>ロンでもらった牌で完成した組は、<ruby>暗刻<rt>アンコー</rt></ruby>に数えません。ツモなら<ruby>三暗刻<rt>サンアンコー</rt></ruby>です（<a href="#anko"><ruby>暗刻<rt>アンコー</rt></ruby>の数え方</a>）。</li><li><strong>「<ruby>暗槓<rt>アンカン</rt></ruby>したら、もう<ruby>門前<rt>メンゼン</rt></ruby>じゃないと思っていた」</strong><br><ruby>暗槓<rt>アンカン</rt></ruby>は人の牌をもらっていないので、<ruby>門前<rt>メンゼン</rt></ruby>のままです。リーチもツモの役も付きます。<ruby>明槓<rt>ミンカン</rt></ruby>・<ruby>加槓<rt>カカン</rt></ruby>は鳴いたことになります。</li><li><strong>「鳴いても「<ruby>門前清自摸和<rt>メンゼンチンツモホー</rt></ruby>（ツモ）」が付くと思っていた」</strong><br>「<ruby>門前清<rt>メンゼンチン</rt></ruby>」は「鳴いていない」という意味なので、一度でも鳴いたら付きません。<ruby>立直<rt>リーチ</rt></ruby>・<ruby>平和<rt>ピンフ</rt></ruby>・<ruby>一盃口<rt>イーペーコー</rt></ruby>も同じです。</li><li><strong>「白を2枚持っているから、役がある」</strong><br><ruby>役牌<rt>ヤクハイ</rt></ruby>は3枚そろって初めて役になります。2枚（アタマ）だけでは役になりません。</li><li><strong>「ドラが3枚あるのにアガれない」</strong><br>ドラは役ではありません。役が1つ以上あるときだけ、ドラの分の点数が足されます。</li><li><strong>「鳴いた手で<ruby>聴牌<rt>テンパイ</rt></ruby>したのにアガれない」</strong><br>鳴いた手は、<ruby>役牌<rt>ヤクハイ</rt></ruby>・<ruby>断幺九<rt>タンヤオチュー</rt></ruby>・<ruby>混一色<rt>ホンイーソー</rt></ruby>・<ruby>対々和<rt>トイトイホー</rt></ruby>など「鳴いても付く役」が無いとアガれません（「役無し」）。鳴く前に、どの役でアガるかを決めておきましょう。</li><li><strong>「待っている牌が出たのに、ロンできない」</strong><br>自分のアガリ牌を、前に自分で捨てていると、ロンできません（<ruby>振聴<rt>フリテン</rt></ruby>）。ツモならアガれます。</li></ul></section>
+<section class="sec" id="words"><h2>用語の読み方一覧</h2><div class="filter"><input type="search" id="q2" placeholder="用語や読み方で探す（例：槓、メンゼン）" aria-label="用語を探す"></div><table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody><tr><td class="w"><ruby>和了<rt>ホーラ</rt></ruby></td><td>ホーラ（アガリ）</td><td>形と役がそろって、<ruby>和了<rt>ホーラ</rt></ruby>ること。</td></tr><tr><td class="w"><ruby>自摸<rt>ツモ</rt></ruby></td><td>ツモ</td><td>山から牌を引くこと。自分で引いた牌で<ruby>和了<rt>ホーラ</rt></ruby>ること。</td></tr><tr><td class="w"><ruby>栄和<rt>ロン</rt></ruby></td><td>ロン（ロンホー）</td><td>ほかの人が捨てた牌で<ruby>和了<rt>ホーラ</rt></ruby>ること。</td></tr><tr><td class="w"><ruby>聴牌<rt>テンパイ</rt></ruby></td><td>テンパイ</td><td>あと1枚で<ruby>和了<rt>ホーラ</rt></ruby>れる状態。</td></tr><tr><td class="w"><ruby>向聴<rt>シャンテン</rt></ruby></td><td>シャンテン</td><td><ruby>聴牌<rt>テンパイ</rt></ruby>まであと何枚か。1<ruby>向聴<rt>シャンテン</rt></ruby>（イーシャンテン）は、あと1枚で<ruby>聴牌<rt>テンパイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>面子<rt>メンツ</rt></ruby></td><td>メンツ</td><td>3枚のまとまり（3つ続き、または同じ牌3枚）。</td></tr><tr><td class="w"><ruby>雀頭<rt>ジャントウ</rt></ruby></td><td>ジャントウ（アタマ）</td><td><ruby>和了<rt>ホーラ</rt></ruby>の形に1組だけ必要な、同じ牌2枚。</td></tr><tr><td class="w"><ruby>順子<rt>シュンツ</rt></ruby></td><td>シュンツ</td><td>同じ色の3つ続き（例：三四五萬）。</td></tr><tr><td class="w"><ruby>刻子<rt>コーツ</rt></ruby></td><td>コーツ</td><td>同じ牌3枚。</td></tr><tr><td class="w"><ruby>槓子<rt>カンツ</rt></ruby></td><td>カンツ</td><td>同じ牌4枚（カンしたもの）。</td></tr><tr><td class="w"><ruby>対子<rt>トイツ</rt></ruby></td><td>トイツ</td><td>同じ牌2枚。</td></tr><tr><td class="w"><ruby>塔子<rt>ターツ</rt></ruby></td><td>ターツ</td><td>あと1枚で3つ続きになる2枚（例：四五、四六）。</td></tr><tr><td class="w"><ruby>暗刻<rt>アンコー</rt></ruby></td><td>アンコー</td><td>自分で3枚とも引いた<ruby>刻子<rt>コーツ</rt></ruby>。</td></tr><tr><td class="w"><ruby>明刻<rt>ミンコー</rt></ruby></td><td>ミンコー</td><td>ポンした<ruby>刻子<rt>コーツ</rt></ruby>や、ロンで完成した<ruby>刻子<rt>コーツ</rt></ruby>。</td></tr><tr><td class="w"><ruby>門前<rt>メンゼン</rt></ruby></td><td>メンゼン</td><td>一度も鳴いていない状態。</td></tr><tr><td class="w"><ruby>門前清<rt>メンゼンチン</rt></ruby></td><td>メンゼンチン</td><td><ruby>門前<rt>メンゼン</rt></ruby>と同じ。鳴かずに自分の引いた牌だけで作った手。</td></tr><tr><td class="w"><ruby>副露<rt>フーロ</rt></ruby></td><td>フーロ</td><td>鳴くこと（チー・ポン・<ruby>明槓<rt>ミンカン</rt></ruby>・<ruby>加槓<rt>カカン</rt></ruby>）。</td></tr><tr><td class="w">吃</td><td>チー</td><td>左隣の捨て牌で3つ続きを作る鳴き。</td></tr><tr><td class="w">碰</td><td>ポン</td><td>誰かの捨て牌で同じ牌3枚を作る鳴き。</td></tr><tr><td class="w">槓</td><td>カン</td><td>同じ牌4枚をそろえること。</td></tr><tr><td class="w"><ruby>暗槓<rt>アンカン</rt></ruby></td><td>アンカン</td><td>4枚とも自分で引いてするカン。鳴きにならない。</td></tr><tr><td class="w"><ruby>明槓<rt>ミンカン</rt></ruby></td><td>ミンカン</td><td>手の3枚に人の捨て牌をもらってするカン。鳴きになる。</td></tr><tr><td class="w"><ruby>加槓<rt>カカン</rt></ruby></td><td>カカン</td><td>ポンした3枚に、自分で引いた4枚目を足すカン。</td></tr><tr><td class="w"><ruby>嶺上牌<rt>リンシャンハイ</rt></ruby></td><td>リンシャンハイ</td><td>カンをしたあとに引く補充の牌。</td></tr><tr><td class="w"><ruby>両面<rt>リャンメン</rt></ruby></td><td>リャンメン</td><td>四五のような形で、三と六の2種類を待つこと。</td></tr><tr><td class="w"><ruby>嵌張<rt>カンチャン</rt></ruby></td><td>カンチャン</td><td>四六のような形で、間の五を待つこと。</td></tr><tr><td class="w"><ruby>辺張<rt>ペンチャン</rt></ruby></td><td>ペンチャン</td><td>一二（八九）のような形で、三（七）だけを待つこと。</td></tr><tr><td class="w"><ruby>単騎<rt>タンキ</rt></ruby></td><td>タンキ</td><td>1枚だけ残して、同じ牌で<ruby>雀頭<rt>ジャントウ</rt></ruby>を作るのを待つこと。</td></tr><tr><td class="w"><ruby>双碰<rt>シャンポン</rt></ruby></td><td>シャンポン</td><td><ruby>対子<rt>トイツ</rt></ruby>2組のどちらかが3枚になるのを待つこと。</td></tr><tr><td class="w"><ruby>么九牌<rt>ヤオチューハイ</rt></ruby></td><td>ヤオチューハイ</td><td>1・9の<ruby>数牌<rt>シューパイ</rt></ruby>と<ruby>字牌<rt>ジハイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>字牌<rt>ジハイ</rt></ruby></td><td>ジハイ</td><td>東・南・西・北・白・發・中。</td></tr><tr><td class="w"><ruby>数牌<rt>シューパイ</rt></ruby></td><td>シューパイ</td><td><ruby>萬子<rt>マンズ</rt></ruby>・<ruby>筒子<rt>ピンズ</rt></ruby>・<ruby>索子<rt>ソーズ</rt></ruby>の1〜9。</td></tr><tr><td class="w"><ruby>萬子<rt>マンズ</rt></ruby></td><td>マンズ</td><td>「萬」の字が書かれた<ruby>数牌<rt>シューパイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>筒子<rt>ピンズ</rt></ruby></td><td>ピンズ</td><td>丸が描かれた<ruby>数牌<rt>シューパイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>索子<rt>ソーズ</rt></ruby></td><td>ソーズ</td><td>竹（棒）が描かれた<ruby>数牌<rt>シューパイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>三元牌<rt>サンゲンパイ</rt></ruby></td><td>サンゲンパイ</td><td>白・發・中の3つ。</td></tr><tr><td class="w">白・發・中</td><td>ハク・ハツ・チュン</td><td><ruby>三元牌<rt>サンゲンパイ</rt></ruby>。3枚そろえると<ruby>役牌<rt>ヤクハイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>風牌<rt>フォンパイ</rt></ruby></td><td>フォンパイ（カゼハイ）</td><td>東・南・西・北。</td></tr><tr><td class="w">東・南・西・北</td><td>トン・ナン・シャー・ペー</td><td><ruby>風牌<rt>フォンパイ</rt></ruby>の読み方。</td></tr><tr><td class="w"><ruby>場風<rt>バカゼ</rt></ruby></td><td>バカゼ</td><td>その局の風（東場なら東）。3枚で<ruby>役牌<rt>ヤクハイ</rt></ruby>。</td></tr><tr><td class="w"><ruby>自風<rt>ジカゼ</rt></ruby></td><td>ジカゼ</td><td>自分の席の風（親は東）。3枚で<ruby>役牌<rt>ヤクハイ</rt></ruby>。</td></tr><tr><td class="w">親・子</td><td>オヤ・コ</td><td>親はその局の東家。<ruby>和了<rt>ホーラ</rt></ruby>ると点数が1.5倍。それ以外の3人が子。</td></tr><tr><td class="w"><ruby>翻<rt>ハン</rt></ruby></td><td>ハン</td><td>役やドラで増える、点数の単位。</td></tr><tr><td class="w"><ruby>符<rt>フ</rt></ruby></td><td>フ</td><td>手の形や待ちで決まる、点数のもう1つの単位。</td></tr><tr><td class="w">満貫・跳満・倍満</td><td>マンガン・ハネマン・バイマン</td><td>高い手の点数の区切り。子なら8,000点・12,000点・16,000点。</td></tr><tr><td class="w"><ruby>役満<rt>ヤクマン</rt></ruby></td><td>ヤクマン</td><td>最高の点数になる役（子32,000点）。</td></tr><tr><td class="w">河</td><td>ホー</td><td>捨てた牌を並べる場所。</td></tr><tr><td class="w"><ruby>現物<rt>ゲンブツ</rt></ruby></td><td>ゲンブツ</td><td>リーチした人がすでに捨てている牌。その人にはロンされない。</td></tr><tr><td class="w">筋</td><td>スジ</td><td>捨てられた牌から3つ離れた数字（四を捨てていれば一と七）。<ruby>両面<rt>リャンメン</rt></ruby>待ちでは当たりにくい。</td></tr><tr><td class="w"><ruby>振聴<rt>フリテン</rt></ruby></td><td>フリテン</td><td>自分の<ruby>和了<rt>ホーラ</rt></ruby>り牌を自分で捨てていて、ロンできない状態。</td></tr><tr><td class="w"><ruby>流局<rt>リューキョク</rt></ruby></td><td>リューキョク</td><td>誰も<ruby>和了<rt>ホーラ</rt></ruby>らずに、山がなくなって局が終わること。</td></tr><tr><td class="w"><ruby>喰い下がり<rt>クイサガリ</rt></ruby></td><td>クイサガリ</td><td>鳴くと役の<ruby>翻<rt>ハン</rt></ruby>が1つ下がること。</td></tr><tr><td class="w"><ruby>喰いタン<rt>クイタン</rt></ruby></td><td>クイタン</td><td>鳴いて作るタンヤオ。ありのルールが多い。</td></tr><tr><td class="w"><ruby>手牌<rt>テハイ</rt></ruby></td><td>テハイ</td><td>自分の手元にある牌（ふつう13枚）。</td></tr><tr><td class="w">役</td><td>ヤク</td><td>アガるために最低1つ必要な、点数になる決まり。</td></tr><tr><td class="w"><ruby>立直<rt>リーチ</rt></ruby></td><td>リーチ</td><td>鳴かずに<ruby>聴牌<rt>テンパイ</rt></ruby>したときに宣言する役。</td></tr><tr><td class="w"><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby></td><td>サンニンマージャン</td><td>3人で遊ぶ麻雀。<ruby>三麻<rt>サンマ</rt></ruby>（サンマ）とも言う。</td></tr><tr><td class="w"><ruby>北抜き<rt>ペーヌキ</rt></ruby></td><td>ペーヌキ</td><td><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby>で、北を横に出して代わりに1枚引くこと。抜いた北はドラになる。</td></tr></tbody></table></section>
+<!-- /YAKU-BODY -->
+
+<p class="note">ルールは、日本でいちばん多い「リーチ麻雀」の一般的なものです。赤ドラ・喰いタン・三人麻雀のルールなどは、遊ぶゲームや場所によって変わることがあります。</p>
 <p>手牌から何を切るかの練習には、<a href="/nanikiru/">麻雀 何切る練習（初心者向け）</a>も使ってください。</p>
 
 </div>
@@ -302,18 +598,12 @@ tr[hidden]{ display:none !important; }
 <script>
 "use strict";
 (function () {
-    /* 役・用語の表を、入れた文字で絞り込む（読み方も対象） */
-    function hook(inputId, selector) {
-        const q = document.getElementById(inputId);
-        q.addEventListener("input", () => {
-            const v = q.value.trim().toLowerCase();
-            document.querySelectorAll(selector).forEach((tr) => {
-                tr.hidden = v !== "" && !tr.textContent.toLowerCase().includes(v);
-            });
-        });
-    }
-    hook("q", "table.yakutable tbody tr");
-    hook("q2", "#words-table tbody tr");
+    /* 用語の表を、入れた文字で絞り込む（読み方も対象） */
+    const q = document.getElementById("q2");
+    if (q) q.addEventListener("input", () => {
+        const v = q.value.trim();
+        document.querySelectorAll("#words-table tbody tr").forEach((tr) => { tr.hidden = v !== "" && !tr.textContent.includes(v); });
+    });
 })();
 </script>
 

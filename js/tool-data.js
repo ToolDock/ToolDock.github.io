@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-04", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座を、「鳴くってなに？」から読めるように作り直し。役ごとに牌の絵の例（役の部分を赤枠）と条件・まちがえやすいところを1つずつ説明し、目次・三人麻雀の場合・すべての用語のふりがなを追加" },
   { date: "2026-12-04", id: "mahjong-yaku", kind: "new", text: "麻雀の役一覧と読み方（初心者向け役講座）を公開。役が成り立つ条件をやさしく説明し、鳴いてもいい役・門前だけの役、暗刻の数え方、よくある勘違い、用語の読み方一覧をまとめました" },
   { date: "2026-12-04", id: "nanikiru", kind: "new", text: "麻雀の何切る練習ツールを公開（初心者向け）。1枚切ると、聴牌に近づいたか（シャンテン数）と受け入れ枚数をほかの切り方と比べて表示し、狙える役と鳴いてよいかもヒントで出します" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「納める税金が残るか」の計算の流れ（所得→所得控除→税率→天引き額と比べる）と、学生の計算例を追加" },
