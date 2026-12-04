@@ -447,6 +447,8 @@
   function mountTopSlot() {
     const crumb = document.querySelector("nav.breadcrumb");
     if (!crumb || document.querySelector(".td-ad-top")) return;
+    /* 上の枠を出さないページ（何切る問題道場の出題中など。html に data-no-top-ad を付ける） */
+    if (document.documentElement.hasAttribute("data-no-top-ad")) return;
 
     const box = document.createElement("div");
     box.className = "td-ad-top";

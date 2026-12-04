@@ -20,7 +20,10 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /OGP -->
-<script> const CURRENT_TOOL = "nanikiru"; </script>
+<script> const CURRENT_TOOL = "nanikiru";
+/* 出題中（?q= のページ）は、上の広告・タイトル・タブを出さない */
+if (/[?&]q=\d/.test(location.search)) { document.documentElement.setAttribute("data-no-top-ad", ""); document.documentElement.classList.add("nk-playing"); }
+</script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
 <script src="/js/analytics.js"></script>
@@ -143,7 +146,8 @@ button.tile:hover{ transform:translateY(-3px); }
 .lv-table{ width:100%; border-collapse:collapse; margin:10px 0 0; font-size:.9rem; }
 .lv-table th, .lv-table td{ padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
 .reset{ padding:0; border:0; background:none; font:inherit; font-size:.85em; color:var(--muted, #666); text-decoration:underline; cursor:pointer; margin-left:6px; }
-.home-link{ font-weight:700; margin-right:auto; }
+.btn.quit{ order:9; margin-left:auto; padding:6px 12px; font-size:.85rem; text-decoration:none; }
+html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 .gain{ margin:8px 0 0; font-weight:700; color:#b45309; }
 .gain.up{ font-size:1.1rem; color:#15803d; }
 .qhead{ margin:0 0 4px; font-size:.85rem; color:var(--muted, #666); }
@@ -211,7 +215,7 @@ button.tile:hover{ transform:translateY(-3px); }
 
     <!-- 問題のページ -->
     <div class="score" id="score" hidden aria-live="polite">
-        <a href="/nanikiru/" class="home-link">← 道場のホーム</a>
+        <a href="/nanikiru/" class="btn sub quit">出題を終了する</a>
         <span>段位 <b id="qRank">入門</b></span>
         <span>第<b id="qNo">1</b>問</span>
         <span>正解 <b id="qOk">0</b> / <b id="qAll">0</b></span>
