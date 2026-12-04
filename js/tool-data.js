@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に4章「ドラ」を追加。ドラ・カンドラ・赤ドラ・裏ドラ・抜きドラを、役と同じように「成り立つ条件」「まちがえやすいところ」で説明" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に「ドラってなに？」を追加。ドラ・赤ドラ・裏ドラ・抜きドラを、牌の絵とまとめの表で説明" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に「点数のめやす（何翻で何点？）」の節を追加。翻の数え方、子と親の点数表、ツモのときの払い方" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：牌の絵で、鳴いた牌（チー・ポン・カン）を実際の卓と同じように右はしに寄せて表示" },
