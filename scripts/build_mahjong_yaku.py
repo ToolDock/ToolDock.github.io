@@ -174,6 +174,18 @@ BASICS = [
 <h4>ポン：同じ牌3枚を作る</h4>
 <p><strong>誰が捨てた牌でも</strong>もらえます。手の2枚と合わせて、同じ牌3枚にします。</p>
 {hand("*(ポン)666z", "手に發が2枚あるとき、誰かが捨てた發をもらって、發を3枚にする")}
+<h4>チーとポンのちがい（まとめ）</h4>
+<table class="plain">
+<thead><tr><th></th><th>チー</th><th>ポン</th></tr></thead>
+<tbody>
+<tr><td>作るもの</td><td>3つ続き（三四五など）</td><td>同じ牌3枚（發發發など）</td></tr>
+<tr><td>誰の捨て牌から</td><td><strong>左どなりの人だけ</strong></td><td><strong>誰からでも</strong></td></tr>
+<tr><td>使える牌</td><td>数牌だけ（字牌は続かないので×）</td><td>数牌も字牌もOK</td></tr>
+<tr><td>同じ牌で2人が鳴こうとしたら</td><td colspan="2">ポンが優先（チーは取られる）</td></tr>
+<tr><td>{{三人麻雀|サンニンマージャン}}</td><td>できない</td><td>できる</td></tr>
+</tbody>
+</table>
+<p>どちらも「鳴き」なので、<strong>チーでもポンでも、そのあとはリーチできません</strong>。ただし{{役牌|ヤクハイ}}（白・發・中など）は「同じ牌3枚」の役なので、ポンで作れて、鳴いても役になります。</p>
 <h4>カン：同じ牌4枚</h4>
 <p>同じ牌を4枚そろえることです。カンをすると、牌を1枚追加で引きます。カンには3種類あり、<a href="#kan">下の表</a>のように「鳴いたことになる」ものと「ならない」ものがあります。</p>
 <h4>鳴いた牌はどうなる？</h4>
@@ -646,7 +658,7 @@ def link_terms(body):
         return (f"(?<!{a})" if a else "") + re.escape(t) + (f"(?!{z})" if z else "")
     pat = re.compile("|".join(bound(t) for t in terms))
 
-    SKIP = {"a", "h1", "h2", "h3", "h4", "nav", "span", "rt", "figure"}
+    SKIP = {"a", "h1", "h2", "h3", "h4", "th", "nav", "span", "rt", "figure"}
     out = []
     skip_name, skip_depth = None, 0
     cur, seen = None, set()
