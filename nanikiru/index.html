@@ -73,9 +73,9 @@ button.tile:hover{ transform:translateY(-3px); }
 .bar select{ font:inherit; font-size:16px; padding:5px 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
 .btn{ padding:9px 18px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
 .btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
-.tabs{ display:flex; gap:6px; margin:0 0 14px; }
-.tabs button{ flex:1; padding:9px 6px; border:1px solid var(--c); background:#fff; color:var(--c); font:inherit; font-weight:700; border-radius:var(--r-ctl); cursor:pointer; }
-.tabs button.on{ background:var(--c); color:#fff; }
+.tabs{ display:flex; margin:0 0 16px; border-bottom:2px solid var(--line); }
+.tabs button{ flex:1; padding:11px 4px 9px; margin-bottom:-2px; border:0; border-bottom:3px solid transparent; background:none; color:var(--muted, #666); font:inherit; font-size:.98rem; font-weight:700; white-space:nowrap; cursor:pointer; }
+.tabs button.on{ color:var(--c); border-bottom-color:var(--c); }
 .palette{ display:grid; grid-template-columns:repeat(9, 38px); gap:4px; margin:8px 0; }
 .prompt{ font-weight:700; margin:4px 0 0; }
 .now{ font-size:.92rem; margin:2px 0 0; }
@@ -148,7 +148,7 @@ button.tile:hover{ transform:translateY(-3px); }
 .reset{ padding:0; border:0; background:none; font:inherit; font-size:.85em; color:var(--muted, #666); text-decoration:underline; cursor:pointer; margin-left:6px; }
 .btn.quit{ order:9; margin-left:auto; padding:6px 12px; font-size:.85rem; text-decoration:none; }
 html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
-.mode-cards{ grid-template-columns:1fr 1fr !important; }
+
 .result-msg{ margin:0 0 10px; padding:10px 12px; border-left:4px solid var(--c); background:#fff5f5; font-weight:700; }
 .gain{ margin:8px 0 0; font-weight:700; color:#b45309; }
 .gain.up{ font-size:1.1rem; color:#15803d; }
@@ -179,24 +179,20 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 </div>
 
 <div class="tabs" role="tablist">
-    <button type="button" id="tabQuiz" class="on">何切る問題（道場）</button>
-    <button type="button" id="tabInput">自分の手牌を入れる</button>
+    <button type="button" id="tabDan" class="on">段位認定</button>
+    <button type="button" id="tabTrain">トレーニング</button>
+    <button type="button" id="tabInput">手牌を入れる</button>
 </div>
 
 <div id="quizBox">
     <!-- 道場のホーム（/nanikiru/ だけ。問題のページ ?q= では出さない） -->
     <div id="home" hidden>
-        <div class="rank-card">
+        <div class="rank-card" id="rankCard">
             <p class="result-msg" id="hResult" hidden></p>
             <p class="rank-line"><span class="rank-lead">あなたの最高段位</span><span class="rank-name" id="hRank">なし</span></p>
             <p class="rank-next" id="hNext">段位認定モード（60問）を受けると、段位がつきます。</p>
         </div>
 
-        <h2 class="h-sub">モードを選ぶ</h2>
-        <div class="lv-cards mode-cards" role="radiogroup" aria-label="モード">
-            <label class="lv-card"><input type="radio" name="mode" value="d"><b>段位認定</b><span>ランダム60問。正解数で段位が決まる</span><em>入門〜十段</em></label>
-            <label class="lv-card"><input type="radio" name="mode" value="t"><b>トレーニング</b><span>難易度を選んで、好きなだけ解く</span><em>終わりなし</em></label>
-        </div>
         <div id="lvBox">
             <h2 class="h-sub">難易度を選ぶ</h2>
             <div class="lv-cards" role="radiogroup" aria-label="難易度">
@@ -295,7 +291,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 
 <h2>使い方</h2>
 <ol>
-<li>道場のホームでモードを選びます。段位認定モードは60問、トレーニングモードは難易度を選んで終わりなく解けます。</li>
+<li>道場のホームの上のタブで、モードを選びます。「段位認定」は60問、「トレーニング」は難易度を選んで終わりなく解けます。「手牌を入れる」では、自分の手牌で答え合わせができます。</li>
 <li>14枚の手牌が出ます。何を切るか決めて牌を押し、「解答する」を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
 <li>正解（受け入れがいちばん多い切り方）・惜しい（聴牌までの枚数はそのまま）・不正解（聴牌から遠ざかる）と、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題に進みます。段位認定モードでは、60問解き終わると段位が決まります。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
@@ -443,6 +439,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     let rec = blank();
     try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && typeof r.all === "number") rec = Object.assign(rec, r); } catch (e) {}
     if (!rec.byLv || typeof rec.byLv !== "object") rec.byLv = {};
+    let homeMode = rec.mode === "t" ? "t" : "d";   /* ホームのタブ：d=段位認定 / t=トレーニング */
     function saveRec() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
 
     /* 段位認定モード：難易度ランダムの60問。難しい問題ほど重く数える（聴牌まであと1枚=1・2枚=2・3枚=3）。
@@ -478,7 +475,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
             return `<tr><td>${LV_NAME[lv]}</td><td>${x.ok} / ${x.all}</td><td>${x.all ? Math.round(100 * x.ok / x.all) + "%" : "-"}</td></tr>`;
         }).join("");
         const hist = rec.hist || [];
-        $("histTable").hidden = !hist.length; $("histHead").hidden = !hist.length;
+        $("histTable").hidden = homeMode !== "d" || !hist.length; $("histHead").hidden = homeMode !== "d" || !hist.length;
         $("sHist").innerHTML = hist.map((h) => `<tr><td>${h.date}</td><td>${h.ok} / ${SESSION_N}</td><td><b>${h.rank}</b></td></tr>`).join("");
     }
     /* 1問ぶん採点（パスは不正解あつかい）。w は問題の重さ（聴牌まであと何枚か）。段位認定の60問目なら認定して true を返す */
@@ -700,7 +697,8 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     }
     function setMode(m) {
         mode = m;
-        $("tabQuiz").classList.toggle("on", m === "quiz");
+        $("tabDan").classList.toggle("on", m === "quiz" && homeMode === "d");
+        $("tabTrain").classList.toggle("on", m === "quiz" && homeMode === "t");
         $("tabInput").classList.toggle("on", m === "input");
         $("quizBox").hidden = m !== "quiz";
         $("inputBox").hidden = m !== "input";
@@ -712,7 +710,8 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         chosen = -1;
         if (m === "quiz") { if (!isHome) deal(); } else { hand = []; answered = false; render(); }
     }
-    $("tabQuiz").addEventListener("click", () => setMode("quiz"));
+    $("tabDan").addEventListener("click", () => { homeMode = "d"; rec.mode = "d"; saveRec(); syncMode(); setMode("quiz"); });
+    $("tabTrain").addEventListener("click", () => { homeMode = "t"; rec.mode = "t"; saveRec(); syncMode(); setMode("quiz"); });
     $("tabInput").addEventListener("click", () => setMode("input"));
     function nextQ() { if ($("next").dataset.home) location.href = "/nanikiru/"; else goNext(); }
     $("deal").addEventListener("click", () => {
@@ -730,19 +729,18 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     $("next").addEventListener("click", nextQ);
     $("resetScore").addEventListener("click", () => { if (!confirm("段位と戦績を消しますか？")) return; const lv = rec.lv, md = rec.mode; rec = blank(); rec.lv = lv; rec.mode = md; saveRec(); showRec(); location.reload(); });
     /* ホーム：モード（と、トレーニングなら難易度）を選んで開始 */
-    const curMode = () => (document.querySelector('input[name="mode"]:checked') || {}).value || "d";
+    const curMode = () => homeMode;
     function syncMode() {
         const m = curMode();
         $("lvBox").hidden = m !== "t";
+        $("rankCard").hidden = m !== "d";
+        const hist = (rec.hist || []).length;
+        $("histHead").hidden = m !== "d" || !hist; $("histTable").hidden = m !== "d" || !hist;
         $("start").textContent = m === "d" ? "段位認定を始める（60問）→" : "トレーニングを始める →";
         $("modeNote").textContent = m === "d"
             ? "難易度がランダムの60問。難しい問題ほど重く数えて、正解数から段位が決まります。むずかしい問題でも58問以上正解できる実力なら十段。"
             : "選んだ難易度の問題が、終わりなく出てきます。段位は変わりません。";
     }
-    document.querySelectorAll('input[name="mode"]').forEach((r) => {
-        r.checked = r.value === (rec.mode === "t" ? "t" : "d");
-        r.addEventListener("change", () => { rec.mode = r.value; saveRec(); syncMode(); });
-    });
     document.querySelectorAll('input[name="lv"]').forEach((r) => {
         r.checked = r.value === (LEVELS.includes(rec.lv) ? rec.lv : "2");
         r.addEventListener("change", () => { rec.lv = r.value; saveRec(); });
