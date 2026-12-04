@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>麻雀 何切る練習ツール（初心者向け）｜シャンテン数・受け入れ枚数と狙える役がわかる - ToolDock</title>
-<meta name="description" content="麻雀の「何を切るか」を練習できる無料ツール。ランダムに配られる手牌か、自分の手牌を入れて1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役や、鳴いても役が残るかのヒントつき。">
+<title>何切る問題道場｜麻雀の初心者向け何切る問題が無限に出る（受け入れ枚数で答え合わせ） - ToolDock</title>
+<meta name="description" content="麻雀の何切る問題が、次から次へと出てくる無料の練習ツール。14枚の手牌から1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）で答え合わせ。正解数・連続正解の記録、難しさ（1〜3シャンテン）の選択、狙える役のヒント、自分の手牌を入れての答え合わせにも対応。">
 <link rel="canonical" href="https://tooldock.github.io/nanikiru/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="麻雀 何切る練習ツール（初心者向け）｜シャンテン数・受け入れ枚数と狙える役がわかる | ToolDock">
-<meta property="og:description" content="麻雀の「何を切るか」を練習できる無料ツール。ランダムに配られる手牌か、自分の手牌を入れて1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役や、鳴いても役が残るかのヒントつき。">
+<meta property="og:title" content="何切る問題道場｜麻雀の初心者向け何切る問題が無限に出る（受け入れ枚数で答え合わせ） | ToolDock">
+<meta property="og:description" content="麻雀の何切る問題が、次から次へと出てくる無料の練習ツール。14枚の手牌から1枚切ると、聴牌に近づいたか（シャンテン数）と、次に引くと進む牌（受け入れ枚数）で答え合わせ。正解数・連続正解の記録、難しさ（1〜3シャンテン）の選択、狙える役のヒント、自分の手牌を入れての答え合わせにも対応。">
 <meta property="og:url" content="https://tooldock.github.io/nanikiru/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/nanikiru.png">
 <meta property="og:image:width" content="1200">
@@ -112,39 +112,55 @@ button.tile:hover{ transform:translateY(-3px); }
 .tool-article th{ background:var(--surface-2); }
 .td-banner .to-yaku{ margin-top:8px; font-weight:700; }
 .td-banner .to-yaku a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.score{ display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; margin:0 0 10px; padding:8px 12px; background:#f6f4ee; border-radius:var(--r-ctl); font-size:.92rem; }
+.score b{ font-size:1.2rem; margin:0 2px; }
+.score .reset{ margin-left:auto; padding:0; border:0; background:none; font:inherit; font-size:.78rem; color:var(--muted, #666); text-decoration:underline; cursor:pointer; }
+.btn.skip{ padding:6px 14px; font-size:.88rem; }
+.score .best{ color:var(--muted, #666); }
+.bar select{ max-width:100%; }
+.next-wrap{ margin:12px 0; text-align:center; }
+.btn.next{ font-size:1.05rem; padding:12px 28px; min-width:60%; }
+.mark{ display:inline-block; min-width:1.6em; text-align:center; margin-right:4px; }
 </style>
 </head>
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
-<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>麻雀 何切る練習（初心者向け）</span></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "麻雀 何切る練習（初心者向け）", "item": "https://tooldock.github.io/nanikiru/"}]}</script>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>何切る問題道場（麻雀・初心者向け）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "何切る問題道場（麻雀・初心者向け）", "item": "https://tooldock.github.io/nanikiru/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="container">
 
 <div class="td-banner">
-    <h1>麻雀 何切る練習（初心者向け）</h1>
-    <p>手牌から1枚切ると、聴牌に近づいたか（シャンテン数）と、次に何を引けば進むか（受け入れ枚数）を、ほかの切り方と比べて表示します。狙える役と、鳴いても役が残るかのヒントつき。</p>
+    <h1>何切る問題道場（麻雀・初心者向け）</h1>
+    <p>何切る問題が、次から次へと出てきます。1枚切ると、聴牌に近づいたか（シャンテン数）と、次に何を引けば進むか（受け入れ枚数）で答え合わせ。正解数と連続正解を記録しながら、何切るの感覚を身につけましょう。</p>
     <p class="to-yaku">役一覧の解説はこちら → <a href="/mahjong-yaku/">麻雀の役を超初心者向けに解説</a></p>
 </div>
 
 <div class="tabs" role="tablist">
-    <button type="button" id="tabQuiz" class="on">ランダムに配る</button>
+    <button type="button" id="tabQuiz" class="on">何切る問題（道場）</button>
     <button type="button" id="tabInput">自分の手牌を入れる</button>
 </div>
 
 <div id="quizBox">
+    <div class="score" id="score" aria-live="polite">
+        <span>第<b id="qNo">1</b>問</span>
+        <span>正解 <b id="qOk">0</b> / <b id="qAll">0</b></span>
+        <span>連続正解 <b id="qRun">0</b></span>
+        <span class="best">最高 <b id="qBest">0</b> 連続</span>
+        <button type="button" class="reset" id="resetScore">記録を消す</button>
+    </div>
     <div class="bar">
-        <label>手の進み具合
+        <label>難しさ
             <select id="level">
-                <option value="1">聴牌まであと1枚（1シャンテン）</option>
-                <option value="2" selected>あと2枚（2シャンテン）</option>
-                <option value="3">あと3枚（3シャンテン）</option>
-                <option value="any">ランダム（配られたまま）</option>
+                <option value="1">やさしい（聴牌まであと1枚）</option>
+                <option value="2" selected>ふつう（あと2枚）</option>
+                <option value="3">むずかしい（あと3枚）</option>
+                <option value="any">ごちゃまぜ</option>
             </select>
         </label>
-        <button type="button" class="btn" id="deal">次の手を配る</button>
+        <button type="button" class="btn sub skip" id="deal">とばす</button>
     </div>
 </div>
 
@@ -166,6 +182,7 @@ button.tile:hover{ transform:translateY(-3px); }
 <section class="result" id="result" hidden aria-live="polite">
     <p class="verdict" id="verdict"></p>
     <p id="verdictSub" style="margin:0;font-size:.92rem"></p>
+    <p class="next-wrap" id="nextWrap" hidden><button type="button" class="btn next" id="next">次の問題へ →</button></p>
     <table class="cmp">
         <thead><tr><th>切る</th><th>聴牌まで</th><th>受け入れ（次に引くと進む牌）</th></tr></thead>
         <tbody id="cmpRows"></tbody>
@@ -184,8 +201,9 @@ button.tile:hover{ transform:translateY(-3px); }
 
 <h2>使い方</h2>
 <ol>
-<li>「ランダムに配る」では、聴牌まであと何枚の手を配るかを選び、「次の手を配る」を押します。手牌の牌を押すと、その牌を切ります。</li>
-<li>切ると、聴牌に近づいたか・そのままか・遠ざかったかと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。いちばん受け入れが多い切り方に「最善」の印が付きます。</li>
+<li>「何切る問題（道場）」では、14枚の手牌が出ます。何を切るか決めて、その牌を押してください。右はしの少し離れた牌が、いま引いた牌です。</li>
+<li>切ると、正解（受け入れがいちばん多い切り方）か、惜しい（聴牌までの枚数はそのまま）か、不正解（聴牌から遠ざかる）かと、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、どんどん次の問題に進めます。</li>
+<li>最初に切った牌で正解数・連続正解を数えます（記録はこの端末のブラウザに残ります）。答えを見たあとに、別の牌を押して比べることもできます。難しさは、聴牌まであと何枚の手を出すかで選べます。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
 </ol>
 
@@ -263,6 +281,14 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     let hand = [];          /* 牌の番号の配列（並べ替え済み）。最後の1枚はツモ牌として少し離して表示 */
     let drawn = -1;
     let answered = false;
+    let firstPick = null;   /* 道場：最初に切った牌だけを採点する */
+
+    /* 記録（この端末のブラウザだけ） */
+    const KEY = "tooldock-nanikiru-dojo";
+    let rec = { ok: 0, all: 0, run: 0, best: 0 };
+    try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && typeof r.all === "number") rec = Object.assign(rec, r); } catch (e) {}
+    function saveRec() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
+    function showRec() { $("qNo").textContent = rec.all + (firstPick === null ? 1 : 0); $("qOk").textContent = rec.ok; $("qAll").textContent = rec.all; $("qRun").textContent = rec.run; $("qBest").textContent = rec.best; }
 
     function countsOf(arr) { const c = Array(34).fill(0); arr.forEach((x) => c[x]++); return c; }
 
@@ -273,14 +299,20 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         for (let tries = 0; tries < 4000; tries++) {
             for (let i = wall.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wall[i], wall[j]] = [wall[j], wall[i]]; }
             const h = wall.slice(0, 14);
-            const best = N.analyze(countsOf(h))[0].shanten;
-            if (want === "any" ? best >= 0 : best === Number(want)) {
+            const rows = N.analyze(countsOf(h));
+            const best = rows[0].shanten;
+            const tops = rows.filter((r) => r.shanten === best && r.total === rows[0].total).length;
+            const worse = rows.some((r) => r.shanten > best || r.total < rows[0].total);
+            const okShape = tries > 3000 || (tops <= 3 && worse);
+            if ((want === "any" ? best >= 0 && best <= 3 : best === Number(want)) && okShape) {
                 drawn = h[13];
                 hand = h.slice(0, 13).sort((a, b) => a - b).concat([drawn]);
                 break;
             }
         }
         answered = false;
+        firstPick = null;
+        $("nextWrap").hidden = true;
         render();
     }
 
@@ -294,7 +326,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         });
         const n = hand.length;
         if (mode === "quiz") {
-            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "何を切りますか？（右端がいま引いた牌）";
+            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "何を切る？（右はしがいま引いた牌）";
         } else {
             $("prompt").textContent = n === 14 ? "牌を押すと、その牌を切ったときの結果を出します。" : `手牌 ${n} / 14枚`;
         }
@@ -302,7 +334,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
             const c = countsOf(hand);
             const s = n === 14 ? N.analyze(c)[0].shanten : N.shanten(c);
             $("now").textContent = n === 14 ? (s < 0 ? "この手は和了の形です。" : `いまの手：いちばんよく切ると ${label(s)}`) : `いまの13枚：${label(s)}`;
-            showHints(c);
+            if (mode === "input" || answered) showHints(c); else $("hints").hidden = true;
             if (n === 13 && mode === "input") showUkeire13(c);
         } else { $("now").textContent = ""; $("hints").hidden = true; }
         if (n < 13 || (mode === "quiz" && !answered)) $("result").hidden = true;
@@ -324,9 +356,21 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         document.querySelectorAll("#hand .tile")[idx].classList.add("picked");
 
         const v = $("verdict");
-        if (mine.shanten > before) { v.className = "verdict bad"; v.textContent = `${tileName(picked)}を切ると、聴牌から遠ざかります（あと${before}枚 → ${mine.shanten}枚）`; }
-        else if (mine.total === best.total) { v.className = "verdict good"; v.textContent = `${tileName(picked)}切りは最善です（受け入れ ${mine.total}枚）`; }
-        else { v.className = "verdict ok"; v.textContent = `${tileName(picked)}切りは、聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
+        const grade = mine.shanten > before ? "bad" : mine.total === best.total ? "good" : "ok";
+        const mark = mode === "quiz" ? { good: "◎ 正解！", ok: "△ 惜しい", bad: "✕ 不正解" }[grade] + "　" : "";
+        if (grade === "bad") { v.className = "verdict bad"; v.textContent = `${mark}${tileName(picked)}を切ると、聴牌から遠ざかります（あと${before}枚 → ${mine.shanten}枚）`; }
+        else if (grade === "good") { v.className = "verdict good"; v.textContent = `${mark}${tileName(picked)}切りは最善です（受け入れ ${mine.total}枚）`; }
+        else { v.className = "verdict ok"; v.textContent = `${mark}${tileName(picked)}切りは、聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
+        if (mode === "quiz" && firstPick === null) {
+            firstPick = picked;
+            rec.all++;
+            if (grade === "good") { rec.ok++; rec.run++; rec.best = Math.max(rec.best, rec.run); } else rec.run = 0;
+            saveRec(); showRec();
+        }
+        if (mode === "quiz" && firstPick !== null && firstPick !== picked) {
+            v.textContent += "（採点は最初に切った牌）";
+        }
+        $("nextWrap").hidden = mode !== "quiz";
         const bestTiles = rows.filter((r) => r.shanten === best.shanten && r.total === best.total).map((r) => tileName(r.tile));
         $("verdictSub").textContent = mine.shanten > before
             ? `いちばんよいのは ${bestTiles.join("・")} 切り（受け入れ ${best.total}枚）。`
@@ -417,14 +461,19 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         $("tabInput").classList.toggle("on", m === "input");
         $("quizBox").hidden = m !== "quiz";
         $("inputBox").hidden = m !== "input";
+        $("nextWrap").hidden = true;
         if (m === "quiz") deal(); else { hand = []; answered = false; render(); }
     }
     $("tabQuiz").addEventListener("click", () => setMode("quiz"));
     $("tabInput").addEventListener("click", () => setMode("input"));
-    $("deal").addEventListener("click", deal);
+    function nextQ() { deal(); showRec(); $("quizBox").scrollIntoView({ block: "start", behavior: "smooth" }); }
+    $("deal").addEventListener("click", () => { deal(); showRec(); });
+    $("next").addEventListener("click", nextQ);
+    $("resetScore").addEventListener("click", () => { if (!confirm("正解数・連続正解の記録を消しますか？")) return; rec = { ok: 0, all: 0, run: 0, best: 0 }; saveRec(); showRec(); });
     $("clear").addEventListener("click", () => { hand = []; answered = false; render(); });
     $("level").addEventListener("change", deal);
     ["bakaze", "jikaze"].forEach((id) => $(id).addEventListener("change", () => { if (hand.length >= 13) showHints(countsOf(hand)); }));
+    showRec();
     deal();
 })();
 </script>
