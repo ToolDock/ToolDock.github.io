@@ -586,6 +586,112 @@ def auto_ruby(body):
     return "".join(out)
 
 
+# ---- 本文の専門用語に、説明のある場所へのリンクを付ける ----
+# 役・基本の節に説明があるものはその節へ、それ以外は用語一覧の行（#w-番号）へ。
+# 同じ段落（p・li・表のマス）の中では、その用語の最初の1回だけ。見出し・目次・牌の絵・用語一覧の表の中と、説明している節そのものの中には付けない。
+SECTION_LINKS = {
+    "riichi": ["立直", "リーチ"], "ippatsu": ["一発"], "tsumo": ["門前清自摸和"],
+    "tanyao": ["断幺九", "タンヤオ"], "pinfu": ["平和", "ピンフ"], "iipeikou": ["一盃口", "イーペーコー"],
+    "yakuhai": ["役牌"], "chance": ["嶺上開花", "槍槓", "海底摸月", "河底撈魚"],
+    "double-riichi": ["両立直", "ダブルリーチ", "ダブリー"], "chiitoitsu": ["七対子", "チートイツ", "チートイ"],
+    "sanshoku": ["三色同順"], "ittsuu": ["一気通貫", "イッツー"], "chanta": ["混全帯幺九", "チャンタ"],
+    "toitoi": ["対々和", "トイトイ"], "sanankou": ["三暗刻"], "sanshoku-doukou": ["三色同刻"],
+    "sankantsu": ["三槓子"], "shousangen": ["小三元"], "honroutou": ["混老頭"],
+    "ryanpeikou": ["二盃口", "リャンペーコー"], "honitsu": ["混一色", "ホンイツ"],
+    "junchan": ["純全帯幺九", "ジュンチャン"], "chinitsu": ["清一色", "チンイツ"],
+    "kokushi": ["国士無双"], "suuankou": ["四暗刻"], "daisangen": ["大三元"], "tsuuiisou": ["字一色"],
+    "shousuushii": ["小四喜"], "daisuushii": ["大四喜"], "ryuuiisou": ["緑一色"], "chinroutou": ["清老頭"],
+    "suukantsu": ["四槓子"], "chuuren": ["九蓮宝燈"], "tenhou": ["天和", "地和"],
+    "yakuman": ["役満"], "sanma": ["三人麻雀", "三麻"],
+    "agari": ["役", "和了"], "naki": ["副露", "鳴く", "鳴いた", "鳴いて", "鳴いても", "鳴き", "鳴かず", "鳴かない", "鳴ける"],
+    "menzen": ["門前", "メンゼン"], "tenpai": ["聴牌", "テンパイ", "自摸", "ツモ", "栄和", "ロン"],
+    "anko": ["暗刻", "アンコー"], "ryuukyoku": ["流局"], "honba": ["本場"],
+    "tachimawari": ["押し引き"],
+}
+# 用語一覧にあっても、リンクにすると紛らわしいもの
+NO_LINK = {"子", "親・子", "翻", "符", "手牌", "役", "東・南・西・北", "白・發・中"}
+KANJI_RE = r"[一-鿿々]"
+KATA = r"[゠-ヿー]"
+
+
+def link_targets():
+    """用語 → リンク先の id。長い用語を先に試す"""
+    t = {}
+    for sid, words in SECTION_LINKS.items():
+        for w in words:
+            t[w] = sid
+    forms = {"降り": ["降りる", "降りて", "降りた", "降り"]}
+    for i, (w, yomi, _) in enumerate(words_rows(), 1):
+        for f in forms.get(w, []):
+            t.setdefault(f, f"w-{i}")
+        if w in NO_LINK:
+            continue
+        for part in w.split("・"):
+            t.setdefault(part, f"w-{i}")
+        # 読みがカタカナなら、カタカナで書いたときにも付ける（2文字以上）
+        for part in re.split(r"[・（）()]", yomi):
+            if len(part) >= 2 and re.fullmatch(KATA + "+", part):
+                t.setdefault(part, f"w-{i}")
+    return t
+
+
+def link_terms(body):
+    targets = link_targets()
+    terms = sorted(targets, key=len, reverse=True)
+    # ことばの切れ目：前後が同じ種類の文字（漢字なら漢字、カタカナならカタカナ）でないこと
+    def bound(t):
+        a = KANJI_RE if re.match(KANJI_RE, t[0]) else KATA if re.match(KATA, t[0]) else None
+        z = KANJI_RE if re.match(KANJI_RE, t[-1]) else KATA if re.match(KATA, t[-1]) else None
+        return (f"(?<!{a})" if a else "") + re.escape(t) + (f"(?!{z})" if z else "")
+    pat = re.compile("|".join(bound(t) for t in terms))
+
+    SKIP = {"a", "h1", "h2", "h3", "h4", "nav", "span", "rt", "figure"}
+    out = []
+    skip_name, skip_depth = None, 0
+    cur, seen = None, set()
+
+    def link(word, text_html):
+        tid = targets[word]
+        if tid == cur or (cur, word) in seen or skip_name:
+            return None
+        seen.add((cur, word))
+        return f'<a class="term" href="#{tid}">{text_html}</a>'
+
+    for part in re.split(r"(<ruby>.*?</ruby>|<[^>]+>)", body):
+        if not part:
+            continue
+        if part.startswith("<ruby>"):
+            m = re.match(r"<ruby>(.*?)<rt>", part)
+            word = m.group(1) if m else ""
+            r = link(word, part) if word in targets else None
+            out.append(r or part)
+            continue
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                closing, name = m.group(1) == "/", m.group(2).lower()
+                if not closing and name in ("p", "li", "td", "figcaption"):
+                    seen = set()
+                if not closing and name in ("section", "h2"):
+                    im = re.search(r'id="([^"]+)"', part)
+                    if name == "section" or im:
+                        cur = im.group(1) if im else cur
+                if skip_name:
+                    if name == skip_name:
+                        skip_depth += -1 if closing else (0 if part.endswith("/>") else 1)
+                        if skip_depth == 0:
+                            skip_name = None
+                elif not closing and (name in SKIP or (name == "table" and 'id="words-table"' in part)):
+                    skip_name, skip_depth = name, 1
+            out.append(part)
+            continue
+        if skip_name:
+            out.append(part)
+            continue
+        out.append(pat.sub(lambda m: link(m.group(0), m.group(0)) or m.group(0), part))
+    return "".join(out)
+
+
 def build():
     def yname(name, yomi):
         return ruby("{" + name + "|" + yomi + "}") if yomi else ruby(name)
@@ -656,7 +762,7 @@ def build():
                     f'<p class="q">「{ruby(q)}」</p><p>{ruby(a)}</p>{back}</section>')
     words = (f'<section class="sec" id="words"><h2 class="part">{num["words"]} 用語の読み方一覧</h2>'
              '<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
-             + "".join(f'<tr><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for w, y, m in words_rows())
+             + "".join(f'<tr id="w-{i}"><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for i, (w, y, m) in enumerate(words_rows(), 1))
              + f"</tbody></table>{back}</section>")
     # 記事の途中の広告（js/ads.js の data-ad-spot）。章の頭と、長い章の途中に置き、
     # ads.js が画面4枚以上あくものだけを、data-ad-spot-max の数まで使う（2026-12：持ち主の希望で6つまで）
@@ -668,7 +774,7 @@ def build():
         assert body.count(sp) == 1, sp
         body = body.replace(sp, sp[:-1] + " data-ad-spot>")
     body = body.replace('<nav class="toc"', '<nav class="toc" data-ad-spot-max="6"', 1)
-    return auto_ruby(body)
+    return link_terms(auto_ruby(body))
 
 def main():
     s = PAGE.read_text(encoding="utf-8")
