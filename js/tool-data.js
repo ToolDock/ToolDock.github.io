@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-04", id: "mahjong-yaku", kind: "new", text: "麻雀の役一覧と読み方（初心者向け役講座）を公開。役が成り立つ条件をやさしく説明し、鳴いてもいい役・門前だけの役、暗刻の数え方、よくある勘違い、用語の読み方一覧をまとめました" },
   { date: "2026-12-04", id: "nanikiru", kind: "new", text: "麻雀の何切る練習ツールを公開（初心者向け）。1枚切ると、聴牌に近づいたか（シャンテン数）と受け入れ枚数をほかの切り方と比べて表示し、狙える役と鳴いてよいかもヒントで出します" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「納める税金が残るか」の計算の流れ（所得→所得控除→税率→天引き額と比べる）と、学生の計算例を追加" },
   { date: "2026-12-03", id: "fukugyo", kind: "update", text: "副業の判定ツールに「確定申告の義務がある人」を追加。会社員・2か所以上の給与・フリーランス・年金・株やFXなどの場合と、義務がなくても税金が戻る還付申告をまとめました" },
@@ -658,6 +659,15 @@ window.TOOLS = [
     themeColor: "#2563eb",
     category: "game",
     url: "/satei/"
+  },
+  {
+    id: "mahjong-yaku",
+    title: "麻雀の役一覧と読み方（初心者向け役講座）",
+    desc: "役が成り立つ条件を、専門用語をなるべく使わずに説明。鳴いてもいい役・門前だけの役、暗刻の数え方、用語の読み方一覧も。",
+    seoTitle: "麻雀の役一覧と読み方（初心者向け役講座）｜鳴いてもいい役・門前だけの役と、三暗刻などのよくある勘違い",
+    seoDesc: "麻雀を始めたばかりの人向けに、役の成り立つ条件を専門用語をなるべく使わずに説明した役講座です。門前清（メンゼンチン）・暗槓（アンカン）などの用語の読み方一覧、鳴いてもいい役と門前だけの役の見分け方、「ポンで三暗刻は作れない」などのよくある勘違いもまとめています。",
+    category: "game",
+    url: "/mahjong-yaku/"
   },
   {
     id: "nanikiru",
