@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>麻雀の役一覧と読み方（初心者向け役講座）｜鳴いてもいい役・門前だけの役と、三暗刻などのよくある勘違い - ToolDock</title>
+<meta name="description" content="麻雀を始めたばかりの人向けに、役の成り立つ条件を専門用語をなるべく使わずに説明した役講座です。門前清（メンゼンチン）・暗槓（アンカン）などの用語の読み方一覧、鳴いてもいい役と門前だけの役の見分け方、「ポンで三暗刻は作れない」などのよくある勘違いもまとめています。">
+<link rel="canonical" href="https://tooldock.github.io/mahjong-yaku/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="麻雀の役一覧と読み方（初心者向け役講座）｜鳴いてもいい役・門前だけの役と、三暗刻などのよくある勘違い | ToolDock">
+<meta property="og:description" content="麻雀を始めたばかりの人向けに、役の成り立つ条件を専門用語をなるべく使わずに説明した役講座です。門前清（メンゼンチン）・暗槓（アンカン）などの用語の読み方一覧、鳴いてもいい役と門前だけの役の見分け方、「ポンで三暗刻は作れない」などのよくある勘違いもまとめています。">
+<meta property="og:url" content="https://tooldock.github.io/mahjong-yaku/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/mahjong-yaku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "mahjong-yaku"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.8;
+}
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container h2{ margin-top:36px; font-size:var(--fs-h2); border-bottom:2px solid var(--c); padding-bottom:6px; }
+.container h3{ margin:24px 0 6px; font-size:var(--fs-h3); }
+.toc{ background:var(--surface-2); padding:12px 16px; margin:16px 0; }
+.toc ol{ margin:0; padding-left:1.3em; }
+ruby rt{ font-size:.62em; }
+.box{ border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:10px 14px; margin:12px 0; }
+.ex{ font-family:"Noto Serif JP","Hiragino Mincho ProN",serif; font-weight:700; letter-spacing:.05em; }
+table{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 4px; }
+th, td{ border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+th{ background:var(--surface-2); white-space:nowrap; }
+td.y{ font-weight:700; white-space:nowrap; }
+td.y small{ display:block; font-weight:400; font-size:.78rem; }
+.tag{ display:inline-block; font-size:.75rem; font-weight:700; padding:1px 6px; border-radius:3px; white-space:nowrap; }
+.tag.mz{ background:#fee2e2; color:#991b1b; }
+.tag.ok{ background:#dcfce7; color:#166534; }
+.tag.dn{ background:#fef3c7; color:#92400e; }
+.filter{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.filter input{ flex:1 1 220px; font:inherit; font-size:16px; padding:7px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); }
+.note{ font-size:.85rem; color:#5c6470; }
+tr[hidden]{ display:none !important; }
+
+@media (max-width:600px){
+    body{ padding:12px; }
+    .container{ --pad:16px; }
+    /* 役と用語の表は、1行ずつのカードにする */
+    table.cards thead{ display:none; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td{ display:block; width:auto; }
+    table.cards tr{ border:1px solid var(--line); margin-bottom:10px; }
+    table.cards td{ border:0; border-top:1px solid var(--line-soft); }
+    table.cards td:first-child{ border-top:0; background:var(--surface-2); }
+    table.cards td[data-l]::before{ content:attr(data-l); display:block; font-size:.75rem; font-weight:700; color:#5c6470; }
+    td.y{ white-space:normal; }
+}
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>麻雀の役一覧と読み方（初心者向け役講座）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "麻雀の役一覧と読み方（初心者向け役講座）", "item": "https://tooldock.github.io/mahjong-yaku/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+<div class="td-banner">
+    <h1>麻雀の役一覧と読み方（初心者向け役講座）</h1>
+    <p>麻雀を始めたばかりの人向けに、役が成り立つ条件を、専門用語をなるべく使わずに説明します。読めない用語の読み方一覧と、「鳴いてもいい役・鳴いたらダメな役」の見分け方、よくある勘違いもまとめました。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<ol>
+<li><a href="#basic">まずはここから：和了（アガリ）の形と「役」</a></li>
+<li><a href="#naki">「鳴く」と「門前（メンゼン）」</a></li>
+<li><a href="#anko">「暗刻（アンコー）」の数え方</a></li>
+<li><a href="#yaku">役の一覧（読み方・鳴いてもいいか）</a></li>
+<li><a href="#yakuman">役満の一覧</a></li>
+<li><a href="#miss">よくある勘違い</a></li>
+<li><a href="#words">用語の読み方一覧</a></li>
+</ol>
+</nav>
+
+<h2 id="basic">まずはここから：和了（アガリ）の形と「役」</h2>
+<p>麻雀は、手元の13枚に1枚を足した<strong>14枚</strong>で、決まった形を作ると<ruby>和了<rt>ホーラ</rt></ruby>（アガリ）になります。ふつうの形は、次の組み合わせです。</p>
+<div class="box">
+<strong>3枚のまとまり × 4組 ＋ 同じ牌2枚 × 1組 ＝ 14枚</strong><br>
+・3枚のまとまり（<ruby>面子<rt>メンツ</rt></ruby>）は、「同じ数字の3つ続き」（例：<span class="ex">二三四萬</span>）か、「同じ牌3枚」（例：<span class="ex">發發發</span>）<br>
+・同じ牌2枚（<ruby>雀頭<rt>ジャントウ</rt></ruby>、アタマとも言う）は、例：<span class="ex">五五筒</span>
+</div>
+<p>ただし、形がそろうだけでは和了れません。<strong>「役」が最低1つ必要</strong>です。役とは「この形・この条件なら得点になる」という決まりのことで、役が多いほど、また難しい役ほど点数が高くなります。点数の大きさは<ruby>翻<rt>ハン</rt></ruby>という単位で数えます。</p>
+<p>例外の形が2つあります。同じ牌2枚を7組そろえる「<ruby>七対子<rt>チートイツ</rt></ruby>」と、1・9・字牌を1枚ずつ全種類集める「<ruby>国士無双<rt>コクシムソウ</rt></ruby>」です。この2つは、形そのものが役になります。</p>
+<div class="box">
+<strong>ドラは役ではありません。</strong>ドラは点数を増やすおまけで、ドラが何枚あっても、役が無ければ和了れません。
+</div>
+
+<h2 id="naki">「鳴く」と「門前（メンゼン）」</h2>
+<p>ほかの人が捨てた牌をもらって、3枚のまとまりを作ることを「<strong>鳴く</strong>」と言います（<ruby>副露<rt>フーロ</rt></ruby>とも言います）。鳴き方は3つです。</p>
+<ul>
+<li><strong>チー</strong>：左隣の人が捨てた牌で、3つ続き（例：<span class="ex">三四</span>持ちで<span class="ex">五</span>をもらう）を作る。</li>
+<li><strong>ポン</strong>：誰かが捨てた牌で、同じ牌3枚を作る。</li>
+<li><strong>カン</strong>：同じ牌4枚をそろえる。カンには3種類あり、鳴きになるものと、ならないものがあります（下の表）。</li>
+</ul>
+<p>一度も鳴いていない状態を「<ruby>門前<rt>メンゼン</rt></ruby>」と言います。「<ruby>門前清<rt>メンゼンチン</rt></ruby>」も同じ意味で、「鳴かずに、自分で引いた牌だけで作った手」のことです。</p>
+
+<table>
+<thead><tr><th>カンの種類</th><th>どうやって</th><th>鳴いたことになる？</th></tr></thead>
+<tbody>
+<tr><td><ruby>暗槓<rt>アンカン</rt></ruby></td><td>自分で4枚とも引いてそろえる</td><td><span class="tag ok">ならない</span> 門前のまま。リーチもできる</td></tr>
+<tr><td><ruby>明槓<rt>ミンカン</rt></ruby></td><td>手の3枚に、人が捨てた4枚目をもらう</td><td><span class="tag mz">なる</span></td></tr>
+<tr><td><ruby>加槓<rt>カカン</rt></ruby></td><td>ポンした3枚に、自分で引いた4枚目を足す</td><td><span class="tag mz">なる</span>（もとのポンで鳴いている）</td></tr>
+</tbody>
+</table>
+
+<p>鳴くと手は早く進みますが、役によっては<strong>鳴くと成り立たない</strong>もの（門前でだけ成り立つ役）や、<strong>鳴くと翻が1つ下がる</strong>もの（<ruby>喰い下がり<rt>くいさがり</rt></ruby>）があります。下の役の一覧では、それぞれに印を付けています。</p>
+<p><span class="tag mz">門前だけ</span> 鳴いたら成り立たない　<span class="tag dn">鳴くと1翻下がる</span>　<span class="tag ok">鳴いてもOK</span> 翻も変わらない</p>
+
+<h2 id="anko">「暗刻（アンコー）」の数え方</h2>
+<p>同じ牌3枚のまとまり（<ruby>刻子<rt>コーツ</rt></ruby>）のうち、<strong>自分で3枚とも引いてそろえたもの</strong>を<ruby>暗刻<rt>アンコー</rt></ruby>と言います。三暗刻・四暗刻は、この暗刻の数で決まる役です。</p>
+<table>
+<thead><tr><th>同じ牌3枚・4枚の作り方</th><th>暗刻に数える？</th></tr></thead>
+<tbody>
+<tr><td>3枚とも自分で引いた</td><td><span class="tag ok">数える</span>（暗刻）</td></tr>
+<tr><td>暗槓（4枚とも自分で引いてカン）</td><td><span class="tag ok">数える</span></td></tr>
+<tr><td>ポンした（人の捨て牌をもらった）</td><td><span class="tag mz">数えない</span>（明刻＝ミンコー）</td></tr>
+<tr><td>明槓・加槓</td><td><span class="tag mz">数えない</span></td></tr>
+<tr><td><strong>最後の1枚をロンでもらって完成した</strong></td><td><span class="tag mz">数えない</span>（ロンした牌のまとまりは明刻あつかい）</td></tr>
+<tr><td>最後の1枚を自分で引いて（ツモで）完成した</td><td><span class="tag ok">数える</span></td></tr>
+</tbody>
+</table>
+<div class="box">
+とくに間違えやすいのが、最後の行のひとつ上です。例えば、暗刻が2つあり、残りが「<span class="ex">七七萬</span>と<span class="ex">三三索</span>」の待ち（シャンポン待ち）のとき、<span class="ex">七萬</span>を<strong>ロン</strong>すると、<span class="ex">七七七萬</span>は暗刻に数えないので、三暗刻になりません。<strong>ツモ</strong>なら三暗刻です。
+</div>
+
+<h2 id="yaku">役の一覧（読み方・鳴いてもいいか）</h2>
+<p>「翻」は、門前で和了ったときの数です。鳴くと下がる役は、下がった後の翻も書いています。</p>
+<div class="filter"><input type="search" id="q" placeholder="役の名前や読み方で絞り込む（例：トイトイ、三色）" aria-label="役を絞り込む"></div>
+
+<h3>1翻の役</h3>
+<table class="cards yakutable">
+<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
+<tbody>
+<tr><td class="y"><ruby>立直<rt>リーチ</rt></ruby><small>リーチ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">鳴かずに聴牌（あと1枚で和了れる状態）になったら、「リーチ」と宣言して1,000点を出す。以後は手牌を変えられない。</td><td data-l="勘違いしやすい点">暗槓だけなら門前なのでリーチできる。リーチ後は引いた牌が和了り牌でなければそのまま捨てる。</td></tr>
+<tr><td class="y"><ruby>一発<rt>イッパツ</rt></ruby><small>イッパツ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">リーチしてから、次の自分の番までに和了る（その間に誰かが鳴くと消える）。</td><td data-l="勘違いしやすい点">リーチとセット。一発だけでは役にならない。</td></tr>
+<tr><td class="y"><ruby>門前清自摸和<rt>メンゼンチンツモホー</rt></ruby><small>メンゼンツモ／ツモ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">鳴かずに、最後の1枚を自分で引いて（ツモで）和了る。</td><td data-l="勘違いしやすい点">鳴いた手でツモっても、この役は付かない。人の捨て牌での和了（ロン）でも付かない。</td></tr>
+<tr><td class="y"><ruby>断幺九<rt>タンヤオチュー</rt></ruby><small>タンヤオ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span><br><small>（喰いタンありのルール）</small></td><td data-l="成り立つ条件">2〜8の数牌だけで作る。1・9・字牌（東南西北白發中）を1枚も使わない。</td><td data-l="勘違いしやすい点">鳴いてもよいかはルールしだい（多くのネット麻雀は鳴いてもOK）。雀頭も2〜8。</td></tr>
+<tr><td class="y"><ruby>平和<rt>ピンフ</rt></ruby><small>ピンフ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">4組がすべて3つ続き（同じ牌3枚が無い）、雀頭が役牌でない、待ちが「両面（りゃんめん）」（例：<span class="ex">四五</span>で三か六を待つ）。</td><td data-l="勘違いしやすい点">待ちが「間（カンチャン）」「端（ペンチャン）」「単騎」だと付かない。</td></tr>
+<tr><td class="y"><ruby>一盃口<rt>イーペーコー</rt></ruby><small>イーペーコー</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">同じ色・同じ数字の3つ続きを2組作る（例：<span class="ex">二三四萬 二三四萬</span>）。</td><td data-l="勘違いしやすい点">鳴くと消える。2組×2で「二盃口」になる。</td></tr>
+<tr><td class="y"><ruby>役牌<rt>ヤクハイ</rt></ruby><small>白・發・中・場風・自風</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中のどれか、または場風（その局の風）・自風（自分の席の風）を<strong>3枚</strong>そろえる。1組につき1翻。</td><td data-l="勘違いしやすい点">2枚（雀頭）では役にならない。場風と自風が同じ風（例：東場の東家の東）なら2翻。</td></tr>
+<tr><td class="y"><ruby>嶺上開花<rt>リンシャンカイホー</rt></ruby><small>リンシャン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンをしたあとに引く補充の牌で和了る。</td><td data-l="勘違いしやすい点">偶然の役。狙って作るものではない。</td></tr>
+<tr><td class="y"><ruby>槍槓<rt>チャンカン</rt></ruby><small>チャンカン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">ほかの人が加槓（ポンに4枚目を足す）した牌が、自分の和了り牌のときにロンする。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
+<tr><td class="y"><ruby>海底摸月<rt>ハイテイモーユエ</rt></ruby><small>ハイテイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">山の最後の1枚を引いて（ツモで）和了る。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
+<tr><td class="y"><ruby>河底撈魚<rt>ホーテイラオユイ</rt></ruby><small>ホーテイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">最後に捨てられた牌でロンして和了る。</td><td data-l="勘違いしやすい点">偶然の役。</td></tr>
+</tbody>
+</table>
+
+<h3>2翻の役</h3>
+<table class="cards yakutable">
+<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
+<tbody>
+<tr><td class="y"><ruby>両立直<rt>ダブルリーチ</rt></ruby><small>ダブリー</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">最初の自分の番で、もう聴牌していてリーチする（それまでに誰も鳴いていないこと）。</td><td data-l="勘違いしやすい点">ふつうのリーチの代わりに付く（リーチと合わせて3翻ではなく2翻）。</td></tr>
+<tr><td class="y"><ruby>七対子<rt>チートイツ</rt></ruby><small>チートイ</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">同じ牌2枚を7組そろえる（例外の形）。</td><td data-l="勘違いしやすい点">同じ牌4枚を「2組」と数えることはできない。7組すべて違う牌。</td></tr>
+<tr><td class="y"><ruby>三色同順<rt>サンショクドウジュン</rt></ruby><small>三色（サンショク）</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子で、同じ数字の3つ続きを1組ずつ作る（例：<span class="ex">三四五萬 三四五筒 三四五索</span>）。</td><td data-l="勘違いしやすい点">数字が1つでもずれるとダメ。</td></tr>
+<tr><td class="y"><ruby>一気通貫<rt>イッキツウカン</rt></ruby><small>イッツー</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">同じ色で、123・456・789の3組を作る。</td><td data-l="勘違いしやすい点">234・567・789のように区切りがずれるとダメ。</td></tr>
+<tr><td class="y"><ruby>混全帯幺九<rt>ホンチャンタイヤオチュー</rt></ruby><small>チャンタ</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと1翻</span></td><td data-l="成り立つ条件">4組と雀頭のすべてに、1・9・字牌のどれかが入っている（例：<span class="ex">一二三萬 七八九筒 東東東 白白</span>…）。</td><td data-l="勘違いしやすい点">「4組のどれか」ではなく「全部」。1組でも456のようなまとまりがあるとダメ。</td></tr>
+<tr><td class="y"><ruby>対々和<rt>トイトイホー</rt></ruby><small>トイトイ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">4組がすべて「同じ牌3枚」。ポンで作ってよい。</td><td data-l="勘違いしやすい点">ポンで作った手は対々和にはなるが、三暗刻にはならない（暗刻はポンでは作れない）。</td></tr>
+<tr><td class="y"><ruby>三暗刻<rt>サンアンコー</rt></ruby><small>サンアンコー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span><br><small>（ただし暗刻3つは自分で）</small></td><td data-l="成り立つ条件">自分で3枚とも引いた「同じ牌3枚」（暗刻）を3組作る。ほかの組は鳴いてもよい。</td><td data-l="勘違いしやすい点"><strong>ポンした3枚は暗刻に数えない。</strong>シャンポン待ちをロンで和了ると、その組は暗刻にならない（<a href="#anko">暗刻の数え方</a>）。暗槓は数える。</td></tr>
+<tr><td class="y"><ruby>三色同刻<rt>サンショクドウコー</rt></ruby><small>サンショクドウコー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">萬子・筒子・索子で、同じ数字の「同じ牌3枚」を1組ずつ作る（例：<span class="ex">五五五萬 五五五筒 五五五索</span>）。</td><td data-l="勘違いしやすい点">めったに出ない。</td></tr>
+<tr><td class="y"><ruby>三槓子<rt>サンカンツ</rt></ruby><small>サンカンツ</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンを3回する（暗槓・明槓・加槓どれでもよい）。</td><td data-l="勘違いしやすい点">めったに出ない。</td></tr>
+<tr><td class="y"><ruby>小三元<rt>ショウサンゲン</rt></ruby><small>ショウサンゲン</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中のうち2つを3枚ずつ、残り1つを雀頭（2枚）にする。</td><td data-l="勘違いしやすい点">3枚の白・發・中それぞれの役牌（1翻ずつ）も付くので、実質4翻。</td></tr>
+<tr><td class="y"><ruby>混老頭<rt>ホンロウトウ</rt></ruby><small>ホンロートー</small></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">1・9・字牌だけで作る（2〜8を1枚も使わない）。</td><td data-l="勘違いしやすい点">対々和か七対子と必ずいっしょになる。</td></tr>
+</tbody>
+</table>
+
+<h3>3翻・6翻の役</h3>
+<table class="cards yakutable">
+<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th><th>勘違いしやすい点</th></tr></thead>
+<tbody>
+<tr><td class="y"><ruby>二盃口<rt>リャンペーコー</rt></ruby><small>3翻</small></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">一盃口（同じ3つ続き2組）を2つ作る。</td><td data-l="勘違いしやすい点">七対子の形にも見えるが、二盃口のほうが高いので二盃口で数える。</td></tr>
+<tr><td class="y"><ruby>混一色<rt>ホンイーソー</rt></ruby><small>ホンイツ・3翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと2翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子のうち<strong>1色</strong>と、字牌だけで作る。</td><td data-l="勘違いしやすい点">字牌が無ければ清一色になる。鳴いても狙いやすい。</td></tr>
+<tr><td class="y"><ruby>純全帯幺九<rt>ジュンチャンタイヤオチュー</rt></ruby><small>ジュンチャン・3翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと2翻</span></td><td data-l="成り立つ条件">4組と雀頭のすべてに、1か9が入っている（字牌は使わない）。</td><td data-l="勘違いしやすい点">字牌が入るとチャンタ（2翻）になる。</td></tr>
+<tr><td class="y"><ruby>清一色<rt>チンイーソー</rt></ruby><small>チンイツ・6翻</small></td><td data-l="鳴いたら"><span class="tag dn">鳴くと5翻</span></td><td data-l="成り立つ条件">萬子・筒子・索子のうち<strong>1色だけ</strong>で作る（字牌も使わない）。</td><td data-l="勘違いしやすい点">待ちが複雑になりやすい。<a href="/nanikiru/">何切る練習</a>で受け入れを確かめると分かりやすい。</td></tr>
+</tbody>
+</table>
+
+<h2 id="yakuman">役満の一覧</h2>
+<p>役満は、それだけで最高点（子なら32,000点、親なら48,000点）になる、とても難しい役です。</p>
+<table class="cards yakutable">
+<thead><tr><th>役（読み方）</th><th>鳴いたら</th><th>成り立つ条件</th></tr></thead>
+<tbody>
+<tr><td class="y"><ruby>国士無双<rt>コクシムソウ</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">1・9・字牌の13種類を1枚ずつと、そのどれか1枚をもう1枚（例外の形）。</td></tr>
+<tr><td class="y"><ruby>四暗刻<rt>スーアンコー</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">自分で引いた「同じ牌3枚」（暗刻）を4組作る。シャンポン待ちをロンで和了ると三暗刻＋対々和になってしまう。</td></tr>
+<tr><td class="y"><ruby>大三元<rt>ダイサンゲン</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">白・發・中を3枚ずつ、全部そろえる。</td></tr>
+<tr><td class="y"><ruby>字一色<rt>ツーイーソー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">字牌だけで作る。</td></tr>
+<tr><td class="y"><ruby>小四喜<rt>ショウスーシー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">東南西北のうち3つを3枚ずつ、残り1つを雀頭にする。</td></tr>
+<tr><td class="y"><ruby>大四喜<rt>ダイスーシー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">東南西北を3枚ずつ、全部そろえる。</td></tr>
+<tr><td class="y"><ruby>緑一色<rt>リューイーソー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">索子の2・3・4・6・8と發（緑だけの牌）で作る。</td></tr>
+<tr><td class="y"><ruby>清老頭<rt>チンロートー</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">1と9の数牌だけで作る。</td></tr>
+<tr><td class="y"><ruby>四槓子<rt>スーカンツ</rt></ruby></td><td data-l="鳴いたら"><span class="tag ok">鳴いてもOK</span></td><td data-l="成り立つ条件">カンを4回する。</td></tr>
+<tr><td class="y"><ruby>九蓮宝燈<rt>チューレンポートー</rt></ruby></td><td data-l="鳴いたら"><span class="tag mz">門前だけ</span></td><td data-l="成り立つ条件">1色で「1112345678999」＋同じ色の1枚。</td></tr>
+<tr><td class="y"><ruby>天和<rt>テンホー</rt></ruby></td><td data-l="鳴いたら">―</td><td data-l="成り立つ条件">親が、配られた14枚で最初から和了っている。</td></tr>
+<tr><td class="y"><ruby>地和<rt>チーホー</rt></ruby></td><td data-l="鳴いたら">―</td><td data-l="成り立つ条件">子が、最初に引いた1枚で和了る（それまでに誰も鳴いていないこと）。</td></tr>
+</tbody>
+</table>
+
+<h2 id="miss">よくある勘違い</h2>
+<ul>
+<li><strong>「ポンで同じ牌3枚を3組作ったのに、三暗刻にならない」</strong>：三暗刻の「暗」は、自分で引いた（隠れている）という意味です。ポンした組は数えません。ポンで4組そろえた手は、三暗刻ではなく<strong>対々和（トイトイ）</strong>になります。</li>
+<li><strong>「暗刻3つでシャンポン待ち、ロンしたら三暗刻じゃなかった」</strong>：ロンでもらった牌で完成した組は、暗刻に数えません。ツモなら三暗刻です。</li>
+<li><strong>「暗槓したら、もう門前じゃないと思っていた」</strong>：暗槓は人の牌をもらっていないので、門前のままです。リーチもメンゼンツモも付きます。明槓・加槓は鳴いたことになります。</li>
+<li><strong>「鳴いても門前清自摸和（メンゼンツモ）が付くと思っていた」</strong>：「門前清」は「鳴いていない」という意味なので、一度でも鳴いたら付きません。リーチ・平和・一盃口も同じです。</li>
+<li><strong>「白を2枚持っているから役がある」</strong>：役牌は3枚そろって初めて役になります。2枚だけ（雀頭）では役になりません。</li>
+<li><strong>「ドラが3枚あるのに和了れない」</strong>：ドラは役ではありません。役が1つ以上あるときだけ、ドラの分の翻が足されます。</li>
+<li><strong>「鳴いた手で聴牌したのに和了れない」</strong>：鳴いた手は、役牌・タンヤオ・ホンイツ・トイトイなど「鳴いても成り立つ役」が無いと和了れません（<ruby>役無し<rt>やくなし</rt></ruby>）。鳴く前に、どの役で和了るかを決めておきましょう。</li>
+<li><strong>「自分が捨てた牌で待っていたのにロンできない」</strong>：自分の和了り牌を自分で捨てていると、ロンできません（<ruby>振聴<rt>フリテン</rt></ruby>）。ツモなら和了れます。</li>
+</ul>
+
+<h2 id="words">用語の読み方一覧</h2>
+<div class="filter"><input type="search" id="q2" placeholder="用語や読み方で絞り込む（例：槓、メンゼン）" aria-label="用語を絞り込む"></div>
+<table class="cards" id="words-table">
+<thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td class="y">和了</td><td data-l="読み方">ホーラ（アガリ）</td><td data-l="意味">形と役がそろって、和了ること。</td></tr>
+<tr><td class="y">自摸</td><td data-l="読み方">ツモ</td><td data-l="意味">山から牌を引くこと。自分で引いた牌で和了ること。</td></tr>
+<tr><td class="y">栄和</td><td data-l="読み方">ロン（ロンホー）</td><td data-l="意味">ほかの人が捨てた牌で和了ること。</td></tr>
+<tr><td class="y">聴牌</td><td data-l="読み方">テンパイ</td><td data-l="意味">あと1枚で和了れる状態。</td></tr>
+<tr><td class="y">向聴</td><td data-l="読み方">シャンテン</td><td data-l="意味">聴牌まであと何枚か。1向聴（イーシャンテン）は、あと1枚で聴牌。</td></tr>
+<tr><td class="y">面子</td><td data-l="読み方">メンツ</td><td data-l="意味">3枚のまとまり（3つ続き、または同じ牌3枚）。</td></tr>
+<tr><td class="y">雀頭</td><td data-l="読み方">ジャントウ（アタマ）</td><td data-l="意味">和了の形に1組だけ必要な、同じ牌2枚。</td></tr>
+<tr><td class="y">順子</td><td data-l="読み方">シュンツ</td><td data-l="意味">同じ色の3つ続き（例：三四五萬）。</td></tr>
+<tr><td class="y">刻子</td><td data-l="読み方">コーツ</td><td data-l="意味">同じ牌3枚。</td></tr>
+<tr><td class="y">槓子</td><td data-l="読み方">カンツ</td><td data-l="意味">同じ牌4枚（カンしたもの）。</td></tr>
+<tr><td class="y">対子</td><td data-l="読み方">トイツ</td><td data-l="意味">同じ牌2枚。</td></tr>
+<tr><td class="y">塔子</td><td data-l="読み方">ターツ</td><td data-l="意味">あと1枚で3つ続きになる2枚（例：四五、四六）。</td></tr>
+<tr><td class="y">暗刻</td><td data-l="読み方">アンコー</td><td data-l="意味">自分で3枚とも引いた刻子。</td></tr>
+<tr><td class="y">明刻</td><td data-l="読み方">ミンコー</td><td data-l="意味">ポンした刻子や、ロンで完成した刻子。</td></tr>
+<tr><td class="y">門前</td><td data-l="読み方">メンゼン</td><td data-l="意味">一度も鳴いていない状態。</td></tr>
+<tr><td class="y">門前清</td><td data-l="読み方">メンゼンチン</td><td data-l="意味">門前と同じ。鳴かずに自分の引いた牌だけで作った手。</td></tr>
+<tr><td class="y">副露</td><td data-l="読み方">フーロ</td><td data-l="意味">鳴くこと（チー・ポン・明槓・加槓）。</td></tr>
+<tr><td class="y">吃</td><td data-l="読み方">チー</td><td data-l="意味">左隣の捨て牌で3つ続きを作る鳴き。</td></tr>
+<tr><td class="y">碰</td><td data-l="読み方">ポン</td><td data-l="意味">誰かの捨て牌で同じ牌3枚を作る鳴き。</td></tr>
+<tr><td class="y">槓</td><td data-l="読み方">カン</td><td data-l="意味">同じ牌4枚をそろえること。</td></tr>
+<tr><td class="y">暗槓</td><td data-l="読み方">アンカン</td><td data-l="意味">4枚とも自分で引いてするカン。鳴きにならない。</td></tr>
+<tr><td class="y">明槓</td><td data-l="読み方">ミンカン</td><td data-l="意味">手の3枚に人の捨て牌をもらってするカン。鳴きになる。</td></tr>
+<tr><td class="y">加槓</td><td data-l="読み方">カカン</td><td data-l="意味">ポンした3枚に、自分で引いた4枚目を足すカン。</td></tr>
+<tr><td class="y">嶺上牌</td><td data-l="読み方">リンシャンハイ</td><td data-l="意味">カンをしたあとに引く補充の牌。</td></tr>
+<tr><td class="y">両面</td><td data-l="読み方">リャンメン</td><td data-l="意味">四五のような形で、三と六の2種類を待つこと。</td></tr>
+<tr><td class="y">嵌張</td><td data-l="読み方">カンチャン</td><td data-l="意味">四六のような形で、間の五を待つこと。</td></tr>
+<tr><td class="y">辺張</td><td data-l="読み方">ペンチャン</td><td data-l="意味">一二（八九）のような形で、三（七）だけを待つこと。</td></tr>
+<tr><td class="y">単騎</td><td data-l="読み方">タンキ</td><td data-l="意味">1枚だけ残して、同じ牌で雀頭を作るのを待つこと。</td></tr>
+<tr><td class="y">双碰</td><td data-l="読み方">シャンポン</td><td data-l="意味">対子2組のどちらかが3枚になるのを待つこと。</td></tr>
+<tr><td class="y">么九牌</td><td data-l="読み方">ヤオチューハイ</td><td data-l="意味">1・9の数牌と字牌。</td></tr>
+<tr><td class="y">字牌</td><td data-l="読み方">ジハイ</td><td data-l="意味">東・南・西・北・白・發・中。</td></tr>
+<tr><td class="y">数牌</td><td data-l="読み方">シューパイ</td><td data-l="意味">萬子・筒子・索子の1〜9。</td></tr>
+<tr><td class="y">萬子</td><td data-l="読み方">マンズ</td><td data-l="意味">「萬」の字が書かれた数牌。</td></tr>
+<tr><td class="y">筒子</td><td data-l="読み方">ピンズ</td><td data-l="意味">丸が描かれた数牌。</td></tr>
+<tr><td class="y">索子</td><td data-l="読み方">ソーズ</td><td data-l="意味">竹（棒）が描かれた数牌。</td></tr>
+<tr><td class="y">三元牌</td><td data-l="読み方">サンゲンパイ</td><td data-l="意味">白・發・中の3つ。</td></tr>
+<tr><td class="y">白・發・中</td><td data-l="読み方">ハク・ハツ・チュン</td><td data-l="意味">三元牌。3枚そろえると役牌。</td></tr>
+<tr><td class="y">風牌</td><td data-l="読み方">フォンパイ（カゼハイ）</td><td data-l="意味">東・南・西・北。</td></tr>
+<tr><td class="y">東・南・西・北</td><td data-l="読み方">トン・ナン・シャー・ペー</td><td data-l="意味">風牌の読み方。</td></tr>
+<tr><td class="y">場風</td><td data-l="読み方">バカゼ</td><td data-l="意味">その局の風（東場なら東）。3枚で役牌。</td></tr>
+<tr><td class="y">自風</td><td data-l="読み方">ジカゼ</td><td data-l="意味">自分の席の風（親は東）。3枚で役牌。</td></tr>
+<tr><td class="y">親・子</td><td data-l="読み方">オヤ・コ</td><td data-l="意味">親はその局の東家。和了ると点数が1.5倍。それ以外の3人が子。</td></tr>
+<tr><td class="y">翻</td><td data-l="読み方">ハン</td><td data-l="意味">役やドラで増える、点数の単位。</td></tr>
+<tr><td class="y">符</td><td data-l="読み方">フ</td><td data-l="意味">手の形や待ちで決まる、点数のもう1つの単位。</td></tr>
+<tr><td class="y">満貫・跳満・倍満</td><td data-l="読み方">マンガン・ハネマン・バイマン</td><td data-l="意味">高い手の点数の区切り。子なら8,000点・12,000点・16,000点。</td></tr>
+<tr><td class="y">役満</td><td data-l="読み方">ヤクマン</td><td data-l="意味">最高の点数になる役（子32,000点）。</td></tr>
+<tr><td class="y">河</td><td data-l="読み方">ホー</td><td data-l="意味">捨てた牌を並べる場所。</td></tr>
+<tr><td class="y">現物</td><td data-l="読み方">ゲンブツ</td><td data-l="意味">リーチした人がすでに捨てている牌。その人にはロンされない。</td></tr>
+<tr><td class="y">筋</td><td data-l="読み方">スジ</td><td data-l="意味">捨てられた牌から3つ離れた数字（四を捨てていれば一と七）。両面待ちでは当たりにくい。</td></tr>
+<tr><td class="y">振聴</td><td data-l="読み方">フリテン</td><td data-l="意味">自分の和了り牌を自分で捨てていて、ロンできない状態。</td></tr>
+<tr><td class="y">流局</td><td data-l="読み方">リューキョク</td><td data-l="意味">誰も和了らずに、山がなくなって局が終わること。</td></tr>
+<tr><td class="y">喰い下がり</td><td data-l="読み方">クイサガリ</td><td data-l="意味">鳴くと役の翻が1つ下がること。</td></tr>
+<tr><td class="y">喰いタン</td><td data-l="読み方">クイタン</td><td data-l="意味">鳴いて作るタンヤオ。ありのルールが多い。</td></tr>
+</tbody>
+</table>
+
+<p class="note">ルールは、日本でいちばん多い「リーチ麻雀」の一般的なものです。赤ドラ・喰いタン・役満の扱いなどは、遊ぶゲームや場所のルールで変わることがあります。</p>
+<p>手牌から何を切るかの練習には、<a href="/nanikiru/">麻雀 何切る練習（初心者向け）</a>も使ってください。</p>
+
+</div>
+
+<script>
+"use strict";
+(function () {
+    /* 役・用語の表を、入れた文字で絞り込む（読み方も対象） */
+    function hook(inputId, selector) {
+        const q = document.getElementById(inputId);
+        q.addEventListener("input", () => {
+            const v = q.value.trim().toLowerCase();
+            document.querySelectorAll(selector).forEach((tr) => {
+                tr.hidden = v !== "" && !tr.textContent.toLowerCase().includes(v);
+            });
+        });
+    }
+    hook("q", "table.yakutable tbody tr");
+    hook("q2", "#words-table tbody tr");
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/kyudan-clicker/" class="related-tool-card"><h3>球団経営クリッカー</h3><p>球場をタップしてファンを増やす、ドット絵の野球クリッカーゲーム。施設・試合・優勝・殿堂・実績とやり込み要素たっぷり。球団名とユニフォームの色も決められます。</p></a>
+<a href="/mylife-start/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 始め方・アピールポイント</h3><p>経歴・ドラフト順位・アピールポイント・ウィークポイントによる初期能力とボーナスの解説です。</p></a>
+<a href="/eikan-kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 栄冠ナイン 金特の取り方一覧</h3><p>栄冠ナインの金特の取り方と、金特持ちの転生選手（OB・プロ・コラボ）65人の一覧。金特からも選手からも検索できます。</p></a>
+<a href="/shippo/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 尻尾 入手方法一覧</h3><p>尻尾12種の入手方法とオススメ度。9個でMAXになるので、あと何個かも分かります。</p></a>
+<a href="/crystal-banno/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 万能クリスタル（小）（大）入手方法一覧</h3><p>万能クリスタル（小）9通りと（大）の入手方法を、チェックしながら管理できる一覧。</p></a>
+<a href="/crystal/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
+<a href="/kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
+<a href="/satei/" class="related-tool-card"><h3>パワプロ2026-2027 査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
+<a href="/nanikiru/" class="related-tool-card"><h3>麻雀 何切る練習（初心者向け）</h3><p>手牌から何を切るかを練習。切るとシャンテン数と受け入れ枚数をほかの切り方と比べて表示し、狙える役と鳴いてよいかもヒントで出します。</p></a>
+<a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
+<a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/stamen/" class="related-tool-card"><h3>パワプロ風 スタメン画像ジェネレーター</h3><p>名前・守備位置・調子を入れるだけで、パワプロ風のスターティングオーダーを画像・GIFアニメ・動画にできます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
