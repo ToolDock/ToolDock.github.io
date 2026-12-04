@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場：場風・自風を問題ごとにランダムにし、手牌の上に「東場・南家」のように表示" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場にモード選択：段位認定モード（難易度ランダムの60問で段位が決まる）と、難易度を選んで終わりなく解けるトレーニングモード" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場の段位認定を30問に（むずかしいで28問以上正解なら十段）。途中でやめても「続きから再開」できるように" },
   { date: "2026-12-05", id: "nanikiru", kind: "update", text: "何切る問題道場の段位を「10問1セットの段位認定」に。正解数と難易度でその回の段位が決まります（むずかしいで8問以上正解なら十段）" },

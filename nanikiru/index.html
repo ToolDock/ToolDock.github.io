@@ -152,6 +152,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 .result-msg{ margin:0 0 10px; padding:10px 12px; border-left:4px solid var(--c); background:#fff5f5; font-weight:700; }
 .gain{ margin:8px 0 0; font-weight:700; color:#b45309; }
 .gain.up{ font-size:1.1rem; color:#15803d; }
+.winds{ display:inline-block; margin:2px 0 6px; padding:3px 10px; border-radius:99px; background:#f6f4ee; font-size:.92rem; }
 .qhead{ margin:0 0 4px; font-size:.85rem; color:var(--muted, #666); }
 .answer-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:10px 0 4px; padding:10px 12px; border:2px dashed var(--line-input); border-radius:var(--r-ctl); }
 .answer-bar .choice{ margin:0; font-size:.95rem; }
@@ -241,7 +242,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 </div>
 
 <div id="play">
-<details class="settings">
+<details class="settings" id="settings">
 <summary>設定（場風・自風）</summary>
 <div class="bar">
     <label id="levelLabel" hidden>難しさ
@@ -258,6 +259,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 </details>
 
 <p class="qhead" id="qhead" hidden></p>
+<p class="winds" id="winds" hidden></p>
 <p class="prompt" id="prompt"></p>
 <div class="hand" id="hand"></div>
 <p class="now" id="now"></p>
@@ -307,6 +309,7 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 <p>段位は、<strong>60問1セットの段位認定</strong>の結果で決まります。たくさん解けば上がる、というものではありません。</p>
 <ul>
 <li>問題の難しさは、聴牌まであと1枚・2枚・3枚がランダムに出ます。</li>
+<li>場風・自風も問題ごとにランダムです（手牌の上に「東場・南家」のように出ます）。正解は受け入れ枚数で決まり、風は解答のあとの「狙える役」のヒントに使います。</li>
 <li>難しい問題ほど重く数えます（あと1枚の問題は1、2枚は2、3枚は3）。重みをつけた正解率を「60問中の正解数」に直して、段位を決めます。</li>
 <li>惜しい・不正解・パスは、どれも正解になりません。</li>
 <li>ホームの「あなたの最高段位」には、これまでに取ったいちばん高い段位が出ます。途中でやめても、ホームの「続きから再開」で続きを解けます。</li>
@@ -523,6 +526,10 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
                 break;
             }
         }
+        /* 場風・自風も問題ごとに決める（同じ番号なら同じ）。正解は受け入れ枚数で決め、風は役のヒントに使う */
+        const bz = 27 + Math.floor(rand() * 2), jz = 27 + Math.floor(rand() * 4);
+        $("bakaze").value = String(bz); $("jikaze").value = String(jz);
+        $("winds").innerHTML = `<b>${HONOR[bz - 27]}場</b>・<b>${HONOR[jz - 27]}家</b>${jz === 27 ? "（親）" : ""}`;
         answered = false;
         firstPick = null;
         chosen = -1;
@@ -556,6 +563,8 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         } else { $("now").textContent = ""; $("hints").hidden = true; }
         if (n < 13 || (mode === "quiz" && !answered)) $("result").hidden = true;
         $("qhead").hidden = mode !== "quiz";
+        $("winds").hidden = mode !== "quiz";
+        $("settings").hidden = mode === "quiz";
         $("answerBar").hidden = !(mode === "quiz" && !answered);
         $("answer").disabled = chosen < 0;
         $("choice").textContent = chosen >= 0 ? tileName(hand[chosen]) + " を切る" : "（牌を押して選んでください）";
