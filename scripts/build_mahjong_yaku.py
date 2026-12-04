@@ -658,7 +658,17 @@ def build():
              '<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
              + "".join(f'<tr><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for w, y, m in words_rows())
              + f"</tbody></table>{back}</section>")
-    return auto_ruby("\n".join([toc, *basics, *yaku, *man, sanma, *miss, words]))
+    # 記事の途中の広告（js/ads.js の data-ad-spot）。章の頭と、長い章の途中に置き、
+    # ads.js が画面4枚以上あくものだけを、data-ad-spot-max の数まで使う（2026-12：持ち主の希望で6つまで）
+    spots = ['<h2 class="part" id="yaku">', '<h2 class="part" id="yakuman">', '<section class="sec" id="sanma">',
+             '<h2 class="part" id="miss">', '<section class="sec" id="words">',
+             '<section class="sec" id="menzen">', f'<section class="sec yaku" id="{YAKU[len(YAKU) // 2][0]}">']
+    body = "\n".join([toc, *basics, *yaku, *man, sanma, *miss, words])
+    for sp in spots:
+        assert body.count(sp) == 1, sp
+        body = body.replace(sp, sp[:-1] + " data-ad-spot>")
+    body = body.replace('<nav class="toc"', '<nav class="toc" data-ad-spot-max="6"', 1)
+    return auto_ruby(body)
 
 def main():
     s = PAGE.read_text(encoding="utf-8")
