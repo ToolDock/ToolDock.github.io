@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に「オーラス」（試合の最後の局）を追加。用語一覧と、立ち回りのステップ3に説明を足しました" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：試合の長さに「親がアガると本場に入って局数が増える」注意を追加し、目安を三人東風10〜20分・四人東風20〜40分に" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座に「1本場・2本場ってなに？」を追加。増えるとき・0に戻るとき、1本場につき300点、局の流れの例を表で説明" },
   { date: "2026-12-05", id: "mahjong-yaku", kind: "update", text: "麻雀の役講座：試合の長さの目安を、実際に遊んだ時間に合わせて直し、三人東風（10〜15分）を追加" },
