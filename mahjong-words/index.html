@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>麻雀用語集（読み方つき）｜初心者向けに麻雀の言葉をやさしく解説 - ToolDock</title>
+<meta name="description" content="麻雀の用語を、読み方とやさしい意味つきでまとめた用語集です。聴牌（テンパイ）・門前（メンゼン）・振聴（フリテン）・本場・オーラスなど、初心者がつまずきやすい言葉を一覧で確認できます。説明の中の用語から、関連する用語にも飛べます。">
+<link rel="canonical" href="https://tooldock.github.io/mahjong-words/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="麻雀用語集（読み方つき）｜初心者向けに麻雀の言葉をやさしく解説 | ToolDock">
+<meta property="og:description" content="麻雀の用語を、読み方とやさしい意味つきでまとめた用語集です。聴牌（テンパイ）・門前（メンゼン）・振聴（フリテン）・本場・オーラスなど、初心者がつまずきやすい言葉を一覧で確認できます。説明の中の用語から、関連する用語にも飛べます。">
+<meta property="og:url" content="https://tooldock.github.io/mahjong-words/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/mahjong-words.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "mahjong-words"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+}
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container h2{ margin:0 0 10px; font-size:var(--fs-h2); border-bottom:2px solid var(--c); padding-bottom:6px; }
+.container h2.part{ margin-top:44px; font-size:1.4rem; }
+.td-split-rest > h2.part:first-child, .td-split-rest > .sec:first-child{ margin-top:0; }
+.container a.term{ text-decoration-style:dotted; text-underline-offset:3px; }
+#words-table tr:target td{ background:#fff3c4; }
+#words-table tr{ scroll-margin-top:80px; }
+.container h3{ margin:0 0 6px; font-size:1.25rem; }
+.container h4{ margin:16px 0 4px; font-size:1rem; }
+ruby rt{ font-size:.6em; font-weight:400; }
+.sec{ margin:30px 0; }
+.sec.yaku{ border:1px solid var(--line); padding:16px 18px; margin:22px 0; }
+.han{ display:inline-block; margin-left:6px; font-size:.85rem; padding:1px 8px; background:var(--c); color:#fff; border-radius:3px; vertical-align:3px; }
+.one{ font-size:1.02rem; }
+.naki{ margin:2px 0 6px; }
+.back{ text-align:right; margin:8px 0 0; font-size:.85rem; }
+.box{ border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:10px 14px; margin:12px 0; }
+.note{ font-size:.85rem; color:#5c6470; }
+.box.warn{ border-left-color:#dc2626; background:#fff1f1; font-size:1.02rem; }
+
+/* 目次 */
+.toc{ background:var(--surface-2); padding:14px 16px; margin:16px 0; }
+.toc .toc-h{ font-size:1.05rem; border:0; margin:0 0 6px; padding:0; }
+.toc h3{ font-size:.9rem; margin:8px 0 2px; }
+.toc ol{ margin:0; padding-left:1.4em; }
+.toc li{ margin:1px 0; }
+.toc small{ color:#5c6470; }
+.toc-list{ list-style:none; padding:0; margin:0; }
+.toc-list li.ch{ margin:8px 0; }
+.toc-list li.ch > a{ font-weight:700; }
+.toc-list ul{ list-style:none; padding-left:1.2em; margin:2px 0; columns:2; column-gap:20px; }
+.toc-list ul li{ break-inside:avoid; }
+.toc .no{ display:inline-block; min-width:2.8em; color:#5c6470; font-variant-numeric:tabular-nums; }
+.container h3.sub{ font-size:1.15rem; border-left:4px solid var(--c); padding-left:8px; margin:0 0 8px; }
+.q{ font-weight:700; }
+.luck{ display:inline-block; margin-left:4px; padding:0 6px; background:#fef3c7; color:#92400e; border-radius:3px; }
+
+/* 牌（文字と枠で描く。/nanikiru/ と同じ見た目） */
+.hand{ display:flex; flex-wrap:wrap; gap:8px 6px; align-items:flex-start; margin:12px 0; padding:12px; background:#f6f4ee; border-radius:6px; }
+.hand figcaption{ flex-basis:100%; font-size:.88rem; margin-top:2px; }
+.g{ display:inline-flex; flex-direction:column; align-items:center; padding:3px; border:3px solid transparent; border-radius:7px; }
+.g.hl{ border-color:#dc2626; background:#fff1f1; }
+.g.meld-first{ margin-left:auto; }
+.g .ts{ display:inline-flex; gap:2px; }
+.g .lab{ font-size:.72rem; font-weight:700; color:#b91c1c; margin-top:2px; line-height:1.2; }
+.t{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:30px; height:42px; box-sizing:border-box;
+    background:linear-gradient(#fffef8, #f3efe2); border:1px solid #b8b09a; border-bottom:4px solid #8fa7a0; border-radius:4px;
+    font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight:700; line-height:1; color:#1c1d1f; }
+.t .n{ font-size:16px; }
+.t .s{ font-size:10px; margin-top:2px; }
+.t.m .s{ color:#c0262d; }
+.t.p .n, .t.p .s{ color:#1d4fbf; }
+.t.s .n, .t.s .s{ color:#15803d; }
+.t.z .n{ font-size:19px; }
+.t.haku .n{ color:#64748b; }
+.t.hatsu .n{ color:#15803d; }
+.t.chun .n{ color:#c0262d; }
+
+.tag{ display:inline-block; font-size:.8rem; font-weight:700; padding:1px 8px; border-radius:3px; white-space:nowrap; background:#eee; }
+.tag.mz{ background:#fee2e2; color:#991b1b; }
+.tag.ok{ background:#dcfce7; color:#166534; }
+.tag.dn{ background:#fef3c7; color:#92400e; }
+table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0; }
+table.plain th, table.plain td{ border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+table.plain th{ background:var(--surface-2); }
+td.w{ font-weight:700; white-space:nowrap; }
+.miss li{ margin:10px 0; }
+
+@media (max-width:600px){
+    body{ padding:12px; }
+    .container{ --pad:14px; }
+    .sec.yaku{ padding:12px; }
+    .hand{ padding:8px; gap:6px 3px; }
+    .g{ padding:2px; border-width:2px; }
+    .t{ width:22px; height:31px; border-bottom-width:3px; }
+    .t .n{ font-size:12px; } .t .s{ font-size:8px; margin-top:1px; } .t.z .n{ font-size:14px; }
+    .t.haku .n{ color:#64748b; }
+    td.w{ white-space:normal; }
+    .toc-list ul{ columns:1; }
+}
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>麻雀用語集（読み方つき）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "麻雀用語集（読み方つき）", "item": "https://tooldock.github.io/mahjong-words/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+<div class="td-banner" id="top-toc">
+    <h1>麻雀用語集（読み方つき）</h1>
+    <p>麻雀の言葉を、読み方とやさしい意味つきで一覧にしました。「聴牌（テンパイ）ってなに？」「本場ってなに？」と思ったら、ここで調べてください。</p>
+</div>
+
+<!-- WORDS-BODY -->
+<p>麻雀で使う言葉を、<strong>読み方</strong>と<strong>やさしい意味</strong>つきでまとめました（75語）。説明の中の用語を押すと、その用語の説明に飛べます。<a class="term" href="/mahjong-yaku/#agari">役</a>や点数のくわしい説明は、<a href="/mahjong-yaku/">麻雀の役を超初心者向けに解説</a>にあります。</p><table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody><tr id="w-1"><td class="w">手</td><td>て</td><td>自分の<a class="term" href="#w-56"><ruby>手牌<rt>テハイ</rt></ruby></a>のこと。「<a class="term" href="/mahjong-yaku/#naki">鳴いた</a>手」は<a class="term" href="/mahjong-yaku/#chiponkan">チー</a>や<a class="term" href="/mahjong-yaku/#chiponkan">ポン</a>をした<ruby>手牌<rt>テハイ</rt></ruby>、「手が高い」は点数が高くなりそうな<ruby>手牌<rt>テハイ</rt></ruby>、「手が遠い」は<a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>までまだ遠い<ruby>手牌<rt>テハイ</rt></ruby>。</td></tr><tr id="w-2"><td class="w"><ruby>和了<rt>アガリ</rt></ruby></td><td>アガリ</td><td>形と<a class="term" href="/mahjong-yaku/#agari">役</a>がそろって、アガること。ふだんは「アガリ」「アガる」と言う。「ホーラ」という読み方もあるが、実際に口にする人は少ない。</td></tr><tr id="w-3"><td class="w"><ruby>自摸<rt>ツモ</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#tenpai">ツモ</a></td><td>山から牌を引くこと。自分で引いた牌でアガること。</td></tr><tr id="w-4"><td class="w"><ruby>栄和<rt>ロン</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#tenpai">ロン</a>（ロンホー）</td><td>ほかの人が捨てた牌でアガること。</td></tr><tr id="w-5"><td class="w"><ruby>聴牌<rt>テンパイ</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#tenpai">テンパイ</a></td><td>あと1枚でアガれる状態。</td></tr><tr id="w-6"><td class="w"><ruby>向聴<rt>シャンテン</rt></ruby></td><td>シャンテン</td><td><a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>まであと何枚か。1<ruby>向聴<rt>シャンテン</rt></ruby>（イーシャンテン）は、あと1枚で<ruby>聴牌<rt>テンパイ</rt></ruby>。</td></tr><tr id="w-7"><td class="w"><ruby>面子<rt>メンツ</rt></ruby></td><td>メンツ</td><td>3枚のまとまり（3つ続き、または同じ牌3枚）。</td></tr><tr id="w-8"><td class="w"><ruby>雀頭<rt>ジャントウ</rt></ruby></td><td>ジャントウ（アタマ）</td><td><a class="term" href="#w-2">アガリ</a>の形に1組だけ必要な、同じ牌2枚。</td></tr><tr id="w-9"><td class="w"><ruby>順子<rt>シュンツ</rt></ruby></td><td>シュンツ</td><td>同じ色の3つ続き（例：三四五萬）。</td></tr><tr id="w-10"><td class="w"><ruby>刻子<rt>コーツ</rt></ruby></td><td>コーツ</td><td>同じ牌3枚。</td></tr><tr id="w-11"><td class="w"><ruby>槓子<rt>カンツ</rt></ruby></td><td>カンツ</td><td>同じ牌4枚（<a class="term" href="/mahjong-yaku/#chiponkan">カン</a>したもの）。</td></tr><tr id="w-12"><td class="w"><ruby>対子<rt>トイツ</rt></ruby></td><td>トイツ</td><td>同じ牌2枚。</td></tr><tr id="w-13"><td class="w"><ruby>塔子<rt>ターツ</rt></ruby></td><td>ターツ</td><td>あと1枚で3つ続きになる2枚（例：四五、四六）。</td></tr><tr id="w-14"><td class="w"><ruby>暗刻<rt>アンコー</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#anko">アンコー</a></td><td>自分で3枚とも引いた<a class="term" href="#w-10"><ruby>刻子<rt>コーツ</rt></ruby></a>。</td></tr><tr id="w-15"><td class="w"><ruby>明刻<rt>ミンコー</rt></ruby></td><td>ミンコー</td><td><a class="term" href="/mahjong-yaku/#chiponkan">ポン</a>した<a class="term" href="#w-10"><ruby>刻子<rt>コーツ</rt></ruby></a>や、<a class="term" href="/mahjong-yaku/#tenpai">ロン</a>で完成した<ruby>刻子<rt>コーツ</rt></ruby>。</td></tr><tr id="w-16"><td class="w"><ruby>門前<rt>メンゼン</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#menzen">メンゼン</a></td><td>一度も<a class="term" href="/mahjong-yaku/#naki">鳴いて</a>いない状態。</td></tr><tr id="w-17"><td class="w"><ruby>門前清<rt>メンゼンチン</rt></ruby></td><td>メンゼンチン</td><td><a class="term" href="/mahjong-yaku/#menzen"><ruby>門前<rt>メンゼン</rt></ruby></a>と同じ。<a class="term" href="/mahjong-yaku/#naki">鳴かず</a>に自分の引いた牌だけで作った<a class="term" href="#w-1">手</a>。</td></tr><tr id="w-18"><td class="w"><ruby>副露<rt>フーロ</rt></ruby></td><td>フーロ</td><td><a class="term" href="/mahjong-yaku/#naki">鳴く</a>こと（チー・ポン・<a class="term" href="#w-23"><ruby>明槓<rt>ミンカン</rt></ruby></a>・<a class="term" href="#w-24"><ruby>加槓<rt>カカン</rt></ruby></a>）。</td></tr><tr id="w-19"><td class="w">吃</td><td><a class="term" href="/mahjong-yaku/#chiponkan">チー</a></td><td>左隣の捨て牌で3つ続きを作る<a class="term" href="/mahjong-yaku/#naki">鳴き</a>。</td></tr><tr id="w-20"><td class="w">碰</td><td><a class="term" href="/mahjong-yaku/#chiponkan">ポン</a></td><td>誰かの捨て牌で同じ牌3枚を作る<a class="term" href="/mahjong-yaku/#naki">鳴き</a>。</td></tr><tr id="w-21"><td class="w">槓</td><td><a class="term" href="/mahjong-yaku/#chiponkan">カン</a></td><td>同じ牌4枚をそろえること。</td></tr><tr id="w-22"><td class="w"><ruby>暗槓<rt>アンカン</rt></ruby></td><td>アンカン</td><td>4枚とも自分で引いてする<a class="term" href="/mahjong-yaku/#chiponkan">カン</a>。<a class="term" href="/mahjong-yaku/#naki">鳴き</a>にならない。</td></tr><tr id="w-23"><td class="w"><ruby>明槓<rt>ミンカン</rt></ruby></td><td>ミンカン</td><td><a class="term" href="#w-1">手</a>の3枚に人の捨て牌をもらってする<a class="term" href="/mahjong-yaku/#chiponkan">カン</a>。<a class="term" href="/mahjong-yaku/#naki">鳴き</a>になる。</td></tr><tr id="w-24"><td class="w"><ruby>加槓<rt>カカン</rt></ruby></td><td>カカン</td><td><a class="term" href="/mahjong-yaku/#chiponkan">ポン</a>した3枚に、自分で引いた4枚目を足す<a class="term" href="/mahjong-yaku/#chiponkan">カン</a>。</td></tr><tr id="w-25"><td class="w"><ruby>嶺上牌<rt>リンシャンハイ</rt></ruby></td><td>リンシャンハイ</td><td><a class="term" href="/mahjong-yaku/#chiponkan">カン</a>をしたあとに引く補充の牌。</td></tr><tr id="w-26"><td class="w"><ruby>両面<rt>リャンメン</rt></ruby></td><td>リャンメン</td><td>四五のような形で、三と六の2種類を待つこと。</td></tr><tr id="w-27"><td class="w"><ruby>嵌張<rt>カンチャン</rt></ruby></td><td>カンチャン</td><td>四六のような形で、間の五を待つこと。</td></tr><tr id="w-28"><td class="w"><ruby>辺張<rt>ペンチャン</rt></ruby></td><td>ペンチャン</td><td>一二（八九）のような形で、三（七）だけを待つこと。</td></tr><tr id="w-29"><td class="w"><ruby>待ち<rt>まち</rt></ruby></td><td>まち</td><td><a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>しているときに、あと1枚来ればアガれる牌のこと。「<ruby>待ち<rt>まち</rt></ruby>が良い」は、アガれる牌の種類や残り枚数が多いこと。</td></tr><tr id="w-30"><td class="w"><ruby>単騎<rt>タンキ</rt></ruby></td><td>タンキ</td><td>1枚だけ残して、同じ牌で<a class="term" href="#w-8"><ruby>雀頭<rt>ジャントウ</rt></ruby></a>を作るのを待つこと。</td></tr><tr id="w-31"><td class="w"><ruby>双碰<rt>シャンポン</rt></ruby></td><td>シャンポン</td><td><a class="term" href="#w-12"><ruby>対子<rt>トイツ</rt></ruby></a>2組のどちらかが3枚になるのを待つこと。</td></tr><tr id="w-32"><td class="w"><ruby>么九牌<rt>ヤオチューハイ</rt></ruby></td><td>ヤオチューハイ</td><td>1・9の<a class="term" href="#w-34"><ruby>数牌<rt>シューパイ</rt></ruby></a>と<a class="term" href="#w-33"><ruby>字牌<rt>ジハイ</rt></ruby></a>。</td></tr><tr id="w-33"><td class="w"><ruby>字牌<rt>ジハイ</rt></ruby></td><td>ジハイ</td><td>東・南・西・北・白・發・中。</td></tr><tr id="w-34"><td class="w"><ruby>数牌<rt>シューパイ</rt></ruby></td><td>シューパイ</td><td><a class="term" href="#w-35"><ruby>萬子<rt>マンズ</rt></ruby></a>・<a class="term" href="#w-36"><ruby>筒子<rt>ピンズ</rt></ruby></a>・<a class="term" href="#w-37"><ruby>索子<rt>ソーズ</rt></ruby></a>の1〜9。</td></tr><tr id="w-35"><td class="w"><ruby>萬子<rt>マンズ</rt></ruby></td><td>マンズ</td><td>「萬」の字が書かれた<a class="term" href="#w-34"><ruby>数牌<rt>シューパイ</rt></ruby></a>。</td></tr><tr id="w-36"><td class="w"><ruby>筒子<rt>ピンズ</rt></ruby></td><td>ピンズ</td><td>丸が描かれた<a class="term" href="#w-34"><ruby>数牌<rt>シューパイ</rt></ruby></a>。</td></tr><tr id="w-37"><td class="w"><ruby>索子<rt>ソーズ</rt></ruby></td><td>ソーズ</td><td>竹（棒）が描かれた<a class="term" href="#w-34"><ruby>数牌<rt>シューパイ</rt></ruby></a>。</td></tr><tr id="w-38"><td class="w"><ruby>三元牌<rt>サンゲンパイ</rt></ruby></td><td>サンゲンパイ</td><td>白・發・中の3つ。</td></tr><tr id="w-39"><td class="w">白・發・中</td><td>ハク・ハツ・チュン</td><td><a class="term" href="#w-38"><ruby>三元牌<rt>サンゲンパイ</rt></ruby></a>。3枚そろえると<a class="term" href="/mahjong-yaku/#yakuhai"><ruby>役牌<rt>ヤクハイ</rt></ruby></a>。</td></tr><tr id="w-40"><td class="w"><ruby>風牌<rt>フォンパイ</rt></ruby></td><td>フォンパイ（カゼハイ）</td><td>東・南・西・北。</td></tr><tr id="w-41"><td class="w">東・南・西・北</td><td>トン・ナン・シャー・ペー</td><td><a class="term" href="#w-40"><ruby>風牌<rt>フォンパイ</rt></ruby></a>の読み方。</td></tr><tr id="w-42"><td class="w"><ruby>場風<rt>バカゼ</rt></ruby></td><td>バカゼ</td><td>その局の風（東場なら東）。3枚で<a class="term" href="/mahjong-yaku/#yakuhai"><ruby>役牌<rt>ヤクハイ</rt></ruby></a>。</td></tr><tr id="w-43"><td class="w"><ruby>自風<rt>ジカゼ</rt></ruby></td><td>ジカゼ</td><td>自分の席の風（親は東）。3枚で<a class="term" href="/mahjong-yaku/#yakuhai"><ruby>役牌<rt>ヤクハイ</rt></ruby></a>。</td></tr><tr id="w-44"><td class="w">親・子</td><td>オヤ・コ</td><td>親はその局の東家。アガると点数が1.5倍。それ以外の3人が子。</td></tr><tr id="w-45"><td class="w"><ruby>翻<rt>ハン</rt></ruby></td><td>ハン</td><td><a class="term" href="/mahjong-yaku/#agari">役</a>や<a class="term" href="/mahjong-yaku/#dora">ドラ</a>で増える、点数の単位。</td></tr><tr id="w-46"><td class="w"><ruby>符<rt>フ</rt></ruby></td><td>フ</td><td><a class="term" href="#w-1">手</a>の形や<a class="term" href="#w-29"><ruby>待ち<rt>まち</rt></ruby></a>で決まる、点数のもう1つの単位。</td></tr><tr id="w-47"><td class="w">満貫・跳満・倍満</td><td>マンガン・ハネマン・バイマン</td><td>高い<a class="term" href="#w-1">手</a>の点数の区切り。子なら8,000点・12,000点・16,000点。</td></tr><tr id="w-48"><td class="w"><ruby>役満<rt>ヤクマン</rt></ruby></td><td>ヤクマン</td><td>最高の点数になる<a class="term" href="/mahjong-yaku/#agari">役</a>（子32,000点）。</td></tr><tr id="w-49"><td class="w">河</td><td>ホー</td><td>捨てた牌を並べる場所。</td></tr><tr id="w-50"><td class="w"><ruby>現物<rt>ゲンブツ</rt></ruby></td><td>ゲンブツ</td><td><a class="term" href="/mahjong-yaku/#riichi">リーチ</a>した人がすでに捨てている牌。その人には<a class="term" href="/mahjong-yaku/#tenpai">ロン</a>されない。</td></tr><tr id="w-51"><td class="w">筋</td><td>スジ</td><td>捨てられた牌から3つ離れた数字（四を捨てていれば一と七）。<a class="term" href="#w-26"><ruby>両面<rt>リャンメン</rt></ruby></a><a class="term" href="#w-29"><ruby>待ち<rt>まち</rt></ruby></a>では当たりにくい。</td></tr><tr id="w-52"><td class="w"><ruby>振聴<rt>フリテン</rt></ruby></td><td>フリテン</td><td>自分の<a class="term" href="#w-2">アガリ</a>牌を自分で捨てていて、<a class="term" href="/mahjong-yaku/#tenpai">ロン</a>できない状態。</td></tr><tr id="w-53"><td class="w"><ruby>流局<rt>リューキョク</rt></ruby></td><td>リューキョク</td><td>誰もアガらずに、山がなくなって局が終わること。</td></tr><tr id="w-54"><td class="w"><ruby>喰い下がり<rt>クイサガリ</rt></ruby></td><td>クイサガリ</td><td><a class="term" href="/mahjong-yaku/#naki">鳴く</a>と<a class="term" href="/mahjong-yaku/#agari">役</a>の<ruby>翻<rt>ハン</rt></ruby>が1つ下がること。</td></tr><tr id="w-55"><td class="w"><ruby>喰いタン<rt>クイタン</rt></ruby></td><td>クイタン</td><td><a class="term" href="/mahjong-yaku/#naki">鳴いて</a>作る<a class="term" href="/mahjong-yaku/#tanyao">タンヤオ</a>。ありのルールが多い。</td></tr><tr id="w-56"><td class="w"><ruby>手牌<rt>テハイ</rt></ruby></td><td>テハイ</td><td>自分の手元にある牌。トランプの「手札」と同じ。ふだんは13枚で、山から1枚引いたときだけ14枚になり、1枚捨てて13枚に戻す。ほかの人には見えない。</td></tr><tr id="w-57"><td class="w">役</td><td>ヤク</td><td>アガるために最低1つ必要な、点数になる決まり。</td></tr><tr id="w-58"><td class="w"><ruby>立直<rt>リーチ</rt></ruby></td><td><a class="term" href="/mahjong-yaku/#riichi">リーチ</a></td><td><a class="term" href="/mahjong-yaku/#naki">鳴かず</a>に<a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>したときに宣言する<a class="term" href="/mahjong-yaku/#agari">役</a>。</td></tr><tr id="w-59"><td class="w"><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby></td><td>サンニンマージャン</td><td>3人で遊ぶ麻雀。<a class="term" href="/mahjong-yaku/#sanma"><ruby>三麻<rt>サンマ</rt></ruby></a>（サンマ）とも言う。</td></tr><tr id="w-60"><td class="w"><ruby>北抜き<rt>ペーヌキ</rt></ruby></td><td>ペーヌキ</td><td><a class="term" href="/mahjong-yaku/#sanma"><ruby>三人麻雀<rt>サンニンマージャン</rt></ruby></a>で、北を横に出して代わりに1枚引くこと。抜いた北は<a class="term" href="/mahjong-yaku/#dora">ドラ</a>になる。</td></tr><tr id="w-61"><td class="w"><ruby>四暗刻単騎<rt>スーアンコータンキ</rt></ruby></td><td>スーアンコータンキ</td><td><a class="term" href="/mahjong-yaku/#anko"><ruby>暗刻<rt>アンコー</rt></ruby></a>4組が完成していて、<a class="term" href="#w-8">アタマ</a>の1枚を待つ<a class="term" href="/mahjong-yaku/#suuankou"><ruby>四暗刻<rt>スーアンコー</rt></ruby></a>。<a class="term" href="/mahjong-yaku/#tenpai">ロン</a>でも<ruby>四暗刻<rt>スーアンコー</rt></ruby>になる。</td></tr><tr id="w-62"><td class="w"><ruby>半荘<rt>ハンチャン</rt></ruby></td><td>ハンチャン</td><td>東場と南場まで遊ぶ、ふつうの長さの1試合。</td></tr><tr id="w-63"><td class="w"><ruby>東風戦<rt>トンプウセン</rt></ruby></td><td>トンプウセン</td><td>東場だけで終わる短い試合。</td></tr><tr id="w-64"><td class="w"><ruby>東南戦<rt>トンナンセン</rt></ruby></td><td>トンナンセン</td><td>東場と南場まで遊ぶ試合（<a class="term" href="#w-62"><ruby>半荘<rt>ハンチャン</rt></ruby></a>と同じ）。</td></tr><tr id="w-65"><td class="w"><ruby>連荘<rt>レンチャン</rt></ruby></td><td>レンチャン</td><td>親がアガるか<a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>で終わって、もう一度親を続けること。</td></tr><tr id="w-66"><td class="w"><ruby>本場<rt>ほんば</rt></ruby></td><td>ほんば</td><td><a class="term" href="/mahjong-yaku/#ryuukyoku"><ruby>流局<rt>リューキョク</rt></ruby></a>や親の<a class="term" href="#w-65"><ruby>連荘<rt>レンチャン</rt></ruby></a>で増える数。1<a class="term" href="/mahjong-yaku/#honba"><ruby>本場<rt>ほんば</rt></ruby></a>につき、アガった人が300点多くもらう。</td></tr><tr id="w-67"><td class="w"><ruby>オーラス<rt>オーラス</rt></ruby></td><td><ruby>オーラス<rt>オーラス</rt></ruby></td><td>その試合の最後の局（All Last）。<a class="term" href="#w-62"><ruby>半荘<rt>ハンチャン</rt></ruby></a>なら南4局、四人東風なら東4局、三人東風なら東3局。ここで順位が決まるので、点差を見て狙う<a class="term" href="#w-1">手</a>を決める。親がトップでアガったら、そこで終われるルールが多い（<a class="term" href="#w-2">アガリ</a>止め）。</td></tr><tr id="w-68"><td class="w"><ruby>放銃<rt>ホウジュウ</rt></ruby></td><td>ホウジュウ</td><td>自分の捨てた牌で<a class="term" href="/mahjong-yaku/#tenpai">ロン</a>されること。振り込みとも言う。</td></tr><tr id="w-69"><td class="w"><ruby>不聴<rt>ノーテン</rt></ruby></td><td>ノーテン</td><td><a class="term" href="/mahjong-yaku/#ryuukyoku"><ruby>流局<rt>リューキョク</rt></ruby></a>のときに<a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>していないこと。</td></tr><tr id="w-70"><td class="w"><ruby>不聴罰符<rt>ノーテンバップ</rt></ruby></td><td>ノーテンバップ</td><td><a class="term" href="/mahjong-yaku/#ryuukyoku"><ruby>流局<rt>リューキョク</rt></ruby></a>のときに、<a class="term" href="#w-69">ノーテン</a>の人が<a class="term" href="/mahjong-yaku/#tenpai"><ruby>聴牌<rt>テンパイ</rt></ruby></a>の人に払う点数（合わせて3,000点）。</td></tr><tr id="w-71"><td class="w"><ruby>降り<rt>おり</rt></ruby></td><td>おり</td><td>相手の<a class="term" href="/mahjong-yaku/#riichi">リーチ</a>などを見て、<a class="term" href="#w-2">アガリ</a>をあきらめ、振り込まない牌（<a class="term" href="#w-50"><ruby>現物<rt>ゲンブツ</rt></ruby></a>など）を捨てていくこと。「<ruby>降り<rt>おり</rt></ruby>る」とも言う。</td></tr><tr id="w-72"><td class="w"><ruby>押し引き<rt>おしひき</rt></ruby></td><td>おしひき</td><td>相手の<a class="term" href="/mahjong-yaku/#riichi">リーチ</a>に向かっていく（押す）か、<a class="term" href="#w-71"><ruby>降り<rt>おり</rt></ruby></a>る（引く）かを決めること。</td></tr><tr id="w-73"><td class="w"><ruby>一荘<rt>イーチャン</rt></ruby></td><td>イーチャン</td><td>東・南・西・北の4周まで遊ぶ長い試合。<a class="term" href="#w-62"><ruby>半荘<rt>ハンチャン</rt></ruby></a>はこの半分。</td></tr><tr id="w-74"><td class="w"><ruby>積み棒<rt>つみぼう</rt></ruby></td><td>つみぼう</td><td><a class="term" href="/mahjong-yaku/#honba"><ruby>本場<rt>ほんば</rt></ruby></a>の数を表す、場に置く100点の棒。</td></tr><tr id="w-75"><td class="w"><ruby>供託<rt>キョウタク</rt></ruby></td><td>キョウタク</td><td><a class="term" href="/mahjong-yaku/#ryuukyoku"><ruby>流局<rt>リューキョク</rt></ruby></a>などで場に残った<a class="term" href="/mahjong-yaku/#riichi">リーチ</a>の1,000点。次にアガった人がもらう。</td></tr></tbody></table>
+<!-- /WORDS-BODY -->
+
+<p class="note">ルールは、日本でいちばん多い「リーチ麻雀」の一般的なものです。赤ドラ・喰いタン・三人麻雀のルールなどは、遊ぶゲームや場所によって変わることがあります。</p>
+<p>役の成り立つ条件は<a href="/mahjong-yaku/">麻雀の役を超初心者向けに解説</a>、何を切るかの練習は<a href="/nanikiru/">何切る問題道場</a>で。</p>
+
+</div>
+
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/kyudan-clicker/" class="related-tool-card"><h3>球団経営クリッカー</h3><p>球場をタップしてファンを増やす、ドット絵の野球クリッカーゲーム。施設・試合・優勝・殿堂・実績とやり込み要素たっぷり。球団名とユニフォームの色も決められます。</p></a>
+<a href="/mylife-start/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 始め方・アピールポイント</h3><p>経歴・ドラフト順位・アピールポイント・ウィークポイントによる初期能力とボーナスの解説です。</p></a>
+<a href="/eikan-kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 栄冠ナイン 金特の取り方一覧</h3><p>栄冠ナインの金特の取り方と、金特持ちの転生選手（OB・プロ・コラボ）65人の一覧。金特からも選手からも検索できます。</p></a>
+<a href="/shippo/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 尻尾 入手方法一覧</h3><p>尻尾12種の入手方法とオススメ度。9個でMAXになるので、あと何個かも分かります。</p></a>
+<a href="/crystal-banno/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 万能クリスタル（小）（大）入手方法一覧</h3><p>万能クリスタル（小）9通りと（大）の入手方法を、チェックしながら管理できる一覧。</p></a>
+<a href="/crystal/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
+<a href="/kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
+<a href="/satei/" class="related-tool-card"><h3>パワプロ2026-2027 査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
+<a href="/mahjong-yaku/" class="related-tool-card"><h3>麻雀の役を超初心者向けに解説（役一覧と読み方）</h3><p>役が成り立つ条件を、牌の絵とやさしい言葉で説明。鳴くとリーチできない理由、チー・ポン・カンの違い、ドラ・本場・点数のめやすも。</p></a>
+<a href="/nanikiru/" class="related-tool-card"><h3>何切る問題道場（麻雀・初心者向け）</h3><p>麻雀の何切る問題が次々に出る練習ツール。1枚切ると、シャンテン数と受け入れ枚数で正解・惜しい・不正解を判定。正解数と連続正解を記録できます。自分の手牌を入れての答え合わせも。</p></a>
+<a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
+<a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/stamen/" class="related-tool-card"><h3>パワプロ風 スタメン画像ジェネレーター</h3><p>名前・守備位置・調子を入れるだけで、パワプロ風のスターティングオーダーを画像・GIFアニメ・動画にできます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
