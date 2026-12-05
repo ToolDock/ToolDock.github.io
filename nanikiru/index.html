@@ -162,6 +162,9 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 .next-wrap{ margin:12px 0; text-align:center; }
 .btn.next{ font-size:1.05rem; padding:12px 28px; min-width:60%; }
 .mark{ display:inline-block; min-width:1.6em; text-align:center; margin-right:4px; }
+.ex-hand{ margin:6px 0 8px; }
+.ex-ans{ margin:0 0 18px; padding:8px 12px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fafaf7; }
+.ex-ans summary{ cursor:pointer; font-weight:700; color:var(--c); }
 </style>
 </head>
 
@@ -298,6 +301,19 @@ html.nk-playing .td-banner, html.nk-playing .tabs{ display:none; }
 <li>正解（受け入れがいちばん多い切り方）・惜しい（聴牌までの枚数はそのまま）・不正解（聴牌から遠ざかる）と、切り方ごとの受け入れ（次に引くと進む牌と、その残り枚数）が出ます。「次の問題へ」で、新しい問題に進みます。段位認定モードでは、60問解き終わると段位が決まります。</li>
 <li>ゲームで迷った手は、「自分の手牌を入れる」で14枚を入れれば、答え合わせができます。</li>
 </ol>
+
+<h2>何切る問題の例（解説つき）</h2>
+<p>道場で出る問題と同じ形の例題です。右はしの少し離れた牌が、いま引いた牌です。何を切るか考えてから、答えを開いてください。</p>
+<h3>例題1：東場・西家（聴牌まであと2枚）</h3>
+<div class="hand ex-hand"><span class="tile m" title="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="tile m" title="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="tile m" title="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="tile m" title="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="tile m" title="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="tile m" title="9萬"><span class="n">九</span><span class="s">萬</span></span><span class="tile p" title="3筒"><span class="n">3</span><span class="s">筒</span></span><span class="tile p" title="5筒"><span class="n">5</span><span class="s">筒</span></span><span class="tile p" title="6筒"><span class="n">6</span><span class="s">筒</span></span><span class="tile s" title="2索"><span class="n">2</span><span class="s">索</span></span><span class="tile s" title="5索"><span class="n">5</span><span class="s">索</span></span><span class="tile s" title="6索"><span class="n">6</span><span class="s">索</span></span><span class="tile s" title="7索"><span class="n">7</span><span class="s">索</span></span><span class="tile z drawn" title="南"><span class="n">南</span></span></div>
+<details class="ex-ans"><summary>答えと解説を見る</summary><p><strong>正解：南切り（受け入れ 19種66枚）</strong></p><p>南は場風（東）でも自風（西）でもないので、1枚だけでは役になりません。数牌のように前後の牌とつながることもないので、いちばん役に立たない牌です。同じく1枚だけの2索を切ると受け入れは54枚に減ります。2索は1索・3索・4索を引けば面子の候補になるからです。<strong>つながる見込みのない字牌から切る</strong>のが基本です。</p></details>
+<h3>例題2：南場・北家（聴牌まであと2枚）</h3>
+<div class="hand ex-hand"><span class="tile m" title="3萬"><span class="n">三</span><span class="s">萬</span></span><span class="tile m" title="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="tile m" title="4萬"><span class="n">四</span><span class="s">萬</span></span><span class="tile m" title="5萬"><span class="n">五</span><span class="s">萬</span></span><span class="tile m" title="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="tile m" title="8萬"><span class="n">八</span><span class="s">萬</span></span><span class="tile p" title="8筒"><span class="n">8</span><span class="s">筒</span></span><span class="tile s" title="1索"><span class="n">1</span><span class="s">索</span></span><span class="tile s" title="3索"><span class="n">3</span><span class="s">索</span></span><span class="tile s" title="5索"><span class="n">5</span><span class="s">索</span></span><span class="tile s" title="9索"><span class="n">9</span><span class="s">索</span></span><span class="tile s" title="9索"><span class="n">9</span><span class="s">索</span></span><span class="tile z hatsu" title="發"><span class="n">發</span></span><span class="tile z hatsu drawn" title="發"><span class="n">發</span></span></div>
+<details class="ex-ans"><summary>答えと解説を見る</summary><p><strong>正解：8筒切り（受け入れ 7種23枚）</strong></p><p>8筒は、ほかに筒子が1枚もない「ひとりぼっち」の牌です。8萬も1枚に見えますが、6萬とくっついて「6・8萬」の形（7萬を待つカンチャン）になっているので、8萬を切ると受け入れは19枚に減ります。發の2枚は、もう1枚出ればポンして役牌になるので残します。</p></details>
+<h3>例題3：東場・南家（聴牌まであと1枚）</h3>
+<div class="hand ex-hand"><span class="tile m" title="6萬"><span class="n">六</span><span class="s">萬</span></span><span class="tile p" title="2筒"><span class="n">2</span><span class="s">筒</span></span><span class="tile p" title="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="tile p" title="4筒"><span class="n">4</span><span class="s">筒</span></span><span class="tile p" title="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="tile p" title="9筒"><span class="n">9</span><span class="s">筒</span></span><span class="tile s" title="1索"><span class="n">1</span><span class="s">索</span></span><span class="tile s" title="2索"><span class="n">2</span><span class="s">索</span></span><span class="tile s" title="3索"><span class="n">3</span><span class="s">索</span></span><span class="tile s" title="6索"><span class="n">6</span><span class="s">索</span></span><span class="tile s" title="6索"><span class="n">6</span><span class="s">索</span></span><span class="tile s" title="7索"><span class="n">7</span><span class="s">索</span></span><span class="tile s" title="7索"><span class="n">7</span><span class="s">索</span></span><span class="tile s drawn" title="8索"><span class="n">8</span><span class="s">索</span></span></div>
+<details class="ex-ans"><summary>答えと解説を見る</summary><p><strong>正解：6萬切り（受け入れ 5種15枚）</strong></p><p>萬子は6萬の1枚だけで、ほかの牌とつながっていません。2筒も1枚に見えますが、4筒と「2・4筒」の形（3筒を待つカンチャン）を作っているので、2筒を切ると3筒の受け入れがなくなり、11枚に減ります。<strong>ほかの牌とくっついている牌は残し、くっついていない牌から切る</strong>と考えましょう。</p></details>
+<p>道場では、このような問題が次々に出ます。上の「段位認定」か「トレーニング」から始めてみてください。</p>
 
 <h2>2つのモード</h2>
 <ul>
@@ -794,7 +810,8 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
 <a href="/crystal/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
 <a href="/kintoku/" class="related-tool-card"><h3>パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
 <a href="/satei/" class="related-tool-card"><h3>パワプロ2026-2027 査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
-<a href="/mahjong-yaku/" class="related-tool-card"><h3>麻雀の役を超初心者向けに解説（役一覧と読み方）</h3><p>役が成り立つ条件を、専門用語をなるべく使わずに説明。鳴いてもいい役・門前だけの役、暗刻の数え方、用語の読み方一覧も。</p></a>
+<a href="/mahjong-yaku/" class="related-tool-card"><h3>麻雀の役を超初心者向けに解説（役一覧と読み方）</h3><p>役が成り立つ条件を、牌の絵とやさしい言葉で説明。鳴くとリーチできない理由、チー・ポン・カンの違い、ドラ・本場・点数のめやすも。</p></a>
+<a href="/mahjong-words/" class="related-tool-card"><h3>麻雀用語集（読み方つき）</h3><p>麻雀の言葉を、読み方とやさしい意味つきで一覧に。聴牌・門前・振聴・本場・オーラスなど、初心者がつまずく言葉をすぐ調べられます。</p></a>
 <a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
 <a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
 <a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>

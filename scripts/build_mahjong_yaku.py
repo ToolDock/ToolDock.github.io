@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "mahjong-yaku" / "index.html"
+WORDS_PAGE = ROOT / "mahjong-words" / "index.html"   # 麻雀用語集（2026-12：役講座から独立）
 
 KANJI = "一二三四五六七八九"
 HONOR = "東南西北白發中"
@@ -79,7 +80,7 @@ def tag(kind):
 
 # ---------------------------------------------------------------- 基本
 BASICS = [
-    ("tiles", "麻雀の牌の種類", f"""
+    ("tiles", "麻雀の牌の種類と読み方（萬子・筒子・索子・字牌）", f"""
 <p>麻雀は、{{牌|パイ}}と呼ばれる小さな札を使うゲームです。牌は全部で34種類あり、同じ牌が4枚ずつ、合わせて136枚あります。</p>
 <h4>数字の牌（{{数牌|シューパイ}}）：3種類 × 1〜9</h4>
 {hand("123456789m", "{萬子|マンズ}：漢数字と「萬」の字")}
@@ -90,7 +91,7 @@ BASICS = [
 {hand("567z", "{白|ハク}・{發|ハツ}・{中|チュン}（{三元牌|サンゲンパイ}）。本物の白は何も書かれていない牌ですが、このページでは「白」と書いています")}
 <p class="note">このページの牌は、見分けやすいように文字で描いたものです。実際の牌の絵とは違います。</p>
 """),
-    ("flow", "ゲームの流れ", """
+    ("flow", "麻雀のゲームの流れ（1局の進み方）", """
 <ol>
 <li>4人で遊びます。はじめに1人13枚ずつ牌が配られます。これを{手牌|てはい}と言います。手牌のことを、ただ「<strong>手</strong>（て）」とも言います。
   <ul>
@@ -103,7 +104,7 @@ BASICS = [
 <li>捨てた牌は、自分の前に並べていきます。この場所を{河|ホー}と言います。</li>
 </ol>
 """),
-    ("goal", "麻雀は何を目指すゲーム？", f"""
+    ("goal", "麻雀は何を目指すゲーム？（勝ち負けの決まり方）", f"""
 <p>ひとことで言うと、<strong>最後に持っている点数がいちばん多い人が勝ち</strong>のゲームです。</p>
 <h4>点数の取り合い</h4>
 <ul>
@@ -144,7 +145,7 @@ BASICS = [
 </ul>
 <p>アガったときに何点もらえるかは、<a href="#tensuu">点数のめやす</a>の節にまとめています。</p>
 """),
-    ("agari", "アガリの形と「役」", f"""
+    ("agari", "アガリの形と「役」とは？", f"""
 <p>アガリの形は、<strong>14枚を「3枚のまとまり4組」と「同じ牌2枚」に分けられる形</strong>です。</p>
 {hand("*234m *567p *888s *111z *55p", "赤い枠の5つのまとまりで、ちょうど14枚")}
 <ul>
@@ -158,7 +159,7 @@ BASICS = [
 <p>役には「1{{翻|ハン}}」「2翻」…と点数の重さが決まっていて、翻が多いほど点数が高くなります。下の章で、役を1つずつ説明します。</p>
 <p>{{ドラ|どら}}と呼ばれる「当たりの牌」を持っていると点数が増えますが、<strong>ドラは役ではありません</strong>。ドラだけではアガれません。</p>
 """),
-    ("tensuu", "点数のめやす（何翻で何点？）", f"""
+    ("tensuu", "麻雀の点数のめやす（何翻で何点？）", f"""
 <p>アガったときの点数は、<strong>{{翻|ハン}}の合計</strong>でだいたい決まります。翻が多いほど高くなります。</p>
 <h4>翻の数え方</h4>
 <p>翻の合計 ＝ <strong>付いた役の翻を全部たしたもの ＋ {{ドラ|どら}}の枚数</strong></p>
@@ -200,7 +201,7 @@ BASICS = [
 <li>点数の細かい計算（符など）は、最初は覚えなくて大丈夫です。ネット麻雀では自動で数えてくれます。</li>
 </ul>
 """),
-    ("dora", "ドラってなに？（ボーナスの牌）", f"""
+    ("dora", "ドラとは？（ボーナスの牌）", f"""
 <p>ドラは、<strong>持っているだけで点数が増える「ボーナスの牌」</strong>です。1枚につき1{{翻|ハン}}ふえます。</p>
 <div class="box warn">
 <strong>ただし、ドラは役ではありません。</strong>ドラを何枚持っていても、役が1つも無いとアガれません。役があってアガれたときに、おまけで点数が増えるもの、と考えましょう。
@@ -214,7 +215,7 @@ BASICS = [
 <li><a href="#dora-nuki">抜きドラ</a>：三人麻雀で抜いた北</li>
 </ul>
 """),
-    ("naki", "「鳴く」ってなに？", f"""
+    ("naki", "「鳴く」とは？（鳴くとリーチできない理由）", f"""
 <p>ふつうは、自分で山から引いた牌で手をそろえます。ですが、<strong>ほかの人が捨てた牌をもらって、3枚のまとまりを作ることもできます</strong>。これを「鳴く」と言います（{{副露|フーロ}}とも言います）。</p>
 <p>鳴き方は「チー」「ポン」「カン」の3つです。それぞれのちがいは、<a href="#chiponkan">次の節</a>で牌の絵と表を使って説明します。</p>
 <h4>鳴いた牌はどうなる？</h4>
@@ -232,7 +233,7 @@ BASICS = [
 {hand("123m 456p 99s *(チー)567s (待ち)78p", "1萬や9索があるのでタンヤオでもなく、役牌もない。チーしたのでリーチもできない → 六筒・九筒が来てもアガれない")}
 <p>鳴く前に、<strong>「この手は何の役でアガるのか」</strong>を決めておきましょう。迷ったら、鳴かずに聴牌してリーチ、がいちばん安全です。</p>
 """),
-    ("chiponkan", "「チー」「ポン」「カン」は何が違う？", f"""
+    ("chiponkan", "チー・ポン・カンの違いは？", f"""
 <p>どれも「ほかの人が捨てた牌をもらう」鳴きですが、<strong>作るものと、もらえる相手</strong>がちがいます。</p>
 <h4>チー：3つ続きを作る</h4>
 <p><strong>左どなりの人</strong>が捨てた牌だけもらえます。手の2枚と合わせて、3つ続きを作ります。</p>
@@ -264,7 +265,7 @@ BASICS = [
 <li>チーは左の人からしかできないので、ほかの人の捨て牌では「チー」のボタンが出ません。</li>
 </ul>
 """),
-    ("menzen", "「{門前|メンゼン}」ってなに？", f"""
+    ("menzen", "「{門前|メンゼン}」とは？", f"""
 <p>一度も鳴いていない状態を「{{門前|メンゼン}}」と言います。「{{門前清|メンゼンチン}}」も同じ意味です。<strong>「自分で引いた牌だけで作った手」</strong>のことです。</p>
 <p>役の中には、門前でしか成り立たないものがあります（{{立直|リーチ}}・{{平和|ピンフ}}など）。下の役の説明には、それぞれ次の印を付けています。</p>
 <p>{tag("mz")} 一度でも鳴いたら、その役は付かない<br>
@@ -280,7 +281,7 @@ BASICS = [
 </tbody>
 </table>
 """),
-    ("tenpai", "{聴牌|テンパイ}・ツモ・ロン", f"""
+    ("tenpai", "{聴牌|テンパイ}・ツモ・ロンとは？", f"""
 <ul>
 <li><strong>{{聴牌|テンパイ}}</strong>：あと1枚でアガれる状態のこと。その1枚を「待ち」と言います。</li>
 <li><strong>{{自摸|ツモ}}</strong>：自分で山から引いた牌でアガること。</li>
@@ -299,7 +300,7 @@ BASICS = [
 </tbody>
 </table>
 """),
-    ("anko", "「{暗刻|アンコー}」の数え方（{三暗刻|サンアンコー}で大事）", f"""
+    ("anko", "「{暗刻|アンコー}」とは？数え方（{三暗刻|サンアンコー}で大事）", f"""
 <p>同じ牌3枚のまとまり（{{刻子|コーツ}}）のうち、<strong>3枚とも自分で引いてそろえたもの</strong>を{{暗刻|アンコー}}と言います。{{三暗刻|サンアンコー}}・{{四暗刻|スーアンコー}}は、この暗刻の数で決まる役です。</p>
 <table class="plain">
 <thead><tr><th>同じ牌3枚（4枚）の作り方</th><th>暗刻に数える？</th></tr></thead>
@@ -318,7 +319,7 @@ BASICS = [
 ですが、七索を<strong>ロン</strong>すると、七七七索は「人からもらって完成した」ので暗刻に数えず、三暗刻になりません。
 </div>
 """),
-    ("ryuukyoku", "{流局|リュウキョク}（誰もアガらずに終わる）", f"""
+    ("ryuukyoku", "{流局|リュウキョク}とは？（誰もアガらずに終わる）", f"""
 <p>誰もアガらずにその局が終わることを「{{流局|リュウキョク}}」と言います。</p>
 <h4>山の牌がなくなったとき（いちばん多い流局）</h4>
 <p>最後の1枚まで引いても誰もアガらなかったら、その局は終わりです（{{荒牌流局|コウハイリュウキョク}}）。このとき、</p>
@@ -342,7 +343,7 @@ BASICS = [
 </ul>
 <p>流局のあとは、「1{{本場|ほんば}}」「2本場」…と数が増えます。くわしくは<a href="#honba">次の節</a>で説明します。</p>
 """),
-    ("honba", "「1{本場|ほんば}」「2本場」ってなに？", f"""
+    ("honba", "{本場|ほんば}（1本場・2本場）とは？", f"""
 <p>画面に「東2局 1本場」のように出る、<strong>「〇本場」</strong>の数字です。<strong>親が続いたり、流局したりした回数</strong>を数えていて、アガった人がもらえる点数が少し増えます。</p>
 <h4>数が増えるとき・0に戻るとき</h4>
 <table class="plain">
@@ -377,7 +378,7 @@ BASICS = [
 </table>
 <p class="note">流局して親が交代するときに本場を増やすかどうかは、ルールによって違うことがあります（多くのネット麻雀は増やします）。「東1局」の数字は親が何人目か、「本場」は親の続いた回数や流局の回数、と別々の数字です。</p>
 """),
-    ("tachimawari", "どう立ち回ればいい？（慣れに合わせて）", f"""
+    ("tachimawari", "初心者の立ち回り方（押し引き・オーラス）", f"""
 <h4>ステップ1：まずはアガってみる（始めたばかり〜）</h4>
 <ul>
 <li>アガるには役が1つ必要です。最初は、次の3つのどれかを狙うだけで十分です。
@@ -413,6 +414,15 @@ BASICS = [
 <li><strong>4位にならないことが大事。</strong>大きく振り込まないだけで、順位は安定します。</li>
 <li><strong>点数の計算は、最初は覚えなくてよい。</strong>ネット麻雀なら自動で数えてくれます。「翻が多いほど高い」だけ覚えておきましょう。</li>
 </ol>
+"""),
+    ("games", "どこで遊ぶ？たのしいネット麻雀ゲーム", f"""
+<p>麻雀は、スマホやパソコンのネット麻雀ゲームで手軽に遊べます。点数の計算や役の判定はゲームが自動でしてくれるので、この講座で役を覚えながら遊ぶのがおすすめです。</p>
+<ul>
+<li><strong>ホロライブ麻雀 -ホロじゃん-</strong>：ホロライブのタレントが登場する麻雀ゲーム（2026年11月にサービス開始・基本プレイ無料）。安全な牌や危ない牌を教えてくれる補助機能があり、麻雀が初めてでも始めやすいゲームです。ホロライブが好きで麻雀を始めた人も多く、初心者どうしで打ちやすいのも魅力です。</li>
+<li><strong>雀魂（じゃんたま）</strong>：キャラクターがかわいいネット麻雀（基本プレイ無料）。スマホでもパソコンでも遊べて、{{三人麻雀|サンニンマージャン}}も人気です。段位戦で腕だめしができます。</li>
+<li><strong>天鳳（てんほう）</strong>：昔からある本格派のネット麻雀。強い人が多く、段位を上げるのは大変ですが、上達したい人に人気です。</li>
+</ul>
+<p>「何を切ればいいか」で迷ったら、<a href="/nanikiru/">何切る問題道場</a>で練習してみましょう。</p>
 """),
 ]
 
@@ -765,7 +775,8 @@ def link_targets():
     return t
 
 
-def link_terms(body):
+def link_terms(body, page="yaku"):
+    """page="yaku"：役講座（用語は用語集のページへ）／ page="words"：用語集（役・基本は役講座のページへ）"""
     targets = link_targets()
     terms = sorted(targets, key=len, reverse=True)
     # ことばの切れ目：前後が同じ種類の文字（漢字なら漢字、カタカナならカタカナ）でないこと
@@ -787,7 +798,11 @@ def link_terms(body):
         if tid == "dora" and cur and cur.startswith("dora"):   # ドラの節の中の「ドラ」は、いちいちリンクしない
             return None
         seen.add((cur, word))
-        return f'<a class="term" href="#{tid}">{text_html}</a>'
+        if page == "yaku":
+            href = f"/mahjong-words/#{tid}" if tid.startswith("w-") else f"#{tid}"
+        else:
+            href = f"#{tid}" if tid.startswith("w-") else f"/mahjong-yaku/#{tid}"
+        return f'<a class="term" href="{href}">{text_html}</a>'
 
     for part in re.split(r"(<ruby>.*?</ruby>|<[^>]+>)", body):
         if not part:
@@ -840,7 +855,6 @@ def build():
         ("doras", "ドラ", [(d[0], d[1]) for d in DORA]),
         ("sanma", ruby("{三人麻雀|サンニンマージャン}") + "の場合", []),
         ("miss", "よくある勘違い", [(f"miss-{i}", ruby(SHORT.get(q, q))) for i, (q, _) in enumerate(miss_items, 1)]),
-        ("words", "用語の読み方一覧", []),
     ]
     num = {}
     toc_parts = []
@@ -854,6 +868,7 @@ def build():
                 lis.append(f'<li><a href="#{sid}"><span class="no">{ci}-{si}.</span>{stitle}</a></li>')
             sub = "<ul>" + "".join(lis) + "</ul>"
         toc_parts.append(f'<li class="ch"><a href="#{cid}"><span class="no">{ci}.</span>{ctitle}</a>{sub}</li>')
+    toc_parts.append(f'<li class="ch"><a href="/mahjong-words/"><span class="no">{len(chapters) + 1}.</span>麻雀用語集（読み方つき・別ページ）</a></li>')
     toc = ('<nav class="toc" aria-label="目次"><h2 class="toc-h">目次</h2><ul class="toc-list">'
            + "".join(toc_parts) + "</ul></nav>")
 
@@ -911,14 +926,12 @@ def build():
         sid = f"miss-{i}"
         miss.append(f'<section class="sec" id="{sid}"><h3 class="sub">{num[sid]} {ruby(SHORT.get(q, q))}</h3>'
                     f'<p class="q">「{ruby(q)}」</p><p>{ruby(a)}</p>{back}</section>')
-    words = (f'<section class="sec" id="words"><h2 class="part">{num["words"]} 用語の読み方一覧</h2>'
-             '<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
-             + "".join(f'<tr id="w-{i}"><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>' for i, (w, y, m) in enumerate(words_rows(), 1))
-             + f"</tbody></table>{back}</section>")
+    words = ('<section class="sec" id="words"><p class="box">むずかしい言葉の読み方と意味は、'
+             '<a href="/mahjong-words/">麻雀用語集（読み方つき）</a>にまとめています。本文の用語を押しても、用語集の説明に飛べます。</p></section>')
     # 記事の途中の広告（js/ads.js の data-ad-spot）。章の頭と、長い章の途中に置き、
     # ads.js が画面4枚以上あくものだけを、data-ad-spot-max の数まで使う（2026-12：持ち主の希望で6つまで）
     spots = ['<h2 class="part" id="yaku">', '<h2 class="part" id="yakuman">', '<h2 class="part" id="doras">', '<section class="sec" id="sanma">',
-             '<h2 class="part" id="miss">', '<section class="sec" id="words">',
+             '<h2 class="part" id="miss">',
              '<section class="sec" id="menzen">', f'<section class="sec yaku" id="{YAKU[len(YAKU) // 2][0]}">']
     body = "\n".join([toc, *basics, *yaku, *man, *doras, sanma, *miss, words])
     for sp in spots:
@@ -927,6 +940,18 @@ def build():
     body = body.replace('<nav class="toc"', '<nav class="toc" data-ad-spot-max="6"', 1)
     return link_terms(auto_ruby(body))
 
+def build_words():
+    rows = words_rows()
+    intro = ('<p>麻雀で使う言葉を、<strong>読み方</strong>と<strong>やさしい意味</strong>つきでまとめました（' + str(len(rows)) + '語）。'
+             '説明の中の用語を押すと、その用語の説明に飛べます。役や点数のくわしい説明は、'
+             '<a href="/mahjong-yaku/">麻雀の役を超初心者向けに解説</a>にあります。</p>')
+    table = ('<table class="plain" id="words-table"><thead><tr><th>用語</th><th>読み方</th><th>意味</th></tr></thead><tbody>'
+             + "".join(f'<tr id="w-{i}"><td class="w">{html.escape(w)}</td><td>{html.escape(y)}</td><td>{ruby(m)}</td></tr>'
+                       for i, (w, y, m) in enumerate(rows, 1))
+             + "</tbody></table>")
+    return link_terms(auto_ruby(intro + table), page="words")
+
+
 def main():
     s = PAGE.read_text(encoding="utf-8")
     a, b = "<!-- YAKU-BODY -->", "<!-- /YAKU-BODY -->"
@@ -934,6 +959,11 @@ def main():
     s = s[:i] + "\n" + build() + "\n" + s[j:]
     PAGE.write_text(s, encoding="utf-8")
     print("mahjong-yaku: 書き込みました")
+    w = WORDS_PAGE.read_text(encoding="utf-8")
+    a, b = "<!-- WORDS-BODY -->", "<!-- /WORDS-BODY -->"
+    i, j = w.index(a) + len(a), w.index(b)
+    WORDS_PAGE.write_text(w[:i] + "\n" + build_words() + "\n" + w[j:], encoding="utf-8")
+    print("mahjong-words: 書き込みました")
 
 
 if __name__ == "__main__":
