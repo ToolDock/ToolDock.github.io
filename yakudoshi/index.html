@@ -63,6 +63,14 @@ td.num{ text-align:right; white-space:nowrap; }
 .res-list li.mae, .res-list li.ato{ border-left-color:#f59e0b; background:#fffbeb; }
 .res-list b{ font-size:1.05rem; }
 .next{ font-size:.85rem; color:#5c6470; }
+.hayami{ width:100%; border-collapse:collapse; font-size:.92rem; margin:6px 0 14px; }
+.hayami th, .hayami td{ border:1px solid var(--line); padding:6px 8px; text-align:center; vertical-align:middle; }
+.hayami thead th{ background:var(--surface-2, #f4f4f2); }
+.hayami td b{ font-size:1.05rem; }
+.hayami td:nth-child(3){ background:#fff5f5; }
+.hayami td:nth-child(3) b{ color:#c0262d; }
+@media (max-width:600px){ .hayami th, .hayami td{ padding:5px 4px; font-size:.85rem; } .hayami small{ font-size:.72rem; } }
+.hayami td small{ color:#5c6470; }
 .year-sel{ display:flex; align-items:center; gap:8px; margin:0 0 10px; }
 @media (max-width:600px){ .person{ grid-template-columns:1fr 1fr auto; } .person .nm{ grid-column:1 / -1; } }
 
@@ -81,6 +89,31 @@ td.num{ text-align:right; white-space:nowrap; }
     <p>生まれ年と性別を入れるだけで、2027年が本厄・前厄・後厄かどうかが分かります。家族全員をまとめて入れられ、次の厄年が何年かも出ます。</p>
 </div>
 
+<h2>2027年（令和9年）の厄年早見表</h2>
+<p>2027年に厄年をむかえる人の<strong>生まれ年</strong>です（数え年）。<strong>赤い列が本厄</strong>です。</p>
+<h3>男性</h3>
+<div class="table-scroll"><table class="hayami">
+<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
+<tbody>
+<tr><th>25歳</th><td><b>2004年</b><br><small>平成16年・申年／数え24歳</small></td><td><b>2003年</b><br><small>平成15年・未年／数え25歳</small></td><td><b>2002年</b><br><small>平成14年・午年／数え26歳</small></td></tr>
+<tr><th>42歳（大厄）</th><td><b>1987年</b><br><small>昭和62年・卯年／数え41歳</small></td><td><b>1986年</b><br><small>昭和61年・寅年／数え42歳</small></td><td><b>1985年</b><br><small>昭和60年・丑年／数え43歳</small></td></tr>
+<tr><th>61歳</th><td><b>1968年</b><br><small>昭和43年・申年／数え60歳</small></td><td><b>1967年</b><br><small>昭和42年・未年／数え61歳</small></td><td><b>1966年</b><br><small>昭和41年・午年／数え62歳</small></td></tr>
+</tbody>
+</table></div>
+<h3>女性</h3>
+<div class="table-scroll"><table class="hayami">
+<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
+<tbody>
+<tr><th>19歳</th><td><b>2010年</b><br><small>平成22年・寅年／数え18歳</small></td><td><b>2009年</b><br><small>平成21年・丑年／数え19歳</small></td><td><b>2008年</b><br><small>平成20年・子年／数え20歳</small></td></tr>
+<tr><th>33歳（大厄）</th><td><b>1996年</b><br><small>平成8年・子年／数え32歳</small></td><td><b>1995年</b><br><small>平成7年・亥年／数え33歳</small></td><td><b>1994年</b><br><small>平成6年・戌年／数え34歳</small></td></tr>
+<tr><th>37歳</th><td><b>1992年</b><br><small>平成4年・申年／数え36歳</small></td><td><b>1991年</b><br><small>平成3年・未年／数え37歳</small></td><td><b>1990年</b><br><small>平成2年・午年／数え38歳</small></td></tr>
+<tr><th>61歳</th><td><b>1968年</b><br><small>昭和43年・申年／数え60歳</small></td><td><b>1967年</b><br><small>昭和42年・未年／数え61歳</small></td><td><b>1966年</b><br><small>昭和41年・午年／数え62歳</small></td></tr>
+</tbody>
+</table></div>
+<p class="note">女性の61歳は、厄年に入れない神社・お寺もあります。</p>
+
+
+<h2>家族まとめてチェック</h2>
 <div class="f">
     <div class="year-sel"><label for="year" style="margin:0">調べる年</label><select id="year"></select></div>
     <ul class="people" id="people"></ul>
@@ -96,29 +129,6 @@ td.num{ text-align:right; white-space:nowrap; }
 
 <div class="container">
 <article class="tool-article">
-<h2>2027年（令和9年）の厄年早見表</h2>
-<p>2027年に厄年をむかえるのは、次の年に生まれた人です（数え年）。</p>
-<h3>男性</h3>
-<div class="table-scroll"><table>
-<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
-<tbody>
-<tr><th>25歳</th><td>2004年（申）生まれ<br><small>数え24歳</small></td><td>2003年（未）生まれ<br><small>数え25歳</small></td><td>2002年（午）生まれ<br><small>数え26歳</small></td></tr>
-<tr><th>42歳（大厄）</th><td>1987年（卯）生まれ<br><small>数え41歳</small></td><td>1986年（寅）生まれ<br><small>数え42歳</small></td><td>1985年（丑）生まれ<br><small>数え43歳</small></td></tr>
-<tr><th>61歳</th><td>1968年（申）生まれ<br><small>数え60歳</small></td><td>1967年（未）生まれ<br><small>数え61歳</small></td><td>1966年（午）生まれ<br><small>数え62歳</small></td></tr>
-</tbody>
-</table></div>
-<h3>女性</h3>
-<div class="table-scroll"><table>
-<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
-<tbody>
-<tr><th>19歳</th><td>2010年（寅）生まれ<br><small>数え18歳</small></td><td>2009年（丑）生まれ<br><small>数え19歳</small></td><td>2008年（子）生まれ<br><small>数え20歳</small></td></tr>
-<tr><th>33歳（大厄）</th><td>1996年（子）生まれ<br><small>数え32歳</small></td><td>1995年（亥）生まれ<br><small>数え33歳</small></td><td>1994年（戌）生まれ<br><small>数え34歳</small></td></tr>
-<tr><th>37歳</th><td>1992年（申）生まれ<br><small>数え36歳</small></td><td>1991年（未）生まれ<br><small>数え37歳</small></td><td>1990年（午）生まれ<br><small>数え38歳</small></td></tr>
-<tr><th>61歳</th><td>1968年（申）生まれ<br><small>数え60歳</small></td><td>1967年（未）生まれ<br><small>数え61歳</small></td><td>1966年（午）生まれ<br><small>数え62歳</small></td></tr>
-</tbody>
-</table></div>
-<p class="note">女性の61歳は、厄年に入れない神社・お寺もあります。</p>
-
 <h2>厄年とは？</h2>
 <ul>
 <li>厄年は、体や暮らしに変化が起きやすく、気をつけたほうがよいとされる年齢です。</li>
