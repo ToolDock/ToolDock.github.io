@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>厄年2027（令和9年）早見表・チェッカー｜本厄・前厄・後厄の生まれ年を家族まとめて確認 - ToolDock</title>
+<meta name="description" content="2027年（令和9年）の厄年を、生まれ年を入れるだけで確認できるチェッカーと早見表。男性・女性の本厄・前厄・後厄の生まれ年、大厄（男性42歳・女性33歳）、数え年の数え方、厄払いの時期までまとめています。家族全員をまとめて調べられます。">
+<link rel="canonical" href="https://tooldock.github.io/yakudoshi/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="厄年2027（令和9年）早見表・チェッカー｜本厄・前厄・後厄の生まれ年を家族まとめて確認 | ToolDock">
+<meta property="og:description" content="2027年（令和9年）の厄年を、生まれ年を入れるだけで確認できるチェッカーと早見表。男性・女性の本厄・前厄・後厄の生まれ年、大厄（男性42歳・女性33歳）、数え年の数え方、厄払いの時期までまとめています。家族全員をまとめて調べられます。">
+<meta property="og:url" content="https://tooldock.github.io/yakudoshi/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/yakudoshi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "yakudoshi"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+.people{ list-style:none; margin:0; padding:0; }
+.person{ display:grid; grid-template-columns:1.2fr 1fr .9fr auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+.person input, .person select{ width:100%; }
+.person .del{ border:0; background:none; font-size:1.2rem; color:#999; cursor:pointer; }
+.res-list{ list-style:none; margin:0; padding:0; }
+.res-list li{ padding:8px 10px; margin:6px 0; background:#fff; border:1px solid var(--line); border-left:5px solid #cbd5e1; }
+.res-list li.hon{ border-left-color:#c0262d; background:#fff5f5; }
+.res-list li.mae, .res-list li.ato{ border-left-color:#f59e0b; background:#fffbeb; }
+.res-list b{ font-size:1.05rem; }
+.next{ font-size:.85rem; color:#5c6470; }
+.year-sel{ display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+@media (max-width:600px){ .person{ grid-template-columns:1fr 1fr auto; } .person .nm{ grid-column:1 / -1; } }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>厄年2027 チェッカー・早見表</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "厄年2027 チェッカー・早見表", "item": "https://tooldock.github.io/yakudoshi/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>厄年2027（令和9年）チェッカー・早見表</h1>
+    <p>生まれ年と性別を入れるだけで、2027年が本厄・前厄・後厄かどうかが分かります。家族全員をまとめて入れられ、次の厄年が何年かも出ます。</p>
+</div>
+
+<div class="f">
+    <div class="year-sel"><label for="year" style="margin:0">調べる年</label><select id="year"></select></div>
+    <ul class="people" id="people"></ul>
+    <div class="quick"><button type="button" id="add">＋ 人を足す</button></div>
+</div>
+<div class="result" aria-live="polite">
+    <p class="big" id="sum"></p>
+    <ul class="res-list" id="res"></ul>
+    <p class="note">数え年（生まれた年を1歳とし、元日ごとに1歳足す数え方）で計算しています。神社やお寺によって厄年の年齢が少し違うことがあります。</p>
+</div>
+
+</div>
+
+<div class="container">
+<article class="tool-article">
+<h2>2027年（令和9年）の厄年早見表</h2>
+<p>2027年に厄年をむかえるのは、次の年に生まれた人です（数え年）。</p>
+<h3>男性</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
+<tbody>
+<tr><th>25歳</th><td>2004年（申）生まれ<br><small>数え24歳</small></td><td>2003年（未）生まれ<br><small>数え25歳</small></td><td>2002年（午）生まれ<br><small>数え26歳</small></td></tr>
+<tr><th>42歳（大厄）</th><td>1987年（卯）生まれ<br><small>数え41歳</small></td><td>1986年（寅）生まれ<br><small>数え42歳</small></td><td>1985年（丑）生まれ<br><small>数え43歳</small></td></tr>
+<tr><th>61歳</th><td>1968年（申）生まれ<br><small>数え60歳</small></td><td>1967年（未）生まれ<br><small>数え61歳</small></td><td>1966年（午）生まれ<br><small>数え62歳</small></td></tr>
+</tbody>
+</table></div>
+<h3>女性</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>厄年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead>
+<tbody>
+<tr><th>19歳</th><td>2010年（寅）生まれ<br><small>数え18歳</small></td><td>2009年（丑）生まれ<br><small>数え19歳</small></td><td>2008年（子）生まれ<br><small>数え20歳</small></td></tr>
+<tr><th>33歳（大厄）</th><td>1996年（子）生まれ<br><small>数え32歳</small></td><td>1995年（亥）生まれ<br><small>数え33歳</small></td><td>1994年（戌）生まれ<br><small>数え34歳</small></td></tr>
+<tr><th>37歳</th><td>1992年（申）生まれ<br><small>数え36歳</small></td><td>1991年（未）生まれ<br><small>数え37歳</small></td><td>1990年（午）生まれ<br><small>数え38歳</small></td></tr>
+<tr><th>61歳</th><td>1968年（申）生まれ<br><small>数え60歳</small></td><td>1967年（未）生まれ<br><small>数え61歳</small></td><td>1966年（午）生まれ<br><small>数え62歳</small></td></tr>
+</tbody>
+</table></div>
+<p class="note">女性の61歳は、厄年に入れない神社・お寺もあります。</p>
+
+<h2>厄年とは？</h2>
+<ul>
+<li>厄年は、体や暮らしに変化が起きやすく、気をつけたほうがよいとされる年齢です。</li>
+<li>その年を<strong>本厄</strong>、前の年を<strong>前厄</strong>、次の年を<strong>後厄</strong>といい、3年続けて気をつける年とされています。</li>
+<li>特に男性の42歳と女性の33歳は<strong>大厄</strong>と呼ばれ、いちばん気をつける年とされています。</li>
+</ul>
+
+<h2>数え年の数え方</h2>
+<p>厄年は、ふつう<strong>数え年</strong>で数えます。生まれた年を1歳とし、元日（1月1日）が来るたびに1歳足す数え方です。</p>
+<p><strong>数え年 ＝ 調べる年 − 生まれた年 ＋ 1</strong>（誕生日は関係ありません）</p>
+<p>たとえば2003年生まれの人は、2027年に数え年25歳になります。男性なら本厄です。</p>
+<p class="note">神社やお寺によっては、立春（2月4日ごろ）で年を区切るところもあります。1月1日〜2月3日ごろに生まれた人は、前の年の生まれとして数えることがあるので、厄払いを受ける神社・お寺に確かめてください。</p>
+
+<h2>厄払い（厄除け）はいつ行く？</h2>
+<ul>
+<li>元日から節分（2月3日ごろ）までに受ける人が多いです。初詣のときにいっしょに受ける人もいます。</li>
+<li>節分を過ぎても、1年中受け付けている神社・お寺がほとんどです。自分の誕生日や、都合のいい日でもかまいません。</li>
+<li>神社では「厄払い」、お寺では「厄除け」と呼ぶことが多いです。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 2027年に本厄なのは何年生まれ？</strong><br>A. 男性は2003年・1986年・1967年生まれ、女性は2009年・1995年・1991年・1967年生まれです（数え年）。</p>
+<p><strong>Q. 2027年の大厄は？</strong><br>A. 男性は1986年（昭和61年）生まれ、女性は1995年（平成7年）生まれです。</p>
+<p><strong>Q. 満年齢で数える神社もありますか？</strong><br>A. ほとんどは数え年ですが、満年齢で数えるところもあります。厄払いを受ける神社・お寺に確かめてください。</p>
+
+</article>
+</div>
+
+<script>
+"use strict";
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const KEY = "tooldock-yakudoshi";
+    const ETO = "子丑寅卯辰巳午未申酉戌亥";
+    const eto = (y) => ETO[((y - 4) % 12 + 12) % 12];
+    const AGES = { m: [25, 42, 61], f: [19, 33, 37, 61] };
+    const BIG = { m: 42, f: 33 };
+    const wareki = (y) => y >= 2019 ? `令和${y - 2018 === 1 ? "元" : y - 2018}年` : y >= 1989 ? `平成${y - 1988 === 1 ? "元" : y - 1988}年` : y >= 1926 ? `昭和${y - 1925 === 1 ? "元" : y - 1925}年` : `大正${y - 1911}年`;
+    const ys = $("year");
+    for (let y = 2026; y <= 2030; y++) { const o = document.createElement("option"); o.value = y; o.textContent = `${y}年（${wareki(y)}）`; ys.appendChild(o); }
+    ys.value = 2027;
+
+    let people = [];
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.people)) people = s.people; } catch (e) {}
+    if (!people.length) people = [{ name: "", y: 1990, g: "m" }];
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ people })); } catch (e) {} };
+
+    function judge(y, g, Y) {
+        const k = Y - y + 1;
+        for (const a of AGES[g]) {
+            if (k === a) return { cls: "hon", t: a === BIG[g] ? "本厄（大厄）" : "本厄", a, k };
+            if (k === a - 1) return { cls: "mae", t: "前厄", a, k };
+            if (k === a + 1) return { cls: "ato", t: "後厄", a, k };
+        }
+        return { cls: "", t: "厄年ではありません", k };
+    }
+    function nextYaku(y, g, Y) {
+        for (let yy = Y + 1; yy <= Y + 80; yy++) { const r = judge(y, g, yy); if (r.cls === "hon") return yy; }
+        return null;
+    }
+    function draw() {
+        const ul = $("people"); ul.textContent = "";
+        people.forEach((p, i) => {
+            const li = document.createElement("li"); li.className = "person";
+            const nm = document.createElement("input"); nm.type = "text"; nm.className = "nm"; nm.placeholder = `${i + 1}人目（名前・メモ）`; nm.value = p.name || "";
+            nm.addEventListener("input", () => { p.name = nm.value; save(); calc(); });
+            const ysel = document.createElement("select");
+            for (let y = 2026; y >= 1930; y--) { const o = document.createElement("option"); o.value = y; o.textContent = `${y}年（${wareki(y)}）生`; ysel.appendChild(o); }
+            ysel.value = p.y; ysel.addEventListener("change", () => { p.y = Number(ysel.value); save(); calc(); });
+            const gs = document.createElement("select");
+            [["m", "男性"], ["f", "女性"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; gs.appendChild(o); });
+            gs.value = p.g; gs.addEventListener("change", () => { p.g = gs.value; save(); calc(); });
+            const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "×"; del.setAttribute("aria-label", "この人を消す");
+            del.addEventListener("click", () => { people.splice(i, 1); if (!people.length) people.push({ name: "", y: 1990, g: "m" }); save(); draw(); });
+            li.append(nm, ysel, gs, del); ul.appendChild(li);
+        });
+        calc();
+    }
+    let shareBox = null, shareText = "";
+    function calc() {
+        const Y = Number(ys.value);
+        let n = 0;
+        $("res").innerHTML = people.map((p, i) => {
+            const r = judge(p.y, p.g, Y); if (r.cls) n++;
+            const nx = nextYaku(p.y, p.g, Y);
+            const who = p.name || `${i + 1}人目`;
+            return `<li class="${r.cls}"><b>${who}</b>（${p.y}年・${eto(p.y)}年生まれ・${p.g === "m" ? "男性" : "女性"}）：${Y}年は数え${r.k}歳で<b>${r.t}</b>`
+                + (nx ? `<br><span class="next">次の本厄：${nx}年（数え${nx - p.y + 1}歳）</span>` : "") + "</li>";
+        }).join("");
+        $("sum").textContent = n ? `${Y}年は、${people.length}人中${n}人が厄年です` : `${Y}年は、入れた人の中に厄年の人はいません`;
+        const me = judge(people[0].y, people[0].g, Y);
+        shareText = `${Y}年の厄年チェック：${people[0].y}年生まれ（${people[0].g === "m" ? "男性" : "女性"}）は「${me.t}」でした\n#厄年 #厄年${Y}`;
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("res"), () => shareText);
+    }
+    $("add").addEventListener("click", () => { people.push({ name: "", y: people[people.length - 1].y, g: "f" }); save(); draw(); });
+    ys.addEventListener("change", calc);
+    draw();
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+<a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
+<a href="/kotoshi-kanji/" class="related-tool-card"><h3>今年の漢字メーカー2026</h3><p>6つの質問であなたの2026年を表す漢字を診断し、筆で書いたような画像に。自分で選んだ漢字も書けます。</p></a>
+<a href="/ehou/" class="related-tool-card"><h3>恵方巻の方角2027 恵方コンパス</h3><p>2027年の恵方は北北西やや北。スマホをかざすと恵方の向きを矢印で教えてくれるコンパス。</p></a>
+<a href="/kakizome/" class="related-tool-card"><h3>書き初めジェネレーター2027</h3><p>好きな言葉と名前を入れるだけで、半紙に筆で書いたような書き初めの画像が作れます。</p></a>
+<a href="/nokori/" class="related-tool-card"><h3>人生の残り回数カウンター</h3><p>生年月日から、あと何回お正月・桜・誕生日を迎えられるかを数えます。皆既日食やハレー彗星を見られるかも。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

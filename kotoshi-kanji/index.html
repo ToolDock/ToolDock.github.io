@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>今年の漢字メーカー2026｜6つの質問であなたの今年の漢字を診断して筆文字の画像に - ToolDock</title>
+<meta name="description" content="6つの質問に答えるだけで、あなたの2026年を表す「今年の漢字」を診断し、筆で書いたような画像にする無料ツール。自分で選んだ漢字を書くこともできます。今年の漢字の発表日や、これまでの今年の漢字の一覧もまとめています。">
+<link rel="canonical" href="https://tooldock.github.io/kotoshi-kanji/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="今年の漢字メーカー2026｜6つの質問であなたの今年の漢字を診断して筆文字の画像に | ToolDock">
+<meta property="og:description" content="6つの質問に答えるだけで、あなたの2026年を表す「今年の漢字」を診断し、筆で書いたような画像にする無料ツール。自分で選んだ漢字を書くこともできます。今年の漢字の発表日や、これまでの今年の漢字の一覧もまとめています。">
+<meta property="og:url" content="https://tooldock.github.io/kotoshi-kanji/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/kotoshi-kanji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "kotoshi-kanji"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+.canvas-wrap{ text-align:center; margin:14px 0 0; }
+.canvas-wrap canvas{ max-width:100%; height:auto; box-shadow:0 4px 18px rgba(0,0,0,.18); background:#f7f3ea; }
+.save-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 0; }
+.q{ margin:0 0 14px; }
+.q p{ font-weight:700; margin:0 0 6px; }
+.q .opts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:6px; }
+.q label{ display:block; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); cursor:pointer; font-size:.92rem; }
+.q label:has(input:checked){ border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, #fff); font-weight:700; }
+.q input{ position:absolute; opacity:0; pointer-events:none; }
+.own{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin:6px 0 0; }
+.own input{ width:5em; text-align:center; font-size:1.2rem; }
+.reason{ font-size:1.05rem; font-weight:700; text-align:center; margin:8px 0 0; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>今年の漢字メーカー2026</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "今年の漢字メーカー2026", "item": "https://tooldock.github.io/kotoshi-kanji/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>今年の漢字メーカー2026</h1>
+    <p>6つの質問に答えると、あなたの2026年を表す「今年の漢字」を診断して、筆で書いたような画像にします。自分で選んだ漢字を書くこともできます。</p>
+</div>
+
+<div class="f" id="qs">
+<div class="q"><p>Q1. 今年いちばん時間を使ったのは？</p><div class="opts"><label><input type="radio" name="q0" value="学忙">仕事・勉強</label><label><input type="radio" name="q0" value="推楽">趣味・推し活</label><label><input type="radio" name="q0" value="縁笑">家族・友だち</label><label><input type="radio" name="q0" value="休癒">ゆっくり休む</label></div></div>
+<div class="q"><p>Q2. 今年の気分を天気にすると？</p><div class="opts"><label><input type="radio" name="q1" value="輝楽">快晴</label><label><input type="radio" name="q1" value="変進">くもりのち晴れ</label><label><input type="radio" name="q1" value="耐進">雨のち晴れ</label><label><input type="radio" name="q1" value="忙迷">嵐</label></div></div>
+<div class="q"><p>Q3. 今年、新しく始めたことは？</p><div class="opts"><label><input type="radio" name="q2" value="挑新">たくさんある</label><label><input type="radio" name="q2" value="進学">1つか2つ</label><label><input type="radio" name="q2" value="休耐">特にない</label><label><input type="radio" name="q2" value="迷変">始めたけど続かなかった</label></div></div>
+<div class="q"><p>Q4. 今年いちばんお金を使ったのは？</p><div class="opts"><label><input type="radio" name="q3" value="推楽">推し・趣味</label><label><input type="radio" name="q3" value="旅縁">旅行・おでかけ</label><label><input type="radio" name="q3" value="食笑">食べ物</label><label><input type="radio" name="q3" value="金耐">使わずに貯めた</label></div></div>
+<div class="q"><p>Q5. 今年の自分をひとことで言うと？</p><div class="opts"><label><input type="radio" name="q4" value="耐挑">がんばった</label><label><input type="radio" name="q4" value="楽笑">楽しんだ</label><label><input type="radio" name="q4" value="変新">変わった</label><label><input type="radio" name="q4" value="休癒">ゆるく生きた</label></div></div>
+<div class="q"><p>Q6. 来年はどうしたい？</p><div class="opts"><label><input type="radio" name="q5" value="挑輝">もっと挑戦したい</label><label><input type="radio" name="q5" value="癒休">のんびりしたい</label><label><input type="radio" name="q5" value="縁旅">人に会いたい</label><label><input type="radio" name="q5" value="学進">もっと学びたい</label></div></div>
+
+</div>
+<p style="text-align:center"><button type="button" class="btn" id="go">今年の漢字を診断する</button></p>
+<div class="own f"><div><label for="own">自分で漢字を決める</label><input type="text" id="own" maxlength="1" placeholder="漢"></div><button type="button" class="btn sub" id="ownGo">この漢字で書く</button></div>
+
+<div id="out" hidden>
+    <p class="reason" id="reason"></p>
+    <div class="canvas-wrap"><canvas id="cv" width="1080" height="1080" aria-label="今年の漢字の画像"></canvas></div>
+    <div class="save-row"><button type="button" class="btn" id="save">画像を保存</button></div>
+    <p class="note" id="share" style="text-align:center">画像はブラウザの中で作っていて、どこにも送られません。</p>
+</div>
+
+</div>
+
+<div class="container">
+<article class="tool-article">
+<h2>「今年の漢字」とは？発表はいつ？</h2>
+<ul>
+<li>「今年の漢字」は、その年をあらわす漢字1文字を全国から募集し、いちばん多かった字を発表する行事です（日本漢字能力検定協会）。</li>
+<li>発表は毎年12月12日（「いい字いち字」の語呂合わせ）ごろで、京都の清水寺で、お坊さんが大きな和紙に筆で書きます。</li>
+<li>このページでは、6つの質問から「あなた個人の今年の漢字」を診断します。友だちや家族と、結果を見せ合ってみてください。</li>
+</ul>
+
+<h2>このツールで出る漢字</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>漢字</th><th>こんな1年</th></tr></thead>
+<tbody>
+<tr><td style="font-size:1.4rem;font-weight:800">楽</td><td>楽しいことがたくさんあった1年。好きなことを思いきり楽しめました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">忙</td><td>とにかく忙しかった1年。走りぬいた自分をほめてあげましょう。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">挑</td><td>新しいことに挑んだ1年。挑戦した分だけ、確実に成長しています。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">変</td><td>大きな変化があった1年。変わることをこわがらずに進みました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">新</td><td>新しい始まりの1年。新しい場所や人、ことに出会えました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">耐</td><td>がまんして乗りこえた1年。耐えた経験は、これからの力になります。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">推</td><td>推しに支えられた1年。推しがいるから、毎日がんばれました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">学</td><td>学びの多かった1年。知ったこと・身についたことがたくさん。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">旅</td><td>いろいろな場所へ出かけた1年。旅の思い出が宝物です。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">縁</td><td>人とのつながりに恵まれた1年。出会いと縁を大切にしました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">休</td><td>しっかり休んだ1年。休むのも大事な仕事です。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">笑</td><td>よく笑った1年。笑顔のまわりに、人と福が集まりました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">迷</td><td>迷いながら進んだ1年。迷った分だけ、自分の道が見えてきました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">輝</td><td>かがやいた1年。がんばりが実を結び、自信がつきました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">食</td><td>おいしいものに恵まれた1年。食べることが毎日の楽しみでした。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">金</td><td>お金と向き合った1年。節約・貯金・投資、お金のことをよく考えました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">進</td><td>一歩ずつ前に進んだ1年。小さな前進が積み重なりました。</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:800">癒</td><td>癒やしを大切にした1年。自分をいたわる時間が持てました。</td></tr>
+</tbody>
+</table></div>
+
+<h2>使い方</h2>
+<ol>
+<li>6つの質問に答えて、「今年の漢字を診断する」を押します。</li>
+<li>あなたの今年の漢字が、筆文字の画像で出ます。「画像を保存」で保存して、SNSに投稿できます。</li>
+<li>診断ではなく、自分で決めた漢字を書きたいときは、「自分で漢字を決める」に1文字入れてください。</li>
+</ol>
+<p>来年の目標を書くなら、<a href="/kakizome/">書き初めジェネレーター</a>も使ってみてください。</p>
+
+</article>
+</div>
+<script src="/js/save-file.js"></script>
+<script>
+"use strict";
+
+    function paper(ctx, W, H, seed) {
+        let s = seed || 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+        ctx.fillStyle = "#f8f5ec"; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 2200; i++) {           /* 紙のムラ */
+            ctx.fillStyle = `rgba(${150 + r() * 60},${140 + r() * 50},${110 + r() * 40},${r() * 0.05})`;
+            ctx.beginPath(); ctx.arc(r() * W, r() * H, 1 + r() * 18, 0, 7); ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(120,100,70,.08)"; ctx.lineWidth = 1;   /* 繊維 */
+        for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 60 - 30, y + r() * 60 - 30); ctx.stroke(); }
+    }
+    /* 縦書き：x の位置に、上から y0〜y1 の間に文字を並べる。size は1文字の大きさの上限 */
+    function vtext(ctx, text, x, y0, y1, size, font, color) {
+        const chars = [...text];
+        if (!chars.length) return;
+        const fs = Math.min(size, (y1 - y0) / chars.length);
+        ctx.save();
+        ctx.font = `${fs}px "${font}"`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = color || "#111";
+        const gap = (y1 - y0) / chars.length;
+        chars.forEach((ch, i) => {
+            const y = y0 + gap * (i + 0.5);
+            const rot = "ー〜-―…（）()「」".includes(ch);
+            ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(Math.PI / 2);
+            ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = fs * 0.04;   /* にじみ */
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+        });
+        ctx.restore();
+        return fs;
+    }
+    function stamp(ctx, ch, x, y, size) {   /* 赤い落款 */
+        ctx.save();
+        ctx.fillStyle = "rgba(192,38,45,.88)"; ctx.fillRect(x, y, size, size);
+        ctx.fillStyle = "#f8f5ec"; ctx.font = `${size * 0.72}px "Yuji Syuku"`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(ch, x + size / 2, y + size / 2 + size * 0.03);
+        ctx.restore();
+    }
+    async function loadFonts(text) {
+        try {
+            await Promise.all([document.fonts.load(`100px "Yuji Boku"`, text), document.fonts.load(`100px "Yuji Syuku"`, text)]);
+        } catch (e) {}
+    }
+    function saveCanvas(canvas, name) {
+        canvas.toBlob((blob) => {
+            if (window.TDSave) TDSave.save([{ blob, name }]);
+            else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+        }, "image/png");
+    }
+
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const KANJI = {"楽": "楽しいことがたくさんあった1年。好きなことを思いきり楽しめました。", "忙": "とにかく忙しかった1年。走りぬいた自分をほめてあげましょう。", "挑": "新しいことに挑んだ1年。挑戦した分だけ、確実に成長しています。", "変": "大きな変化があった1年。変わることをこわがらずに進みました。", "新": "新しい始まりの1年。新しい場所や人、ことに出会えました。", "耐": "がまんして乗りこえた1年。耐えた経験は、これからの力になります。", "推": "推しに支えられた1年。推しがいるから、毎日がんばれました。", "学": "学びの多かった1年。知ったこと・身についたことがたくさん。", "旅": "いろいろな場所へ出かけた1年。旅の思い出が宝物です。", "縁": "人とのつながりに恵まれた1年。出会いと縁を大切にしました。", "休": "しっかり休んだ1年。休むのも大事な仕事です。", "笑": "よく笑った1年。笑顔のまわりに、人と福が集まりました。", "迷": "迷いながら進んだ1年。迷った分だけ、自分の道が見えてきました。", "輝": "かがやいた1年。がんばりが実を結び、自信がつきました。", "食": "おいしいものに恵まれた1年。食べることが毎日の楽しみでした。", "金": "お金と向き合った1年。節約・貯金・投資、お金のことをよく考えました。", "進": "一歩ずつ前に進んだ1年。小さな前進が積み重なりました。", "癒": "癒やしを大切にした1年。自分をいたわる時間が持てました。"};
+    const N = 6;
+    const cv = $("cv"), ctx = cv.getContext("2d");
+    let shareBox = null, cur = "";
+    async function render(k, reason) {
+        cur = k;
+        $("out").hidden = false;
+        $("reason").textContent = reason;
+        await loadFonts(k + "二〇二六年わたしの今年の漢字");
+        const W = cv.width, H = cv.height;
+        paper(ctx, W, H, k.charCodeAt(0));
+        ctx.save(); ctx.font = `${W * 0.62}px "Yuji Boku"`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#111";
+        ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 10; ctx.fillText(k, W * 0.47, H * 0.53); ctx.restore();
+        vtext(ctx, "二〇二六年", W * 0.88, H * 0.06, H * 0.42, W * 0.07, "Yuji Syuku");
+        vtext(ctx, "わたしの今年の漢字", W * 0.08, H * 0.38, H * 0.93, W * 0.065, "Yuji Syuku");
+        stamp(ctx, k, W * 0.835, H * 0.86, W * 0.09);
+        $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `わたしの2026年の漢字は「${cur}」でした\n#今年の漢字 #今年の漢字メーカー`);
+    }
+    $("go").addEventListener("click", () => {
+        const score = {};
+        let answered = 0;
+        for (let i = 0; i < N; i++) {
+            const c = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!c) continue;
+            answered++;
+            [...c.value].forEach((k, j) => { score[k] = (score[k] || 0) + (j === 0 ? 2 : 1); });
+        }
+        if (answered < N) { alert(`あと${N - answered}問、答えてください`); return; }
+        const max = Math.max(...Object.values(score));
+        const top = Object.keys(score).filter((k) => score[k] === max);
+        const k = top[Math.floor(Math.random() * top.length)];
+        render(k, `あなたの2026年の漢字は「${k}」。${KANJI[k]}`);
+    });
+    $("ownGo").addEventListener("click", () => {
+        const k = [...$("own").value.trim()][0];
+        if (!k) return;
+        render(k, `あなたが選んだ2026年の漢字は「${k}」。`);
+    });
+    $("save").addEventListener("click", () => saveCanvas(cv, "kotoshi-no-kanji.png"));
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+<a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
+<a href="/yakudoshi/" class="related-tool-card"><h3>厄年2027 チェッカー・早見表</h3><p>生まれ年を入れるだけで、2027年（令和9年）が本厄・前厄・後厄かがわかる。家族まとめて確認でき、次の厄年も。</p></a>
+<a href="/ehou/" class="related-tool-card"><h3>恵方巻の方角2027 恵方コンパス</h3><p>2027年の恵方は北北西やや北。スマホをかざすと恵方の向きを矢印で教えてくれるコンパス。</p></a>
+<a href="/kakizome/" class="related-tool-card"><h3>書き初めジェネレーター2027</h3><p>好きな言葉と名前を入れるだけで、半紙に筆で書いたような書き初めの画像が作れます。</p></a>
+<a href="/nokori/" class="related-tool-card"><h3>人生の残り回数カウンター</h3><p>生年月日から、あと何回お正月・桜・誕生日を迎えられるかを数えます。皆既日食やハレー彗星を見られるかも。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
