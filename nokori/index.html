@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>人生の残り回数カウンター｜あと何回、正月・桜・誕生日を迎えられる？ - ToolDock</title>
-<meta name="description" content="生年月日を入れるだけで、平均寿命まで生きたとして、あと何回お正月・桜・誕生日・満月・週末を迎えられるかを数えるツール。オリンピックやワールドカップ、2035年の皆既日食、2061年のハレー彗星を見られるかもわかります。">
+<meta name="description" content="生年月日を入れるだけで、平均寿命まで生きたとして、あと何回お正月・桜・誕生日・満月・週末を迎えられるか、心臓があと何億回動くかなど、30以上の「人生の残り回数」を数えるツール。オリンピックやワールドカップ、2035年の皆既日食、2061年のハレー彗星を見られるかもわかります。">
 <link rel="canonical" href="https://tooldock.github.io/nokori/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="人生の残り回数カウンター｜あと何回、正月・桜・誕生日を迎えられる？ | ToolDock">
-<meta property="og:description" content="生年月日を入れるだけで、平均寿命まで生きたとして、あと何回お正月・桜・誕生日・満月・週末を迎えられるかを数えるツール。オリンピックやワールドカップ、2035年の皆既日食、2061年のハレー彗星を見られるかもわかります。">
+<meta property="og:description" content="生年月日を入れるだけで、平均寿命まで生きたとして、あと何回お正月・桜・誕生日・満月・週末を迎えられるか、心臓があと何億回動くかなど、30以上の「人生の残り回数」を数えるツール。オリンピックやワールドカップ、2035年の皆既日食、2061年のハレー彗星を見られるかもわかります。">
 <meta property="og:url" content="https://tooldock.github.io/nokori/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/nokori.png">
 <meta property="og:image:width" content="1200">
@@ -55,8 +55,10 @@ td.num{ text-align:right; white-space:nowrap; }
 @media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
 .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 14px; }
 .grid input, .grid select{ width:100%; }
-.cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(128px, 1fr)); gap:6px; margin:6px 0 10px; }
+@media (max-width:600px){ .card{ padding:8px 6px; } .card .k{ font-size:.75rem; } .card .v{ font-size:1.3rem; } }
 .card{ background:#fff; border:1px solid var(--line); padding:10px 12px; text-align:center; }
+.grp{ font-size:1rem; margin:14px 0 4px; }
 .card .k{ display:block; font-size:.85rem; font-weight:700; color:#5c6470; }
 .card .v{ display:block; font-size:1.7rem; font-weight:900; line-height:1.3; }
 .card .v small{ font-size:.9rem; font-weight:700; }
@@ -90,7 +92,7 @@ td.num{ text-align:right; white-space:nowrap; }
     <p class="big" id="head"></p>
     <div class="lifebar"><span id="bar"></span></div>
     <p class="note" id="barNote"></p>
-    <div class="cards" id="cards"></div>
+    <div id="cards"></div>
     <h3 style="margin:14px 0 4px">見られるかもしれない、これからの出来事</h3>
     <ul class="events" id="events"></ul>
     <p class="note" id="share">平均寿命は、厚生労働省「令和5年簡易生命表」の値（男性81.09歳・女性87.14歳）を丸めたものです。</p>
@@ -101,12 +103,30 @@ td.num{ text-align:right; white-space:nowrap; }
 <div class="container">
 <article class="tool-article">
 <h2>どうやって数えている？</h2>
-<ul>
-<li>今日から、「何歳まで生きるとして」に入れた年齢の誕生日までのあいだに、その出来事が何回あるかを数えています。</li>
-<li><strong>お正月</strong>は1月1日、<strong>桜</strong>は4月1日、<strong>夏</strong>は8月1日、<strong>紅葉</strong>は11月15日が来る回数です。</li>
-<li><strong>満月</strong>は1年に約12.4回、<strong>週末</strong>は1年に約52回として計算しています。</li>
-<li>夏のオリンピックは2028年（ロサンゼルス）から4年ごと、冬のオリンピックは2030年から4年ごと、サッカーのワールドカップは2030年から4年ごととして数えています。</li>
-</ul>
+<p>今日から、「何歳まで生きるとして」に入れた年齢の誕生日までのあいだを数えています。日付で決まるものは、カレンダーでぴったり数えた回数（「あと○回」）、平均の頻度で数えたものは「約○回」と出します。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>項目</th><th>数え方・めやす</th></tr></thead>
+<tbody>
+<tr><td>お正月・誕生日・クリスマス</td><td>その日付が来る回数</td></tr>
+<tr><td>桜・夏</td><td>4月1日・8月1日が来る回数</td></tr>
+<tr><td>休みの土日・金曜日の夜・給料日（25日）・13日の金曜日・うるう日・誕生日が土日</td><td>カレンダーで1日ずつ数えた回数</td></tr>
+<tr><td>満月</td><td>1年に約12.4回（月の満ち欠けは約29.5日）</td></tr>
+<tr><td>ブルームーン</td><td>約2.7年に1回</td></tr>
+<tr><td>三大流星群</td><td>しぶんぎ座・ペルセウス座・ふたご座で、1年に3回</td></tr>
+<tr><td>太陽のまわりを進む距離</td><td>地球の公転：1年に約9.4億km</td></tr>
+<tr><td>自転で運ばれる距離</td><td>日本（北緯35°くらい）で1日に約3.3万km</td></tr>
+<tr><td>心臓の鼓動・呼吸</td><td>大人の平均で、1分に約70回・約16回</td></tr>
+<tr><td>まばたき</td><td>起きているあいだ（1日16時間）に1分約20回</td></tr>
+<tr><td>食事・歯みがき・トイレ・寝る時間</td><td>1日3回・2回・6回・8時間</td></tr>
+<tr><td>歩く距離</td><td>1日約6,000歩、歩幅70cmとして（大人の平均歩数はおよそ6,000〜7,000歩）</td></tr>
+<tr><td>髪・手の爪が伸びる長さ</td><td>1か月に約1cm・約3mm</td></tr>
+<tr><td>参議院選挙・統一地方選挙</td><td>2028年から3年ごと・2027年から4年ごと</td></tr>
+<tr><td>衆議院選挙</td><td>解散があるので決まっていない。戦後の平均で約2.8年に1回</td></tr>
+<tr><td>総理大臣の交代</td><td>戦後の平均で約2.3年に1回</td></tr>
+<tr><td>台風の上陸</td><td>日本への上陸は平年で1年に約3個</td></tr>
+<tr><td>オリンピック・ワールドカップ</td><td>夏は2028年、冬とW杯は2030年から4年ごと</td></tr>
+</tbody>
+</table></div>
 
 <h2>平均寿命について</h2>
 <p>最初に入っている年齢は、厚生労働省「令和5年簡易生命表」の平均寿命（男性81.09歳、女性87.14歳）です。平均寿命は「0歳の人があと何年生きるか」の平均なので、いまの年齢が高い人ほど、実際にはもう少し長く生きる見込みになります（平均余命）。好きな年齢に変えて試してください。</p>
@@ -156,19 +176,44 @@ td.num{ text-align:right; white-space:nowrap; }
         const lived = (now - bd) / (end - bd);
         $("bar").style.width = (lived * 100).toFixed(1) + "%";
         $("barNote").textContent = `いま${age}歳。人生の${(lived * 100).toFixed(1)}%が過ぎました。`;
-        const C = [
-            ["お正月", countMD(now, end, 1, 1), "回", true],
-            ["桜（お花見）", countMD(now, end, 4, 1), "回", true],
-            ["誕生日", countMD(now, end, bd.getMonth() + 1, bd.getDate()), "回", true],
-            ["夏", countMD(now, end, 8, 1), "回"],
-            ["紅葉", countMD(now, end, 11, 15), "回"],
-            ["クリスマス", countMD(now, end, 12, 25), "回"],
-            ["満月", yrs * 12.37, "回"],
-            ["週末", yrs * 52.18, "回"],
-            ["年末ジャンボの抽せん", countMD(now, end, 12, 31), "回"],
-            ["起きている時間", days * 16, "時間"]
+        /* 日付で数えるもの（ぴったり）と、平均の頻度で数えるもの（約） */
+        const dayCount = (test) => { let n = 0; const d = new Date(now); d.setDate(d.getDate() + 1); for (; d <= end; d.setDate(d.getDate() + 1)) if (test(d)) n++; return n; };
+        const leap = dayCount((d) => d.getMonth() === 1 && d.getDate() === 29);
+        const fri13 = dayCount((d) => d.getDay() === 5 && d.getDate() === 13);
+        const fri = dayCount((d) => d.getDay() === 5);
+        const weekend = dayCount((d) => d.getDay() === 0 || d.getDay() === 6);
+        const pay = dayCount((d) => d.getDate() === 25);
+        const bdWeekend = dayCount((d) => d.getMonth() === bd.getMonth() && d.getDate() === bd.getDate() && (d.getDay() === 0 || d.getDay() === 6));
+        const every = (start, step) => years(now, end, start, step).length;
+        const awakeMin = days * 16 * 60, allMin = days * 24 * 60;
+        const G = [
+            ["季節と行事", [
+                ["お正月", countMD(now, end, 1, 1), "回", 1], ["桜（お花見）", countMD(now, end, 4, 1), "回", 1], ["夏", countMD(now, end, 8, 1), "回", 1],
+                ["誕生日", countMD(now, end, bd.getMonth() + 1, bd.getDate()), "回", 1], ["クリスマス", countMD(now, end, 12, 25), "回", 1]
+            ]],
+            ["カレンダー", [
+                ["休みの土日", weekend, "日"], ["金曜日の夜", fri, "回"], ["給料日（毎月25日）", pay, "回"], ["13日の金曜日", fri13, "回"],
+                ["うるう日（2月29日）", leap, "回"], ["誕生日が土日になる", bdWeekend, "回"]
+            ]],
+            ["空と宇宙", [
+                ["満月", yrs * 12.37, "回", 0, 1], ["ブルームーン（ひと月に2回目の満月）", yrs / 2.72, "回", 0, 1], ["三大流星群", yrs * 3, "回", 0, 1],
+                ["地球が太陽のまわりを進む距離", yrs * 9.4, "億km", 0, 1], ["地球の自転で運ばれる距離（日本）", days * 3.3 / 1e4, "億km", 0, 1]
+            ]],
+            ["からだ", [
+                ["心臓の鼓動", allMin * 70 / 1e8, "億回", 0, 1], ["呼吸", allMin * 16 / 1e8, "億回", 0, 1], ["まばたき", awakeMin * 20 / 1e8, "億回", 0, 1],
+                ["食事", days * 3, "回", 0, 1], ["歯みがき", days * 2, "回", 0, 1], ["トイレ", days * 6, "回", 0, 1],
+                ["歩く距離", days * 6000 * 0.7 / 1000, "km", 0, 1], ["寝る時間", days * 8 / 24 / 365.2425, "年", 0, 1],
+                ["髪が伸びる長さ", yrs * 12 / 100, "m", 0, 1], ["手の爪が伸びる長さ", yrs * 12 * 0.3, "cm", 0, 1]
+            ]],
+            ["社会のできごと", [
+                ["参議院選挙", every(2028, 3), "回"], ["統一地方選挙", every(2027, 4), "回"], ["衆議院選挙", yrs / 2.8, "回", 0, 1], ["総理大臣の交代", yrs / 2.3, "回", 0, 1], ["台風の上陸", yrs * 3, "回", 0, 1]
+            ]]
         ];
-        $("cards").innerHTML = C.map(([k, v, u, hot]) => `<div class="card${hot ? " hot" : ""}"><span class="k">${k}</span><span class="v">あと${fmt(v)}<small>${u}</small></span></div>`).join("");
+        /* 1万をこえたら「○万」にして、スマホでも1行に入れる */
+        const num = (v) => v >= 1e4 ? (v >= 1e5 ? Math.round(v / 1e4) : (Math.round(v / 1e3) / 10)) + "万" : v >= 100 ? fmt(v) : v >= 10 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString();
+        $("cards").innerHTML = G.map(([g, items]) => `<h3 class="grp">${g}</h3><div class="cards">` + items.map(([k, v, u, hot, approx]) =>
+            `<div class="card${hot ? " hot" : ""}"><span class="k">${k}</span><span class="v">${approx ? "約" : "あと"}${num(v)}<small>${u}</small></span></div>`).join("") + "</div>").join("");
+        const C = [["お正月", countMD(now, end, 1, 1)], ["桜", countMD(now, end, 4, 1)]];
         const ageAt = (y, m, d) => { let a = y - bd.getFullYear(); if (new Date(y, m - 1, d) < new Date(y, bd.getMonth(), bd.getDate())) a--; return a; };
         const so = years(now, end, 2028, 4), wo = years(now, end, 2030, 4), wc = years(now, end, 2030, 4);
         const ev = [
