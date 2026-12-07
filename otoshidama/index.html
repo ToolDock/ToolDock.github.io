@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>お年玉の相場計算2027｜年齢・学年別の金額のめやすと合計がすぐわかる - ToolDock</title>
+<meta name="description" content="お年玉をあげる子どもの年齢・学年を入れるだけで、相場どおりの金額と合計がすぐわかる計算ツール（2027年のお正月向け）。未就学児・小学生・中学生・高校生・大学生の相場の一覧、控えめ／ふつう／多めの切り替え、用意するお札の枚数（新札の準備）もわかります。">
+<link rel="canonical" href="https://tooldock.github.io/otoshidama/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="お年玉の相場計算2027｜年齢・学年別の金額のめやすと合計がすぐわかる | ToolDock">
+<meta property="og:description" content="お年玉をあげる子どもの年齢・学年を入れるだけで、相場どおりの金額と合計がすぐわかる計算ツール（2027年のお正月向け）。未就学児・小学生・中学生・高校生・大学生の相場の一覧、控えめ／ふつう／多めの切り替え、用意するお札の枚数（新札の準備）もわかります。">
+<meta property="og:url" content="https://tooldock.github.io/otoshidama/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/otoshidama.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "otoshidama"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+.kids{ list-style:none; margin:0; padding:0; }
+.kid{ display:grid; grid-template-columns:1fr 1.4fr auto auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+.kid input[type="text"]{ width:100%; }
+.kid select{ width:100%; }
+.kid .amt{ font-weight:800; white-space:nowrap; min-width:5.5em; text-align:right; }
+.kid .del{ border:0; background:none; font-size:1.2rem; color:#999; cursor:pointer; }
+.add-row{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+.style-seg{ display:flex; gap:6px; margin:6px 0 12px; flex-wrap:wrap; }
+.style-seg label{ flex:1 1 90px; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); cursor:pointer; text-align:center; font-weight:700; }
+.style-seg label:has(input:checked){ border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, #fff); color:var(--c); }
+.style-seg input{ position:absolute; opacity:0; pointer-events:none; }
+.bills{ margin:6px 0 0; }
+@media (max-width:600px){ .kid{ grid-template-columns:1fr 1fr auto; } .kid input[type="text"]{ grid-column:1 / -1; } }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>お年玉の相場計算2027</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "お年玉の相場計算2027", "item": "https://tooldock.github.io/otoshidama/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>お年玉の相場計算2027（年齢・学年別）</h1>
+    <p>お年玉をあげる子どもの学年を選ぶだけで、相場どおりの金額と合計がわかります。用意するお札の枚数も出るので、新札の準備にも使えます。</p>
+</div>
+
+<div class="f">
+    <span class="label">金額の考え方</span>
+    <div class="style-seg" role="radiogroup" aria-label="金額の考え方">
+        <label><input type="radio" name="style" value="0">控えめ</label>
+        <label><input type="radio" name="style" value="1" checked>ふつう（相場）</label>
+        <label><input type="radio" name="style" value="2">多め</label>
+    </div>
+    <span class="label">あげる子ども</span>
+    <ul class="kids" id="kids"></ul>
+    <div class="add-row">
+        <button type="button" class="btn sub" id="add">＋ 子どもを足す</button>
+        <button type="button" class="btn sub" id="clear">全部消す</button>
+    </div>
+</div>
+
+<div class="result" id="result" aria-live="polite">
+    <p class="big" id="total"></p>
+    <div class="stats" id="byAge"></div>
+    <p class="bills" id="bills"></p>
+    <p class="note" id="resNote"></p>
+</div>
+
+</div>
+
+<div class="container">
+<article class="tool-article">
+<h2>お年玉の相場（年齢・学年別）</h2>
+<p>このツールで使っている金額のめやすです。地域や家庭、相手との関係（自分の子・甥や姪・孫・知人の子）によって変わるので、親戚どうしで相談して決めるのがいちばんです。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>年齢・学年</th><th>控えめ</th><th>ふつう（相場）</th><th>多め</th></tr></thead>
+<tbody>
+<tr><td>0〜2歳</td><td class="num">なしでも</td><td class="num">1,000円</td><td class="num">2,000円</td></tr>
+<tr><td>3〜6歳（未就学）</td><td class="num">500円</td><td class="num">1,000円</td><td class="num">3,000円</td></tr>
+<tr><td>小学1・2年</td><td class="num">1,000円</td><td class="num">2,000円</td><td class="num">3,000円</td></tr>
+<tr><td>小学3・4年</td><td class="num">2,000円</td><td class="num">3,000円</td><td class="num">5,000円</td></tr>
+<tr><td>小学5・6年</td><td class="num">3,000円</td><td class="num">5,000円</td><td class="num">5,000円</td></tr>
+<tr><td>中学生</td><td class="num">3,000円</td><td class="num">5,000円</td><td class="num">10,000円</td></tr>
+<tr><td>高校生</td><td class="num">5,000円</td><td class="num">10,000円</td><td class="num">10,000円</td></tr>
+<tr><td>大学生・専門学生</td><td class="num">5,000円</td><td class="num">10,000円</td><td class="num">20,000円</td></tr>
+</tbody>
+</table></div>
+<p>「学年 × 500円」（小1なら500円、小6なら3,000円）や「学年 × 1,000円」と決めている家庭もあります。きょうだいで差がつきすぎないよう、同じ考え方で決めておくと揉めにくくなります。</p>
+
+<h2>お年玉は何歳から何歳まで？</h2>
+<ul>
+<li><strong>何歳から</strong>：お金の意味がわからない0〜2歳は、あげない・おもちゃやお菓子にする家庭も多いです。あげるなら1,000円くらいまでが多めです。</li>
+<li><strong>何歳まで</strong>：高校卒業まで、または大学生・専門学生のうち（20歳くらい）まで、という家庭が多いです。社会人になったら終わり、と決めておくと分かりやすいです。</li>
+</ul>
+
+<h2>お札の準備とポチ袋の入れ方</h2>
+<ul>
+<li><strong>新札を用意する</strong>：お年玉は新札で渡すのが一般的です。銀行の窓口や両替機で両替できますが、年末は混むので早めに準備しましょう。上の計算結果に、必要なお札の枚数が出ます。</li>
+<li><strong>お札の入れ方</strong>：ポチ袋が小さいときは、お札の表（肖像のある面）を内側にして、左・右の順に三つ折りにします。</li>
+<li><strong>小さい子には硬貨も</strong>：未就学児には、500円玉などの硬貨のほうが喜ばれることもあります。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 甥・姪と自分の子で、金額を変えてもいいですか？</strong><br>A. 家庭によります。親戚どうしで「学年 × 500円」のように決めておくと、お互いに負担が同じになり、気をつかわずに済みます。</p>
+<p><strong>Q. 孫には多めにあげるもの？</strong><br>A. 祖父母から孫へは、相場より多めにする人が多いです。上のツールの「多め」を目安にしてください。</p>
+<p><strong>Q. 合計がいくらになるか、先に知りたい</strong><br>A. 子どもを全員入れると、合計金額と、用意するお札の枚数がわかります。入れた内容はこの端末の中だけに保存されます。</p>
+
+</article>
+</div>
+
+<script>
+"use strict";
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const KEY = "tooldock-otoshidama";
+    /* 年齢・学年ごとの金額のめやす [控えめ, ふつう, 多め] */
+    const AGES = [
+        ["0〜2歳", [0, 1000, 2000]],
+        ["3〜6歳（未就学）", [500, 1000, 3000]],
+        ["小学1・2年", [1000, 2000, 3000]],
+        ["小学3・4年", [2000, 3000, 5000]],
+        ["小学5・6年", [3000, 5000, 5000]],
+        ["中学生", [3000, 5000, 10000]],
+        ["高校生", [5000, 10000, 10000]],
+        ["大学生・専門学生", [5000, 10000, 20000]]
+    ];
+    const yen = (v) => v.toLocaleString("ja-JP") + "円";
+
+    let kids = [];
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.kids)) kids = s.kids; if (s && s.style) { const r = document.querySelector(`input[name="style"][value="${s.style}"]`); if (r) r.checked = true; } } catch (e) {}
+    if (!kids.length) kids = [{ name: "", age: 2 }, { name: "", age: 5 }];
+    const style = () => Number((document.querySelector('input[name="style"]:checked') || {}).value || 1);
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ kids, style: style() })); } catch (e) {} };
+
+    function draw() {
+        const ul = $("kids"); ul.textContent = "";
+        kids.forEach((k, i) => {
+            const li = document.createElement("li"); li.className = "kid";
+            const nm = document.createElement("input"); nm.type = "text"; nm.placeholder = `${i + 1}人目（名前・メモ）`; nm.value = k.name || "";
+            nm.addEventListener("input", () => { k.name = nm.value; save(); calc(); });
+            const sel = document.createElement("select");
+            AGES.forEach(([n], j) => { const o = document.createElement("option"); o.value = j; o.textContent = n; sel.appendChild(o); });
+            sel.value = k.age; sel.addEventListener("change", () => { k.age = Number(sel.value); save(); calc(); });
+            const amt = document.createElement("span"); amt.className = "amt";
+            const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "×"; del.setAttribute("aria-label", "この子を消す");
+            del.addEventListener("click", () => { kids.splice(i, 1); save(); draw(); });
+            li.append(nm, sel, amt, del); ul.appendChild(li);
+        });
+        calc();
+    }
+    let shareBox = null, shareText = "";
+    function calc() {
+        const st = style();
+        let total = 0; const bills = { 10000: 0, 5000: 0, 1000: 0, 500: 0 }; const byAge = {};
+        document.querySelectorAll("#kids .kid").forEach((li, i) => {
+            const v = AGES[kids[i].age][1][st]; total += v;
+            li.querySelector(".amt").textContent = v ? yen(v) : "なしでも";
+            let r = v; [10000, 5000, 1000, 500].forEach((b) => { const c = Math.floor(r / b); bills[b] += c; r -= c * b; });
+            const nm = AGES[kids[i].age][0]; byAge[nm] = (byAge[nm] || 0) + 1;
+        });
+        $("total").textContent = `合計 ${yen(total)}（${kids.length}人）`;
+        $("byAge").innerHTML = Object.entries(byAge).map(([n, c]) => `<div class="stat"><span class="k">${n}</span><span class="v">${c}人</span></div>`).join("");
+        const parts = [["1万円札", bills[10000]], ["5千円札", bills[5000]], ["千円札", bills[1000]], ["500円玉", bills[500]]].filter((x) => x[1]);
+        $("bills").innerHTML = parts.length ? "<strong>用意するお札：</strong>" + parts.map(([n, c]) => `${n} ${c}枚`).join("・") + "（新札は早めに銀行で両替しておきましょう）" : "";
+        $("resNote").textContent = ["控えめ", "ふつう（相場）", "多め"][st] + "の金額で計算しています。下の相場表も参考にしてください。";
+        shareText = `お年玉の合計は ${yen(total)}（${kids.length}人分）でした\n#お年玉 #お年玉相場`;
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText);
+    }
+    $("add").addEventListener("click", () => { kids.push({ name: "", age: kids.length ? kids[kids.length - 1].age : 2 }); save(); draw(); });
+    $("clear").addEventListener("click", () => { kids = [{ name: "", age: 2 }]; save(); draw(); });
+    document.querySelectorAll('input[name="style"]').forEach((r) => r.addEventListener("change", () => { save(); calc(); }));
+    draw();
+})();
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

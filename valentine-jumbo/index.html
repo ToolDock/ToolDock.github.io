@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>バレンタインジャンボ2027 発売期間・抽せん日｜当せん金と確率のシミュレーター - ToolDock</title>
+<meta name="description" content="バレンタインジャンボ宝くじとバレンタインジャンボミニの発売期間・抽せん日と、当せん金・本数・確率のまとめ。何枚買えば当たるかを、公式発表の当せん金のとおりに買ったつもりで抽せんして確かめられます。連番・バラ、1万回くり返したときに黒字になる割合も。">
+<link rel="canonical" href="https://tooldock.github.io/valentine-jumbo/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="バレンタインジャンボ2027 発売期間・抽せん日｜当せん金と確率のシミュレーター | ToolDock">
+<meta property="og:description" content="バレンタインジャンボ宝くじとバレンタインジャンボミニの発売期間・抽せん日と、当せん金・本数・確率のまとめ。何枚買えば当たるかを、公式発表の当せん金のとおりに買ったつもりで抽せんして確かめられます。連番・バラ、1万回くり返したときに黒字になる割合も。">
+<meta property="og:url" content="https://tooldock.github.io/valentine-jumbo/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/valentine-jumbo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "valentine-jumbo"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<meta name="keywords" content="バレンタインジャンボ,バレンタインジャンボ 2027,バレンタインジャンボミニ,発売期間,抽せん日,当選確率,何枚買えば当たる,期待値,当せん金,本数,連番,バラ,シミュレーター">
+
+<style>
+    body {
+        font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 20px;
+        color: var(--ink);
+        line-height: 1.7;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto 24px;
+        background: var(--surface);
+        --pad: 30px;
+        padding: var(--pad);
+        border: 1px solid var(--line);
+        box-sizing: border-box;
+    }
+
+    h2 {
+        margin-top: 32px;
+        font-size: var(--fs-h2);
+        border-bottom: 2px solid var(--c);
+        padding-bottom: 8px;
+    }
+
+    h3 {
+        margin: 24px 0 8px;
+        font-size: var(--fs-h3);
+    }
+
+    /* ===== 入力 ===== */
+
+    .form {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 14px 18px;
+        align-items: center;
+        margin: 0 0 20px;
+    }
+
+    .form > label,
+    .form > .label {
+        font-weight: 700;
+        font-size: var(--fs-m);
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: var(--fs-b);
+    }
+
+    #lottery { width: 100%; max-width: 460px; }
+
+    .count-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #count { width: 150px; text-align: right; }
+
+    .count-row .unit { font-weight: 700; }
+
+    .count-row .cost {
+        margin-left: 4px;
+        font-weight: 700;
+    }
+
+    .count-limit {
+        margin: 6px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    .count-limit.over {
+        color: #b91c1c;
+        font-weight: 700;
+    }
+
+    .quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .quick button,
+    .seg label,
+    .tiers-edit button,
+    .sub-btn {
+        padding: 5px 12px;
+        border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: var(--fs-s);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .quick button:hover,
+    .sub-btn:hover { border-color: var(--c); }
+
+    .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .seg input:checked + span {
+        color: #fff;
+    }
+
+    .seg label:has(input:checked) {
+        background: var(--c);
+        border-color: var(--c);
+        color: #fff;
+    }
+
+    .seg-note {
+        margin: 6px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    .run {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .run button, #chkAdd {
+        padding: 12px 28px;
+        border: 0;
+        border-radius: var(--r-ctl);
+        background: var(--c);
+        color: #fff;
+        font: inherit;
+        font-size: var(--fs-b);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .run button:hover, #chkAdd:hover { filter: brightness(0.92); }
+
+    .lottery-meta {
+        margin: 0;
+        font-size: var(--fs-s);
+    }
+
+    /* ===== 結果 ===== */
+
+    .result[hidden] { display: none; }
+
+    .result-title {
+        margin: 28px 0 10px;
+        font-size: var(--fs-h3);
+        font-weight: 700;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 2px solid var(--ink);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+        padding: 12px 14px;
+        border-left: 1px solid var(--line-soft);
+    }
+
+    .stat:first-child { border-left: 0; }
+
+    .stat .k {
+        display: block;
+        font-size: var(--fs-s);
+        font-weight: 700;
+    }
+
+    .stat .v {
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .stat .v small {
+        font-size: var(--fs-s);
+        font-weight: 700;
+    }
+
+    .plus { color: #15803d; }
+    .minus { color: #b91c1c; }
+
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table.tiers {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 0;
+        font-size: var(--fs-m);
+        font-variant-numeric: tabular-nums;
+    }
+
+    table.tiers th,
+    table.tiers td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    table.tiers th:first-child,
+    table.tiers td:first-child { text-align: left; }
+
+    table.tiers thead th {
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+        font-size: var(--fs-s);
+    }
+
+    table.tiers tr.hit td {
+        background: var(--gold-soft);
+        font-weight: 700;
+    }
+
+    table.tiers tr.hit td:nth-child(4) { color: var(--gold); }
+
+    table.tiers tfoot td {
+        border-top: 2px solid var(--ink);
+        border-bottom: 0;
+        font-weight: 700;
+    }
+
+    .note {
+        margin: 8px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    /* 1万回くり返したとき */
+    .many {
+        margin: 28px 0 0;
+    }
+
+    .many-lead {
+        margin: 0 0 10px;
+        font-size: var(--fs-m);
+    }
+
+    .dist {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--fs-s);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dist li {
+        display: grid;
+        grid-template-columns: 210px 1fr 64px;
+        gap: 10px;
+        align-items: center;
+        padding: 3px 0;
+    }
+
+    .dist .bar {
+        position: relative;
+        height: 14px;
+        background: var(--surface-2);
+    }
+
+    .dist .bar i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: var(--c);
+    }
+
+    .dist li.gain .bar i { background: #15803d; }
+
+    .dist .pct { text-align: right; font-weight: 700; }
+
+    /* 自分で入力 */
+    .tiers-edit[hidden] { display: none; }
+
+    .tiers-edit {
+        margin: 0 0 20px;
+        padding: 14px 0 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .tiers-edit table {
+        border-collapse: collapse;
+        font-size: var(--fs-m);
+    }
+
+    .tiers-edit th,
+    .tiers-edit td {
+        padding: 4px 6px 4px 0;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .tiers-edit th { font-size: var(--fs-s); }
+
+    .tiers-edit input.name { width: 110px; }
+    .tiers-edit input.prize { width: 150px; text-align: right; }
+    .tiers-edit input.odds { width: 150px; text-align: right; }
+
+    .tiers-edit .row-del {
+        padding: 4px 10px;
+    }
+
+    .tiers-edit .edit-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .tiers-edit .edit-foot label { font-weight: 700; }
+
+    #customPrice { width: 100px; text-align: right; }
+
+    #copySource { max-width: 100%; }
+
+    .guide-table {
+        border-collapse: collapse;
+        font-size: var(--fs-m);
+    }
+
+    .guide-table th,
+    .guide-table td {
+        padding: 6px 12px 6px 0;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: left;
+    }
+
+    .guide-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .guide-table td.num, .guide-table td:first-child { white-space: nowrap; }
+
+    .nen-link {
+        margin: 0 0 18px;
+        padding: 10px 14px;
+        border-left: 4px solid var(--c);
+        background: var(--bg);
+        font-size: var(--fs-m);
+    }
+
+    footer.container {
+        font-size: var(--fs-s);
+    }
+
+    @media (max-width: 760px) {
+        body { padding: 12px; }
+        .container { --pad: 18px; }
+        .form { grid-template-columns: 1fr; gap: 6px; }
+        .form > label, .form > .label { margin-top: 10px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat:nth-child(3) { border-left: 0; }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+        .stat .v { font-size: 20px; }
+        table.tiers { font-size: var(--fs-s); }
+        table.tiers th, table.tiers td { padding: 7px 6px; }
+        .dist li { grid-template-columns: 1fr 64px; }
+        .dist .bar { grid-column: 1 / -1; grid-row: 2; }
+        .tiers-edit input { font-size: var(--fs-m); padding: 6px; }
+        .tiers-edit input.prize { width: 104px; }
+        .tiers-edit input.odds { width: 92px; }
+        .tiers-edit input.name { width: 62px; }
+        .tiers-edit .row-del { padding: 4px 6px; }
+    }
+
+    /* ===== 当せん番号の確認 ===== */
+    .chk-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+    .chk-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: var(--fs-s); }
+    .chk-form input[type="text"], .chk-form select {
+        box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+    }
+    #chkAdd { padding: 9px 22px; }
+    #chkKumi { width: 5em; }
+    #chkBan { width: 8em; }
+    #chkN { width: 6em; box-sizing: border-box; padding: 8px 10px; font-size: 16px; }
+    .chk-err { color: #b91c1c; font-weight: 700; margin: 8px 0 4px; min-height: 1em; }
+    .chk-list { list-style: none; margin: 12px 0 0; padding: 0; }
+    .chk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-ctl); margin-bottom: 8px; }
+    .chk-list .t { font-weight: 700; flex: 1 1 auto; }
+    .chk-list .r { flex: 1 1 100%; order: 3; }
+    .chk-list li.win { background: #fef3c7; border-color: #f59e0b; }
+    .chk-list .sub-btn { margin-left: auto; }
+    .chk-sum { font-weight: 700; }
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>バレンタインジャンボ2027 シミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "バレンタインジャンボ2027 シミュレーター", "item": "https://tooldock.github.io/valentine-jumbo/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+    <div class="td-banner">
+      <h1>バレンタインジャンボ2027 発売期間・抽せん日とシミュレーター</h1>
+
+      <p class="description">
+          バレンタインジャンボ宝くじとバレンタインジャンボミニを、公式発表の当せん金と本数のとおりに買ったつもりで抽せんします。
+          2027年の発売は2月ごろの見込みです（2026年は2月3日〜3月6日発売、3月16日抽せん）。2027年の当せん金が発表されたら、このページを更新します。
+      </p>
+    </div>
+
+    <p class="nen-link"><a href="#schedule"><strong>発売期間・抽せん日と当せん金の一覧はこちら</strong></a></p>
+    <p class="nen-link"><a href="/takarakuji/"><strong>ほかのジャンボ・ロト・ナンバーズは、宝くじシミュレーターへ</strong></a></p>
+
+    <div class="form">
+        <label for="lottery">宝くじ</label>
+        <div>
+            <select id="lottery"></select>
+            <p class="lottery-meta" id="lotteryMeta"></p>
+        </div>
+
+        <label for="count">買う数</label>
+        <div>
+            <div class="count-row">
+                <input type="number" id="count" min="1" step="1" value="30" inputmode="numeric">
+                <span class="unit" id="countUnit">枚</span>
+                <span class="cost" id="cost"></span>
+            </div>
+            <p class="count-limit" id="countLimit"></p>
+            <div class="quick" id="quick"></div>
+        </div>
+
+        <span class="label" id="howLabel">買い方</span>
+        <div id="howBox">
+            <div class="seg" role="radiogroup" aria-labelledby="howLabel">
+                <label><input type="radio" name="how" value="renban" checked><span>連番</span></label>
+                <label><input type="radio" name="how" value="bara"><span>バラ</span></label>
+            </div>
+            <p class="seg-note" id="howNote"></p>
+        </div>
+    </div>
+
+    <div class="tiers-edit" id="tiersEdit" hidden>
+        <p class="note" style="margin:0 0 8px">当せん金と確率を自分で入れられます。確率は「◯分の1」の◯を入れてください。</p>
+        <div class="table-scroll"><table>
+            <thead><tr><th>等級</th><th>当せん金（円）</th><th>確率（◯分の1）</th><th></th></tr></thead>
+            <tbody id="editRows"></tbody>
+        </table></div>
+        <div class="edit-foot">
+            <button type="button" class="sub-btn" id="addRow">等級を足す</button>
+            <label for="customPrice">1枚の値段</label>
+            <span><input type="number" id="customPrice" min="1" step="1" value="300"> 円</span>
+            <button type="button" class="sub-btn" id="copyFrom">ほかの宝くじの数字を読み込む</button>
+            <select id="copySource" aria-label="読み込む宝くじ"></select>
+        </div>
+    </div>
+
+    <div class="run">
+        <button type="button" id="draw">抽せんする</button>
+        <span class="note" id="theory" style="margin:0"></span>
+    </div>
+
+    <div class="result" id="result" hidden>
+
+        <p class="result-title" id="resultTitle"></p>
+
+        <div class="stats">
+            <div class="stat"><span class="k">買った金額</span><span class="v" id="sCost"></span></div>
+            <div class="stat"><span class="k">当せん金</span><span class="v" id="sWin"></span></div>
+            <div class="stat"><span class="k">収支</span><span class="v" id="sNet"></span></div>
+            <div class="stat"><span class="k">回収率</span><span class="v" id="sRate"></span></div>
+        </div>
+
+        <div class="table-scroll">
+            <table class="tiers">
+                <thead>
+                    <tr>
+                        <th>等級</th>
+                        <th>当せん金</th>
+                        <th>確率</th>
+                        <th>当たった数</th>
+                        <th>当せん金の計</th>
+                        <th>1つ以上当たる確率</th>
+                    </tr>
+                </thead>
+                <tbody id="tierRows"></tbody>
+                <tfoot><tr><td>合計</td><td></td><td></td><td id="totalHits"></td><td id="totalWin"></td><td id="anyHit"></td></tr></tfoot>
+            </table>
+        </div>
+        <p class="note" id="tierNote"></p>
+
+        <div class="many" id="many">
+            <p class="result-title" id="manyTitle"></p>
+            <p class="many-lead" id="manyLead"></p>
+
+            <div class="stats">
+                <div class="stat"><span class="k">黒字になった割合</span><span class="v" id="mPlus"></span></div>
+                <div class="stat"><span class="k">収支の真ん中</span><span class="v" id="mMedian"></span></div>
+                <div class="stat"><span class="k">回収率の平均</span><span class="v" id="mMean"></span></div>
+                <div class="stat"><span class="k">いちばん良かった回</span><span class="v" id="mBest"></span></div>
+            </div>
+
+            <ul class="dist" id="dist" aria-label="回収率の分かれ方"></ul>
+            <p class="note" id="manyNote"></p>
+        </div>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2>使い方</h2>
+
+    <ol>
+        <li>「バレンタインジャンボ宝くじ」か「バレンタインジャンボミニ」を選び、買う枚数を入れます。</li>
+        <li>連番かバラかを選び、「抽せんする」を押します。</li>
+        <li>1回分の当たった数と収支に加えて、同じ買い方を1万回くり返したときに黒字になった割合が出ます。</li>
+    </ol>
+    <p>ほかのジャンボやロト・ナンバーズを試すときは、<a href="/takarakuji/">宝くじシミュレーター</a>を使ってください。</p>
+
+    <h2 id="schedule">バレンタインジャンボの発売期間と抽せん日</h2>
+    <p>2027年のバレンタインジャンボの発売期間・抽せん日・当せん金は、まだ発表されていません（2026年12月時点）。発表されたら、このページを2027年の内容に更新します。参考に、2026年の日程と当せん金をのせています。</p>
+
+    <div class="table-scroll">
+        <table class="guide-table">
+            <thead><tr><th></th><th>バレンタインジャンボ宝くじ</th><th>バレンタインジャンボミニ</th></tr></thead>
+            <tbody>
+                <tr><td>回（2026年）</td><td>第1092回</td><td>第1093回</td></tr>
+                <tr><td>発売期間</td><td colspan="2">2026年2月3日（火）〜3月6日（金）</td></tr>
+                <tr><td>抽せん日</td><td colspan="2">2026年3月16日（月）</td></tr>
+                <tr><td>当せん金の支払い</td><td colspan="2">2026年3月23日（月）から1年間</td></tr>
+                <tr><td>1枚の値段</td><td colspan="2">300円</td></tr>
+                <tr><td>1等</td><td class="num">2億円（前後賞と合わせて3億円）</td><td class="num">2,000万円（前後賞と合わせて3,000万円）</td></tr>
+                <tr><td>発行枚数</td><td class="num">1億1,000万枚（11ユニット）</td><td class="num">5,000万枚（5ユニット）</td></tr>
+                <tr><td>1ユニット</td><td class="num">1,000万枚</td><td class="num">1,000万枚</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="note">宝くじ公式サイトの発表（バレンタインジャンボは11ユニット、ミニは5ユニットの場合）。売れ行きでユニット数が変わると、本数も変わります。</p>
+
+    <h2>当せん金と本数・確率</h2>
+
+    <h3>バレンタインジャンボ宝くじ（2026年・第1092回）</h3>
+    <div class="table-scroll">
+        <table class="guide-table">
+            <thead><tr><th>等級</th><th>当せん金</th><th>本数（11ユニット）</th><th>確率</th></tr></thead>
+            <tbody>
+                <tr><td>1等</td><td class="num">2億円</td><td class="num">11本</td><td class="num">1,000万分の1</td></tr>
+                <tr><td>1等の前後賞</td><td class="num">5,000万円</td><td class="num">22本</td><td class="num">500万分の1</td></tr>
+                <tr><td>1等の組違い賞</td><td class="num">10万円</td><td class="num">1,089本</td><td class="num">約10万分の1</td></tr>
+                <tr><td>2等</td><td class="num">1億円</td><td class="num">11本</td><td class="num">1,000万分の1</td></tr>
+                <tr><td>3等</td><td class="num">100万円</td><td class="num">110本</td><td class="num">100万分の1</td></tr>
+                <tr><td>4等</td><td class="num">5万円</td><td class="num">7万7,000本</td><td class="num">約1,429分の1</td></tr>
+                <tr><td>5等</td><td class="num">1万円</td><td class="num">11万本</td><td class="num">1,000分の1</td></tr>
+                <tr><td>6等</td><td class="num">3,000円</td><td class="num">110万本</td><td class="num">100分の1</td></tr>
+                <tr><td>7等</td><td class="num">300円</td><td class="num">1,100万本</td><td class="num">10分の1</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>バレンタインジャンボミニ（2026年・第1093回）</h3>
+    <div class="table-scroll">
+        <table class="guide-table">
+            <thead><tr><th>等級</th><th>当せん金</th><th>本数（5ユニット）</th><th>確率</th></tr></thead>
+            <tbody>
+                <tr><td>1等</td><td class="num">2,000万円</td><td class="num">50本</td><td class="num">100万分の1</td></tr>
+                <tr><td>1等の前後賞</td><td class="num">500万円</td><td class="num">100本</td><td class="num">50万分の1</td></tr>
+                <tr><td>2等</td><td class="num">100万円</td><td class="num">200本</td><td class="num">25万分の1</td></tr>
+                <tr><td>3等</td><td class="num">5万円</td><td class="num">3万本</td><td class="num">約1,667分の1</td></tr>
+                <tr><td>4等</td><td class="num">1万円</td><td class="num">5万本</td><td class="num">1,000分の1</td></tr>
+                <tr><td>5等</td><td class="num">3,000円</td><td class="num">50万本</td><td class="num">100分の1</td></tr>
+                <tr><td>6等</td><td class="num">300円</td><td class="num">500万本</td><td class="num">10分の1</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>バレンタインジャンボとミニ、どっちがいい？</h2>
+    <ul>
+        <li><strong>バレンタインジャンボ</strong>：1等2億円（前後賞と合わせて3億円）。5万円の当たり（4等）が1ユニット7,000本と多く、1枚あたりの期待値も約147円（回収率約49%）とミニより高めです。</li>
+        <li><strong>ミニ</strong>：1等は2,000万円ですが、確率は100万分の1でジャンボの10倍。100万円以上の当たりも出やすくなっています。期待値は134円（回収率約45%）です。</li>
+    </ul>
+    <p>買う枚数ごとに、1万円以上・5万円以上の当たりが1枚以上ある確率のめやすです。</p>
+    <div class="table-scroll">
+        <table class="guide-table">
+            <thead><tr><th>買う枚数</th><th>金額</th><th>1万円以上（ジャンボ）</th><th>1万円以上（ミニ）</th><th>5万円以上（ジャンボ）</th><th>5万円以上（ミニ）</th></tr></thead>
+            <tbody>
+                <tr><td>10枚</td><td class="num">3,000円</td><td class="num">1.7%</td><td class="num">1.6%</td><td class="num">0.7%</td><td class="num">0.6%</td></tr>
+                <tr><td>30枚</td><td class="num">9,000円</td><td class="num">5.0%</td><td class="num">4.7%</td><td class="num">2.1%</td><td class="num">1.8%</td></tr>
+                <tr><td>100枚</td><td class="num">3万円</td><td class="num">15.7%</td><td class="num">14.9%</td><td class="num">6.9%</td><td class="num">5.9%</td></tr>
+                <tr><td>300枚</td><td class="num">9万円</td><td class="num">40.2%</td><td class="num">38.3%</td><td class="num">19.2%</td><td class="num">16.7%</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="note">2026年の本数と発行枚数から計算した値。ジャンボの5万円以上には、組違い賞（10万円）も入れています。</p>
+
+    <h2>何枚買えば当たる？</h2>
+    <p>
+        10枚（3,000円）買えば、7等（ミニは6等）の300円が必ず1枚当たります。10枚続きの番号の中に、下1桁の当たりが必ず1枚あるためです。
+    </p>
+    <p>
+        1万円以上の当たりは、30枚（9,000円）で約5%、300枚（9万円）でも4割ほどです。
+        1等2億円は1,000万分の1なので、30枚買っても当たる確率は約0.0003%です。
+        上のシミュレーターで枚数を入れて抽せんすると、1回分の結果と、1万回くり返したときに黒字になった割合が分かります。
+    </p>
+
+    <h2>期待値と回収率</h2>
+    <p>
+        「当せん金 × 本数」を全部の等級で足して発行枚数で割ると、1枚あたりに戻ってくる金額の平均（期待値）になります。
+        2026年のバレンタインジャンボは1枚300円に対して約147円（回収率約49%）、ミニは134円（約45%）でした。
+        買う枚数を増やしても回収率は上がりません。楽しみの代金として、無理のない枚数にしておきましょう。
+    </p>
+
+    <h2>連番とバラ</h2>
+    <p>
+        連番でもバラでも、10枚ごとに300円が1枚当たり、期待値も同じです。
+        違いは前後賞で、連番は1等が当たると前後賞もいっしょに当たり、3億円（ミニは3,000万円）になります。
+    </p>
+
+    <h2>よくある質問</h2>
+
+    <p><strong>Q. バレンタインジャンボ2027はいつ発売ですか？</strong><br>
+    A. まだ発表されていません。2026年は2月3日（火）〜3月6日（金）の発売で、2027年も2月ごろの発売が見込まれます。発表されたらこのページを更新します。</p>
+
+    <p><strong>Q. 抽せん日はいつですか？</strong><br>
+    A. 2026年は3月16日（月）でした。2027年の抽せん日は、発表されたらここに書きます。</p>
+
+    <p><strong>Q. 1等の確率は？</strong><br>
+    A. 2026年のバレンタインジャンボは1,000万分の1（1ユニット1,000万枚に1本）、ミニの1等（2,000万円）は100万分の1でした。</p>
+
+    <p><strong>Q. 年末ジャンボもシミュレーションできますか？</strong><br>
+    A. <a href="/nenmatsu-jumbo/">年末ジャンボのシミュレーター</a>と、ほかのジャンボやロト6も試せる<a href="/takarakuji/">宝くじシミュレーター</a>があります。</p>
+
+    <h2>注意</h2>
+    <ul>
+        <li>結果は確率どおりに作った架空の抽せんです。実際の当せん番号とは関係ありません。</li>
+        <li>当せん金と本数は、宝くじ公式サイトの2026年の発表（バレンタインジャンボは11ユニット、ミニは5ユニットの場合）をもとにしています。2027年の発表が出たら更新します。</li>
+    </ul>
+
+</div>
+
+<footer class="container">
+    このツールは完全にブラウザ上で動作します。入力した内容が外部に送信されることはありません。
+</footer>
+
+<script>window.TK_ONLY = ["valentine", "valentine-mini"];</script>
+<script src="/takarakuji/sim.js"></script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+<a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
