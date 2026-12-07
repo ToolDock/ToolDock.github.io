@@ -28,6 +28,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
 
+
 <style>
 body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
 .container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
@@ -82,7 +83,7 @@ textarea#myNums{ width:100%; min-height:110px; font-variant-numeric:tabular-nums
 
 <h2>年賀状は何枚あれば当たる？（シミュレーター）</h2>
 <div class="f kuji-form">
-    <div><label for="n">届いた年賀状の枚数</label><input type="number" id="n" min="1" max="2000" step="1" value="50" inputmode="numeric"> 枚
+    <div><label for="n">届いた年賀状の枚数</label><input type="number" id="n" min="1" max="10000000" step="1" value="50" inputmode="numeric"> 枚
         <div class="quick" id="quick"></div></div>
     <button type="button" class="btn" id="draw">抽せんする</button>
 </div>
@@ -188,7 +189,7 @@ textarea#myNums{ width:100%; min-height:110px; font-variant-numeric:tabular-nums
     const P1 = 1 / 1000000, P2 = 1 / 100000, P3 = 3 / 100;
     const KEY = "tooldock-nenga-kuji-2027";
 
-    [10, 30, 50, 100, 200].forEach((v) => {
+    [10, 30, 50, 100, 200, 1000].forEach((v) => {
         const b = document.createElement("button"); b.type = "button"; b.textContent = v + "枚";
         b.addEventListener("click", () => { $("n").value = v; draw(); });
         $("quick").appendChild(b);
@@ -197,27 +198,46 @@ textarea#myNums{ width:100%; min-height:110px; font-variant-numeric:tabular-nums
     /* シミュレーター：番号を6桁ランダムに作り、架空の当せん番号で照合する */
     let shareText = "", shareBox = null;
     function draw() {
-        const n = Math.max(1, Math.min(2000, Math.floor(Number($("n").value) || 0)));
+        const n = Math.max(1, Math.min(10000000, Math.floor(Number($("n").value) || 0)));
         $("n").value = n;
         const rnd = (k) => String(Math.floor(Math.random() * 10 ** k)).padStart(k, "0");
         const w1 = rnd(6), w2 = rnd(5), w3 = [];
         while (w3.length < 3) { const x = rnd(2); if (!w3.includes(x)) w3.push(x); }
-        const cards = [];
-        for (let i = 0; i < n; i++) cards.push(rnd(6));
-        const res = cards.map((c) => c === w1 ? 1 : c.slice(1) === w2 ? 2 : w3.includes(c.slice(4)) ? 3 : 0);
-        const cnt = [0, 0, 0, 0]; res.forEach((r) => cnt[r]++);
-        $("r1").textContent = cnt[1] + "枚"; $("r2").textContent = cnt[2] + "枚"; $("r3").textContent = cnt[3] + "枚";
-        const best = cnt[1] ? "1等（現金30万円）が当たった！！" : cnt[2] ? "2等が当たった！" : cnt[3] ? `3等（切手シート）が${cnt[3]}枚当たった` : "ざんねん、はずれ…";
-        $("resTitle").textContent = `年賀状${n}枚 → ${best}`;
+        let cards, res;
+        const cnt = [0, 0, 0, 0];
+        if (n <= 2000) {
+            /* 2,000枚まで：1枚ずつ番号を作って照合する */
+            cards = [];
+            for (let i = 0; i < n; i++) cards.push(rnd(6));
+            res = cards.map((c) => c === w1 ? 1 : c.slice(1) === w2 ? 2 : w3.includes(c.slice(4)) ? 3 : 0);
+            res.forEach((r) => cnt[r]++);
+        } else {
+            /* それより多いとき：当たりの枚数だけを確率どおりに決め、当たりの番号だけを作る */
+            const binom = (m, p) => {
+                const mean = m * p;
+                if (mean < 50) { const L = Math.exp(-mean); let k = 0, q = 1; do { k++; q *= Math.random(); } while (q > L); return k - 1; }
+                const z = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+                return Math.max(0, Math.round(mean + z * Math.sqrt(mean * (1 - p))));
+            };
+            cnt[1] = binom(n, P1); cnt[2] = binom(n, P2 - P1); cnt[3] = binom(n, P3);
+            cnt[0] = n - cnt[1] - cnt[2] - cnt[3];
+            cards = []; res = [];
+            for (let i = 0; i < Math.min(cnt[1], 300); i++) { cards.push(w1); res.push(1); }
+            for (let i = 0; i < Math.min(cnt[2], 300); i++) { let c; do { c = rnd(1) + w2; } while (c === w1); cards.push(c); res.push(2); }
+            for (let i = 0; i < Math.min(cnt[3], 300); i++) { cards.push(rnd(4) + w3[Math.floor(Math.random() * 3)]); res.push(3); }
+        }
+        $("r1").textContent = cnt[1].toLocaleString("ja-JP") + "枚"; $("r2").textContent = cnt[2].toLocaleString("ja-JP") + "枚"; $("r3").textContent = cnt[3].toLocaleString("ja-JP") + "枚";
+        const best = cnt[1] ? "1等（現金30万円）が当たった！！" : cnt[2] ? "2等が当たった！" : cnt[3] ? `3等（切手シート）が${cnt[3].toLocaleString("ja-JP")}枚当たった` : "ざんねん、はずれ…";
+        $("resTitle").textContent = `年賀状${n.toLocaleString("ja-JP")}枚 → ${best}`;
         const any3 = 1 - Math.pow(1 - P3, n);
-        $("resNote").textContent = `${n}枚で3等が1枚以上当たる確率は${(any3 * 100).toFixed(1)}%、平均は${(n * P3).toFixed(1)}枚です。当たった番号に色がつきます（この抽せんの当せん番号：1等 ${w1}／2等 下5桁 ${w2}／3等 下2桁 ${w3.join("・")}）。`;
+        $("resNote").textContent = `${n.toLocaleString("ja-JP")}枚で3等が1枚以上当たる確率は${any3 >= 0.9995 ? "99.9%以上" : (any3 * 100).toFixed(1) + "%"}、平均は${(n * P3).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}枚です。${n > 2000 ? "当たった番号だけを、1等・2等から順に300枚まで表示しています" : "当たった番号に色がつきます"}（この抽せんの当せん番号：1等 ${w1}／2等 下5桁 ${w2}／3等 下2桁 ${w3.join("・")}）。`;
         const ul = $("cards"); ul.textContent = "";
         cards.map((c, i) => [c, res[i]]).sort((a, b) => (a[1] || 9) - (b[1] || 9)).slice(0, 300).forEach(([c, r]) => {
             const li = document.createElement("li"); li.textContent = c; if (r) { li.className = "w" + r; li.title = r + "等"; }
             ul.appendChild(li);
         });
         $("result").hidden = false;
-        shareText = `お年玉付年賀はがきシミュレーター：年賀状${n}枚 → ${best}\n#お年玉付年賀はがき #年賀状`;
+        shareText = `お年玉付年賀はがきシミュレーター：年賀状${n.toLocaleString("ja-JP")}枚 → ${best}\n#お年玉付年賀はがき #年賀状`;
         if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText);
     }
     $("draw").addEventListener("click", draw);
