@@ -86,6 +86,8 @@ td.num{ text-align:right; white-space:nowrap; }
     <div><label for="bd">生年月日</label><input type="date" id="bd" value="2000-04-01"></div>
     <div><label for="sex">性別（平均寿命に使う）</label><select id="sex"><option value="m">男性（81歳）</option><option value="f">女性（87歳）</option></select></div>
     <div><label for="life">何歳まで生きるとして</label><input type="number" id="life" min="1" max="120" step="1" value="81" inputmode="numeric"></div>
+    <div><label for="sleep">1日の睡眠時間</label><input type="number" id="sleep" min="0" max="24" step="0.5" value="7" inputmode="decimal"></div>
+    <div><label for="phone">1日にスマホを見る時間</label><input type="number" id="phone" min="0" max="24" step="0.5" value="3" inputmode="decimal"></div>
 </div>
 
 <div class="result" aria-live="polite">
@@ -116,14 +118,14 @@ td.num{ text-align:right; white-space:nowrap; }
 <tr><td>太陽のまわりを進む距離</td><td>地球の公転：1年に約9.4億km</td></tr>
 <tr><td>自転で運ばれる距離</td><td>日本（北緯35°くらい）で1日に約3.3万km</td></tr>
 <tr><td>心臓の鼓動・呼吸</td><td>大人の平均で、1分に約70回・約16回</td></tr>
-<tr><td>まばたき</td><td>起きているあいだ（1日16時間）に1分約20回</td></tr>
-<tr><td>食事・歯みがき・トイレ・寝る時間</td><td>1日3回・2回・6回・8時間</td></tr>
+<tr><td>まばたき</td><td>起きているあいだ（24時間から睡眠時間を引いた時間）に1分約20回</td></tr>
+<tr><td>食事・歯みがき・トイレ</td><td>1日3回・2回・6回</td></tr>
+<tr><td>睡眠時間・スマホを見る時間</td><td>入力した1日の時間（はじめは睡眠7時間・スマホ3時間）を、残りの日数ぶん足した時間</td></tr>
 <tr><td>歩く距離</td><td>1日約6,000歩、歩幅70cmとして（大人の平均歩数はおよそ6,000〜7,000歩）</td></tr>
 <tr><td>髪・手の爪が伸びる長さ</td><td>1か月に約1cm・約3mm</td></tr>
 <tr><td>参議院選挙・統一地方選挙</td><td>2028年から3年ごと・2027年から4年ごと</td></tr>
 <tr><td>衆議院選挙</td><td>解散があるので決まっていない。戦後の平均で約2.8年に1回</td></tr>
 <tr><td>総理大臣の交代</td><td>戦後の平均で約2.3年に1回</td></tr>
-<tr><td>台風の上陸</td><td>日本への上陸は平年で1年に約3個</td></tr>
 <tr><td>オリンピック・ワールドカップ</td><td>夏は2028年、冬とW杯は2030年から4年ごと</td></tr>
 </tbody>
 </table></div>
@@ -152,7 +154,7 @@ td.num{ text-align:right; white-space:nowrap; }
     const $ = (id) => document.getElementById(id);
     const KEY = "tooldock-nokori";
     const LIFE = { m: 81, f: 87 };
-    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { $("bd").value = s.bd; $("sex").value = s.sex; $("life").value = s.life; } } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { $("bd").value = s.bd; $("sex").value = s.sex; $("life").value = s.life; if (s.sleep !== undefined) $("sleep").value = s.sleep; if (s.phone !== undefined) $("phone").value = s.phone; } } catch (e) {}
     const fmt = (v) => Math.round(v).toLocaleString("ja-JP");
     /* from（含まない）〜 to（含む）に、month/day が何回あるか */
     function countMD(from, to, m, d) {
@@ -166,7 +168,7 @@ td.num{ text-align:right; white-space:nowrap; }
         const bd = new Date($("bd").value + "T00:00:00");
         if (isNaN(bd)) return;
         const life = Math.max(1, Math.min(120, Number($("life").value) || 80));
-        try { localStorage.setItem(KEY, JSON.stringify({ bd: $("bd").value, sex: $("sex").value, life })); } catch (e) {}
+        try { localStorage.setItem(KEY, JSON.stringify({ bd: $("bd").value, sex: $("sex").value, life, sleep: $("sleep").value, phone: $("phone").value })); } catch (e) {}
         const now = new Date(); now.setHours(0, 0, 0, 0);
         const end = new Date(bd); end.setFullYear(bd.getFullYear() + life);
         let age = now.getFullYear() - bd.getFullYear(); if (now < new Date(now.getFullYear(), bd.getMonth(), bd.getDate())) age--;
@@ -185,7 +187,8 @@ td.num{ text-align:right; white-space:nowrap; }
         const pay = dayCount((d) => d.getDate() === 25);
         const bdWeekend = dayCount((d) => d.getMonth() === bd.getMonth() && d.getDate() === bd.getDate() && (d.getDay() === 0 || d.getDay() === 6));
         const every = (start, step) => years(now, end, start, step).length;
-        const awakeMin = days * 16 * 60, allMin = days * 24 * 60;
+        const sleepH = Math.max(0, Math.min(24, Number($("sleep").value) || 0)), phoneH = Math.max(0, Math.min(24, Number($("phone").value) || 0));
+        const awakeMin = days * (24 - sleepH) * 60, allMin = days * 24 * 60;
         const G = [
             ["季節と行事", [
                 ["お正月", countMD(now, end, 1, 1), "回", 1], ["桜（お花見）", countMD(now, end, 4, 1), "回", 1], ["夏", countMD(now, end, 8, 1), "回", 1],
@@ -202,11 +205,11 @@ td.num{ text-align:right; white-space:nowrap; }
             ["からだ", [
                 ["心臓の鼓動", allMin * 70 / 1e8, "億回", 0, 1], ["呼吸", allMin * 16 / 1e8, "億回", 0, 1], ["まばたき", awakeMin * 20 / 1e8, "億回", 0, 1],
                 ["食事", days * 3, "回", 0, 1], ["歯みがき", days * 2, "回", 0, 1], ["トイレ", days * 6, "回", 0, 1],
-                ["歩く距離", days * 6000 * 0.7 / 1000, "km", 0, 1], ["寝る時間", days * 8 / 24 / 365.2425, "年", 0, 1],
+                ["歩く距離", days * 6000 * 0.7 / 1000, "km", 0, 1], ["睡眠時間", days * sleepH / 24 / 365.2425, "年", 0, 1], ["スマホを見る時間", days * phoneH / 24 / 365.2425, "年", 0, 1],
                 ["髪が伸びる長さ", yrs * 12 / 100, "m", 0, 1], ["手の爪が伸びる長さ", yrs * 12 * 0.3, "cm", 0, 1]
             ]],
             ["社会のできごと", [
-                ["参議院選挙", every(2028, 3), "回"], ["統一地方選挙", every(2027, 4), "回"], ["衆議院選挙", yrs / 2.8, "回", 0, 1], ["総理大臣の交代", yrs / 2.3, "回", 0, 1], ["台風の上陸", yrs * 3, "回", 0, 1]
+                ["参議院選挙", every(2028, 3), "回"], ["統一地方選挙", every(2027, 4), "回"], ["衆議院選挙", yrs / 2.8, "回", 0, 1], ["総理大臣の交代", yrs / 2.3, "回", 0, 1]
             ]]
         ];
         /* 1万をこえたら「○万」にして、スマホでも1行に入れる */
@@ -228,7 +231,7 @@ td.num{ text-align:right; white-space:nowrap; }
         if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => shareText);
     }
     $("sex").addEventListener("change", () => { $("life").value = LIFE[$("sex").value]; calc(); });
-    ["bd", "life"].forEach((id) => $(id).addEventListener("input", calc));
+    ["bd", "life", "sleep", "phone"].forEach((id) => $(id).addEventListener("input", calc));
     calc();
 })();
 </script>

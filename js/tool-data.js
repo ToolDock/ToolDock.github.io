@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-07", id: "nokori", kind: "update", text: "人生の残り回数カウンターに「睡眠時間」「スマホを見る時間」を追加（1日の時間を入れて計算）" },
   { date: "2026-12-07", id: "nokori", kind: "update", text: "人生の残り回数カウンターに、13日の金曜日・ブルームーン・心臓の鼓動・まばたき・選挙・台風など25項目を追加（全部で30以上）" },
   { date: "2026-12-07", id: "yakudoshi", kind: "update", text: "厄年2027：早見表をページのいちばん上に移し、生まれ年に和暦と干支をつけて、本厄の列を赤で見やすく" },
   { date: "2026-12-07", id: "kotoshi-kanji", kind: "new", text: "今年の漢字メーカー2026を公開。6つの質問であなたの2026年を表す漢字を診断し、筆で書いたような画像に。自分で選んだ漢字も書けます。" },
