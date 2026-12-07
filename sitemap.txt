@@ -11,6 +11,7 @@ https://tooldock.github.io/draft/
 https://tooldock.github.io/eikan-kintoku/
 https://tooldock.github.io/fukugyo/
 https://tooldock.github.io/fukuri/
+https://tooldock.github.io/gacha/
 https://tooldock.github.io/geneki-draft/
 https://tooldock.github.io/genkoyosi/
 https://tooldock.github.io/gpa/
@@ -34,12 +35,14 @@ https://tooldock.github.io/mojibake/
 https://tooldock.github.io/mylife-start/
 https://tooldock.github.io/nanikiru/
 https://tooldock.github.io/nencho/
+https://tooldock.github.io/nenga-kuji/
 https://tooldock.github.io/nenmatsu-jumbo/
 https://tooldock.github.io/nenshu-kabe/
 https://tooldock.github.io/nouryoku-pitcher/
 https://tooldock.github.io/nouryoku/
 https://tooldock.github.io/ode/
 https://tooldock.github.io/omikuji/
+https://tooldock.github.io/otoshidama/
 https://tooldock.github.io/pdf2img/
 https://tooldock.github.io/player/
 https://tooldock.github.io/privacy/
@@ -62,6 +65,7 @@ https://tooldock.github.io/timer/
 https://tooldock.github.io/todolist/
 https://tooldock.github.io/typing-game/
 https://tooldock.github.io/us-market/
+https://tooldock.github.io/valentine-jumbo/
 https://tooldock.github.io/war/
 https://tooldock.github.io/whichcheap/
 https://tooldock.github.io/yukosuji/
