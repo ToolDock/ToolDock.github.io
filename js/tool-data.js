@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-07", id: "yakudoshi", kind: "update", text: "厄年2027：早見表をページのいちばん上に移し、生まれ年に和暦と干支をつけて、本厄の列を赤で見やすく" },
   { date: "2026-12-07", id: "kotoshi-kanji", kind: "new", text: "今年の漢字メーカー2026を公開。6つの質問であなたの2026年を表す漢字を診断し、筆で書いたような画像に。自分で選んだ漢字も書けます。" },
   { date: "2026-12-07", id: "yakudoshi", kind: "new", text: "厄年2027 チェッカー・早見表を公開。生まれ年を入れるだけで、2027年（令和9年）が本厄・前厄・後厄かがわかる。家族まとめて確認でき、次の厄年も。" },
   { date: "2026-12-07", id: "ehou", kind: "new", text: "恵方巻の方角2027 恵方コンパスを公開。2027年の恵方は北北西やや北。スマホをかざすと恵方の向きを矢印で教えてくれるコンパス。" },
