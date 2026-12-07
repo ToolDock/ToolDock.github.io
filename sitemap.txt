@@ -8,6 +8,7 @@ https://tooldock.github.io/counter/
 https://tooldock.github.io/crystal-banno/
 https://tooldock.github.io/crystal/
 https://tooldock.github.io/draft/
+https://tooldock.github.io/ehou/
 https://tooldock.github.io/eikan-kintoku/
 https://tooldock.github.io/fukugyo/
 https://tooldock.github.io/fukuri/
@@ -21,8 +22,10 @@ https://tooldock.github.io/hakohige/
 https://tooldock.github.io/i_roulette/
 https://tooldock.github.io/img2pdf/
 https://tooldock.github.io/insubunkai/
+https://tooldock.github.io/kakizome/
 https://tooldock.github.io/kings/
 https://tooldock.github.io/kintoku/
+https://tooldock.github.io/kotoshi-kanji/
 https://tooldock.github.io/koyuchi/
 https://tooldock.github.io/kyudan-clicker/
 https://tooldock.github.io/magic/
@@ -38,6 +41,7 @@ https://tooldock.github.io/nencho/
 https://tooldock.github.io/nenga-kuji/
 https://tooldock.github.io/nenmatsu-jumbo/
 https://tooldock.github.io/nenshu-kabe/
+https://tooldock.github.io/nokori/
 https://tooldock.github.io/nouryoku-pitcher/
 https://tooldock.github.io/nouryoku/
 https://tooldock.github.io/ode/
@@ -68,6 +72,7 @@ https://tooldock.github.io/us-market/
 https://tooldock.github.io/valentine-jumbo/
 https://tooldock.github.io/war/
 https://tooldock.github.io/whichcheap/
+https://tooldock.github.io/yakudoshi/
 https://tooldock.github.io/yukosuji/
 https://tooldock.github.io/zeikin-calendar/
 https://tooldock.github.io/draft/2005/
