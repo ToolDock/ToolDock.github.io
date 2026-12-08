@@ -53,6 +53,20 @@ def find_pid(people, m):
             continue
         if any(s[0] == m["year"] and franchise(s[1]) == franchise(m["from"]) for s in p["spans"]):
             found.append(p["pid"])
+    if not found:
+        # 名簿に指名の年の在籍がまだ入っていないとき（名簿の更新が止まっている年）：
+        # その年の前の年まで、最後にいた球団が元の球団なら同じ人とみなす（2026-12：名簿が2025年までだった）
+        for p in people.players:
+            if not p.get("pid"):
+                continue
+            keys = p.get("keys") or {key(p["name"])}
+            if not (k in keys or any(x.endswith(k) for x in keys)):
+                continue
+            past = [s for s in p["spans"] if s[0] <= m["year"]]
+            if past:
+                last = max(past, key=lambda s: s[0])
+                if last[0] >= m["year"] - 1 and franchise(last[1]) == franchise(m["from"]):
+                    found.append(p["pid"])
     return found[0] if len(found) == 1 else None
 
 
