@@ -70,3 +70,44 @@ Apps Script の `engine` に貼り直し、「デプロイ」→「デプロイ�
 ## トークンの期限が切れたら
 
 1 と同じ手順で作り直し、4 の `GH_TOKEN` の値を差し替える。切れているあいだは、GitHub の予約（遅いほう）だけで更新される。
+
+---
+
+# Search Console のクエリを書き出す（searchconsole-export.gs）
+
+全ページ×全クエリ（クリック・表示回数・CTR・平均順位）を、スプレッドシートに一度に書き出す。
+画面から1ページずつ出す手間をなくすためのもの。データは自分の Google ドライブの中だけに置く（リポジトリには入れない）。
+
+## 置き方（はじめの1回）
+
+1. **Search Console の持ち主のアカウント**で、新しいスプレッドシートを作る（名前は何でもよい）
+2. 「拡張機能」→「Apps Script」
+3. `コード.gs` の中身を消し、`scripts/gas/searchconsole-export.gs` の中身を貼る
+4. 左の歯車（プロジェクトの設定）→「appsscript.json マニフェスト ファイルをエディタで表示する」にチェック
+5. エディタに出た `appsscript.json` を、次の中身にする（許可を最小にするため）
+
+   ```json
+   {
+     "timeZone": "Asia/Tokyo",
+     "runtimeVersion": "V8",
+     "exceptionLogging": "STACKDRIVER",
+     "oauthScopes": [
+       "https://www.googleapis.com/auth/webmasters.readonly",
+       "https://www.googleapis.com/auth/spreadsheets.currentonly",
+       "https://www.googleapis.com/auth/script.external_request",
+       "https://www.googleapis.com/auth/script.container.ui"
+     ]
+   }
+   ```
+
+6. 保存して、上の関数の選択で `exportQueries` を選び「実行」
+7. 権限の確認
+   - 「Google はこのアプリを確認していません」と出たら「詳細」→「（安全ではないページ）に移動」
+   - 許可する中身が「Search Console のデータの表示」「このスプレッドシートの表示と管理」「外部サービスへの接続」
+     「メニューの表示」だけであることを確かめてから「許可」
+8. スプレッドシートに「クエリ」シートができ、全ページのクエリが入る
+
+## 2回目からは
+
+スプレッドシートを開くと、メニューに「Search Console」→「全ページのクエリを書き出す」が出る。押すだけで最新の28日分に入れ替わる。
+期間を90日にしたいときは、スクリプトの `DAYS` を 90 にする。
