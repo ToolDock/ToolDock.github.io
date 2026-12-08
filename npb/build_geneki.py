@@ -26,6 +26,14 @@ from people import People, franchise, key  # noqa: E402
 
 BEFORE_YEARS = 3     # 移籍前は、移籍の年を含めた直近この年数
 GOOD_WAR = 1.0       # 1シーズンでこれ以上のWARなら「主力級のシーズン」と数える
+# 開催日（分かっている年だけ）。結果はNPBが例年17時すぎに公式サイトで発表する
+DATES = {2026: "12月9日（水）"}
+
+
+def when(y):
+    return f"{DATES[y]}に行われ、結果は例年どおりなら17時すぎに発表されます" if y in DATES else "12月に行われます"
+
+
 FOOTER = """移籍の一覧はNPB（日本野球機構）の現役ドラフト結果、成績はNPB公式サイトの個人成績をもとに、当サイトが独自に集計したものです。
 成績は一軍の公式戦のみです。選手と成績は、NPBの在籍者名簿（在籍した年・球団・改名の履歴）で照合しています。"""
 
@@ -224,7 +232,7 @@ def build(moves, by_pid, people, has_page, latest):
         ms = moves[y]
         if not ms:
             if y >= latest:
-                upcoming = (f'<p class="note">・{y}年の現役ドラフトは12月に行われます。結果が出たら、このページに追加します。</p>')
+                upcoming = (f'<p class="note">・{y}年の現役ドラフトは{when(y)}。結果が出たら、このページに追加します。</p>')
             continue
         if y >= latest:
             label_small = "・移籍後の成績はこれから"
@@ -304,7 +312,7 @@ def now_box(moves, year=None):
     if y == year or not bd.result_mode(y):
         return ""
     sub = (f"移籍した{len(moves[y])}人と、移籍前3年の一軍成績" if moves[y]
-           else "12月の開催日に、移籍した選手をまとめます")
+           else f"{DATES.get(y, '12月')}の17時すぎに結果発表の見込み。移籍した選手をまとめます")
     return (f'<a class="now-box" href="/geneki-draft/{y}/"><b>{y}年の現役ドラフト 結果はこちら</b>'
             f'<span>{sub}</span></a>')
 
@@ -342,7 +350,7 @@ def year_page(y, moves, has_page, latest):
         if not ms:
             body = f"""
 {nav}
-<p class="lead">{y}年のプロ野球の現役ドラフトは、12月に行われます。結果が出たら、移籍した選手と、移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
+<p class="lead">{y}年のプロ野球の現役ドラフトは、<strong>{when(y)}</strong>。結果が出たら、移籍した選手と、移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
 <p class="note">・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
 """
         else:
@@ -373,7 +381,7 @@ def year_page(y, moves, has_page, latest):
         title = f"{y}年 現役ドラフト 結果一覧｜移籍した選手と移籍前の成績・WAR"
         desc = (f"{y}年のプロ野球の現役ドラフトの結果一覧。"
                 + (f"移籍した{len(ms)}人（{names}など）の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめています。" if ms
-                   else "12月の開催日に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。"))
+                   else f"{DATES.get(y, '12月')}の開催日（結果は17時すぎ発表の見込み）に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。"))
         return bd.shell(title, desc, f"/geneki-draft/{y}/", f"{y}年 現役ドラフト 結果一覧",
                         "移籍した選手と、移籍前3年間の一軍成績をまとめています", body, "geneki-draft",
                         crumb=f"{y}年", footer=FOOTER).replace("</style>", CSS + "</style>", 1)
