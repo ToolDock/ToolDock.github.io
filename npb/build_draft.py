@@ -723,13 +723,19 @@ def year_page(year, picks, years, last_season):
 ・「入団せず」は、指名後に入団せず、のちに再指名された選手です。</p>
 {'<p class="note">・2005〜2007年は高校生と大学生・社会人でドラフトが分かれていたため、「高1巡目」「大社1巡目」のように表記しています。「希望枠」は希望入団枠での獲得です。</p>' if year <= 2007 else ''}
 """
-    title = f"{year}年ドラフト指名選手一覧と答え合わせ｜12球団の指名結果・その後の成績"
-    desc = (f"{year}年のプロ野球ドラフト会議で指名された{n_all}人の指名結果と、その後の一軍通算成績・簡易WAR。"
-            f"通算WARトップは{top_txt}。"
-            + (f"{'4巡目' if year <= 2007 else '4位'}以下の当たりは{disp(low['name'])}（{low['team']}{pick_label(low)}）。"
-               if low and low not in tops[:3] else "")
-            + "球団別のドラフト採点や、育成指名からの出世組もまとめています。") if tops else \
-           f"{year}年のプロ野球ドラフト会議で指名された{n_all}人の指名結果と、その後の一軍成績。"
+    # タイトルは「ドラフト結果」で探す人に向けて先頭に置き、「答え合わせ」はすぐ後ろに残す（2026-12：持ち主と決めた）
+    title = f"{year}年ドラフト結果と答え合わせ｜12球団の1位指名・全指名選手のその後の成績"
+    # 説明文の頭に1位指名の顔ぶれ（一軍で活躍した順に3人。まだ成績が無い年は指名の順）
+    pool = [p for p in picks if p["round"] == 1 and not p["ikusei"]] if year <= 2007 else firsts   # 2005〜07年は高校生の1巡目も
+    first3 = sorted(pool, key=lambda p: -(p["career"]["war"] if p["career"]["years"] and not p["ambiguous"] else -99))[:3]
+    def short(p):   # 「翁田 大勢（大勢）」のように登録名があれば、登録名だけにする
+        m = re.match(r"^(.+)（(.+)）$", disp(p["name"]))
+        return m.group(2) if m else disp(p["name"])
+    first_txt = "・".join(f"{short(p)}（{p['team']}）" for p in first3)
+    desc = (f"{year}年のプロ野球ドラフト会議の結果と答え合わせ。"
+            + (f"{'1巡目' if year <= 2007 else '1位'}指名は{first_txt}など。" if first3 else "")
+            + f"全{n_all}人の指名結果と、その後の一軍通算成績・簡易WARをまとめています。"
+            + (f"通算WARトップは{disp(tops[0]['name'])}（{tops[0]['team']}{pick_label(tops[0])}）。" if tops else ""))
     return shell(title, desc, f"/draft/{year}/", f"{year}年ドラフト 答え合わせ",
                  "指名選手のその後を、一軍の通算成績と簡易WARで振り返ります", body, "draft",
                  crumb=f"{year}年")
@@ -848,7 +854,7 @@ def result_page(year, picks, years):
     title = f"{year}年ドラフト 指名結果一覧｜12球団の1位指名・全指名選手と育成指名"
     desc = (f"{year}年のプロ野球ドラフト会議で指名された{n_all}人（支配下{n_all - n_ik}人・育成{n_ik}人）の一覧。"
             + (f"1位指名は{top}など。" if top else "")
-            + "12球団の指名選手を球団ごとに分けて並べ、、投手・野手、高校・大学・社会人の内訳もまとめています。")
+            + "12球団の指名選手を球団ごとに分けて並べ、投手・野手、高校・大学・社会人の内訳もまとめています。")
     return shell(title, desc, f"/draft/{year}/", f"{year}年ドラフト 指名結果一覧",
                  "12球団の指名選手を、1位指名と球団別の一覧でまとめています", body, "draft",
                  crumb=f"{year}年")
