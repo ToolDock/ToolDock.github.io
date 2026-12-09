@@ -24,6 +24,7 @@ https://tooldock.github.io/img2pdf/
 https://tooldock.github.io/insubunkai/
 https://tooldock.github.io/kakizome/
 https://tooldock.github.io/kings/
+https://tooldock.github.io/kintoku-list/
 https://tooldock.github.io/kintoku/
 https://tooldock.github.io/kotoshi-kanji/
 https://tooldock.github.io/koyuchi/
