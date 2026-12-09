@@ -98,21 +98,24 @@ b.kin{ color:#a8740a; } b.ao{ color:#1d4ed8; } b.aka{ color:#b91c1c; } b.mid{ co
 .rk h3{ margin:18px 0 6px; font-size:1rem; }
 .rks{ display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0 18px; }
 table.rkt th:nth-child(2){ width:auto; } table.rkt td.rkl{ text-align:center; white-space:nowrap; } table.rkt td.rkl small{ display:block; font-size:.7rem; color:#5c6470; }
-@media (max-width:760px){ .rks{ grid-template-columns:1fr; } }
-table.kt.main thead{ display:none; }
-table.kt.main, table.kt.main tbody{ display:block; }
-table.kt.main tbody{ display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:10px; }
-table.kt.main tr{ display:grid; grid-template-columns:1fr auto; align-content:start; border:1px solid var(--line); padding:10px 12px; background:#fff; }
-table.kt.main tr[hidden]{ display:none; }
-table.kt.main td{ border:0; padding:0; }
-table.kt.main td.kn{ grid-column:1; font-size:1.02rem; }
-table.kt.main td.num{ grid-column:2; grid-row:1; font-size:.82rem; color:#5c6470; text-align:right; }
-table.kt.main td.num:not(:empty)::before{ content:"査定 "; }
-table.kt.main td.num small{ display:block; font-size:.72rem; }
-table.kt.main td:nth-child(2){ grid-column:1 / -1; margin:4px 0 2px; line-height:1.65; }
-table.kt.main td.rel{ grid-column:1 / -1; color:#5c6470; }
-table.kt.main td.get{ grid-column:1 / -1; }
-table.kt.main td.get:not(:empty)::before{ content:"取り方："; color:#5c6470; }
+table.kt.main th:nth-child(2){ width:44%; }
+table.kt.main td.kn{ white-space:nowrap; }
+@media (max-width:760px){
+  .rks{ grid-template-columns:1fr; }
+  table.kt.main thead{ display:none; }
+  table.kt.main, table.kt.main tbody{ display:block; }
+  table.kt.main tr{ display:grid; grid-template-columns:1fr auto; border:1px solid var(--line); border-top:0; padding:8px 10px; }
+  table.kt.main tr:first-child{ border-top:1px solid var(--line); }
+  table.kt.main tr[hidden]{ display:none; }
+  table.kt.main td{ border:0; padding:0; }
+  table.kt.main td.kn{ grid-column:1; font-size:1rem; }
+  table.kt.main td.num{ grid-column:2; grid-row:1; font-size:.82rem; color:#5c6470; text-align:right; }
+  table.kt.main td.num:not(:empty)::before{ content:"査定 "; }
+  table.kt.main td:nth-child(2){ grid-column:1 / -1; margin:2px 0; }
+  table.kt.main td.rel{ grid-column:1 / -1; color:#5c6470; }
+  table.kt.main td.get{ grid-column:1 / -1; }
+  table.kt.main td.get:not(:empty)::before{ content:"取り方："; color:#5c6470; }
+}
 table.kt td.num small{ display:block; font-size:.72rem; color:#5c6470; white-space:nowrap; }
 
 </style>
