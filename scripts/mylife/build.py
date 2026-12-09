@@ -336,6 +336,7 @@ PAGE = f"""<!DOCTYPE html>
 <h2>マイライフの他のまとめ</h2>
 
 <ul>
+<li><a href="/mylife/">マイライフ 攻略まとめ</a>｜始め方から金特・尻尾・クリスタル・ノビまで、進める順番に</li>
 <li><a href="/mylife-nobi/">ノビの上げ方</a>｜モデルグラブで装備品特性「ノビ」を取る手順</li>
 <li><a href="/kintoku/">能力研究所の金特ミッション一覧</a></li>
 <li><a href="/crystal/">イベントクリスタル（小）（大）の入手方法</a></li>
