@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "draft", kind: "update", text: "ドラフト答え合わせ：年ごとのページのタイトルを「ドラフト結果と答え合わせ」に。説明に各年の1位指名の顔ぶれを入れました" },
   { date: "2026-12-09", id: "geneki-draft", kind: "update", text: "2026年の現役ドラフトの結果を追加。移籍した12人の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめました" },
   { date: "2026-12-07", id: "nokori", kind: "update", text: "人生の残り回数カウンターに「睡眠時間」「スマホを見る時間」を追加（1日の時間を入れて計算）" },
   { date: "2026-12-07", id: "nokori", kind: "update", text: "人生の残り回数カウンターに、13日の金曜日・ブルームーン・心臓の鼓動・まばたき・選挙・台風など25項目を追加（全部で30以上）" },
