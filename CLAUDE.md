@@ -71,3 +71,7 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
 （Google Apps Script。`scripts/gas/typing-ranking.gs`、置き方は `scripts/gas/README.md`）で同じものを使う。
 問題を足す・判定を変えるときは `VERSION` を上げ、持ち主に Apps Script の `engine` への貼り直しと再デプロイを頼む。
 `index.html` の `RANK_URL` が空のあいだは、ランキングの表示は出ない。
+
+## パワプロの査定データ（satei/index.html の DATA）
+
+- 投手の「国際大会〇」「国際大会✕」は査定0になっている（野手は+7／−7）。出どころが確かめられていない。持ち主が実機で確かめる予定（2026-12-09）。値が分かったら、査定ツールと特殊能力一覧（scratchpad の生成スクリプトではなく satei の DATA が元）の両方を直す
