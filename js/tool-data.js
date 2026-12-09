@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧：PCでもカード表示にして読みやすく。ランクのある能力の金特に、Aから上げたときの査定の上がり幅（+15）を表示" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "金特一覧を「特殊能力一覧（青特・金特・赤特・緑特）」に広げました。ランクのある能力（チャンス・ノビなど）のS〜Gの効果と査定も" },
   { date: "2026-12-09", id: "geneki-draft", kind: "update", text: "現役ドラフト答え合わせ：投手のWARを防御率ベース（実際の失点から計算）に変更。順位・球団別の損得もこの値で、FIPベースは参考に（　）で表示" },
   { date: "2026-12-09", id: "satei", kind: "update", text: "査定ツールに、能力の見方（ランクS〜Gと数値の対応）と特殊能力の色のちがいを追加" },
