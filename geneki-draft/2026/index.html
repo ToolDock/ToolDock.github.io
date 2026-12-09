@@ -6,14 +6,14 @@
 
 <!-- npb/build_draft.py が生成する。直接書き換えても、次の自動更新で消える -->
 <title>2026年 現役ドラフト 結果一覧｜移籍した選手と移籍前の成績・WAR - ToolDock</title>
-<meta name="description" content="2026年のプロ野球の現役ドラフトの結果一覧。12月9日（水）の開催日（結果は17時すぎ〜18時すぎ発表の見込み）に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。">
+<meta name="description" content="2026年のプロ野球の現役ドラフトの結果一覧。移籍した12人（小森 航大郎（楽天→巨人）・関根 大気（DeNA→ヤクルト）・廣畑 敦也（ロッテ→DeNA）など）の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめています。">
 <link rel="canonical" href="https://tooldock.github.io/geneki-draft/2026/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="2026年 現役ドラフト 結果一覧｜移籍した選手と移籍前の成績・WAR - ToolDock">
-<meta property="og:description" content="2026年のプロ野球の現役ドラフトの結果一覧。12月9日（水）の開催日（結果は17時すぎ〜18時すぎ発表の見込み）に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。">
+<meta property="og:description" content="2026年のプロ野球の現役ドラフトの結果一覧。移籍した12人（小森 航大郎（楽天→巨人）・関根 大気（DeNA→ヤクルト）・廣畑 敦也（ロッテ→DeNA）など）の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめています。">
 <meta property="og:url" content="https://tooldock.github.io/geneki-draft/2026/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/geneki-draft.png">
 <meta property="og:image:width" content="1200">
@@ -123,9 +123,35 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <div class="container">
 
 <ul class="years"><li><a href="/geneki-draft/">まとめ</a></li><li><span>2026</span></li><li><a href="/geneki-draft/2025/">2025</a></li><li><a href="/geneki-draft/2024/">2024</a></li><li><a href="/geneki-draft/2023/">2023</a></li><li><a href="/geneki-draft/2022/">2022</a></li></ul>
-<p class="lead">2026年のプロ野球の現役ドラフトは、<strong>12月9日（水）に行われ、結果は例年どおりなら17時すぎ〜18時すぎに発表されます</strong>。結果が出たら、移籍した選手と、移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
-<p class="note">・これまでの結果発表は、2022年17時07分、2023年17時04分、2024年18時08分、2025年17時02分でした。2巡目の指名がある年は、18時台にずれこむことがあります。</p>
-<p class="note">・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
+<p class="lead">2026年のプロ野球の現役ドラフトで移籍した12人の一覧です。移籍先の球団ごとに、元の球団と、移籍前3年間（2024〜2026年）の一軍成績・簡易WARを並べています。</p>
+
+<div class="cards">
+  <div class="card"><div class="k">移籍した選手</div><div class="v">12人</div><div class="s">投手 7人・野手 5人</div></div>
+  <div class="card"><div class="k">2巡目の指名</div><div class="v">0人</div><div class="s">&nbsp;</div></div>
+  <div class="card"><div class="k">移籍前3年のWARトップ</div><div class="v">上川畑 大悟</div><div class="s">日本ハム→ソフトバンク ・WAR 1.1</div></div>
+</div>
+
+<h2>2026年 現役ドラフトの結果（移籍先の球団順）</h2>
+<p class="note">表の見出しを押すと並べ替えられます。投手のWARの下の（　）は、実際の失点から計算した「防御率ベース」のWARです（<a href="/geneki-draft/#ra9">理由</a>）。</p>
+<div class="tbl-wrap"><table class="sortable" id="picks">
+<thead><tr><th data-k>移籍先</th><th data-k>選手</th><th data-k>元の球団</th><th data-k>守備</th><th data-k class="n">移籍前3年WAR</th><th>移籍前3年の一軍成績</th></tr></thead>
+<tbody>
+<tr><td data-v="0"><a class="pl" href="/draft/team/tigers/">阪神</a></td><td class="nm" data-v="山村 崇嘉"><a class="pl" href="/player/83385153/">山村 崇嘉</a></td><td data-v="西武">西武</td><td data-v="内野手">内野手</td><td class="n" data-v="-1.0">-1.0</td><td class="sub">158試合 打率.228 7本 1盗塁</td></tr>
+<tr><td data-v="1"><a class="pl" href="/draft/team/giants/">巨人</a></td><td class="nm" data-v="小森 航大郎"><a class="pl" href="/player/51955155/">小森 航大郎</a></td><td data-v="楽天">楽天</td><td data-v="内野手">内野手</td><td class="n" data-v="-0.9">-0.9</td><td class="sub">56試合 打率.152 1本 6盗塁</td></tr>
+<tr><td data-v="2"><a class="pl" href="/draft/team/baystars/">DeNA</a></td><td class="nm" data-v="廣畑 敦也"><a class="pl" href="/player/41645155/">廣畑 敦也</a></td><td data-v="ロッテ">ロッテ</td><td data-v="投手">投手</td><td class="n" data-v="-0.6">-0.6<span class="ra9">（-1.0）</span></td><td class="sub">20登板 0勝1敗 1S 2H 防御率5.67</td></tr>
+<tr><td data-v="4"><a class="pl" href="/draft/team/swallows/">ヤクルト</a></td><td class="nm" data-v="関根 大気"><a class="pl" href="/player/31935139/">関根 大気</a></td><td data-v="DeNA">DeNA</td><td data-v="外野手">外野手</td><td class="n" data-v="-0.7">-0.7</td><td class="sub">95試合 打率.215 0本 2盗塁</td></tr>
+<tr><td data-v="5"><a class="pl" href="/draft/team/carp/">広島</a></td><td class="nm" data-v="泉 圭輔"><a class="pl" href="/player/01105138/">泉 圭輔</a></td><td data-v="巨人">巨人</td><td data-v="投手">投手</td><td class="n" data-v="-0.1">-0.1<span class="ra9">（0.1）</span></td><td class="sub">61登板 2勝0敗 1S 5H 防御率2.80</td></tr>
+<tr><td data-v="6"><a class="pl" href="/draft/team/dragons/">中日</a></td><td class="nm" data-v="佐藤 一磨"><a class="pl" href="/player/51055151/">佐藤 一磨</a></td><td data-v="オリックス">オリックス</td><td data-v="投手">投手</td><td class="n" data-v="-1.7">-1.7<span class="ra9">（-1.9）</span></td><td class="sub">15登板 2勝3敗 1H 防御率6.88</td></tr>
+<tr><td data-v="7"><a class="pl" href="/draft/team/hawks/">ソフトバンク</a></td><td class="nm" data-v="上川畑 大悟"><a class="pl" href="/player/01505155/">上川畑 大悟</a></td><td data-v="日本ハム">日本ハム</td><td data-v="内野手">内野手</td><td class="n" data-v="1.1">1.1</td><td class="sub">164試合 打率.229 1本 5盗塁</td></tr>
+<tr><td data-v="8"><a class="pl" href="/draft/team/lions/">西武</a></td><td class="nm" data-v="津田 淳哉"><a class="pl" href="/player/11415159/">津田 淳哉</a></td><td data-v="阪神">阪神</td><td data-v="投手">投手</td><td class="n" data-v="-0.1">-0.1<span class="ra9">（-0.1）</span></td><td class="sub">9登板 0勝0敗 防御率4.35</td></tr>
+<tr><td data-v="9"><a class="pl" href="/draft/team/fighters/">日本ハム</a></td><td class="nm" data-v="大竹 風雅"><a class="pl" href="/player/21325155/">大竹 風雅</a></td><td data-v="ソフトバンク">ソフトバンク</td><td data-v="投手">投手</td><td class="n" data-v="0.1">0.1<span class="ra9">（-0.1）</span></td><td class="sub">6登板 0勝0敗 防御率0.00</td></tr>
+<tr><td data-v="10"><a class="pl" href="/draft/team/buffaloes/">オリックス</a></td><td class="nm" data-v="仲地 礼亜"><a class="pl" href="/player/41245157/">仲地 礼亜</a></td><td data-v="中日">中日</td><td data-v="投手">投手</td><td class="n" data-v="-0.1">-0.1<span class="ra9">（-0.7）</span></td><td class="sub">7登板 0勝0敗 防御率7.36</td></tr>
+<tr><td data-v="11"><a class="pl" href="/draft/team/marines/">ロッテ</a></td><td class="nm" data-v="橋本 星哉"><a class="pl" href="/player/11615157/">橋本 星哉</a></td><td data-v="ヤクルト">ヤクルト</td><td data-v="捕手">捕手</td><td class="n" data-v="-0.3">-0.3</td><td class="sub">29試合 打率.129 0本 0盗塁</td></tr>
+<tr><td data-v="12"><a class="pl" href="/draft/team/eagles/">楽天</a></td><td class="nm" data-v="益田 武尚"><a class="pl" href="/player/91895157/">益田 武尚</a></td><td data-v="広島">広島</td><td data-v="投手">投手</td><td class="n" data-v="-0.5">-0.5<span class="ra9">（-1.0）</span></td><td class="sub">30登板 0勝0敗 3H 防御率6.10</td></tr>
+</tbody></table></div>
+
+<p class="note">・2027年のシーズンが始まる前に、このページは移籍した選手のその後（移籍後の一軍成績と簡易WAR）を振り返る「答え合わせ」に切り替わります。<br>
+・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
 
 <footer class="disclaimer">
 移籍の一覧はNPB（日本野球機構）の現役ドラフト結果、成績はNPB公式サイトの個人成績をもとに、当サイトが独自に集計したものです。
