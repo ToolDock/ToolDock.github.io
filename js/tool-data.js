@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "kintoku", kind: "update", text: "金特ミッション一覧：タイトルの先頭を「能力研究所の金特ミッション一覧」に戻しました" },
   { date: "2026-12-09", id: "genkoyosi", kind: "update", text: "原稿用紙エディタで、書いた原稿用紙をPDF・画像（PNG）で保存できるように（学校のオンライン提出にも）。白紙の原稿用紙の印刷ボタンも追加" },
   { date: "2026-12-09", id: "draft", kind: "update", text: "ドラフト答え合わせ：年ごとのページのタイトルを「ドラフト結果と答え合わせ」に。説明に各年の1位指名の顔ぶれを入れました" },
   { date: "2026-12-09", id: "geneki-draft", kind: "update", text: "2026年の現役ドラフトの結果を追加。移籍した12人の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめました" },
@@ -647,7 +648,7 @@ window.TOOLS = [
     id: "kintoku",
     title: "パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧",
     desc: "マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。",
-    seoTitle: "パワプロ2026-2027 マイライフ 金特の取り方｜能力研究所（金特研究所）の金特ミッション全53種と達成条件",
+    seoTitle: "パワプロ2026-2027 マイライフ 能力研究所の金特ミッション一覧｜金特の取り方・達成条件（全53種）",
     seoDesc: "マイライフで金特を取るなら、能力研究所（金特研究所）の金特ミッション。受けられる全53種の一覧です。金特ごとの達成条件・対象地域・投手／野手の区分がわかり、金特名や条件で検索・絞り込みできます。栄冠ナイン限定と見られていたおかわり・ストレートキラーも世界大会の遠征中に受領できます。2024-2025でも同じ内容です。",
     category: "game",
     url: "/kintoku/"
