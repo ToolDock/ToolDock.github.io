@@ -38,6 +38,7 @@ https://tooldock.github.io/milestone/
 https://tooldock.github.io/mojibake/
 https://tooldock.github.io/mylife-nobi/
 https://tooldock.github.io/mylife-start/
+https://tooldock.github.io/mylife/
 https://tooldock.github.io/nanikiru/
 https://tooldock.github.io/nencho/
 https://tooldock.github.io/nenga-kuji/
