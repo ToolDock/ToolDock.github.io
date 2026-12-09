@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "mylife-nobi", kind: "new", text: "パワプロ2026-2027 マイライフ ノビの上げ方を公開。モデルグラブをランクⅣまで育てて装備品特性「ノビ」を取る手順を画像つきで" },
   { date: "2026-12-09", id: "mylife-start", kind: "update", text: "マイライフのノビの上げ方を更新（モデルグラブをランクⅣまで育てると装備品特性「ノビ」がもらえる）" },
   { date: "2026-12-09", id: "mylife-start", kind: "update", text: "マイライフ 始め方に「ノビの上げ方」を追加（牧場・グラブ職人で装備品特性を付ける手順と、春季キャンプ）" },
   { date: "2026-12-09", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページのタイトルと説明を見直し（取り方は金特本・国際大会・転生選手の3つ）" },
@@ -597,6 +598,16 @@ window.TOOLS = [
     themeColor: "#be185d",
     category: "study",
     url: "/typing-game/"
+  },
+
+  {
+    id: "mylife-nobi",
+    title: "パワプロ2026-2027 マイライフ ノビの上げ方",
+    desc: "マイライフでノビを上げる2つの方法と、モデルグラブで装備品特性「ノビ」を取る手順を画像つきでまとめました。",
+    seoTitle: "パワプロ2026-2027 マイライフ ノビの上げ方｜モデルグラブで装備品特性「ノビ」を取る手順",
+    seoDesc: "パワプロ2026-2027のマイライフでノビを上げる方法は、モデルグラブの装備品特性「ノビ」と春季キャンプの2つだけ。牧場（兵庫・宮城）で牛の皮をもらい、グラブ職人（大阪）でモデルグラブを作ってランクⅣまで育てる手順と、牧場の募金額・日数、金特「怪童」までの流れをまとめました。",
+    category: "game",
+    url: "/mylife-nobi/"
   },
 
   {
