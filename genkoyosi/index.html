@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>原稿用紙エディタ（Web原稿用紙）｜縦書き・横書き・作文、400字詰めで印刷 - ToolDock</title>
-<meta name="description" content="作文や読書感想文を、原稿用紙の書式のまま書ける無料ツール。入力した文章をその場で原稿用紙に起こして表示・印刷できます。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応。字下げや行頭の句読点は自動で処理され、原稿用紙で何枚になるかがその場で分かります。題名・氏名欄と下書きの自動保存つき。">
+<title>原稿用紙エディタ（Web原稿用紙）｜縦書き・横書きで入力して印刷・PDF/画像で保存、400字詰め - ToolDock</title>
+<meta name="description" content="作文や読書感想文を、原稿用紙の書式のまま書ける無料ツール。入力した文章をその場で原稿用紙に起こして表示し、印刷やPDF・画像での保存ができます（学校のオンライン提出にも）。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応。字下げや行頭の句読点は自動で処理され、原稿用紙で何枚になるかがその場で分かります。白紙の原稿用紙の印刷、題名・氏名欄と下書きの自動保存つき。">
 <link rel="canonical" href="https://tooldock.github.io/genkoyosi/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="原稿用紙エディタ（Web原稿用紙）｜縦書き・横書き・作文、400字詰めで印刷 | ToolDock">
-<meta property="og:description" content="作文や読書感想文を、原稿用紙の書式のまま書ける無料ツール。入力した文章をその場で原稿用紙に起こして表示・印刷できます。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応。字下げや行頭の句読点は自動で処理され、原稿用紙で何枚になるかがその場で分かります。題名・氏名欄と下書きの自動保存つき。">
+<meta property="og:title" content="原稿用紙エディタ（Web原稿用紙）｜縦書き・横書きで入力して印刷・PDF/画像で保存、400字詰め | ToolDock">
+<meta property="og:description" content="作文や読書感想文を、原稿用紙の書式のまま書ける無料ツール。入力した文章をその場で原稿用紙に起こして表示し、印刷やPDF・画像での保存ができます（学校のオンライン提出にも）。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応。字下げや行頭の句読点は自動で処理され、原稿用紙で何枚になるかがその場で分かります。白紙の原稿用紙の印刷、題名・氏名欄と下書きの自動保存つき。">
 <meta property="og:url" content="https://tooldock.github.io/genkoyosi/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/genkoyosi.png">
 <meta property="og:image:width" content="1200">
@@ -485,6 +485,8 @@ textarea{
    400字詰めが1枚に収まるようにしている
 ========================= */
 
+.save-note{ margin:4px 0 0; font-size:.85rem; color:#5c6470; }
+
 @media print{
     @page{
         size:A4 portrait;
@@ -631,6 +633,14 @@ textarea{
     <button type="button" id="clear">入力を消す</button>
   </div>
 
+  <div class="panel-row">
+    <span class="panel-label">保存</span>
+    <button type="button" id="savePng">画像で保存（PNG）</button>
+    <button type="button" id="savePdf">PDFで保存</button>
+    <button type="button" id="printBlank">白紙の原稿用紙を印刷</button>
+  </div>
+  <p class="save-note" id="saveNote" hidden></p>
+
 </div>
 
 <div class="meta-inputs">
@@ -768,8 +778,21 @@ textarea{
 <ul>
 <li>印刷設定で<strong>「背景のグラフィック」を有効</strong>にすると、マス目の罫線がはっきり出ます</li>
 <li>用紙の向きは<strong>縦（ポートレート）</strong>のままにしてください</li>
-<li>PDFとして保存したい場合は、印刷先に「PDFに保存」を選びます</li>
-<li>マス目だけの白紙が欲しい場合は、入力欄を空にしたまま印刷してください</li>
+<li>マス目だけの白紙が欲しい場合は、<strong>「白紙の原稿用紙を印刷」</strong>を押してください（書いた文章は消えません）</li>
+</ul>
+
+<h2>PDF・画像で保存する（オンライン提出に）</h2>
+
+<p>
+学校の課題をタブレットやパソコンで提出するときは、<strong>「PDFで保存」</strong>か<strong>「画像で保存（PNG）」</strong>を使ってください。
+画面に出ている原稿用紙と同じマス目・同じ並びのまま、ファイルにできます。
+</p>
+
+<ul>
+<li><strong>PDFで保存</strong>：何枚になっても、1つのPDFファイルにまとまります。A4サイズで1ページに1枚ずつ入ります</li>
+<li><strong>画像で保存</strong>：原稿用紙1枚ごとにPNG画像になります。Google Classroom や Teams などに画像で出すときに</li>
+<li>スマホやタブレットでは、共有の画面が開くので「ファイルに保存」「画像を保存」を選んでください</li>
+<li>ファイルはこの端末の中だけで作っていて、文章がどこかに送られることはありません</li>
 </ul>
 
 <h2>原稿用紙の枚数の目安</h2>
@@ -1309,6 +1332,111 @@ for (const node of [
 }
 
 el.print.addEventListener("click", () => window.print());
+
+/* =========================
+   画像・PDFで保存（学校のオンライン提出などに）
+   画面の原稿用紙と同じ並びを canvas に描き直す
+========================= */
+
+const ROT_TATE = "ー－—―‐…‥〜～「」『』（）()［］[]｛｝【】〈〉《》＜＞<>＝=：；→←";
+const PUNCT_TATE = "、。，．";
+const SMALL_TATE = "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ";
+const FONT = '"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS Mincho",serif';
+
+function drawPage(lines, p, linesPerPage, total, blank) {
+  const tate = isTate();
+  const C = 48, pad = Math.round(C * 0.9), cols = tate ? linesPerPage : CHARS_PER_LINE, rows = tate ? CHARS_PER_LINE : linesPerPage;
+  const W = cols * C + pad * 2, H = rows * C + pad * 2;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#fffaf0"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#7a4f2a"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, W - 3, H - 3);
+  g.strokeStyle = "#c6a98b"; g.lineWidth = 1;
+  for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(pad + i * C + .5, pad); g.lineTo(pad + i * C + .5, pad + rows * C); g.stroke(); }
+  for (let j = 0; j <= rows; j++) { g.beginPath(); g.moveTo(pad, pad + j * C + .5); g.lineTo(pad + cols * C, pad + j * C + .5); g.stroke(); }
+  g.fillStyle = "#222"; g.textAlign = "center"; g.textBaseline = "middle";
+  const put = (ch, cx, cy, size) => {
+    g.save(); g.font = `${size}px ${FONT}`; g.translate(cx, cy);
+    if (tate && ROT_TATE.includes(ch)) g.rotate(Math.PI / 2);
+    else if (tate && PUNCT_TATE.includes(ch)) g.translate(size * 0.45, -size * 0.45);
+    else if (tate && SMALL_TATE.includes(ch)) g.translate(size * 0.1, -size * 0.1);
+    g.fillText(ch, 0, 0); g.restore();
+  };
+  if (!blank) {
+    for (let li = 0; li < linesPerPage; li++) {
+      const line = lines[p * linesPerPage + li] || [];
+      for (let ci = 0; ci < CHARS_PER_LINE; ci++) {
+        const cell = line[ci];
+        if (!cell || cell.empty || !cell.ch) continue;
+        const x = tate ? pad + (cols - 1 - li) * C : pad + ci * C;
+        const y = tate ? pad + ci * C : pad + li * C;
+        put(cell.ch, x + C / 2, y + C / 2, C * 0.62);
+        [...(cell.hanging || "")].forEach((h, i) => {
+          if (tate) put(h, x + C / 2, y + C * (1.25 + 0.5 * i), C * 0.5);
+          else put(h, x + C * (1.25 + 0.5 * i), y + C / 2, C * 0.5);
+        });
+      }
+    }
+  }
+  if (total > 1) { g.font = `${C * 0.32}px ${FONT}`; g.fillStyle = "#7a4f2a"; g.fillText(`${p + 1} / ${total}`, W / 2, H - pad / 2); }
+  return cv;
+}
+
+function allPages(blank) {
+  const linesPerPage = Number(el.paper.value);
+  const lines = blank ? [] : buildLines();
+  const total = Math.max(1, Math.ceil(lines.length / linesPerPage));
+  const out = [];
+  for (let p = 0; p < total; p++) out.push(drawPage(lines, p, linesPerPage, total, blank));
+  return out;
+}
+
+const toBlob = (cv) => new Promise((res) => cv.toBlob(res, "image/png"));
+const saveNote = document.getElementById("saveNote");
+function note(t) { saveNote.hidden = !t; saveNote.textContent = t || ""; }
+function loadScript(src) {
+  return new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+}
+async function ensureSaver() { if (!window.TDSave) await loadScript("/js/save-file.js"); }
+const baseName = () => (el.title.value.trim() || "genkoyoshi").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 30);
+
+document.getElementById("savePng").addEventListener("click", async () => {
+  await ensureSaver();
+  const pages = allPages(false);
+  const list = [];
+  for (let i = 0; i < pages.length; i++) list.push({ blob: await toBlob(pages[i]), name: `${baseName()}${pages.length > 1 ? "_" + (i + 1) : ""}.png` });
+  note(pages.length > 1 ? `${pages.length}枚の画像に分けて保存します。` : "");
+  await TDSave.save(list);
+});
+
+document.getElementById("savePdf").addEventListener("click", async () => {
+  note("PDFを作っています…");
+  try {
+    await ensureSaver();
+    if (!window.PDFLib) await loadScript("/js/vendor/pdf-lib.min.js");
+    const pdf = await PDFLib.PDFDocument.create();
+    for (const cv of allPages(false)) {
+      const img = await pdf.embedPng(await (await toBlob(cv)).arrayBuffer());
+      const A4W = 595.28, A4H = 841.89, m = 34;
+      const k = Math.min((A4W - m * 2) / cv.width, (A4H - m * 2) / cv.height);
+      const pg = pdf.addPage([A4W, A4H]);
+      pg.drawImage(img, { x: (A4W - cv.width * k) / 2, y: A4H - m - cv.height * k, width: cv.width * k, height: cv.height * k });
+    }
+    const bytes = await pdf.save();
+    note("");
+    await TDSave.save([{ blob: new Blob([bytes], { type: "application/pdf" }), name: baseName() + ".pdf" }]);
+  } catch (e) { note("PDFを作れませんでした。画像で保存を試してください。"); }
+});
+
+/* 白紙：文章を消さずに、空の原稿用紙だけを印刷する */
+let blankPrinting = false;
+document.getElementById("printBlank").addEventListener("click", () => {
+  blankPrinting = true;
+  renderPages([], Number(el.paper.value));
+  window.print();
+});
+window.addEventListener("afterprint", () => { if (blankPrinting) { blankPrinting = false; render(); } });
 
 twoStepButton(el.clear, () => {
 
