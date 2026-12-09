@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "satei", kind: "update", text: "パワプロ査定ツールの金特に「ヒートアップ」（窮地○の上位）を追加" },
   { date: "2026-12-09", id: "kintoku-list", kind: "new", text: "パワプロ2026-2027 金特一覧を公開。野手41種・投手29種の効果・もとの青特・査定値・取り方を、検索と絞り込みつきで" },
   { date: "2026-12-09", id: "kintoku", kind: "update", text: "金特ミッション一覧：タイトルの先頭を「能力研究所の金特ミッション一覧」に戻しました" },
   { date: "2026-12-09", id: "genkoyosi", kind: "update", text: "原稿用紙エディタで、書いた原稿用紙をPDF・画像（PNG）で保存できるように（学校のオンライン提出にも）。白紙の原稿用紙の印刷ボタンも追加" },
