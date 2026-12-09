@@ -92,3 +92,4 @@ h4{ margin:18px 0 8px; font-size:0.95rem; color:var(--ink-sub); }
 .build .stat__v{ font-size:1.15rem; }
 .build__extra{ margin:10px 0 0; font-size:0.88rem; color:var(--ink-deep); }
 .build__memo{ margin:8px 0 0; font-size:0.88rem; color:var(--ink-mute); }
+.shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); } .shot figcaption{ font-size:.85rem; color:var(--ink-sub); margin-top:4px; }
