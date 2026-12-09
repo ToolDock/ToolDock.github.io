@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "saber", kind: "update", text: "セイバーメトリクス ランキングに「wRC+とは（意味と見方のめやす）」の解説と計算方法を追加" },
   { date: "2026-12-09", id: "mylife-nobi", kind: "update", text: "ノビの上げ方：モデルグラブの修理代（1回500万円、ランクⅣまで合計1,500万円）を追記" },
   { date: "2026-12-09", id: "mylife-nobi", kind: "update", text: "今月追加したページ（ノビの上げ方・金特一覧・お年玉・年賀はがきなど10ページ）で、記事の上の広告が白い枠の中に入っていたのを直しました" },
   { date: "2026-12-09", id: "mylife-nobi", kind: "new", text: "パワプロ2026-2027 マイライフ ノビの上げ方を公開。モデルグラブをランクⅣまで育てて装備品特性「ノビ」を取る手順を画像つきで" },
