@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "kintoku-list", kind: "new", text: "パワプロ2026-2027 金特一覧を公開。野手40種・投手29種の効果・もとの青特・査定値・取り方を、検索と絞り込みつきで" },
   { date: "2026-12-09", id: "kintoku", kind: "update", text: "金特ミッション一覧：タイトルの先頭を「能力研究所の金特ミッション一覧」に戻しました" },
   { date: "2026-12-09", id: "genkoyosi", kind: "update", text: "原稿用紙エディタで、書いた原稿用紙をPDF・画像（PNG）で保存できるように（学校のオンライン提出にも）。白紙の原稿用紙の印刷ボタンも追加" },
   { date: "2026-12-09", id: "draft", kind: "update", text: "ドラフト答え合わせ：年ごとのページのタイトルを「ドラフト結果と答え合わせ」に。説明に各年の1位指名の顔ぶれを入れました" },
@@ -642,6 +643,16 @@ window.TOOLS = [
     seoDesc: "パワプロのマイライフで、特殊能力ファイルに使うイベントクリスタル（小）（大）の入手方法一覧です。（小）は11通り、（大）は3通り。チェックを付けて取り済みを管理できます。夜の商店街「怪しい露店」の場所と、クリスタル大15種類の交換レート（小2〜5個）も掲載。2024-2025と2026-2027で違いはないと見られます。",
     category: "game",
     url: "/crystal/"
+  },
+
+  {
+    id: "kintoku-list",
+    title: "パワプロ2026-2027 金特一覧",
+    desc: "野手・投手の全金特の効果、もとになる青特、査定値、マイライフ・栄冠ナインでの取り方をまとめた一覧。",
+    seoTitle: "パワプロ2026-2027 金特一覧｜野手・投手の全金特の効果と査定、青特との対応・取り方",
+    seoDesc: "パワプロ2026-2027の金特（金色の特殊能力）一覧。野手40種・投手29種の効果、もとになる青特、査定値、マイライフ・栄冠ナインでの取り方をまとめました。金特名や効果で検索・絞り込みできます。",
+    category: "game",
+    url: "/kintoku-list/"
   },
 
   {
