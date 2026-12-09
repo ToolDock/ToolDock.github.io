@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "geneki-draft", kind: "update", text: "現役ドラフト答え合わせ：投手のWARを防御率ベース（実際の失点から計算）に変更。順位・球団別の損得もこの値で、FIPベースは参考に（　）で表示" },
   { date: "2026-12-09", id: "satei", kind: "update", text: "査定ツールに、能力の見方（ランクS〜Gと数値の対応）と特殊能力の色のちがいを追加" },
   { date: "2026-12-09", id: "mojibake", kind: "update", text: "文字化け変換に、場面別の直し方（ExcelでCSVが化けた・メール・Webページ）とEUC-JPの見分け方を追加" },
   { date: "2026-12-09", id: "naishin-kanagawa", kind: "update", text: "神奈川県のS値計算に「S値とは（計算方法と計算例）」を追加" },
