@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "mylife-start", kind: "update", text: "マイライフ 始め方に「ノビの上げ方」を追加（牧場・グラブ職人で装備品特性を付ける手順と、春季キャンプ）" },
   { date: "2026-12-09", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページのタイトルと説明を見直し（取り方は金特本・国際大会・転生選手の3つ）" },
   { date: "2026-12-09", id: "satei", kind: "update", text: "パワプロ査定ツールの金特に「ヒートアップ」（窮地○の上位）を追加" },
   { date: "2026-12-09", id: "kintoku-list", kind: "new", text: "パワプロ2026-2027 金特一覧を公開。野手41種・投手29種の効果・もとの青特・査定値・取り方を、検索と絞り込みつきで" },
