@@ -31,6 +31,9 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-09", id: "satei", kind: "update", text: "査定ツールに、能力の見方（ランクS〜Gと数値の対応）と特殊能力の色のちがいを追加" },
+  { date: "2026-12-09", id: "mojibake", kind: "update", text: "文字化け変換に、場面別の直し方（ExcelでCSVが化けた・メール・Webページ）とEUC-JPの見分け方を追加" },
+  { date: "2026-12-09", id: "naishin-kanagawa", kind: "update", text: "神奈川県のS値計算に「S値とは（計算方法と計算例）」を追加" },
   { date: "2026-12-09", id: "mylife", kind: "new", text: "パワプロ2026-2027 マイライフ 攻略まとめを公開。始め方・金特・尻尾・クリスタル・ノビの上げ方を、進める順番に沿って" },
   { date: "2026-12-09", id: "shippo", kind: "update", text: "尻尾のページに「尻尾で成長タイプはどう変わる？」を追加。13段階の目盛りと、尻尾1個で右へ1つ・早熟チョコ1個で左へ1つ動くしくみ、晩成2まで必要な尻尾の数の表" },
   { date: "2026-12-09", id: "saber", kind: "update", text: "セイバーメトリクス ランキングに「wRC+とは（意味と見方のめやす）」の解説と計算方法を追加" },
