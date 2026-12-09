@@ -14,20 +14,12 @@
  */
 "use strict";
 
+/* RESULTS-BEGIN：scripts/jumbo_results.py が nenmatsu-jumbo/results-2026.json から書く。手で書き換えない */
 const JUMBO_RESULTS = {
-    /* 例：
-    nenmatsu: [
-        { name: "1等", prize: 700000000, wins: [{ k: "07", b: "103734" }] },
-        { name: "1等の前後賞", prize: 150000000, zenko: true },
-        { name: "1等の組違い賞", prize: 100000, kumichigai: true },
-        { name: "2等", prize: 100000000, wins: [{ k: "123", b: "145678" }] },
-        { name: "5等", prize: 10000, wins: [{ b: "123" }, { b: "456" }] },
-        { name: "7等", prize: 300, wins: [{ b: "5" }] }
-    ],
-    */
-    nenmatsu: null,
-    mini: null
+    "nenmatsu": null,
+    "mini": null
 };
+/* RESULTS-END */
 
 (function () {
     const KINDS = { nenmatsu: "年末ジャンボ", mini: "年末ジャンボミニ" };
@@ -135,8 +127,13 @@ const JUMBO_RESULTS = {
     ["chkKumi", "chkBan", "chkN"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") add(); }));
 
     const ready = JUMBO_RESULTS.nenmatsu || JUMBO_RESULTS.mini;
+    /* 抽せん前は、抽せん日まであと何日かも出す（日本時間で数える） */
+    const jst = new Date(Date.now() + 9 * 3600e3);
+    const today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+    const days = Math.round((Date.UTC(2026, 11, 31) - today) / 86400e3);
+    const until = days > 0 ? "抽せんまで、あと" + days + "日。" : days === 0 ? "今日が抽せん日です。" : "";
     $("chkStatus").textContent = ready
         ? "2026年12月31日（木）の抽せんの当せん番号で確かめます。念のため、宝くじ公式サイトの発表とも見比べてください。"
-        : "当せん番号は、12月31日（木）の抽せんのあとにここへ載せます。手元の券の組と番号を今のうちに入れておけば、抽せんのあとにこのページを開くだけで当たりが分かります。";
+        : until + "当せん番号は、12月31日（木）の抽せんのあと、その日のうちにここへ載せます。手元の券の組と番号を今のうちに入れておけば、抽せんのあとにこのページを開くだけで当たりが分かります。";
     render();
 })();
