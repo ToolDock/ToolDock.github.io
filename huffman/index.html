@@ -164,7 +164,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 <button type="button" class="btn sub" id="pPrev" aria-label="1つ戻る">◀</button>
 <button type="button" class="btn sub" id="pNext" aria-label="1つ進む">▶</button>
 <button type="button" class="btn sub" id="pLast" aria-label="完成へ">⏭</button>
-<label>速さ <select id="pSpeed"><option value="3000" selected>とてもゆっくり</option><option value="1800">ゆっくり</option><option value="1000">ふつう</option><option value="500">はやい</option></select></label>
+<label>速さ <select id="pSpeed"><option value="5000" selected>とてもゆっくり</option><option value="3000">ゆっくり</option><option value="1800">ふつう</option><option value="1000">はやい</option></select></label>
 </div>
 <p class="pcap" id="pCap"></p>
 <div class="tree-wrap" id="tree"></div>
@@ -443,7 +443,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
   function speed(){ return +$("pSpeed").value; }
   function step(){                                             // 1手ぶん：動き（間隔の6割）→ 止まって見せる
     if (anim.i >= anim.frames.length - 1){ stop(); return; }
-    animateTo(anim.i, Math.min(2200, speed() * 0.6), function(){
+    animateTo(anim.i, Math.min(3200, speed() * 0.6), function(){
       if (!anim.timer) return;
       if (anim.i >= anim.frames.length - 1){ stop(); return; }
       anim.timer = setTimeout(step, speed() * 0.4);
@@ -492,7 +492,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
   $("pPlay").onclick = play;
   $("pFirst").onclick = function(){ stop(); showFrame(0); };
   $("pPrev").onclick = function(){ stop(); showFrame(anim.i - 1); };
-  $("pNext").onclick = function(){ stop(); if (anim.i < anim.frames.length - 1) animateTo(anim.i, Math.min(2200, speed() * 0.6)); };
+  $("pNext").onclick = function(){ stop(); if (anim.i < anim.frames.length - 1) animateTo(anim.i, Math.min(3200, speed() * 0.6)); };
   $("pLast").onclick = function(){ stop(); showFrame(anim.frames.length - 1); };
   $("pSpeed").onchange = function(){};
   $("showSteps").onchange = function(){ $("stepsWrap").hidden = !this.checked; };

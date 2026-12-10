@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールの再生に、さらに遅い「とてもゆっくり」を追加（初期設定）" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールの再生を滑らかに：合わせる2つが動き、親が現れ、線が伸びるアニメーションに。はじめの速さは「とてもゆっくり」" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールに、木を作る過程を1手ずつ再生する機能を追加（速さを選べる・1つずつ進めて戻せる）" },
   { date: "2026-12-10", id: "huffman", kind: "new", text: "ハフマン符号化ツールを公開。記号と確率（または文章）から符号とハフマン木の図を作り、平均符号長・エントロピー・符号化効率も計算" },
