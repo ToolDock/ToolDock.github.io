@@ -164,7 +164,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 <button type="button" class="btn sub" id="pPrev" aria-label="1つ戻る">◀</button>
 <button type="button" class="btn sub" id="pNext" aria-label="1つ進む">▶</button>
 <button type="button" class="btn sub" id="pLast" aria-label="完成へ">⏭</button>
-<label>速さ <select id="pSpeed"><option value="3000">とてもゆっくり</option><option value="1800" selected>ゆっくり</option><option value="1000">ふつう</option><option value="500">はやい</option></select></label>
+<label>速さ <select id="pSpeed"><option value="3000" selected>とてもゆっくり</option><option value="1800">ゆっくり</option><option value="1000">ふつう</option><option value="500">はやい</option></select></label>
 </div>
 <p class="pcap" id="pCap"></p>
 <div class="tree-wrap" id="tree"></div>
@@ -339,74 +339,121 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
     n.kids.forEach(function(k, i){ assign(k, code + (n.kids.length === 1 ? "0" : String(i)), depth + 1); });
   }
 
-  /* 木（いくつか並んでいてもよい）を描く。pick の節点は「次に合わせる2つ」として色を付ける。
-     final のときだけ葉の下に符号を書く。size を渡すと、その大きさの図にする（再生中に図の大きさが変わらないように） */
-  function drawForest(roots, pick, final, size){
-    var leafX = 0, maxD = 0, GAP = 0.5;
+  /* ===== 木の図 =====
+     layout：木（いくつか並んでいてもよい）の節点の位置を決める。size を渡すと、その大きさの中に置く（再生中に図の大きさを変えない）
+     render：位置から SVG を作る。opt.pos で位置を差しかえ、opt.hide の節点は描かず、opt.grow の節点は線を途中まで（0〜1）伸ばす */
+  var GX = 74, GY = 86, PAD = 46, R = 20;
+  function layout(roots, size){
+    var leafX = 0, maxD = 0, GAP = 0.5, list = [];
     roots.forEach(function(r, i){
       if (i) leafX += GAP;
       (function lay(n, d){ n.d = d; maxD = Math.max(maxD, d);
-        if (n.leaf){ n.x = leafX++; return; }
-        n.kids.forEach(function(k){ lay(k, d + 1); });
-        n.x = n.kids.reduce(function(a, k){ return a + k.x; }, 0) / n.kids.length; })(r, 0);
+        if (n.leaf){ n.x = leafX++; }
+        else { n.kids.forEach(function(k){ lay(k, d + 1); }); n.x = n.kids.reduce(function(a, k){ return a + k.x; }, 0) / n.kids.length; }
+        list.push(n); })(r, 0);
     });
-    var GX = 74, GY = 86, PAD = 46, R = 20;
-    var W = Math.max(Math.max(1, leafX) * GX + PAD * 2 - GX + 40, size ? size[0] : 0);
-    var Hh = Math.max(maxD * GY + PAD * 2 + 34, size ? size[1] : 0);
-    var off = (W - (Math.max(1, leafX) * GX + PAD * 2 - GX + 40)) / 2;
-    var X = function(n){ return off + PAD + 20 + n.x * GX; }, Y = function(n){ return PAD + n.d * GY; };
-    var picked = {}; (pick || []).forEach(function(id){ picked[id] = 1; });
-    var out = [];
+    var w0 = Math.max(1, leafX) * GX + PAD * 2 - GX + 40;
+    var W = Math.max(w0, size ? size[0] : 0), Hh = Math.max(maxD * GY + PAD * 2 + 34, size ? size[1] : 0);
+    var off = (W - w0) / 2, pos = {};
+    list.forEach(function(n){ pos[n.id] = { x: off + PAD + 20 + n.x * GX, y: PAD + n.d * GY }; });
+    return { roots: roots, list: list, pos: pos, W: W, H: Hh };
+  }
+  function render(L, opt){
+    opt = opt || {};
+    var pos = opt.pos || L.pos, picked = {}, hide = opt.hide || {}, grow = opt.grow || {};
+    (opt.pick || []).forEach(function(id){ picked[id] = 1; });
     var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
-    roots.forEach(function(root){
-      (function edges(n){ if (n.leaf) return; n.kids.forEach(function(k, i){
-        var x1 = X(n), y1 = Y(n), x2 = X(k), y2 = Y(k);
-        out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#64748b" stroke-width="1.6"/>');
-        var bit = n.kids.length === 1 ? "0" : String(i), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        out.push('<text x="'+(mx + (x2 < x1 ? -10 : 10))+'" y="'+(my - 4)+'" font-size="15" font-weight="700" fill="'+(bit === "0" ? "#2563eb" : "#dc2626")+'" text-anchor="middle">'+bit+'</text>');
-        edges(k); }); })(root);
-      (function nodesD(n){
-        var x = X(n), y = Y(n), hot = picked[n.id];
-        var sw = hot ? 3.5 : 1.6, st = hot ? "#ea580c" : null;
-        if (n.leaf){
-          out.push('<rect x="'+(x-R)+'" y="'+(y-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" rx="6" fill="'+(hot ? "#ffedd5" : "#fff7d6")+'" stroke="'+(st || "#b45309")+'" stroke-width="'+sw+'"/>');
-          out.push('<text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#111">'+esc(n.item.label.length > 3 ? n.item.label.slice(0,3) : n.item.label)+'</text>');
-          out.push('<text x="'+x+'" y="'+(y+R+15)+'" font-size="12" text-anchor="middle" fill="#475569">'+fmt(n.p)+'</text>');
-          if (final) out.push('<text x="'+x+'" y="'+(y+R+30)+'" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle" fill="#111">'+n.code+'</text>');
-        } else {
-          out.push('<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(hot ? "#ffedd5" : "#fff")+'" stroke="'+(st || "#334155")+'" stroke-width="'+sw+'"/>');
-          out.push('<text x="'+x+'" y="'+(y+4)+'" font-size="12" text-anchor="middle" fill="#111">'+fmt(n.p)+'</text>');
-          n.kids.forEach(nodesD);
-        } })(root);
+    var out = [];
+    L.list.forEach(function(n){
+      if (n.leaf || hide[n.id] === 1) return;
+      var g = grow[n.id] == null ? 1 : grow[n.id];
+      n.kids.forEach(function(k, i){
+        var P = pos[n.id], C = pos[k.id];
+        var x2 = P.x + (C.x - P.x) * g, y2 = P.y + (C.y - P.y) * g;
+        out.push('<line x1="'+P.x+'" y1="'+P.y+'" x2="'+x2+'" y2="'+y2+'" stroke="#64748b" stroke-width="1.6"/>');
+        if (g > 0.6){
+          var bit = n.kids.length === 1 ? "0" : String(i), mx = (P.x + C.x) / 2, my = (P.y + C.y) / 2;
+          out.push('<text x="'+(mx + (C.x < P.x ? -10 : 10))+'" y="'+(my - 4)+'" font-size="15" font-weight="700" opacity="'+Math.min(1, (g - 0.6) / 0.4)+'" fill="'+(bit === "0" ? "#2563eb" : "#dc2626")+'" text-anchor="middle">'+bit+'</text>');
+        }
+      });
     });
-    return { svg: '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Hh+'" viewBox="0 0 '+W+' '+Hh+'" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>' + out.join("") + '</svg>', size: [W, Hh] };
+    L.list.forEach(function(n){
+      if (hide[n.id] === 1) return;
+      var x = pos[n.id].x, y = pos[n.id].y, hot = picked[n.id], al = hide[n.id] ? 1 - hide[n.id] : 1;
+      var sw = hot ? 3.5 : 1.6, st = hot ? "#ea580c" : null;
+      var gOpen = '<g opacity="' + al + '">';
+      if (n.leaf){
+        out.push(gOpen + '<rect x="'+(x-R)+'" y="'+(y-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" rx="6" fill="'+(hot ? "#ffedd5" : "#fff7d6")+'" stroke="'+(st || "#b45309")+'" stroke-width="'+sw+'"/>'
+          + '<text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#111">'+esc(n.item.label.length > 3 ? n.item.label.slice(0,3) : n.item.label)+'</text>'
+          + '<text x="'+x+'" y="'+(y+R+15)+'" font-size="12" text-anchor="middle" fill="#475569">'+fmt(n.p)+'</text>'
+          + (opt.final ? '<text x="'+x+'" y="'+(y+R+30)+'" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle" fill="#111">'+n.code+'</text>' : '') + '</g>');
+      } else {
+        out.push(gOpen + '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(hot ? "#ffedd5" : "#fff")+'" stroke="'+(st || "#334155")+'" stroke-width="'+sw+'"/>'
+          + '<text x="'+x+'" y="'+(y+4)+'" font-size="12" text-anchor="middle" fill="#111">'+fmt(n.p)+'</text></g>');
+      }
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+L.W+'" height="'+L.H+'" viewBox="0 0 '+L.W+' '+L.H+'" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>' + out.join("") + '</svg>';
   }
 
   /* ===== 作る過程の再生 ===== */
-  var anim = { frames: [], i: 0, timer: null, size: null, steps: [] };
+  var anim = { frames: [], i: 0, timer: null, raf: 0, size: null, steps: [] };
   function frameText(i){
-    var f = anim.frames[i], n = anim.frames.length - 1;
+    var n = anim.frames.length - 1;
     if (i === n) return "完成：根から葉までの 0・1 が、その記号の符号です。";
     var st = anim.steps[i];
     return "手順 " + (i + 1) + " / " + n + "：いちばん小さい " + name(st[0]) + "（" + fmt(st[0].p) + "）と " + name(st[1]) + "（" + fmt(st[1].p) + "）を合わせて " + fmt(st[2].p) + " にする";
   }
-  function showFrame(i){
-    anim.i = Math.max(0, Math.min(anim.frames.length - 1, i));
-    var f = anim.frames[anim.i], last = anim.i === anim.frames.length - 1;
-    $("tree").innerHTML = drawForest(f.roots, f.pick, last, anim.size).svg;
-    $("pCap").textContent = frameText(anim.i);
+  function setButtons(){
+    var last = anim.i === anim.frames.length - 1;
     $("pPrev").disabled = $("pFirst").disabled = anim.i === 0;
     $("pNext").disabled = $("pLast").disabled = last;
   }
-  function stop(){ if (anim.timer){ clearInterval(anim.timer); anim.timer = null; } $("pPlay").textContent = "▶ 再生"; }
+  function showFrame(i){
+    cancelAnimationFrame(anim.raf); anim.raf = 0;
+    anim.i = Math.max(0, Math.min(anim.frames.length - 1, i));
+    var f = anim.frames[anim.i], last = anim.i === anim.frames.length - 1;
+    $("tree").innerHTML = render(layout(f.roots, anim.size), { pick: f.pick, final: last });
+    $("pCap").textContent = frameText(anim.i);
+    setButtons();
+  }
+  var ease = function(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  /* i → i+1 を滑らかにつなぐ：①2つ（と残りの木）が新しい位置へ動く ②親の丸が現れる ③親から2本の線が伸びる */
+  function animateTo(i, dur, done){
+    cancelAnimationFrame(anim.raf);
+    var A = layout(anim.frames[i].roots, anim.size), B = layout(anim.frames[i + 1].roots, anim.size);
+    var parent = anim.steps[i][2], pick = anim.frames[i].pick, last = i + 1 === anim.frames.length - 1;
+    var t0 = performance.now();
+    $("pCap").textContent = frameText(i);
+    (function tick(now){
+      var t = Math.min(1, (now - t0) / dur), pos = {}, hide = {}, grow = {};
+      var m = ease(Math.min(1, t / 0.5));                      // ① 0〜0.5：移動
+      B.list.forEach(function(n){
+        var b = B.pos[n.id], a = A.pos[n.id] || b;
+        pos[n.id] = { x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m };
+      });
+      var ap = Math.max(0, Math.min(1, (t - 0.45) / 0.2));     // ② 0.45〜0.65：親が現れる
+      hide[parent.id] = ap <= 0 ? 1 : 1 - ap;
+      grow[parent.id] = ease(Math.max(0, Math.min(1, (t - 0.6) / 0.4)));   // ③ 0.6〜1：線が伸びる
+      $("tree").innerHTML = render(B, { pos: pos, hide: hide, grow: grow, pick: t < 0.6 ? pick : [], final: last && t >= 1 });
+      if (t < 1) anim.raf = requestAnimationFrame(tick);
+      else { anim.raf = 0; anim.i = i + 1; showFrame(i + 1); if (done) done(); }
+    })(t0);
+  }
+  function stop(){ if (anim.timer){ clearTimeout(anim.timer); anim.timer = null; } $("pPlay").textContent = "▶ 再生"; }
+  function speed(){ return +$("pSpeed").value; }
+  function step(){                                             // 1手ぶん：動き（間隔の6割）→ 止まって見せる
+    if (anim.i >= anim.frames.length - 1){ stop(); return; }
+    animateTo(anim.i, Math.min(2200, speed() * 0.6), function(){
+      if (!anim.timer) return;
+      if (anim.i >= anim.frames.length - 1){ stop(); return; }
+      anim.timer = setTimeout(step, speed() * 0.4);
+    });
+  }
   function play(){
     if (anim.timer){ stop(); return; }
     if (anim.i >= anim.frames.length - 1) showFrame(0);
     $("pPlay").textContent = "⏸ 止める";
-    anim.timer = setInterval(function(){
-      if (anim.i >= anim.frames.length - 1){ stop(); return; }
-      showFrame(anim.i + 1);
-    }, +$("pSpeed").value);
+    anim.timer = setTimeout(step, 400);
   }
 
   function run(){
@@ -433,8 +480,8 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
       $("encNote").textContent = Array.from(inp.text).length + "文字 → " + bits.length + "ビット（固定長" + fixed + "ビットなら " + Array.from(inp.text).length * fixed + "ビット）";
       $("encWrap").hidden = false;
     } else $("encWrap").hidden = true;
-    var fin = drawForest([t.root], [], true); last = fin.svg;
-    stop(); anim.frames = t.frames; anim.steps = t.steps; anim.size = fin.size;
+    var LF = layout([t.root]); last = render(LF, { final: true });
+    stop(); anim.frames = t.frames; anim.steps = t.steps; anim.size = [LF.W, LF.H];
     showFrame(anim.frames.length - 1);
     $("steps").innerHTML = t.steps.map(function(s){
       return '<li>' + name(s[0]).replace(/</g,"&lt;") + '（' + fmt(s[0].p) + '）と ' + name(s[1]).replace(/</g,"&lt;") + '（' + fmt(s[1].p) + '）を合わせて ' + fmt(s[2].p) + '</li>'; }).join("") || "<li>記号が1つなので、木は根だけです。</li>";
@@ -445,9 +492,9 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
   $("pPlay").onclick = play;
   $("pFirst").onclick = function(){ stop(); showFrame(0); };
   $("pPrev").onclick = function(){ stop(); showFrame(anim.i - 1); };
-  $("pNext").onclick = function(){ stop(); showFrame(anim.i + 1); };
+  $("pNext").onclick = function(){ stop(); if (anim.i < anim.frames.length - 1) animateTo(anim.i, Math.min(2200, speed() * 0.6)); };
   $("pLast").onclick = function(){ stop(); showFrame(anim.frames.length - 1); };
-  $("pSpeed").onchange = function(){ if (anim.timer){ stop(); play(); } };
+  $("pSpeed").onchange = function(){};
   $("showSteps").onchange = function(){ $("stepsWrap").hidden = !this.checked; };
   $("zero").onchange = function(){ if (!$("out").hidden) run(); };
   $("saveSvg").onclick = function(){ if (!last) return;
