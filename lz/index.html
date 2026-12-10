@@ -303,6 +303,7 @@ textarea#src{ width:100%; box-sizing:border-box; min-height:70px; font-family:ui
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
   var show = function(c){ return c === " " ? "␣" : c === "\n" ? "↵" : c === "\t" ? "⇥" : c; };
+  var frac = function(a, b){ var g = function(x, y){ return y ? g(y, x % y) : x; }, d = g(a, b) || 1; return b / d === 1 ? String(a / d) : (a / d) + "/" + (b / d); };
   var ceilLog2 = function(n){ return n <= 1 ? 0 : Math.ceil(Math.log2(n) - 1e-12); };
   var bin = function(v, w){ if (!w) return ""; var s = v.toString(2); while (s.length < w) s = "0" + s; return s; };
   $("ex1").onclick = function(){ $("src").value = "101101110101001100"; $("alpha").value = ""; run(); };
@@ -360,7 +361,7 @@ textarea#src{ width:100%; box-sizing:border-box; min-height:70px; font-family:ui
     $("tbl").innerHTML = rows.join("");
     var n = P.chars.length, raw = n * mb;
     $("stats").innerHTML = [["文字数", n + "文字"], ["記号の種類 M", M + "（" + alpha.map(show).join("・") + "）"], ["句の数 c", P.phrases.length + "個"],
-      ["符号長の合計 ΣL<sub>k</sub>", total + " ビット"], ["元の長さ（1文字" + mb + "ビット）", raw + " ビット"], ["1文字あたり", (total / n).toFixed(3) + " ビット"]]
+      ["符号長の合計 ΣL<sub>k</sub>", total + " ビット"], ["元の長さ（1文字" + mb + "ビット）", raw + " ビット"], ["1文字あたり", (+(total / n).toFixed(4)) + " ビット" + (frac(total, n).indexOf("/") > 0 ? "（＝" + frac(total, n) + "）" : "")]]
       .map(function(x){ return '<div class="stat"><span class="k">' + x[0] + '</span><span class="v">' + esc(x[1]) + '</span></div>'; }).join("");
     var b = bits.join("");
     var sl = P.phrases.map(function(ph, i){ return binCode(ph, i + 1); }).join(" | ");
