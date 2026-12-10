@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>増分分解・LZ符号化ツール｜文字列から句と符号語、符号長Lkを計算（LZ78） - ToolDock</title>
+<meta name="description" content="文字列を入れると、増分分解で句に分け、LZ符号化（LZ78）の符号語（辞書の番号＋新しい記号）と、各句の符号長Lk＝⌈log₂k⌉＋⌈log₂M⌉、合計の符号長を計算する無料ツール。句が辞書に足されていく様子をアニメーションで再生でき、辞書の木の図も表示します。">
+<link rel="canonical" href="https://tooldock.github.io/lz/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="増分分解・LZ符号化ツール｜文字列から句と符号語、符号長Lkを計算（LZ78） | ToolDock">
+<meta property="og:description" content="文字列を入れると、増分分解で句に分け、LZ符号化（LZ78）の符号語（辞書の番号＋新しい記号）と、各句の符号長Lk＝⌈log₂k⌉＋⌈log₂M⌉、合計の符号長を計算する無料ツール。句が辞書に足されていく様子をアニメーションで再生でき、辞書の木の図も表示します。">
+<meta property="og:url" content="https://tooldock.github.io/lz/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/lz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "lz"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+textarea#src{ width:100%; box-sizing:border-box; min-height:70px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:17px; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); letter-spacing:.06em; }
+.row-btns{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; align-items:center; }
+.opts{ display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 12px; font-size:.92rem; align-items:center; }
+.opts input[type="text"]{ font:inherit; font-size:16px; padding:5px 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); width:9em; }
+.err{ color:#b91c1c; font-weight:700; margin:6px 0; }
+.phr{ font-family:ui-monospace, Menlo, Consolas, monospace; font-size:1.15rem; line-height:2.1; word-break:break-all; background:#f8f8f6; border:1px solid var(--line); padding:8px 10px; }
+.phr span{ padding:2px 1px; border-radius:3px; }
+.phr span.done{ background:#e0e7ff; }
+.phr span.cur{ background:#fed7aa; outline:2px solid #ea580c; }
+.phr span.rest{ color:#9ca3af; }
+.phr .sep{ color:#94a3b8; padding:0 3px; background:none; }
+.res-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+.res-table th, .res-table td{ border:1px solid var(--line); padding:6px 9px; text-align:left; }
+.res-table th{ background:var(--surface-2, #f4f4f2); white-space:nowrap; }
+.res-table td.mono{ font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:700; letter-spacing:.04em; }
+.res-table td.num{ text-align:right; white-space:nowrap; }
+.res-table tr.hl td{ background:#fff7ed; }
+.res-table small{ color:#5c6470; font-weight:400; }
+.tree-wrap{ overflow-x:auto; border:1px solid var(--line); background:#fff; margin:8px 0; }
+.tree-wrap svg{ display:block; margin:0 auto; }
+.player{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 4px; }
+.player .btn{ padding:8px 14px; }
+.player .btn:disabled{ opacity:.4; cursor:default; }
+.player label{ display:flex; align-items:center; gap:6px; font-size:.9rem; margin-left:auto; }
+.player select{ font:inherit; font-size:16px; padding:5px 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.pcap{ font-weight:700; min-height:1.6em; margin:4px 0; }
+.encoded{ font-family:ui-monospace, Menlo, Consolas, monospace; word-break:break-all; background:#f8f8f6; border:1px solid var(--line); padding:8px 10px; }
+.tool-article td{ white-space:normal; } .tool-article th{ white-space:nowrap; }
+.tool-article .mono{ font-family:ui-monospace, Menlo, Consolas, monospace; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=math">数学</a> <span class="bc-sep">›</span> <span>増分分解・LZ符号化ツール（LZ78）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "数学", "item": "https://tooldock.github.io/category/?cat=math"}, {"@type": "ListItem", "position": 3, "name": "増分分解・LZ符号化ツール（LZ78）", "item": "https://tooldock.github.io/lz/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>増分分解・LZ符号化ツール（LZ78）</h1>
+    <p>文字列を入れると、増分分解で句に分け、LZ符号化の符号語と各句の符号長 L<sub>k</sub> を計算します。句が辞書に足されていく様子は、アニメーションで再生できます。</p>
+</div>
+
+<textarea id="src" spellcheck="false" aria-label="文字列">1011010100010</textarea>
+<div class="row-btns">
+<button type="button" class="btn sub" id="ex1">例：1011010100010</button>
+<button type="button" class="btn sub" id="ex2">例：aababcabcd</button>
+<button type="button" class="btn sub" id="ex3">例：0が多い長い列</button>
+</div>
+<div class="opts">
+<label>記号の種類（アルファベット）<input type="text" id="alpha" placeholder="自動" aria-label="記号の種類"></label>
+<span class="note">空欄なら、文字列に出てくる記号から決めます（例：0と1なら M＝2）。</span>
+</div>
+<button type="button" class="btn" id="go">増分分解して符号化する</button>
+<p class="err" id="err"></p>
+
+<div id="out" hidden>
+<h2>増分分解の結果</h2>
+<div class="stats" id="stats"></div>
+<p class="phr" id="phrases"></p>
+
+<h2>句が辞書に足されていく様子</h2>
+<div class="player">
+<button type="button" class="btn" id="pPlay">▶ 再生</button>
+<button type="button" class="btn sub" id="pFirst" aria-label="最初へ">⏮</button>
+<button type="button" class="btn sub" id="pPrev" aria-label="1つ戻る">◀</button>
+<button type="button" class="btn sub" id="pNext" aria-label="1つ進む">▶</button>
+<button type="button" class="btn sub" id="pLast" aria-label="完成へ">⏭</button>
+<label>速さ <select id="pSpeed"><option value="5000" selected>とてもゆっくり</option><option value="3000">ゆっくり</option><option value="1800">ふつう</option><option value="1000">はやい</option></select></label>
+</div>
+<p class="pcap" id="pCap"></p>
+<p class="phr" id="pStr"></p>
+<div class="tree-wrap" id="tree"></div>
+<p class="note" style="margin-top:0">木の丸は辞書の句で、中の数字が句の番号（0は空の句）です。根から丸までの枝の記号を順につなげると、その句になります。</p>
+
+<h2>LZ符号化の符号語と符号長</h2>
+<div class="table-scroll"><table class="res-table"><thead><tr><th>k</th><th>句</th><th>符号語（辞書の番号, 新しい記号）</th><th>2進数の符号語</th><th>L<sub>k</sub></th></tr></thead><tbody id="tbl"></tbody></table></div>
+<h3>符号化した結果</h3>
+<p class="encoded" id="enc"></p>
+<p class="note" id="encNote"></p>
+</div>
+
+</div>
+
+<article class="tool-article">
+<h2>増分分解とLZ符号化でやっていること</h2>
+<p>ハフマン符号は、記号の出る確率が分かっていないと使えません。<strong>LZ符号化</strong>（ジヴとレンペルが考えた方法。ここで扱うのはLZ78と呼ばれる形）は、確率を知らなくても、文字列を前から読みながら「すでに出てきた並び」を辞書にためて使い回すことで、全体を短くします。そのために文字列を区切る方法が<strong>増分分解</strong>です。</p>
+
+<h2>増分分解のしくみ</h2>
+<p>増分分解は、文字列を前から順に、<strong>「これまでに出てきた句」＋「1文字」</strong>の形の、まだ出てきていない句に区切っていく方法です。</p>
+<ol>
+<li>はじめ、辞書には空の句（0番）だけがある</li>
+<li>いまの位置から、辞書にある句と一致するいちばん長い並びを探す</li>
+<li>その並びに、次の1文字を足したものを新しい句にする（これは辞書にまだない）</li>
+<li>新しい句に番号を付けて辞書に足し、その次の文字から2に戻る</li>
+</ol>
+<h3>例：1011010100010</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>k</th><th>読むところ</th><th>辞書にある、いちばん長い一致</th><th>新しい句</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="mono">1…</td><td>空（0番）</td><td class="mono">1</td></tr>
+<tr><td>2</td><td class="mono">0…</td><td>空（0番）</td><td class="mono">0</td></tr>
+<tr><td>3</td><td class="mono">11…</td><td class="mono">1（1番）</td><td class="mono">11</td></tr>
+<tr><td>4</td><td class="mono">01…</td><td class="mono">0（2番）</td><td class="mono">01</td></tr>
+<tr><td>5</td><td class="mono">010…</td><td class="mono">01（4番）</td><td class="mono">010</td></tr>
+<tr><td>6</td><td class="mono">00…</td><td class="mono">0（2番）</td><td class="mono">00</td></tr>
+<tr><td>7</td><td class="mono">10</td><td class="mono">1（1番）</td><td class="mono">10</td></tr>
+</tbody>
+</table></div>
+<p>区切ると <span class="mono">1 | 0 | 11 | 01 | 010 | 00 | 10</span> の7つの句になります。どの句も、前に出てきた句（または空）に1文字足した形になっていて、同じ句は2回出てきません。上のツールで「▶ 再生」を押すと、句が1つずつ辞書（木）に足されていく様子が見られます。</p>
+
+<h2>LZ符号化のしくみ</h2>
+<p>それぞれの句は「前に出てきた句＋1文字」なので、<strong>（前の句の番号, 足した1文字）</strong>の組で表せます。これがLZ符号化の符号語です。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>k</th><th>句</th><th>符号語</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="mono">1</td><td class="mono">(0, 1)</td></tr>
+<tr><td>2</td><td class="mono">0</td><td class="mono">(0, 0)</td></tr>
+<tr><td>3</td><td class="mono">11</td><td class="mono">(1, 1)</td></tr>
+<tr><td>4</td><td class="mono">01</td><td class="mono">(2, 1)</td></tr>
+<tr><td>5</td><td class="mono">010</td><td class="mono">(4, 0)</td></tr>
+<tr><td>6</td><td class="mono">00</td><td class="mono">(2, 0)</td></tr>
+<tr><td>7</td><td class="mono">10</td><td class="mono">(1, 0)</td></tr>
+</tbody>
+</table></div>
+<p>受け取った側も、同じ順に辞書を作りながら読めば元に戻せます。たとえば5つ目の (4, 0) は「4番の句（01）に0を足したもの」なので 010 です。辞書を別に送る必要はありません。</p>
+
+<h2>符号長 L<sub>k</sub> の計算方法</h2>
+<p>k番目の句の符号語を0と1で表すときの長さが L<sub>k</sub> です。</p>
+<p><strong>L<sub>k</sub> ＝ ⌈log₂ k⌉ ＋ ⌈log₂ M⌉</strong>（M は記号の種類の数。⌈ ⌉ は切り上げ）</p>
+<ul>
+<li><strong>⌈log₂ k⌉</strong>：辞書の番号の部分。k番目の句を作るとき、辞書には 0番〜(k−1)番の k 個の句があるので、そのどれかを指すのに ⌈log₂ k⌉ ビット要ります。k＝1 のときは空の句しかないので0ビットです。</li>
+<li><strong>⌈log₂ M⌉</strong>：足した1文字の部分。M種類の記号を区別するのに要るビット数です。0と1だけなら M＝2 で1ビットです。</li>
+</ul>
+<p>例（M＝2）の L<sub>k</sub> は次のとおりです。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>k</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+<tbody>
+<tr><td>⌈log₂ k⌉</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>L<sub>k</sub></td><td>1</td><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
+</tbody>
+</table></div>
+<p>合計は 1＋2＋3＋3＋4＋4＋4 ＝ <strong>21ビット</strong>です。たとえば k＝5 の (4, 0) は、番号4を3ビットで <span class="mono">100</span>、記号0を1ビットで <span class="mono">0</span> と書き、<span class="mono">1000</span> になります。</p>
+
+<h2>短い文字列だと、かえって長くなる</h2>
+<p>元の文字列は13文字（13ビット）なのに、符号化すると21ビットに増えました。LZ符号化は、辞書がたまるまでは句が短く、番号を書くぶんだけ損をします。文字列が長くなり、同じような並びがくり返し出てくると、1つの句が長くなって得をするようになります。「例：0が多い長い列」で、元より短くなることを確かめられます。</p>
+<p>LZ符号化は、確率を知らなくても、文字列が十分長ければ1文字あたりの符号長がエントロピーに近づくことが知られています（ユニバーサル符号）。ZIP や PNG などで使われている圧縮も、この考え方がもとになっています。</p>
+
+<h2>よくある質問</h2>
+<h3>最後の句が、辞書にある句と同じになりました</h3>
+<p>文字列の終わりでは、新しい句を作る前に文字がなくなることがあります。このツールでは、その最後の句も（最後の1文字を除いた句の番号, 最後の1文字）として符号語にし、表に「最後の句」と書きます。</p>
+<h3>記号の種類 M はどう決まりますか？</h3>
+<p>「記号の種類」が空欄なら、文字列に出てくる記号の数を M にします。0と1の列でも、実際に0しか出てこないときは M＝1 になってしまうので、そういうときは「記号の種類」に 01 と入れてください。記号の2進数は、記号の種類に書いた順（空欄なら文字コードの順）に 0, 1, 2… と番号を振って作ります。</p>
+<h3>入力した内容は送信されますか？</h3>
+<p>送信されません。計算と図の作成は、すべてブラウザの中で行います。</p>
+
+</article>
+
+<script>
+"use strict";
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
+  var show = function(c){ return c === " " ? "␣" : c === "\n" ? "↵" : c === "\t" ? "⇥" : c; };
+  var ceilLog2 = function(n){ return n <= 1 ? 0 : Math.ceil(Math.log2(n) - 1e-12); };
+  var bin = function(v, w){ if (!w) return ""; var s = v.toString(2); while (s.length < w) s = "0" + s; return s; };
+  $("ex1").onclick = function(){ $("src").value = "1011010100010"; $("alpha").value = ""; run(); };
+  $("ex2").onclick = function(){ $("src").value = "aababcabcd"; $("alpha").value = ""; run(); };
+  $("ex3").onclick = function(){
+    var s = "", x = 7; for (var i = 0; i < 400; i++){ x = (x * 1103515245 + 12345) % 2147483648; s += (x / 2147483648 < 0.1) ? "1" : "0"; }
+    $("src").value = s; $("alpha").value = "01"; run(); };
+
+  var R = null, anim = { i: 0, raf: 0, timer: null };
+  function parse(s){
+    var chars = Array.from(s), dict = { "": 0 }, nodes = [{ id: 0, w: "", parent: -1, ch: "", kids: [] }], out = [], i = 0;
+    while (i < chars.length){
+      var j = i, w = "";
+      while (j < chars.length && (w + chars[j]) in dict){ w += chars[j]; j++; }
+      if (j >= chars.length){                     // 最後：辞書にある句で終わった
+        var last = w.slice(0, -Array.from(w).pop().length);
+        var lc = Array.from(w).pop();
+        out.push({ w: w, ref: dict[last], ch: lc, start: i, end: j, last: true, node: dict[w] });
+        break;
+      }
+      var nw = w + chars[j];
+      var nd = { id: nodes.length, w: nw, parent: dict[w], ch: chars[j], kids: [] };
+      nodes[dict[w]].kids.push(nd); nodes.push(nd); dict[nw] = nd.id;
+      out.push({ w: nw, ref: dict[w], ch: chars[j], start: i, end: j + 1, last: false, node: nd.id });
+      i = j + 1;
+    }
+    return { chars: chars, phrases: out, nodes: nodes };
+  }
+
+  function run(){
+    $("err").textContent = "";
+    var s = $("src").value;
+    if (!s){ $("err").textContent = "文字列を入れてください。"; $("out").hidden = true; return; }
+    if (Array.from(s).length > 5000){ $("err").textContent = "5000文字までにしてください。"; return; }
+    var alpha = Array.from($("alpha").value.trim());
+    var used = Array.from(new Set(Array.from(s)));
+    if (alpha.length){
+      alpha = Array.from(new Set(alpha));
+      var miss = used.filter(function(c){ return alpha.indexOf(c) < 0; });
+      if (miss.length){ $("err").textContent = "記号の種類に入っていない記号があります：" + miss.map(show).join(" "); $("out").hidden = true; return; }
+    } else alpha = used.slice().sort();
+    var M = alpha.length, mb = ceilLog2(M);
+    var P = parse(s); R = { P: P, alpha: alpha, M: M, mb: mb };
+    var total = 0, bits = [];
+    var rows = P.phrases.map(function(ph, i){
+      var k = i + 1, ib = ceilLog2(k), Lk = ib + mb; total += Lk;
+      var code = bin(ph.ref, ib) + bin(alpha.indexOf(ph.ch), mb); bits.push(code);
+      return '<tr data-k="' + k + '"><td class="num">' + k + '</td><td class="mono">' + esc(Array.from(ph.w).map(show).join("")) + (ph.last ? ' <small>（最後の句・辞書と同じ）</small>' : '') + '</td><td class="mono">(' + ph.ref + ', ' + esc(show(ph.ch)) + ')</td><td class="mono">' + (ib ? bin(ph.ref, ib) : '<small>なし</small>') + ' ' + (mb ? bin(alpha.indexOf(ph.ch), mb) : '') + '</td><td class="num">' + ib + '＋' + mb + '＝' + Lk + '</td></tr>';
+    });
+    $("tbl").innerHTML = rows.join("");
+    var n = P.chars.length, raw = n * mb;
+    $("stats").innerHTML = [["文字数", n + "文字"], ["記号の種類 M", M + "（" + alpha.map(show).join("・") + "）"], ["句の数 c", P.phrases.length + "個"],
+      ["符号長の合計 ΣL<sub>k</sub>", total + " ビット"], ["元の長さ（1文字" + mb + "ビット）", raw + " ビット"], ["1文字あたり", (total / n).toFixed(3) + " ビット"]]
+      .map(function(x){ return '<div class="stat"><span class="k">' + x[0] + '</span><span class="v">' + esc(x[1]) + '</span></div>'; }).join("");
+    $("phrases").innerHTML = P.phrases.map(function(ph){ return '<span class="done">' + esc(Array.from(ph.w).map(show).join("")) + '</span>'; }).join('<span class="sep">|</span>');
+    var b = bits.join("");
+    $("enc").textContent = b.length > 6000 ? b.slice(0, 6000) + "…" : b;
+    $("encNote").textContent = "合計 " + total + " ビット。元の " + raw + " ビットより" + (total < raw ? ((1 - total / raw) * 100).toFixed(1) + "% 短い" : total > raw ? ((total / raw - 1) * 100).toFixed(1) + "% 長い（短い文字列では、辞書の番号を書くぶん長くなります）" : "同じ長さ");
+    $("out").hidden = false;
+    stop(); prepTree(); showFrame(P.phrases.length);
+  }
+
+  /* ===== 辞書の木（トライ）。位置は完成形で決めて、再生中は動かさない ===== */
+  var GX = 56, GY = 70, PADX = 30, PADY = 30, RR = 15, T = null;
+  function prepTree(){
+    var nodes = R.P.nodes, leafX = 0, maxD = 0;
+    (function lay(n, d){ n.d = d; maxD = Math.max(maxD, d);
+      if (!n.kids.length){ n.x = leafX++; return; }
+      n.kids.forEach(function(k){ lay(k, d + 1); });
+      n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2; })(nodes[0], 0);
+    T = { W: Math.max(1, leafX) * GX + PADX * 2, H: maxD * GY + PADY * 2 + 10 };
+  }
+  var XY = function(n){ return { x: PADX + GX / 2 + n.x * GX, y: PADY + n.d * GY }; };
+  // upto 個の句まで描く。grow は upto 番目の節点の出方（0〜1）
+  function drawTree(upto, grow, hotRef, newId){
+    var nodes = R.P.nodes, out = [];
+    var on = function(n){ return n.id === 0 || n.id <= upto; };
+    nodes.forEach(function(n){
+      if (n.id === 0 || !on(n)) return;
+      var P = XY(nodes[n.parent]), C = XY(n), g = n.id === newId ? grow : 1;
+      if (g <= 0) return;
+      var x2 = P.x + (C.x - P.x) * g, y2 = P.y + (C.y - P.y) * g;
+      out.push('<line x1="'+P.x+'" y1="'+P.y+'" x2="'+x2+'" y2="'+y2+'" stroke="#64748b" stroke-width="1.6"/>');
+      if (g > 0.6) out.push('<text x="'+((P.x + C.x) / 2 + (C.x < P.x ? -9 : 9))+'" y="'+((P.y + C.y) / 2 - 3)+'" font-size="14" font-weight="700" fill="#7c3aed" opacity="'+Math.min(1,(g-0.6)/0.4)+'" text-anchor="middle" font-family="monospace">'+esc(show(n.ch))+'</text>');
+    });
+    nodes.forEach(function(n){
+      if (!on(n)) return;
+      var p = XY(n), al = n.id === newId ? Math.max(0, Math.min(1, (grow - 0.7) / 0.3)) : 1;
+      if (al <= 0) return;
+      var hot = n.id === hotRef, isNew = n.id === newId;
+      out.push('<g opacity="'+al+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+RR+'" fill="'+(isNew ? "#ffedd5" : hot ? "#e0e7ff" : "#fff")+'" stroke="'+(isNew ? "#ea580c" : hot ? "#4f46e5" : "#334155")+'" stroke-width="'+(isNew || hot ? 3 : 1.6)+'"/>'
+        + '<text x="'+p.x+'" y="'+(p.y+4)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#111">'+n.id+'</text></g>');
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+T.W+'" height="'+T.H+'" viewBox="0 0 '+T.W+' '+T.H+'" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>' + out.join("") + '</svg>';
+  }
+  function strView(k, curOn){
+    var P = R.P, done = k ? P.phrases[k - 1].end : 0, html = [], ph = P.phrases;
+    for (var i = 0; i < k; i++){
+      var cls = (i === k - 1 && curOn) ? "cur" : "done";
+      html.push('<span class="' + cls + '">' + esc(Array.from(ph[i].w).map(show).join("")) + '</span>');
+    }
+    var rest = P.chars.slice(done).map(show).join("");
+    return html.join('<span class="sep">|</span>') + (rest ? (k ? '<span class="sep">|</span>' : '') + '<span class="rest">' + esc(rest) + '</span>' : '');
+  }
+  function cap(k){
+    var n = R.P.phrases.length;
+    if (k === 0) return "はじめ：辞書には空の句（0番）だけがあります。";
+    var ph = R.P.phrases[k - 1], w = Array.from(ph.w).map(show).join(""), pre = Array.from(ph.w).slice(0, -1).map(show).join("");
+    if (ph.last) return "句 " + k + " / " + n + "：残りの「" + w + "」は辞書の " + ph.node + "番と同じなので、最後の句として (" + ph.ref + ", " + show(ph.ch) + ") で表します。";
+    return "句 " + k + " / " + n + "：辞書にあるいちばん長い一致は " + (pre ? "「" + pre + "」（" + ph.ref + "番）" : "空（0番）") + "。次の「" + show(ph.ch) + "」を足した「" + w + "」を " + ph.node + "番として辞書に入れる → 符号語 (" + ph.ref + ", " + show(ph.ch) + ")";
+  }
+  function hl(k){ [].forEach.call($("tbl").querySelectorAll("tr"), function(tr){ tr.classList.toggle("hl", +tr.dataset.k === k); }); }
+  function setBtns(){ var n = R.P.phrases.length; $("pPrev").disabled = $("pFirst").disabled = anim.i === 0; $("pNext").disabled = $("pLast").disabled = anim.i >= n; }
+  function showFrame(k){
+    cancelAnimationFrame(anim.raf); anim.raf = 0;
+    var n = R.P.phrases.length; anim.i = Math.max(0, Math.min(n, k));
+    var ph = anim.i ? R.P.phrases[anim.i - 1] : null;
+    $("tree").innerHTML = drawTree(anim.i, 1, ph ? (ph.last ? ph.node : -1) : -1, ph && !ph.last ? ph.node : -1);
+    $("pStr").innerHTML = strView(anim.i, anim.i > 0 && anim.i < n + 1);
+    $("pCap").textContent = cap(anim.i); hl(anim.i); setBtns();
+  }
+  var ease = function(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  function animateTo(k, dur, done){           // k-1 → k
+    cancelAnimationFrame(anim.raf);
+    var ph = R.P.phrases[k - 1];
+    if (ph.last){ showFrame(k); if (done) done(); return; }
+    var t0 = performance.now();
+    $("pCap").textContent = cap(k); $("pStr").innerHTML = strView(k, true); hl(k);
+    (function tick(now){
+      var t = Math.min(1, (now - t0) / dur);
+      // 0〜0.35：参照する句（親）を光らせる ／ 0.35〜1：枝が伸びて新しい句が現れる
+      var g = ease(Math.max(0, (t - 0.35) / 0.65));
+      $("tree").innerHTML = drawTree(ph.node, g, ph.ref, ph.node);
+      if (t < 1) anim.raf = requestAnimationFrame(tick);
+      else { anim.raf = 0; showFrame(k); if (done) done(); }
+    })(t0);
+  }
+  function stop(){ if (anim.timer){ clearTimeout(anim.timer); anim.timer = null; } $("pPlay").textContent = "▶ 再生"; }
+  var speed = function(){ return +$("pSpeed").value; };
+  function step(){
+    var n = R.P.phrases.length;
+    if (anim.i >= n){ stop(); return; }
+    animateTo(anim.i + 1, Math.min(3200, speed() * 0.6), function(){
+      if (!anim.timer) return;
+      if (anim.i >= n){ stop(); return; }
+      anim.timer = setTimeout(step, speed() * 0.4);
+    });
+  }
+  $("pPlay").onclick = function(){
+    if (anim.timer){ stop(); return; }
+    if (anim.i >= R.P.phrases.length) showFrame(0);
+    $("pPlay").textContent = "⏸ 止める"; anim.timer = setTimeout(step, 400);
+  };
+  $("pFirst").onclick = function(){ stop(); showFrame(0); };
+  $("pPrev").onclick = function(){ stop(); showFrame(anim.i - 1); };
+  $("pNext").onclick = function(){ stop(); if (anim.i < R.P.phrases.length) animateTo(anim.i + 1, Math.min(3200, speed() * 0.6)); };
+  $("pLast").onclick = function(){ stop(); showFrame(R.P.phrases.length); };
+  $("go").onclick = run;
+  run();
+})();
+
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/huffman/" class="related-tool-card"><h3>ハフマン符号化ツール（符号と木の図）</h3><p>記号と確率（または文章）から、ハフマン符号とハフマン木の図を作成。平均符号長・エントロピー・符号化効率、木を作る手順も表示します。</p></a>
+<a href="/hakohige/" class="related-tool-card"><h3>きれいな箱ひげ図を描写するツール</h3><p>最小値・第一四分位数・中央値・第三四分位数・最大値を入力し、きれいに箱ひげ図を描くツールです。</p></a>
+<a href="/matrix/" class="related-tool-card"><h3>行列計算ツール</h3><p>行列式・逆行列・転置行列を途中式つきで計算するツール。分数のまま正確に求められます。</p></a>
+<a href="/circuit/" class="related-tool-card"><h3>論理回路図メーカー</h3><p>論理式・真理値表・状態遷移表から、MIL記号の回路図を自動で描くツール。簡単化と順序回路の設計にも対応。</p></a>
+<a href="/insubunkai/" class="related-tool-card"><h3>因数分解の計算</h3><p>2次式の因数分解を、たすき掛けの過程つきで表示するツール。展開による検算もできます。</p></a>
+<a href="/renritsu/" class="related-tool-card"><h3>連立方程式の計算</h3><p>加減法の途中式つきで連立方程式を解くツール。2元から5元まで、分数のまま正確に計算します。</p></a>
+<a href="/hakidasi/" class="related-tool-card"><h3>途中式付き・掃き出し法ツール</h3><p>掃き出し法（ガウス・ジョルダン法）を途中式つきで。ランク・逆行列・連立一次方程式まで求められます。</p></a>
+<a href="/koyuchi/" class="related-tool-card"><h3>固有値・固有ベクトルの計算</h3><p>特性方程式から固有値・固有ベクトルを途中式つきで求めるツール。対角化の判定もできます。</p></a>
+<a href="/yukosuji/" class="related-tool-card"><h3>有効数字の計算</h3><p>有効数字を考慮した計算を、どのルールでどの位を丸めたかまで表示するツール。</p></a>
+<a href="/ode/" class="related-tool-card"><h3>途中式付き・微分方程式ツール</h3><p>変数分離形から二階定係数線形まで、10種類の微分方程式を途中式つきで解くツール。</p></a>
+<a href="/radix/" class="related-tool-card"><h3>n進数変換ツール</h3><p>2進数・8進数・10進数・16進数など、2〜36進法の相互変換を行うツール。小数にも対応。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
