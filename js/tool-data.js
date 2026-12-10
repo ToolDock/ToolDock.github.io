@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-10", id: "huffman", kind: "new", text: "ハフマン符号化ツールを公開。記号と確率（または文章）から符号とハフマン木の図を作り、平均符号長・エントロピー・符号化効率も計算" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧・査定ツール：対ランナー（赤特）とボール先行の査定（-7）を追加、力配分を赤青特に" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧：赤青特（条件しだいで良くも悪くもはたらく）を分けて表示、緑特16種を追加、威圧感と存在感のつながり・並び順などを修正" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧：PCは表の形に戻しました（色のラベルは外したまま）" },
@@ -492,6 +493,15 @@ window.TOOLS = [
     url: "/whichcheap/"
   },
 
+  {
+    id: "huffman",
+    title: "ハフマン符号化ツール（符号と木の図）",
+    desc: "記号と確率（または文章）から、ハフマン符号とハフマン木の図を作成。平均符号長・エントロピー・符号化効率、木を作る手順も表示します。",
+    seoTitle: "ハフマン符号化ツール｜記号と確率から符号と木の図を作成、平均符号長・エントロピーも",
+    seoDesc: "記号と出現確率（または回数・文章）を入れると、ハフマン符号を作り、ハフマン木の図を描く無料ツール。各記号の符号と符号長、平均符号長、エントロピー、符号化効率、木を作る手順（確率の小さい2つを合わせていく過程）も表示。図はPNG・SVGで保存できます。",
+    category: "math",
+    url: "/huffman/"
+  },
   {
     id: "hakohige",
     title: "きれいな箱ひげ図を描写するツール",
