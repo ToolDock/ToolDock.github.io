@@ -30,6 +30,7 @@ https://tooldock.github.io/kintoku/
 https://tooldock.github.io/kotoshi-kanji/
 https://tooldock.github.io/koyuchi/
 https://tooldock.github.io/kyudan-clicker/
+https://tooldock.github.io/lz/
 https://tooldock.github.io/magic/
 https://tooldock.github.io/mahjong-words/
 https://tooldock.github.io/mahjong-yaku/

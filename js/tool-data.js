@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-10", id: "lz", kind: "new", text: "増分分解・LZ符号化ツールを公開。文字列から句・符号語・符号長Lkを計算し、辞書に句が足されていく様子をアニメーションで再生" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールの再生に、さらに遅い「とてもゆっくり」を追加（初期設定）" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールの再生を滑らかに：合わせる2つが動き、親が現れ、線が伸びるアニメーションに。はじめの速さは「とてもゆっくり」" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールに、木を作る過程を1手ずつ再生する機能を追加（速さを選べる・1つずつ進めて戻せる）" },
@@ -496,6 +497,15 @@ window.TOOLS = [
     url: "/whichcheap/"
   },
 
+  {
+    id: "lz",
+    title: "増分分解・LZ符号化ツール（LZ78）",
+    desc: "文字列から増分分解で句を作り、LZ符号化の符号語と各句の符号長Lk、合計の符号長を計算。辞書に句が足されていく様子をアニメーションで再生できます。",
+    seoTitle: "増分分解・LZ符号化ツール｜文字列から句と符号語、符号長Lkを計算（LZ78）",
+    seoDesc: "文字列を入れると、増分分解で句に分け、LZ符号化（LZ78）の符号語（辞書の番号＋新しい記号）と、各句の符号長Lk＝⌈log₂k⌉＋⌈log₂M⌉、合計の符号長を計算する無料ツール。句が辞書に足されていく様子をアニメーションで再生でき、辞書の木の図も表示します。",
+    category: "math",
+    url: "/lz/"
+  },
   {
     id: "huffman",
     title: "ハフマン符号化ツール（符号と木の図）",
