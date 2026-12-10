@@ -97,6 +97,9 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 .res-table th{ background:var(--surface-2, #f4f4f2); white-space:nowrap; }
 .res-table td.code{ font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:700; letter-spacing:.06em; }
 .res-table td.num{ text-align:right; white-space:nowrap; }
+.stat .v small.fr{ display:block; font-size:.85rem; font-weight:700; color:#475569; margin-top:2px; }
+.fr-line{ font-size:.9rem; color:#334155; margin:0 0 10px; line-height:1.8; }
+.fr-line b{ font-family:ui-monospace, Menlo, Consolas, monospace; }
 .tree-wrap{ overflow-x:auto; border:1px solid var(--line); background:#fff; margin:8px 0; }
 .tree-wrap svg{ display:block; margin:0 auto; }
 .player{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 4px; }
@@ -154,6 +157,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 <div id="out" hidden>
 <h2>ハフマン符号</h2>
 <div class="stats" id="stats"></div>
+<p class="fr-line" id="frLine"></p>
 <div class="table-scroll"><table class="res-table"><thead><tr><th>記号</th><th>確率</th><th>符号</th><th>符号長</th><th>確率×符号長</th></tr></thead><tbody id="codes"></tbody></table></div>
 <div id="encWrap" hidden><h3>文章を符号にすると</h3><p class="encoded" id="encoded"></p><p class="note" id="encNote"></p></div>
 
@@ -292,6 +296,24 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
     var m = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return +m[1] / +m[2];
     return /^\d*\.?\d+(e-?\d+)?$/i.test(s) ? parseFloat(s) : NaN;
   }
+  /* ===== 分数（BigInt で正確に） ===== */
+  function gcd(a, b){ a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b){ var t = a % b; a = b; b = t; } return a; }
+  function F(n, d){ n = BigInt(n); d = BigInt(d == null ? 1 : d); if (d < 0n){ n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+  var fadd = function(a, b){ return F(a.n * b.d + b.n * a.d, a.d * b.d); };
+  var fmul = function(a, b){ return F(a.n * b.n, a.d * b.d); };
+  var fdiv = function(a, b){ return F(a.n * b.d, a.d * b.n); };
+  var fstr = function(a){ return a.d === 1n ? String(a.n) : a.n + "/" + a.d; };
+  function decF(t){                                  // "0.125" → 1/8、"3" → 3
+    var m = String(t).match(/^(\d*)\.?(\d*)$/); if (!m || (!m[1] && !m[2])) return null;
+    return F(BigInt((m[1] || "0") + (m[2] || "")), 10n ** BigInt((m[2] || "").length));
+  }
+  function parseF(s){
+    s = String(s).trim().replace(/％/g, "%").replace(/[０-９．／]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    if (/%$/.test(s)){ var a = decF(s.slice(0, -1).trim()); return a ? fdiv(a, F(100)) : null; }
+    var m = s.match(/^([\d.]+)\s*\/\s*([\d.]+)$/);
+    if (m){ var x = decF(m[1]), y = decF(m[2]); return x && y && y.n ? fdiv(x, y) : null; }
+    return decF(s);
+  }
   function show(ch){ return ch === " " ? "␣（空白）" : ch === "\n" ? "↵（改行）" : ch === "\t" ? "⇥（タブ）" : ch; }
 
   function input(){
@@ -299,7 +321,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
       var t = $("text").value; if (!t) throw "文章を入れてください。";
       var cnt = {}, order = [];
       Array.from(t).forEach(function(c){ if (!(c in cnt)){ cnt[c] = 0; order.push(c); } cnt[c]++; });
-      return { items: order.map(function(c){ return { sym: c, label: show(c), w: cnt[c], cnt: cnt[c] }; }), text: t };
+      return { items: order.map(function(c){ return { sym: c, label: show(c), w: cnt[c], cnt: cnt[c], f: F(cnt[c]) }; }), text: t };
     }
     var items = [], seen = {};
     [].forEach.call($("rows").querySelectorAll("tr"), function(tr){
@@ -309,7 +331,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
       var v = parseP(p);
       if (!(v > 0)) throw "「" + s + "」の確率を、0より大きい数で入れてください。";
       if (seen[s]) throw "記号「" + s + "」が2回出てきます。";
-      seen[s] = 1; items.push({ sym: s, label: s, w: v });
+      seen[s] = 1; items.push({ sym: s, label: s, w: v, f: parseF(p) });
     });
     if (!items.length) throw "記号と確率を入れてください。";
     return { items: items };
@@ -465,16 +487,41 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
     if (inp.items.length > 64){ $("err").textContent = "記号は64個までにしてください。"; return; }
     var t = build(inp.items); assign(t.root, "", 0);
     var L = 0, Hn = 0;
+    /* 分数で：確率 p＝重み÷合計、L＝Σ p×符号長、H＝Σ p×log₂(1/p)（1/p が2のべき乗なら整数になる） */
+    var exact = inp.items.every(function(x){ return x.f && x.f.n > 0n; }), Lf = null, Hf = null, Hterms = [];
+    if (exact){
+      var tot = inp.items.reduce(function(a, x){ return fadd(a, x.f); }, F(0));
+      Lf = F(0); Hf = F(0); var groups = {};
+      t.leaves.forEach(function(n){
+        var pf = fdiv(n.item.f, tot); n.pf = pf;
+        Lf = fadd(Lf, fmul(pf, F(n.code.length)));
+        var key = fstr(pf); (groups[key] = groups[key] || { p: pf, c: 0 }).c++;
+      });
+      Object.keys(groups).forEach(function(k){
+        var g = groups[k], inv = fdiv(F(1), g.p), coef = fmul(g.p, F(g.c));
+        var isPow2 = inv.d === 1n && (inv.n & (inv.n - 1n)) === 0n;
+        if (isPow2) Hf = fadd(Hf, fmul(coef, F(inv.n.toString(2).length - 1)));
+        else Hterms.push((coef.n === 1n && coef.d === 1n ? "" : fstr(coef) + "·") + "log₂" + (inv.d === 1n ? String(inv.n) : "(" + fstr(inv) + ")"));
+      });
+    }
     t.leaves.forEach(function(n){ L += n.p * n.code.length; Hn -= n.p * Math.log2(n.p); });
     var fixed = Math.max(1, Math.ceil(Math.log2(t.leaves.length)));
     var eff = L ? Hn / L : 1;
     $("stats").innerHTML = [
-      ["平均符号長 L", (+L.toFixed(4)) + " ビット"], ["エントロピー H", (+Hn.toFixed(4)) + " ビット"],
+      ["平均符号長 L", (+L.toFixed(4)) + " ビット" + (Lf && Lf.d !== 1n ? '<small class="fr">＝ ' + fstr(Lf) + ' ビット</small>' : "")],
+      ["エントロピー H", (+Hn.toFixed(4)) + " ビット" + (Hf && !Hterms.length && Hf.d !== 1n ? '<small class="fr">＝ ' + fstr(Hf) + ' ビット</small>' : "")],
       ["符号化効率 H/L", (eff * 100).toFixed(2) + "%"], ["固定長（" + fixed + "ビット）より", ((1 - L / fixed) * 100).toFixed(1) + "% 短い"]
     ].map(function(x){ return '<div class="stat"><span class="k">' + x[0] + '</span><span class="v">' + x[1] + '</span></div>'; }).join("");
+    var fl = [];
+    if (Lf) fl.push("平均符号長 L ＝ <b>" + fstr(Lf) + "</b> ＝ " + (+L.toFixed(4)) + " ビット");
+    if (Hf){
+      var parts = []; if (Hf.n !== 0n || !Hterms.length) parts.push(fstr(Hf)); parts = parts.concat(Hterms);
+      fl.push("エントロピー H ＝ <b>" + parts.join(" ＋ ") + "</b> ≒ " + (+Hn.toFixed(4)) + " ビット");
+    }
+    $("frLine").innerHTML = fl.length ? fl.join("<br>") : "確率を分数に直せない入力（1e-3 のような書き方など）なので、分数は表示していません。";
     $("codes").innerHTML = t.leaves.map(function(n){
       var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
-      return '<tr><td>' + esc(n.item.label) + '</td><td class="num">' + fmt(n.p) + (n.item.cnt ? '<br><small>' + n.item.cnt + '回</small>' : '') + '</td><td class="code">' + n.code + '</td><td class="num">' + n.code.length + '</td><td class="num">' + (+(n.p * n.code.length).toFixed(4)) + '</td></tr>';
+      return '<tr><td>' + esc(n.item.label) + '</td><td class="num">' + fmt(n.p) + (n.pf && n.pf.d !== 1n ? '<br><small>' + fstr(n.pf) + '</small>' : '') + (n.item.cnt ? '<br><small>' + n.item.cnt + '回</small>' : '') + '</td><td class="code">' + n.code + '</td><td class="num">' + n.code.length + '</td><td class="num">' + (+(n.p * n.code.length).toFixed(4)) + '</td></tr>';
     }).join("");
     if (inp.text){
       var map = {}; t.leaves.forEach(function(n){ map[n.item.sym] = n.code; });

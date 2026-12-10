@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツール：平均符号長・エントロピー・確率を、小数と分数の両方で表示（LZ符号化ツールの1文字あたりも）" },
   { date: "2026-12-10", id: "lz", kind: "update", text: "増分分解・LZ符号化ツールの図を、講義でよく使う書き方（句の下に括弧と番号→順序対→2進列「1 | 0,0 | 01,1 …」）に変更" },
   { date: "2026-12-10", id: "lz", kind: "new", text: "増分分解・LZ符号化ツールを公開。文字列から句・符号語・符号長Lkを計算し、辞書に句が足されていく様子をアニメーションで再生" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールの再生に、さらに遅い「とてもゆっくり」を追加（初期設定）" },
