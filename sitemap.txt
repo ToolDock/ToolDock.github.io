@@ -19,6 +19,7 @@ https://tooldock.github.io/gpa/
 https://tooldock.github.io/h_roulette/
 https://tooldock.github.io/hakidasi/
 https://tooldock.github.io/hakohige/
+https://tooldock.github.io/huffman/
 https://tooldock.github.io/i_roulette/
 https://tooldock.github.io/img2pdf/
 https://tooldock.github.io/insubunkai/
