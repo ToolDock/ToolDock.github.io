@@ -156,6 +156,7 @@ textarea#src{ width:100%; box-sizing:border-box; min-height:70px; font-family:ui
 
 <h2>LZ符号化の符号語と符号長</h2>
 <div class="table-scroll"><table class="res-table"><thead><tr><th>k</th><th>句</th><th>符号語（辞書の番号, 新しい記号）</th><th>2進数の符号語</th><th>L<sub>k</sub></th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note">L<sub>k</sub> ＝ ⌈log₂ k⌉ ＋ ⌈log₂ M⌉ ＝（k個の番号から1つを選ぶのに要るビット数）＋（M種類の記号から1つを選ぶのに要るビット数）。⌈ ⌉ は切り上げです（<a href="#lk">くわしく</a>）。</p>
 <h3>符号化した結果</h3>
 <p class="encoded" id="enc"></p>
 <p class="note" id="encNote"></p>
@@ -206,12 +207,35 @@ textarea#src{ width:100%; box-sizing:border-box; min-height:70px; font-family:ui
 </table></div>
 <p>受け取った側も、同じ順に辞書を作りながら読めば元に戻せます。たとえば5つ目の (4, 0) は「4番の句（01）に0を足したもの」なので 010 です。辞書を別に送る必要はありません。</p>
 
-<h2>符号長 L<sub>k</sub> の計算方法</h2>
+<h2 id="lk">符号長 L<sub>k</sub> の計算方法</h2>
 <p>k番目の句の符号語を0と1で表すときの長さが L<sub>k</sub> です。</p>
-<p><strong>L<sub>k</sub> ＝ ⌈log₂ k⌉ ＋ ⌈log₂ M⌉</strong>（M は記号の種類の数。⌈ ⌉ は切り上げ）</p>
+<p><strong>L<sub>k</sub> ＝ ⌈log₂ k⌉ ＋ ⌈log₂ M⌉</strong>（M は記号の種類の数）</p>
+<p>ことばで書くと、次のようになります。</p>
+<p><strong>k番目の句の長さ ＝（k個の中から1つを選ぶのに要るビット数）＋（M種類の記号から1つを選ぶのに要るビット数）</strong></p>
+
+<h3>⌈ ⌉ と log₂ の意味</h3>
 <ul>
-<li><strong>⌈log₂ k⌉</strong>：辞書の番号の部分。k番目の句を作るとき、辞書には 0番〜(k−1)番の k 個の句があるので、そのどれかを指すのに ⌈log₂ k⌉ ビット要ります。k＝1 のときは空の句しかないので0ビットです。</li>
-<li><strong>⌈log₂ M⌉</strong>：足した1文字の部分。M種類の記号を区別するのに要るビット数です。0と1だけなら M＝2 で1ビットです。</li>
+<li><strong>⌈ ⌉（天井記号）</strong>は「切り上げ」です。中の数以上で、いちばん小さい整数にします。⌈2.3⌉＝3、⌈2.9⌉＝3、⌈3⌉＝3（整数はそのまま）。床（下）ではなく天井（上）に合わせる、と覚えると分かりやすいです。</li>
+<li><strong>log₂ k</strong> は「2を何回かけると k になるか」です。log₂ 8 ＝ 3（2×2×2＝8）、log₂ 4 ＝ 2、log₂ 5 ＝ 約2.32。</li>
+<li>2つを合わせた <strong>⌈log₂ k⌉</strong> は、<strong>k通りのものを0と1で区別するのに、最低何ビット要るか</strong>です。nビットあれば 2ⁿ 通りを区別できるので、2ⁿ が k 以上になる、いちばん小さい n を探すのと同じです。</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>k（区別したい数）</th><th>⌈log₂ k⌉（要るビット数）</th><th>作れる並び</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>区別しなくてよい</td></tr>
+<tr><td>2</td><td>1</td><td>0・1</td></tr>
+<tr><td>3〜4</td><td>2</td><td>00・01・10・11</td></tr>
+<tr><td>5〜8</td><td>3</td><td>000〜111の8通り</td></tr>
+<tr><td>9〜16</td><td>4</td><td>16通り</td></tr>
+<tr><td>17〜32</td><td>5</td><td>32通り</td></tr>
+</tbody>
+</table></div>
+<p>たとえば k＝5 のとき、2ビットでは 00・01・10・11 の4通りしか作れず足りないので、3ビット（8通り）が必要です。だから ⌈log₂ 5⌉＝⌈2.32…⌉＝3 です。k＝1 のときは1通りしかなく、区別する必要がないので0ビットです。</p>
+
+<h3>2つの部分の意味</h3>
+<ul>
+<li><strong>⌈log₂ k⌉</strong>（番号のビット数）：辞書の番号の部分。k番目の句を作るとき、辞書には 0番〜(k−1)番の k 個の句があるので、そのどれかを指すのに ⌈log₂ k⌉ ビット要ります。k＝1 のときは空の句しかないので0ビットです。</li>
+<li><strong>⌈log₂ M⌉</strong>（記号のビット数）：足した1文字の部分。M種類の記号を区別するのに要るビット数です。0と1だけなら M＝2 で1ビットです。</li>
 </ul>
 <p>例（M＝2）の L<sub>k</sub> は次のとおりです。</p>
 <div class="table-scroll"><table>
