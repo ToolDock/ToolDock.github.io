@@ -31,6 +31,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツールに、木を作る過程を1手ずつ再生する機能を追加（速さを選べる・1つずつ進めて戻せる）" },
   { date: "2026-12-10", id: "huffman", kind: "new", text: "ハフマン符号化ツールを公開。記号と確率（または文章）から符号とハフマン木の図を作り、平均符号長・エントロピー・符号化効率も計算" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧・査定ツール：対ランナー（赤特）とボール先行の査定（-7）を追加、力配分を赤青特に" },
   { date: "2026-12-09", id: "kintoku-list", kind: "update", text: "特殊能力一覧：赤青特（条件しだいで良くも悪くもはたらく）を分けて表示、緑特16種を追加、威圧感と存在感のつながり・並び順などを修正" },

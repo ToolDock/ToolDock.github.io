@@ -99,6 +99,12 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 .res-table td.num{ text-align:right; white-space:nowrap; }
 .tree-wrap{ overflow-x:auto; border:1px solid var(--line); background:#fff; margin:8px 0; }
 .tree-wrap svg{ display:block; margin:0 auto; }
+.player{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 4px; }
+.player .btn{ padding:8px 14px; }
+.player .btn:disabled{ opacity:.4; cursor:default; }
+.player label{ display:flex; align-items:center; gap:6px; font-size:.9rem; margin-left:auto; }
+.player select{ font:inherit; font-size:16px; padding:5px 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.pcap{ font-weight:700; min-height:1.6em; margin:4px 0; }
 .steps-list{ margin:6px 0 0; padding-left:1.4em; font-size:.92rem; }
 .steps-list li{ margin:3px 0; }
 .tool-article td{ white-space:normal; } .tool-article th{ white-space:nowrap; }
@@ -152,7 +158,17 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 <div id="encWrap" hidden><h3>文章を符号にすると</h3><p class="encoded" id="encoded"></p><p class="note" id="encNote"></p></div>
 
 <h2>ハフマン木</h2>
+<div class="player">
+<button type="button" class="btn" id="pPlay">▶ 再生</button>
+<button type="button" class="btn sub" id="pFirst" aria-label="最初へ">⏮</button>
+<button type="button" class="btn sub" id="pPrev" aria-label="1つ戻る">◀</button>
+<button type="button" class="btn sub" id="pNext" aria-label="1つ進む">▶</button>
+<button type="button" class="btn sub" id="pLast" aria-label="完成へ">⏭</button>
+<label>速さ <select id="pSpeed"><option value="3000">とてもゆっくり</option><option value="1800" selected>ゆっくり</option><option value="1000">ふつう</option><option value="500">はやい</option></select></label>
+</div>
+<p class="pcap" id="pCap"></p>
 <div class="tree-wrap" id="tree"></div>
+<p class="note" style="margin-top:0">オレンジの枠が、次に合わせる「確率がいちばん小さい2つ」です。保存すると、完成した木の図が保存されます。</p>
 <div class="row-btns"><button type="button" class="btn sub" id="savePng">図を画像で保存（PNG）</button><button type="button" class="btn sub" id="saveSvg">SVGで保存</button></div>
 
 <div id="stepsWrap"><h2>木を作る手順</h2><ol class="steps-list" id="steps"></ol></div>
@@ -185,7 +201,7 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
 <tr><td style="white-space:nowrap">4</td><td><strong>{B,C} 0.4 と {D,E,A} 0.6 → 1</strong><br>残り：全部が1つにまとまる（これが木の根）</td></tr>
 </tbody>
 </table></div>
-<p>合わせるたびに、2つを子にもつ「親」ができます。最後に1つにまとまると、根から枝分かれして葉（A〜E）にたどり着く<strong>ハフマン木</strong>ができあがります。上のツールで「ハフマン符号を作る」を押すと、この木の図が出ます。</p>
+<p>合わせるたびに、2つを子にもつ「親」ができます。最後に1つにまとまると、根から枝分かれして葉（A〜E）にたどり着く<strong>ハフマン木</strong>ができあがります。上のツールの「▶ 再生」を押すと、この手順が1つずつ図で動いて見られます。</p>
 <p>ポイントは、<strong>確率の小さいD・Eが最初に合わさる</strong>ことです。早く合わさったものほど木の深いところ（根から遠いところ）に来るので、あとで長い符号になります。反対に、確率の大きいAは最後まで残るので、根の近くに来て短い符号になります。</p>
 
 <h2>符号を読み取る</h2>
@@ -300,17 +316,19 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
   function build(items){
     var tot = items.reduce(function(a, x){ return a + x.w; }, 0);
     var id = 0, nodes = items.map(function(x){ return { p: x.w / tot, item: x, id: id++, leaf: true }; });
-    var pool = nodes.slice(), steps = [];
-    if (pool.length === 1) { return { root: { p: 1, id: 0, kids: [nodes[0]] }, leaves: nodes, steps: [] }; }
+    var pool = nodes.slice(), steps = [], frames = [];
+    if (pool.length === 1) { var r1 = { p: 1, id: 0, kids: [nodes[0]] }; return { root: r1, leaves: nodes, steps: [], frames: [{ roots: [r1], pick: [] }] }; }
     var smallLeft = $("zero").value === "small";
     while (pool.length > 1){
       pool.sort(function(a, b){ return a.p - b.p || a.id - b.id; });
+      frames.push({ roots: pool.slice(), pick: [pool[0].id, pool[1].id] });
       var a = pool.shift(), b = pool.shift();
       var lo = a, hi = b;                       // lo は確率が小さい（同じなら先にあった）方
       var n = { p: a.p + b.p, id: id++, kids: smallLeft ? [lo, hi] : [hi, lo] };
       steps.push([a, b, n]); pool.push(n);
     }
-    return { root: pool[0], leaves: nodes, steps: steps };
+    frames.push({ roots: [pool[0]], pick: [] });
+    return { root: pool[0], leaves: nodes, steps: steps, frames: frames };
   }
   function name(n){ return n.leaf ? n.item.label : "{" + leafNames(n).join(",") + "}"; }
   function leafNames(n){ return n.leaf ? [n.item.label] : n.kids.reduce(function(a, k){ return a.concat(leafNames(k)); }, []); }
@@ -321,36 +339,74 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
     n.kids.forEach(function(k, i){ assign(k, code + (n.kids.length === 1 ? "0" : String(i)), depth + 1); });
   }
 
-  function drawTree(root){
-    var leafX = 0, maxD = 0;
-    (function lay(n, d){ n.d = d; maxD = Math.max(maxD, d);
-      if (n.leaf){ n.x = leafX++; return; }
-      n.kids.forEach(function(k){ lay(k, d + 1); });
-      n.x = n.kids.reduce(function(a, k){ return a + k.x; }, 0) / n.kids.length; })(root, 0);
+  /* 木（いくつか並んでいてもよい）を描く。pick の節点は「次に合わせる2つ」として色を付ける。
+     final のときだけ葉の下に符号を書く。size を渡すと、その大きさの図にする（再生中に図の大きさが変わらないように） */
+  function drawForest(roots, pick, final, size){
+    var leafX = 0, maxD = 0, GAP = 0.5;
+    roots.forEach(function(r, i){
+      if (i) leafX += GAP;
+      (function lay(n, d){ n.d = d; maxD = Math.max(maxD, d);
+        if (n.leaf){ n.x = leafX++; return; }
+        n.kids.forEach(function(k){ lay(k, d + 1); });
+        n.x = n.kids.reduce(function(a, k){ return a + k.x; }, 0) / n.kids.length; })(r, 0);
+    });
     var GX = 74, GY = 86, PAD = 46, R = 20;
-    var W = Math.max(1, leafX) * GX + PAD * 2 - GX + 40, Hh = maxD * GY + PAD * 2 + 34;
-    var X = function(n){ return PAD + 20 + n.x * GX; }, Y = function(n){ return PAD + n.d * GY; };
+    var W = Math.max(Math.max(1, leafX) * GX + PAD * 2 - GX + 40, size ? size[0] : 0);
+    var Hh = Math.max(maxD * GY + PAD * 2 + 34, size ? size[1] : 0);
+    var off = (W - (Math.max(1, leafX) * GX + PAD * 2 - GX + 40)) / 2;
+    var X = function(n){ return off + PAD + 20 + n.x * GX; }, Y = function(n){ return PAD + n.d * GY; };
+    var picked = {}; (pick || []).forEach(function(id){ picked[id] = 1; });
     var out = [];
     var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
-    (function edges(n){ if (n.leaf) return; n.kids.forEach(function(k, i){
-      var x1 = X(n), y1 = Y(n), x2 = X(k), y2 = Y(k);
-      out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#64748b" stroke-width="1.6"/>');
-      var bit = n.kids.length === 1 ? "0" : String(i), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      out.push('<text x="'+(mx + (x2 < x1 ? -10 : 10))+'" y="'+(my - 4)+'" font-size="15" font-weight="700" fill="'+(bit === "0" ? "#2563eb" : "#dc2626")+'" text-anchor="middle">'+bit+'</text>');
-      edges(k); }); })(root);
-    (function nodesD(n){
-      var x = X(n), y = Y(n);
-      if (n.leaf){
-        out.push('<rect x="'+(x-R)+'" y="'+(y-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" rx="6" fill="#fff7d6" stroke="#b45309" stroke-width="1.6"/>');
-        out.push('<text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#111">'+esc(n.item.label.length > 3 ? n.item.label.slice(0,3) : n.item.label)+'</text>');
-        out.push('<text x="'+x+'" y="'+(y+R+15)+'" font-size="12" text-anchor="middle" fill="#475569">'+fmt(n.p)+'</text>');
-        out.push('<text x="'+x+'" y="'+(y+R+30)+'" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle" fill="#111">'+n.code+'</text>');
-      } else {
-        out.push('<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#fff" stroke="#334155" stroke-width="1.6"/>');
-        out.push('<text x="'+x+'" y="'+(y+4)+'" font-size="12" text-anchor="middle" fill="#111">'+fmt(n.p)+'</text>');
-        n.kids.forEach(nodesD);
-      } })(root);
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Hh+'" viewBox="0 0 '+W+' '+Hh+'" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>' + out.join("") + '</svg>';
+    roots.forEach(function(root){
+      (function edges(n){ if (n.leaf) return; n.kids.forEach(function(k, i){
+        var x1 = X(n), y1 = Y(n), x2 = X(k), y2 = Y(k);
+        out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#64748b" stroke-width="1.6"/>');
+        var bit = n.kids.length === 1 ? "0" : String(i), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        out.push('<text x="'+(mx + (x2 < x1 ? -10 : 10))+'" y="'+(my - 4)+'" font-size="15" font-weight="700" fill="'+(bit === "0" ? "#2563eb" : "#dc2626")+'" text-anchor="middle">'+bit+'</text>');
+        edges(k); }); })(root);
+      (function nodesD(n){
+        var x = X(n), y = Y(n), hot = picked[n.id];
+        var sw = hot ? 3.5 : 1.6, st = hot ? "#ea580c" : null;
+        if (n.leaf){
+          out.push('<rect x="'+(x-R)+'" y="'+(y-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" rx="6" fill="'+(hot ? "#ffedd5" : "#fff7d6")+'" stroke="'+(st || "#b45309")+'" stroke-width="'+sw+'"/>');
+          out.push('<text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#111">'+esc(n.item.label.length > 3 ? n.item.label.slice(0,3) : n.item.label)+'</text>');
+          out.push('<text x="'+x+'" y="'+(y+R+15)+'" font-size="12" text-anchor="middle" fill="#475569">'+fmt(n.p)+'</text>');
+          if (final) out.push('<text x="'+x+'" y="'+(y+R+30)+'" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle" fill="#111">'+n.code+'</text>');
+        } else {
+          out.push('<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(hot ? "#ffedd5" : "#fff")+'" stroke="'+(st || "#334155")+'" stroke-width="'+sw+'"/>');
+          out.push('<text x="'+x+'" y="'+(y+4)+'" font-size="12" text-anchor="middle" fill="#111">'+fmt(n.p)+'</text>');
+          n.kids.forEach(nodesD);
+        } })(root);
+    });
+    return { svg: '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Hh+'" viewBox="0 0 '+W+' '+Hh+'" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>' + out.join("") + '</svg>', size: [W, Hh] };
+  }
+
+  /* ===== 作る過程の再生 ===== */
+  var anim = { frames: [], i: 0, timer: null, size: null, steps: [] };
+  function frameText(i){
+    var f = anim.frames[i], n = anim.frames.length - 1;
+    if (i === n) return "完成：根から葉までの 0・1 が、その記号の符号です。";
+    var st = anim.steps[i];
+    return "手順 " + (i + 1) + " / " + n + "：いちばん小さい " + name(st[0]) + "（" + fmt(st[0].p) + "）と " + name(st[1]) + "（" + fmt(st[1].p) + "）を合わせて " + fmt(st[2].p) + " にする";
+  }
+  function showFrame(i){
+    anim.i = Math.max(0, Math.min(anim.frames.length - 1, i));
+    var f = anim.frames[anim.i], last = anim.i === anim.frames.length - 1;
+    $("tree").innerHTML = drawForest(f.roots, f.pick, last, anim.size).svg;
+    $("pCap").textContent = frameText(anim.i);
+    $("pPrev").disabled = $("pFirst").disabled = anim.i === 0;
+    $("pNext").disabled = $("pLast").disabled = last;
+  }
+  function stop(){ if (anim.timer){ clearInterval(anim.timer); anim.timer = null; } $("pPlay").textContent = "▶ 再生"; }
+  function play(){
+    if (anim.timer){ stop(); return; }
+    if (anim.i >= anim.frames.length - 1) showFrame(0);
+    $("pPlay").textContent = "⏸ 止める";
+    anim.timer = setInterval(function(){
+      if (anim.i >= anim.frames.length - 1){ stop(); return; }
+      showFrame(anim.i + 1);
+    }, +$("pSpeed").value);
   }
 
   function run(){
@@ -377,13 +433,21 @@ textarea#text{ width:100%; box-sizing:border-box; min-height:90px; font:inherit;
       $("encNote").textContent = Array.from(inp.text).length + "文字 → " + bits.length + "ビット（固定長" + fixed + "ビットなら " + Array.from(inp.text).length * fixed + "ビット）";
       $("encWrap").hidden = false;
     } else $("encWrap").hidden = true;
-    var svg = drawTree(t.root); $("tree").innerHTML = svg; last = svg;
+    var fin = drawForest([t.root], [], true); last = fin.svg;
+    stop(); anim.frames = t.frames; anim.steps = t.steps; anim.size = fin.size;
+    showFrame(anim.frames.length - 1);
     $("steps").innerHTML = t.steps.map(function(s){
       return '<li>' + name(s[0]).replace(/</g,"&lt;") + '（' + fmt(s[0].p) + '）と ' + name(s[1]).replace(/</g,"&lt;") + '（' + fmt(s[1].p) + '）を合わせて ' + fmt(s[2].p) + '</li>'; }).join("") || "<li>記号が1つなので、木は根だけです。</li>";
     $("stepsWrap").hidden = !$("showSteps").checked;
     $("out").hidden = false;
   }
   $("go").onclick = run;
+  $("pPlay").onclick = play;
+  $("pFirst").onclick = function(){ stop(); showFrame(0); };
+  $("pPrev").onclick = function(){ stop(); showFrame(anim.i - 1); };
+  $("pNext").onclick = function(){ stop(); showFrame(anim.i + 1); };
+  $("pLast").onclick = function(){ stop(); showFrame(anim.frames.length - 1); };
+  $("pSpeed").onchange = function(){ if (anim.timer){ stop(); play(); } };
   $("showSteps").onchange = function(){ $("stepsWrap").hidden = !this.checked; };
   $("zero").onchange = function(){ if (!$("out").hidden) run(); };
   $("saveSvg").onclick = function(){ if (!last) return;
