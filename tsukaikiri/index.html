@@ -156,6 +156,7 @@ td.num{ text-align:right; white-space:nowrap; }
   <div class="row"><span id="used">使った額 0円</span><span id="pct">0%</span></div>
 </div>
 
+<p class="note" style="margin:0 0 8px">「買う」を長押しすると、押し続けるほど加速して一気に買えます。音はページ下のボタンで消せます。</p>
 <div class="tabs" id="tabs"></div>
 <div class="items" id="items"></div>
 
@@ -164,6 +165,7 @@ td.num{ text-align:right; white-space:nowrap; }
   <div class="acts">
     <button type="button" class="btn" id="saveImg">レシートを画像で保存</button>
     <button type="button" class="btn sub" id="reset">はじめからやり直す</button>
+    <button type="button" class="btn sub" id="mute"></button>
   </div>
   <div id="shareBox"></div>
 </div>
@@ -207,6 +209,8 @@ td.num{ text-align:right; white-space:nowrap; }
 <h2>よくある質問</h2>
 <h3>値段は本物ですか？</h3>
 <p>2026年の相場をもとにした目安です。たとえばタワマンや別荘、絵画などは、場所や物によって値段が大きく変わります。</p>
+<h3>同じものをたくさん買いたいときは？</h3>
+<p>「買う」を長押ししてください。少しすると連続で買い始め、押し続けるほど速く、1回に買う数も増えていきます。指を離すと止まります。</p>
 <h3>選んだものは保存されますか？</h3>
 <p>同じブラウザなら、次に開いたときも続きから遊べます。はじめからやり直すときは「はじめからやり直す」を押してください。</p>
 <h3>レシートの画像はどうやって保存しますか？</h3>
@@ -278,22 +282,55 @@ function receipt() {
     <div class="verdict">${verdict()}</div><div class="bars"></div><p class="sub">またのご当せんをお待ちしております</p>`;
 }
 function all() { bar(); items(); receipt(); share(); save(); }
-/* 1回ぶん買う／減らす。できなかったら false */
-function act(i, kind) {
+/* お金の音（Web Audio で作る。ファイルは使わない） */
+let ac = null, lastSnd = 0, mute = false;
+try { mute = localStorage.getItem("td-tsukaikiri-mute") === "1"; } catch (e) {}
+function audio() {
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+}
+function tone(f, t, len, vol, type) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "triangle"; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + 0.02);
+}
+function coin(big) {
+  if (mute || !audio()) return;
+  const now = ac.currentTime;
+  if (now - lastSnd < 0.06) return;  /* 連続で買うときは鳴らしすぎない */
+  lastSnd = now;
+  const k = 1 + (Math.random() - 0.5) * 0.06;
+  tone(1975 * k, now, 0.12, 0.18);
+  tone(2637 * k, now + 0.06, 0.35, 0.16);
+  if (big) { tone(3951 * k, now + 0.12, 0.45, 0.10, "sine"); tone(988, now, 0.25, 0.10, "square"); }
+}
+function fanfare() {
+  if (mute || !audio()) return;
+  const now = ac.currentTime + 0.05;
+  [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, now + i * 0.11, i === 3 ? 0.7 : 0.18, 0.16));
+}
+/* n個ぶん買う／減らす（買えるだけ）。できなかったら false */
+function act(i, kind, n = 1) {
   const it = ITEMS[i];
   if (kind === "buy") {
-    if (it[2] > left()) return false;
-    cnt[i] = (cnt[i] || 0) + 1;
-    toast(`${it[3]} ${it[1]}${cnt[i] > 1 ? " ×" + cnt[i] : ""}（−${yen(it[2])}）`);
+    const can = Math.min(n, Math.floor(left() / it[2]));
+    if (can < 1) return false;
+    const before = left();
+    cnt[i] = (cnt[i] || 0) + can;
+    toast(`${it[3]} ${it[1]}${cnt[i] > 1 ? " ×" + cnt[i].toLocaleString() : ""}（−${yen(it[2] * can)}）`);
+    all();
+    if (left() < MINP && before >= MINP) { toast("🎉 使い切り達成！"); fanfare(); }
+    else coin(it[2] * can >= 1e8);
   } else {
     if (!cnt[i]) return false;
-    cnt[i]--; if (!cnt[i]) delete cnt[i];
+    cnt[i] = Math.max(0, cnt[i] - n); if (!cnt[i]) delete cnt[i];
+    all();
   }
-  all();
-  if (left() < MINP && spent() > 0) toast("🎉 使い切り達成！");
   return true;
 }
-/* 長押しで連続して買える（だんだん速くなる） */
+/* 長押しで連続して買える。押し続けるほど速く、1回に買う数もどんどん増える */
 let rep = null;
 function stopRep() { if (rep) { clearTimeout(rep.t); rep = null; } }
 function target(e) {
@@ -305,9 +342,14 @@ $("items").addEventListener("pointerdown", e => {
   const t = target(e); if (!t) return;
   e.preventDefault();
   stopRep();
+  audio();
   if (!act(t.i, t.kind)) return;
-  let delay = 380;
-  const loop = () => { if (!act(t.i, t.kind)) { stopRep(); return; } delay = Math.max(45, delay * 0.8); rep.t = setTimeout(loop, delay); };
+  let delay = 380, step = 1;
+  const loop = () => {
+    if (!act(t.i, t.kind, Math.floor(step))) { stopRep(); return; }
+    if (delay > 50) delay *= 0.8; else step *= 1.18;  /* 速さが上がりきったら、1回に買う数を増やしていく */
+    rep.t = setTimeout(loop, Math.max(50, delay));
+  };
   rep = { t: setTimeout(loop, 420) };
 });
 for (const ev of ["pointerup", "pointercancel", "blur"]) window.addEventListener(ev, stopRep);
@@ -383,6 +425,9 @@ $("saveImg").onclick = () => {
   const c = drawReceipt();
   c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "tsukaimichi-receipt.png" }]); }, "image/png");
 };
+function muteLabel() { $("mute").textContent = mute ? "🔇 音を出す" : "🔊 音を消す"; }
+$("mute").onclick = () => { mute = !mute; try { localStorage.setItem("td-tsukaikiri-mute", mute ? "1" : "0"); } catch (e) {} muteLabel(); if (!mute) coin(); };
+muteLabel();
 syncBudget(); tabs(); all();
 })();
 
