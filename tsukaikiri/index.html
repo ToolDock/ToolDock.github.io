@@ -91,12 +91,12 @@ td.num{ text-align:right; white-space:nowrap; }
 .tabs{ display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin:0 0 10px; }
 .tabs button{ flex:none; padding:6px 12px; border:1px solid var(--line-input); border-radius:6px; background:#fff; font:inherit; font-size:.88rem; cursor:pointer; }
 .tabs button[aria-pressed="true"]{ background:#14161a; color:#fff; border-color:#14161a; }
-.items{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:8px; }
-.it{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 10px; align-items:center; border:1px solid var(--line); background:#fff; padding:10px 12px; border-radius:8px; }
-.it .em{ grid-row:span 2; font-size:2rem; line-height:1; }
-.it .nm{ font-weight:700; font-size:.95rem; line-height:1.4; }
-.it .pr{ font-size:.88rem; color:#5c6470; font-variant-numeric:tabular-nums; }
-.it .ctl{ grid-column:3; grid-row:1 / span 2; display:flex; align-items:center; gap:4px; }
+.items{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:8px; }
+.it{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"em nm nm" "em pr ctl"; gap:4px 10px; align-items:center; border:1px solid var(--line); background:#fff; padding:10px 12px; border-radius:8px; }
+.it .em{ grid-area:em; align-self:center; font-size:2rem; line-height:1; }
+.it .nm{ grid-area:nm; font-weight:700; font-size:.98rem; line-height:1.4; }
+.it .pr{ grid-area:pr; align-self:center; font-size:.92rem; color:#5c6470; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.it .ctl{ grid-area:ctl; display:flex; align-items:center; gap:4px; }
 .it .ctl button{ width:34px; height:36px; border-radius:6px; border:1px solid var(--line-input); background:#fff; font:inherit; font-weight:800; font-size:1.1rem; cursor:pointer; }
 .it .ctl button.buy{ width:auto; min-width:58px; padding:0 10px; background:var(--c); color:#fff; border-color:var(--c); font-size:.92rem; }
 .it .ctl button.minus{ position:relative; }

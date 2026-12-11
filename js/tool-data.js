@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-11", id: "eikan-tanabata", kind: "update", text: "七夕イベントの選択肢と効果を表にまとめました。7億円使い切りシミュレーターの品目を見やすく" },
   { date: "2026-12-11", id: "omikuji", kind: "update", text: "おみくじの箱を、振ると番号の棒が出てくる六角形の御神籤箱に作り直しました" },
   { date: "2026-12-11", id: "omikuji", kind: "update", text: "おみくじの紙を、本物のような縦書きのデザインに一新（第○番・赤い帯・角印つき）。7億円使い切りのレシートと初夢占いの結果画像も作り直しました" },
   { date: "2026-12-11", id: "hatsuyume", kind: "new", text: "初夢占い2027を公開。見た夢を選ぶと、夢の意味と2027年の運勢を占い、結果を画像で保存できます" },
