@@ -21,7 +21,7 @@ window.CATEGORY_NAMES = {
 window.SUBGROUPS = {
   "life": [
     ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "nenga-kuji"]],
-    ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "kakizome", "yakudoshi", "ehou"]],
+    ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
     ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
     ["暮らしの便利ツール", ["whichcheap", "mojibake"]]
@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-11", id: "hatsuyume", kind: "new", text: "初夢占い2027を公開。見た夢を選ぶと、夢の意味と2027年の運勢を占い、結果を画像で保存できます" },
   { date: "2026-12-11", id: "tsukaikiri", kind: "new", text: "宝くじ7億円使い切りシミュレーターを公開。年末ジャンボが当たったら何に使う？使い道レシートを画像で保存・共有できます" },
   { date: "2026-12-11", id: "eikan-tanabata", kind: "new", text: "【栄冠ナイン】七夕イベントの選択肢とおすすめを公開（画像つき）" },
   { date: "2026-12-11", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページを4つに分けました（金特の取り方一覧・金特持ちの転生選手一覧・国際大会・金特本）" },
@@ -445,6 +446,15 @@ window.TOOLS = [
     url: "/seiza/"
   },
 
+  {
+    id: "hatsuyume",
+    title: "初夢占い2027",
+    desc: "初夢で見た夢を選ぶと、夢の意味と2027年の運勢を占います。一富士二鷹三茄子から、歯が抜ける夢まで約45種。",
+    seoTitle: "初夢占い2027｜見た夢の意味と今年の運勢、一富士二鷹三茄子",
+    seoDesc: "初夢で見た夢を選ぶと、夢の意味と2027年の運勢（金運・恋愛運・仕事運・健康運）を占います。一富士二鷹三茄子や宝船、歯が抜ける・追いかけられるなど約45の夢に対応。結果は画像で保存・共有できます。",
+    category: "life",
+    url: "/hatsuyume/"
+  },
   {
     id: "omikuji",
     title: "おみくじ",
