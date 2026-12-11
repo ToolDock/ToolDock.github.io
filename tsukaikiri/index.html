@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>宝くじ7億円使い切りシミュレーター｜年末ジャンボが当たったら何に使う？ - ToolDock</title>
+<meta name="description" content="年末ジャンボの1等7億円（前後賞あわせて10億円）が当たったら、何に使う？タワマン・スーパーカー・世界一周・推し活など約80の買い物から選んで、7億円を使い切れるか挑戦。最後に「使い道レシート」を画像で保存・共有できます。">
+<link rel="canonical" href="https://tooldock.github.io/tsukaikiri/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="宝くじ7億円使い切りシミュレーター｜年末ジャンボが当たったら何に使う？ | ToolDock">
+<meta property="og:description" content="年末ジャンボの1等7億円（前後賞あわせて10億円）が当たったら、何に使う？タワマン・スーパーカー・世界一周・推し活など約80の買い物から選んで、7億円を使い切れるか挑戦。最後に「使い道レシート」を画像で保存・共有できます。">
+<meta property="og:url" content="https://tooldock.github.io/tsukaikiri/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/tsukaikiri.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "tsukaikiri"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "値段は本物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年の相場をもとにした目安です。たとえばタワマンや別荘、絵画などは、場所や物によって値段が大きく変わります。"}}, {"@type": "Question", "name": "宝くじの当せん金に税金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "宝くじの当せん金は非課税で、所得税も住民税もかかりません。ただし、当たったお金を家族にあげると贈与税がかかることがあります。"}}, {"@type": "Question", "name": "レシートの画像はどうやって保存しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「レシートを画像で保存」を押すと、PNG画像で保存できます。スマホでは共有の画面が開くので、「画像を保存」を選んでください。"}}]}</script>
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.bar{ position:sticky; top:0; z-index:5; background:#14161a; color:#fff; padding:10px 14px; border-radius:10px; margin:0 0 12px; }
+.bar .k{ font-size:.8rem; color:#c9ced6; }
+.bar .left{ font-size:clamp(24px, 6.4vw, 40px); font-weight:900; line-height:1.2; font-variant-numeric:tabular-nums; color:#ffd23f; }
+.bar .left.zero{ color:#7CFC9A; }
+.meter{ height:8px; background:#2a2e36; border-radius:99px; overflow:hidden; margin-top:6px; }
+.meter i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#ffd23f,#ff7a3d); transition:width .3s; }
+.bar .row{ display:flex; justify-content:space-between; gap:8px; font-size:.82rem; color:#c9ced6; margin-top:4px; }
+.budget{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin:0 0 12px; }
+@media (max-width:700px){ .budget{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.budget button{ padding:7px 8px; border:1px solid var(--line-input); border-radius:8px; line-height:1.35; background:#fff; font:inherit; font-size:.88rem; cursor:pointer; }
+.budget button[aria-pressed="true"]{ background:var(--c); color:#fff; border-color:var(--c); font-weight:700; }
+.tabs{ display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin:0 0 10px; }
+.tabs button{ flex:none; padding:6px 12px; border:1px solid var(--line-input); border-radius:6px; background:#fff; font:inherit; font-size:.88rem; cursor:pointer; }
+.tabs button[aria-pressed="true"]{ background:#14161a; color:#fff; border-color:#14161a; }
+.items{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:8px; }
+.it{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 10px; align-items:center; border:1px solid var(--line); background:#fff; padding:10px 12px; border-radius:8px; }
+.it .em{ grid-row:span 2; font-size:2rem; line-height:1; }
+.it .nm{ font-weight:700; font-size:.95rem; line-height:1.4; }
+.it .pr{ font-size:.88rem; color:#5c6470; font-variant-numeric:tabular-nums; }
+.it .ctl{ grid-column:3; grid-row:1 / span 2; display:flex; align-items:center; gap:4px; }
+.it .ctl button{ width:34px; height:36px; border-radius:6px; border:1px solid var(--line-input); background:#fff; font:inherit; font-weight:800; font-size:1.1rem; cursor:pointer; }
+.it .ctl button.buy{ width:auto; min-width:58px; padding:0 10px; background:var(--c); color:#fff; border-color:var(--c); font-size:.92rem; }
+.it .ctl button.minus{ position:relative; }
+.it .ctl button.minus::before{ content:""; position:absolute; left:50%; top:50%; width:12px; height:3px; margin:-1.5px 0 0 -6px; background:currentColor; border-radius:2px; }
+.it .ctl button:disabled{ opacity:.35; cursor:not-allowed; }
+.it .n{ min-width:1.6em; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; }
+.it.has{ border-color:var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.recv{ margin:18px 0 0; }
+.receipt{ max-width:420px; margin:0 auto; background:#fff; border:1px solid var(--line); padding:18px 18px 14px; font-variant-numeric:tabular-nums; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+.receipt h3{ text-align:center; margin:0 0 2px; font-size:1.1rem; }
+.receipt .sub{ text-align:center; font-size:.8rem; color:#5c6470; margin:0 0 10px; }
+.receipt table{ width:100%; border-collapse:collapse; font-size:.85rem; }
+.receipt td{ padding:2px 0; vertical-align:top; }
+.receipt td.r{ text-align:right; white-space:nowrap; padding-left:8px; }
+.receipt .sum td{ border-top:1px dashed #999; padding-top:6px; font-weight:800; }
+.receipt .empty{ text-align:center; color:#5c6470; font-size:.88rem; padding:10px 0; }
+.acts{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 0; }
+.toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#14161a; color:#fff; padding:8px 14px; border-radius:99px; font-size:.9rem; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
+.toast.on{ opacity:.95; }
+@media (max-width:600px){ .it .em{ font-size:1.7rem; } .bar{ padding:8px 12px; } .bar .k{ font-size:.72rem; } }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>宝くじ7億円使い切りシミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "宝くじ7億円使い切りシミュレーター", "item": "https://tooldock.github.io/tsukaikiri/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>宝くじ7億円使い切りシミュレーター</h1>
+    <p>年末ジャンボの1等7億円が当たったら、何に使う？約80の買い物から好きなものを選んで、7億円を使い切れるか挑戦しましょう。最後に「使い道レシート」を画像で保存・共有できます。</p>
+</div>
+
+<div class="container">
+<div class="budget" id="budget" aria-label="当せん金">
+  <button type="button" data-v="700000000" aria-pressed="true">7億円<br><small>年末ジャンボ1等</small></button>
+  <button type="button" data-v="1000000000" aria-pressed="false">10億円<br><small>1等＋前後賞</small></button>
+  <button type="button" data-v="500000000" aria-pressed="false">5億円<br><small>ドリームジャンボ1等</small></button>
+  <button type="button" data-v="100000000" aria-pressed="false">1億円<br><small>夢は小さめに</small></button>
+</div>
+
+<div class="bar">
+  <div class="k">残りのお金</div>
+  <div class="left" id="left">7億円</div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="row"><span id="used">使った額 0円</span><span id="pct">0%</span></div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="items" id="items"></div>
+
+<div class="recv">
+  <div class="receipt" id="receipt"></div>
+  <div class="acts">
+    <button type="button" class="btn" id="saveImg">レシートを画像で保存</button>
+    <button type="button" class="btn sub" id="reset">はじめからやり直す</button>
+  </div>
+  <div id="shareBox"></div>
+</div>
+<p class="note">値段は2026年の相場をもとにした目安です。宝くじの当せん金に税金はかからないので、当たった額をまるごと使える前提です。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+</div>
+
+<article class="tool-article">
+<h2>7億円ってどれくらい？</h2>
+<ul>
+<li><strong>1万円札で7万枚</strong>。1枚およそ1gなので、重さは約70kg。大人1人ぶんの重さです。</li>
+<li>積み上げると、1枚0.1mmとして<strong>約7m</strong>。2階建ての家の屋根くらいの高さになります。</li>
+<li>会社員の生涯年収は2億〜3億円ほどといわれるので、<strong>人生2〜3回ぶん</strong>のお金です。</li>
+<li><strong>毎日100万円ずつ使っても、使い切るまで約1年11か月</strong>かかります。</li>
+</ul>
+
+<h2>使い切るのは意外とむずかしい</h2>
+<p>
+タワマンやスーパーカーを買っても、7億円はなかなか減りません。
+逆に、プライベートジェット（50億円）や球団を買うような夢は、7億円でもまったく届きません。
+「ほしいもの」を全部買ったあとに何億円も残るのが、このシミュレーターでいちばん多いパターンです。
+残りをどうするか（貯金・投資・寄付）まで考えてみると、案外現実的な使い道が見えてきます。
+</p>
+
+<h2>宝くじの当せん金に税金はかかる？</h2>
+<p>
+宝くじの当せん金は<strong>非課税</strong>で、所得税も住民税もかかりません。7億円が当たれば、7億円をそのまま受け取れます。
+ただし、当たったお金を家族にあげると<strong>贈与税</strong>がかかることがあります。
+「親に家をプレゼント」のような使い道は、実際には税金のことも考えておく必要があります。
+</p>
+
+<h2>年末ジャンボの1等が当たる確率</h2>
+<p>
+年末ジャンボの1等が当たる確率は<strong>2,000万分の1</strong>です。
+実際に買った枚数で、当たる確率や期待値がどれくらいかは、<a href="/nenmatsu-jumbo/">年末ジャンボのシミュレーター</a>で確かめられます。
+当せん番号が出たら、同じページで手元の券を照合できます。
+</p>
+
+<h2>よくある質問</h2>
+<h3>値段は本物ですか？</h3>
+<p>2026年の相場をもとにした目安です。たとえばタワマンや別荘、絵画などは、場所や物によって値段が大きく変わります。</p>
+<h3>選んだものは保存されますか？</h3>
+<p>同じブラウザなら、次に開いたときも続きから遊べます。はじめからやり直すときは「はじめからやり直す」を押してください。</p>
+<h3>レシートの画像はどうやって保存しますか？</h3>
+<p>「レシートを画像で保存」を押すと、PNG画像で保存できます。スマホでは共有の画面が開くので、「画像を保存」を選んでください。</p>
+
+</article>
+<script src="/js/save-file.js"></script>
+<script>
+"use strict";
+const ITEMS = [["住まい", "都心のタワマン最上階", 300000000, "🏙️"], ["住まい", "都内の新築一戸建て", 80000000, "🏠"], ["住まい", "地方の広い一軒家", 25000000, "🏡"], ["住まい", "軽井沢の別荘", 100000000, "🌲"], ["住まい", "無人島を買う", 30000000, "🏝️"], ["住まい", "サウナ付きの家にリフォーム", 8000000, "🧖"], ["住まい", "家具・家電を総入れ替え", 5000000, "🛋️"], ["住まい", "ホームシアターを作る", 3000000, "🎬"], ["住まい", "親に家をプレゼント", 40000000, "🎁"], ["住まい", "住宅ローンを一括返済", 30000000, "📄"], ["乗り物", "プライベートジェット", 5000000000, "🛩️"], ["乗り物", "ヘリコプター", 300000000, "🚁"], ["乗り物", "クルーザー", 80000000, "🛥️"], ["乗り物", "スーパーカー", 35000000, "🏎️"], ["乗り物", "高級SUV", 15000000, "🚙"], ["乗り物", "キャンピングカー", 12000000, "🚐"], ["乗り物", "軽自動車", 1500000, "🚗"], ["乗り物", "大型バイク", 2500000, "🏍️"], ["乗り物", "電動アシスト自転車", 150000, "🚲"], ["食べ物", "回らない寿司（おまかせ）", 50000, "🍣"], ["食べ物", "回らない寿司を1年間毎日", 18000000, "🍣"], ["食べ物", "A5ランク和牛を1頭", 3000000, "🐄"], ["食べ物", "高級フレンチのフルコース", 60000, "🍽️"], ["食べ物", "焼肉食べ放題", 5000, "🥩"], ["食べ物", "牛丼（並）", 500, "🍚"], ["食べ物", "高級メロン", 20000, "🍈"], ["食べ物", "ロマネ・コンティ1本", 4000000, "🍷"], ["食べ物", "ポテトチップスを1年分", 60000, "🥔"], ["食べ物", "コンビニで値段を見ずに買い物（1年）", 1000000, "🏪"], ["旅行・体験", "宇宙旅行", 70000000, "🚀"], ["旅行・体験", "世界一周クルーズ（スイート）", 20000000, "🚢"], ["旅行・体験", "ファーストクラスで世界一周", 5000000, "✈️"], ["旅行・体験", "家族で海外旅行", 1500000, "🧳"], ["旅行・体験", "高級温泉旅館に1か月", 3000000, "♨️"], ["旅行・体験", "南極ツアー", 3000000, "🐧"], ["旅行・体験", "オーロラを見に行く", 800000, "🌌"], ["旅行・体験", "テーマパークの年パスを家族分", 400000, "🎢"], ["旅行・体験", "全国の温泉めぐり（1年）", 5000000, "🗾"], ["推し活・趣味", "推しのライブ全通（1年）", 2000000, "🎤"], ["推し活・趣味", "アリーナを1日貸し切り", 10000000, "🏟️"], ["推し活・趣味", "推しのアクスタ", 2000, "🧸"], ["推し活・趣味", "最強のゲーミングPC", 800000, "🖥️"], ["推し活・趣味", "ゲーム機を全部そろえる", 200000, "🎮"], ["推し活・趣味", "ソシャゲのガチャを天井まで", 90000, "🎰"], ["推し活・趣味", "漫画を全巻大人買い（1000冊）", 600000, "📚"], ["推し活・趣味", "ゴルフ会員権", 20000000, "⛳"], ["推し活・趣味", "グランドピアノ", 15000000, "🎹"], ["推し活・趣味", "ジムのパーソナルトレーニング（1年）", 1200000, "💪"], ["ぜいたく", "高級腕時計", 15000000, "⌚"], ["ぜいたく", "ブランドバッグ", 3000000, "👜"], ["ぜいたく", "ダイヤの指輪", 1000000, "💍"], ["ぜいたく", "金の延べ棒1kg", 20000000, "🪙"], ["ぜいたく", "オーダーメイドのスーツ", 500000, "🤵"], ["ぜいたく", "有名画家の絵画", 50000000, "🖼️"], ["ぜいたく", "競走馬を1頭", 30000000, "🐎"], ["ぜいたく", "専属シェフを1年雇う", 10000000, "👨‍🍳"], ["ぜいたく", "専属の運転手を1年雇う", 6000000, "🧑‍✈️"], ["家族・人のため", "子どもの学費（大学まで私立）", 25000000, "🎓"], ["家族・人のため", "奨学金を一括返済", 3000000, "📘"], ["家族・人のため", "両親を海外旅行に招待", 2000000, "👪"], ["家族・人のため", "友だち全員に焼肉をおごる", 500000, "🍖"], ["家族・人のため", "会社の同僚全員にお寿司", 300000, "🍱"], ["家族・人のため", "地元にサッカー場をつくる", 200000000, "⚽"], ["家族・人のため", "母校に寄付", 10000000, "🏫"], ["家族・人のため", "動物保護団体に寄付", 5000000, "🐶"], ["家族・人のため", "お年玉を親戚全員に（10人）", 100000, "🧧"], ["お金を増やす", "新NISAの枠をすべて埋める", 18000000, "📈"], ["お金を増やす", "高配当株を買う", 100000000, "💹"], ["お金を増やす", "賃貸マンションを1棟買う", 300000000, "🏢"], ["お金を増やす", "カフェを開業する", 15000000, "☕"], ["お金を増やす", "定期預金にしておく", 10000000, "🏦"], ["お金を増やす", "次の宝くじを買う（1000枚）", 300000, "🎫"]];
+const CATS = ["住まい", "乗り物", "食べ物", "旅行・体験", "推し活・趣味", "ぜいたく", "家族・人のため", "お金を増やす"];
+
+(() => {
+const $ = id => document.getElementById(id);
+const KEY = "td-tsukaikiri";
+let budget = 700000000, cat = "すべて", cnt = {};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { budget = s.b || budget; cnt = s.c || {}; } } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ b: budget, c: cnt })); } catch (e) {} }
+function yen(n) {
+  if (n === 0) return "0円";
+  const oku = Math.floor(n / 1e8), man = Math.floor((n % 1e8) / 1e4), en = n % 1e4;
+  return (oku ? oku.toLocaleString() + "億" : "") + (man ? man.toLocaleString() + "万" : "") + (en ? en.toLocaleString() : "") + "円";
+}
+const spent = () => ITEMS.reduce((a, it, i) => a + (cnt[i] || 0) * it[2], 0);
+const left = () => budget - spent();
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1400); }
+function tabs() {
+  $("tabs").innerHTML = ["すべて", ...CATS].map(c => `<button type="button" aria-pressed="${c === cat}">${c}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { cat = b.textContent; tabs(); items(); });
+}
+function items() {
+  const L = left();
+  $("items").innerHTML = ITEMS.map((it, i) => {
+    if (cat !== "すべて" && it[0] !== cat) return "";
+    const n = cnt[i] || 0;
+    return `<div class="it${n ? " has" : ""}" data-i="${i}"><span class="em">${it[3]}</span><span class="nm">${it[1]}</span><span class="pr">${yen(it[2])}</span>
+      <div class="ctl"><button type="button" class="minus" aria-label="${it[1]}を1つ減らす" ${n ? "" : "disabled"}></button><span class="n">${n}</span><button type="button" class="buy" ${it[2] > L ? "disabled" : ""}>${it[2] > L ? "足りない" : "買う"}</button></div></div>`;
+  }).join("");
+}
+function bar() {
+  const L = left(), u = spent();
+  $("left").textContent = yen(L);
+  $("left").classList.toggle("zero", L < 500);
+  $("meter").style.width = Math.min(100, u / budget * 100) + "%";
+  $("used").textContent = "使った額 " + yen(u);
+  $("pct").textContent = (u / budget * 100).toFixed(1) + "%";
+}
+function lines() { return ITEMS.map((it, i) => [it, cnt[i] || 0]).filter(x => x[1]).sort((a, b) => b[0][2] * b[1] - a[0][2] * a[1]); }
+function verdict() {
+  const L = left(), p = spent() / budget;
+  if (L < 500) return "🎉 使い切り達成！";
+  if (p >= 0.9) return "あと少しで使い切り！";
+  if (p >= 0.5) return "半分以上使いました";
+  return "まだまだ残っています";
+}
+function receipt() {
+  const ls = lines();
+  $("receipt").innerHTML = `<h3>使い道レシート</h3><p class="sub">当せん金 ${yen(budget)}</p>` +
+    (ls.length ? `<table>${ls.map(([it, n]) => `<tr><td>${it[3]} ${it[1]}${n > 1 ? " ×" + n : ""}</td><td class="r">${yen(it[2] * n)}</td></tr>`).join("")}
+    <tr class="sum"><td>合計</td><td class="r">${yen(spent())}</td></tr><tr><td>残り</td><td class="r">${yen(left())}</td></tr></table><p class="sub" style="margin:8px 0 0">${verdict()}</p>`
+    : `<p class="empty">まだ何も買っていません</p>`);
+}
+function all() { bar(); items(); receipt(); share(); save(); }
+$("items").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.closest(".it").dataset.i, it = ITEMS[i];
+  if (b.classList.contains("buy")) {
+    if (it[2] > left()) return;
+    cnt[i] = (cnt[i] || 0) + 1; toast(`${it[3]} ${it[1]}を買った！（−${yen(it[2])}）`);
+  } else if (b.classList.contains("minus") && cnt[i]) { cnt[i]--; if (!cnt[i]) delete cnt[i]; }
+  all();
+  if (left() < 500 && spent() > 0) toast("🎉 使い切り達成！");
+});
+function syncBudget() { $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === budget)); }
+$("budget").querySelectorAll("button").forEach(b => b.onclick = () => {
+  const v = +b.dataset.v;
+  if (spent() > v) { toast("使った額より少なくはできません"); return; }
+  budget = v; syncBudget(); all();
+});
+$("reset").onclick = () => { if (!Object.keys(cnt).length || confirm("買ったものを全部取り消して、はじめからやり直しますか？")) { cnt = {}; all(); } };
+
+let shareBox = null;
+function shareText() {
+  const ls = lines().slice(0, 3).map(([it, n]) => it[1] + (n > 1 ? "×" + n : "")).join("、");
+  return ls ? `💰 宝くじ${yen(budget)}が当たったら…${ls}を買って、残り${yen(left())}！${verdict()}` : `💰 宝くじ${yen(budget)}が当たったら何に使う？`;
+}
+function share() {
+  if (!window.TDShare) return;
+  if (!shareBox) shareBox = TDShare.attach($("shareBox"), shareText);
+  shareBox.update();
+}
+$("saveImg").onclick = () => {
+  const ls = lines(), W = 720, lh = 40, top = 190, H = top + Math.max(1, ls.length) * lh + 230;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#14161a"; x.textAlign = "center";
+  x.font = "900 40px 'Noto Sans JP', sans-serif"; x.fillText("使い道レシート", W / 2, 70);
+  x.font = "26px 'Noto Sans JP', sans-serif"; x.fillStyle = "#5c6470"; x.fillText("宝くじ " + yen(budget) + " が当たったら", W / 2, 115);
+  x.strokeStyle = "#999"; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(40, 145); x.lineTo(W - 40, 145); x.stroke();
+  x.fillStyle = "#14161a"; x.font = "26px 'Noto Sans JP', sans-serif";
+  let y = top;
+  if (!ls.length) { x.textAlign = "center"; x.fillText("まだ何も買っていません", W / 2, y); y += lh; }
+  for (const [it, n] of ls) {
+    x.textAlign = "left";
+    let name = it[3] + " " + it[1] + (n > 1 ? " ×" + n : "");
+    while (x.measureText(name).width > 430 && name.length > 4) name = name.slice(0, -2) + "…";
+    x.fillText(name, 40, y);
+    x.textAlign = "right"; x.fillText(yen(it[2] * n), W - 40, y); y += lh;
+  }
+  x.beginPath(); x.moveTo(40, y - 10); x.lineTo(W - 40, y - 10); x.stroke();
+  x.font = "800 30px 'Noto Sans JP', sans-serif";
+  x.textAlign = "left"; x.fillText("合計", 40, y + 30); x.textAlign = "right"; x.fillText(yen(spent()), W - 40, y + 30);
+  x.textAlign = "left"; x.fillText("残り", 40, y + 75); x.textAlign = "right"; x.fillText(yen(left()), W - 40, y + 75);
+  x.textAlign = "center"; x.fillStyle = "#c0392b"; x.font = "900 32px 'Noto Sans JP', sans-serif"; x.fillText(verdict(), W / 2, y + 135);
+  x.fillStyle = "#8a8f98"; x.font = "20px 'Noto Sans JP', sans-serif"; x.fillText("ToolDock 宝くじ7億円使い切りシミュレーター", W / 2, H - 25);
+  c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "tsukaimichi-receipt.png" }]); }, "image/png");
+};
+syncBudget(); tabs(); all();
+})();
+
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+<a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
+<a href="/kotoshi-kanji/" class="related-tool-card"><h3>今年の漢字メーカー2026</h3><p>6つの質問であなたの2026年を表す漢字を診断し、筆で書いたような画像に。自分で選んだ漢字も書けます。</p></a>
+<a href="/yakudoshi/" class="related-tool-card"><h3>厄年2027 チェッカー・早見表</h3><p>生まれ年を入れるだけで、2027年（令和9年）が本厄・前厄・後厄かがわかる。家族まとめて確認でき、次の厄年も。</p></a>
+<a href="/ehou/" class="related-tool-card"><h3>恵方巻の方角2027 恵方コンパス</h3><p>2027年の恵方は北北西やや北。スマホをかざすと恵方の向きを矢印で教えてくれるコンパス。</p></a>
+<a href="/kakizome/" class="related-tool-card"><h3>書き初めジェネレーター2027</h3><p>好きな言葉と名前を入れるだけで、半紙に筆で書いたような書き初めの画像が作れます。</p></a>
+<a href="/nokori/" class="related-tool-card"><h3>人生の残り回数カウンター</h3><p>生年月日から、あと何回お正月・桜・誕生日を迎えられるか、心臓があと何億回動くかなど30以上の残り回数を数えます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
