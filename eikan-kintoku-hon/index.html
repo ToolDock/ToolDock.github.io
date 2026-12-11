@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>【栄冠ナイン】金特本の入手方法｜おかわり・ストレートキラーと金特本でしか取れない21種 - ToolDock</title>
+<meta name="description" content="パワプロ2026-2027の栄冠ナインで金特本を手に入れる方法は、甲子園の抽選会の翌日にOBからもらう祝いの品と、アイテム業者からの購入の2つ。業者に金特本が並んでいるかの見分け方、相場（6,000〜12,000P）、おかわり・ストレートキラーの取り方、金特本でしか取れない金特21種をまとめました。">
+<link rel="canonical" href="https://tooldock.github.io/eikan-kintoku-hon/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="【栄冠ナイン】金特本の入手方法｜おかわり・ストレートキラーと金特本でしか取れない21種 | ToolDock">
+<meta property="og:description" content="パワプロ2026-2027の栄冠ナインで金特本を手に入れる方法は、甲子園の抽選会の翌日にOBからもらう祝いの品と、アイテム業者からの購入の2つ。業者に金特本が並んでいるかの見分け方、相場（6,000〜12,000P）、おかわり・ストレートキラーの取り方、金特本でしか取れない金特21種をまとめました。">
+<meta property="og:url" content="https://tooldock.github.io/eikan-kintoku-hon/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/eikan-kintoku-hon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "eikan-kintoku-hon"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<style>
+/* =========================
+   配色
+
+   /crystal/ /kintoku/ と同じ考え方。
+   枠（見出しの帯・ボタン・カード・表のヘッダー）は無彩色にして、
+   見分けが要るところだけ色を持たせる。
+
+   このページで見分けたいのは2つ。
+     ・投手のものか、野手のものか
+     ・覚えるのが金特か、それ以外か
+   金特はゲーム内の表記に合わせて金色寄りの橙、
+   それ以外の特殊能力は青にする
+========================= */
+
+:root{
+    --ink-strong:var(--ink);   /* 見出し */
+    --ink-deep:var(--ink);  /* 一覧の項目名 */
+    --ink-sub:var(--ink);
+    --ink-mute:var(--ink);
+    --head-bg:var(--surface-2);   /* 表のヘッダー */
+    --tint:var(--surface-2);      /* ごく薄い下地 */
+
+    /* 意味のある色 */
+    --c-pitcher:#1d4ed8; /* 投手 */
+    --c-batter:#15803d;  /* 野手 */
+    --c-kin:#b45309;     /* 金特 */
+    --c-sub:#1d4ed8;     /* 金特以外の特殊能力 */
+    --c-none:#8a919a;    /* 変化なし */
+    --c-fixed:#15803d;   /* 確定で取れる */
+    --c-random:#b45309;  /* ランダム */
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    line-height:1.75;
+    font-size:16px;
+}
+
+/* 左右の余白。右側のリンク欄は js/sidebar.js が別に確保する */
+.page-wrapper{
+    width:100%;
+    padding-left:24px;
+    padding-right:24px;
+}
+
+/* =========================
+   ページ見出し
+========================= */
+
+header{
+    max-width:1000px;
+    margin:16px auto 22px;
+    padding:24px 8px 4px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    color:var(--ink-strong);
+    font-size:1.85rem;
+    font-weight:700;
+    line-height:1.4;
+}
+
+header p{
+    margin:12px 0 0;
+    color:var(--ink-sub);
+    font-size:.95rem;
+}
+
+main{
+    max-width:1000px;
+    margin:0 auto;
+}
+
+/* =========================
+   カード（表を1枚ずつ包む）
+========================= */
+
+.card{
+    background:#fff;
+    margin-bottom:22px;
+    padding:0 0 6px;
+    overflow:hidden;
+    border: 1px solid var(--line);
+}
+
+.card h2{
+    margin:0;
+    padding:16px 22px;
+    background:var(--ink);
+    color:#fff;
+    font-size:1.15rem;
+    font-weight:700;
+}
+
+.card p.lead{
+    margin:0;
+    padding:14px 22px;
+    background:var(--tint);
+    border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+    color:var(--ink-sub);
+}
+
+.card table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+}
+
+.card th,
+.card td{
+    border-bottom:1px solid var(--line-soft);
+    padding:12px 22px;
+    text-align:left;
+    vertical-align:top;
+}
+
+.card thead th{
+    background:var(--head-bg);
+    color:var(--ink);
+    font-size:14px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.card tbody tr:nth-child(even){
+    background:var(--tint);
+}
+
+.card tbody tr:hover{
+    background:#f2f5f9;
+}
+
+/* 表が広いときは、表の中だけ横に流す。ページ全体は横に揺れない */
+.scroll{
+    overflow-x:auto;
+}
+
+/* =========================
+   手段の早見
+========================= */
+
+.ways{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.way{
+    background:#fff;
+    padding:16px 18px;
+    border: 1px solid var(--line);
+}
+
+.way .num{
+    display:inline-block;
+    min-width:26px;
+    height:26px;
+    margin-bottom:8px;
+    background:var(--ink);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    line-height:26px;
+    text-align:center;
+}
+
+.way h3{
+    margin:0 0 6px;
+    color:var(--ink-strong);
+    font-size:1.02rem;
+    font-weight:700;
+    line-height:1.5;
+}
+
+.way p{
+    margin:0;
+    color:var(--ink-sub);
+    font-size:14px;
+    line-height:1.7;
+}
+
+.way a{
+    color:var(--accent);
+}
+
+/* =========================
+   絞り込み
+========================= */
+
+.filter-panel{
+    background:#fff;
+    padding:16px 20px;
+    margin-bottom:18px;
+    border: 1px solid var(--line);
+}
+
+.filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+}
+
+/* 幅が足りないときは折り返す。
+   nowrap を付けないと、ボタンの中で1文字ずつ縦に割れる */
+.seg{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.seg button{
+    padding:9px 20px;
+    border:1px solid var(--line);
+    border-radius:var(--r-ctl);
+    background:#fff;
+    color:var(--ink);
+    font-size:15px;
+    font-weight:700;
+    font-family:inherit;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
+.seg button[aria-pressed="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+}
+
+.filter-count{
+    margin-left:auto;
+    font-size:14px;
+    color:var(--ink-mute);
+    white-space:nowrap;
+}
+
+.filter-count strong{
+    color:var(--ink-strong);
+    font-size:17px;
+}
+
+.empty{
+    padding:28px 18px;
+    text-align:center;
+    color:var(--ink-mute);
+}
+
+/* =========================
+   バッジと色分け
+========================= */
+
+.badge{
+    display:inline-block;
+    padding:2px 11px;
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+    color:#fff;
+}
+
+.badge.p{ background:var(--c-pitcher); }
+.badge.b{ background:var(--c-batter); }
+.badge.n{ background:#8a919a; }
+
+/* 評価の名前 */
+.eval{
+    font-weight:700;
+    color:var(--ink-deep);
+}
+
+/* 覚える特殊能力。金特だけ色を変え、印を付ける */
+.skill{
+    font-weight:700;
+    color:var(--c-sub);
+}
+
+.skill.kin{
+    color:var(--c-kin);
+}
+
+.skill.kin::after{
+    content:"金特";
+    display:inline-block;
+    margin-left:6px;
+    padding:1px 7px;
+    background:var(--c-kin);
+    color:#fff;
+    font-size:11px;
+    vertical-align:2px;
+}
+
+.none{
+    color:var(--c-none);
+}
+
+/* 確定かランダムか。逆引き表でいちばん見たいところ */
+.fixed{
+    color:var(--c-fixed);
+    font-weight:700;
+}
+
+.random{
+    color:var(--c-random);
+    font-weight:700;
+}
+
+.up{
+    font-size:14px;
+    color:var(--ink-sub);
+    line-height:1.6;
+}
+
+/* 逆引き表の金特名 */
+.card td .kin-name{
+    font-weight:700;
+    color:var(--ink-deep);
+}
+
+/* =========================
+   解説
+========================= */
+
+.tool-article h2{
+    border-left: 0;
+    color:var(--ink);
+    border-bottom: 2px solid var(--c);
+    padding-bottom: 8px;
+}
+
+.tool-article h3{
+    color:var(--ink-strong);
+}
+
+/* ゲーム画面の引用 */
+figure.shot{
+    margin:20px 0;
+}
+
+figure.shot img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1px solid var(--line);
+}
+
+figure.shot figcaption{
+    margin-top:8px;
+    color:var(--ink-mute);
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* 注意書き */
+.callout{
+    margin:18px 0;
+    padding:14px 18px;
+    border:1px solid var(--line);
+    border-left:5px solid var(--c-kin);
+    background:#fffaf5;
+    font-size:15px;
+    line-height:1.75;
+}
+
+@media (max-width:820px){
+    .ways{ grid-template-columns:1fr; }
+}
+
+@media (max-width:600px){
+    .page-wrapper{ padding-left:12px; padding-right:12px; }
+    header{ margin:8px auto 16px; padding:14px 4px 2px; }
+    header h1{ font-size:1.3rem; }
+    .filter-count{ margin-left:0; width:100%; }
+    .card th, .card td{ padding:11px 14px; }
+    .card h2{ padding:14px 16px; font-size:1.05rem; }
+    .card p.lead{ padding:12px 16px; }
+    .card table{ font-size:14px; }
+}
+
+.ways-note{ margin:-6px 0 18px; font-size:.9rem; }
+
+
+/* ===== ページ先頭のジャンプ ===== */
+.jump{ margin:0 0 18px; }
+.jump-main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.jump-btn > span:not(.ic):not(.go){ min-width:0; overflow-wrap:anywhere; }
+.jump-btn{ display:flex; align-items:center; gap:12px; padding:13px 16px; border:2px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; background:#fff; transition:background .15s; }
+.jump-btn:hover{ background:var(--surface-2); }
+.jump-btn .ic{ flex:none; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; }
+.jump-btn .ic svg{ width:17px; height:17px; }
+.jump-btn b{ display:block; font-size:1.05rem; line-height:1.35; }
+.jump-btn small{ display:block; font-size:.8rem; color:#5c6470; }
+.jump-btn .go{ margin-left:auto; color:#8a8f98; font-size:1.1rem; }
+.jump-sub{ display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:10px; }
+.jump-sub a{ font-size:.85rem; padding:4px 12px; border:1px solid var(--line-input); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; }
+.jump-sub a:hover{ border-color:var(--ink); }
+@media (max-width:600px){
+    .jump-btn{ padding:9px 10px; gap:7px; }
+    .jump-btn .ic{ width:24px; height:24px; }
+    .jump-btn .ic svg{ width:13px; height:13px; }
+    .jump-btn small, .jump-btn .go{ display:none; }
+    .jump-btn b{ font-size:.9rem; white-space:nowrap; }
+    .jump-sub{ gap:5px 6px; }
+    .jump-sub a{ font-size:.78rem; padding:3px 10px; }
+}
+/* ===== 選手から探す・ピックアップ ===== */
+/* 記事の中に置いたカード（国際大会の評価・選手から探す）の見出しは、記事の h2 の飾りを打ち消す */
+.tool-article .card{ margin:16px 0 22px; }
+.tool-article .card h2{ margin:0; padding:16px 22px; background:var(--ink); color:#fff; border:0; font-size:1.15rem; }
+.tool-article .card h2::before, .tool-article .card h2::after{ display:none; }
+#pq{ font:inherit; font-size:1rem; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); flex:1 1 16em; min-width:0; background:#fff; }
+.th-s{ font:inherit; font-weight:700; color:inherit; background:none; border:0; padding:0; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
+.th-s::after{ content:"⇅"; font-size:.8em; color:#b9b7b0; }
+th[aria-sort="ascending"] .th-s::after{ content:"▲"; color:var(--ink); }
+th[aria-sort="descending"] .th-s::after{ content:"▼"; color:var(--ink); }
+th.r .th-s{ flex-direction:row-reverse; }
+.pf .scroll{ border-top:0; }
+table.tensei .pn{ font-weight:700; }
+a.nk, .nk-legend{ font-weight:800; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 16px; }
+a.chip{ display:inline-block; font-size:.85rem; font-weight:700; padding:3px 10px; border:1px solid var(--c-kin); color:var(--c-kin); border-radius:999px; text-decoration:none; background:#fff; }
+a.chip.nk{ background:#fff8e6; }
+.pk-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; margin:10px 0 18px; }
+.pk{ border:1px solid var(--line); background:var(--surface); padding:10px 12px; }
+.pk-n{ font-weight:800; font-size:1rem; }
+.pk-s{ font-size:.78rem; color:#5c6470; margin:2px 0 6px; }
+.pk-k{ display:flex; flex-wrap:wrap; gap:4px; }
+.pk-k a.chip{ font-size:.78rem; padding:1px 8px; }
+.muted{ color:#8a8f98; }
+/* 転生コラボは例外の枠。タグと同じピンクを淡くして、いつも後ろにまとめる */
+table.tensei tr.co td{ background:#fdf2f8; }
+.pk.co{ background:#fdf2f8; border-color:#f5c2dc; }
+.co-name{ background:#fdf2f8; padding:0 3px; border-radius:3px; }
+/* ===== 金特から入手方法を探す ===== */
+.kt-filter{ display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:14px 22px; border-bottom:1px solid var(--line); background:var(--surface); }
+#ktq{ font:inherit; font-size:1rem; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); flex:1 1 16em; min-width:0; background:#fff; }
+.kt-chips{ display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.88rem; }
+.kt-chips label{ display:flex; align-items:center; gap:5px; cursor:pointer; }
+.kt-list{ display:grid; grid-template-columns:1fr 1fr; }
+.kt{ padding:14px 22px 12px; border-bottom:1px solid var(--line-soft); min-width:0; }
+.kt:nth-child(odd){ border-right:1px solid var(--line-soft); }
+.kt-name{ margin:0; font-size:1.08rem; color:var(--c-kin); display:flex; align-items:center; gap:8px; }
+.kt-base{ display:block; font-size:.8rem; color:#5c6470; margin-top:2px; }
+.kt-ways{ list-style:none; margin:8px 0 0; padding:0; }
+.kt-ways li{ display:flex; gap:8px; font-size:.88rem; line-height:1.6; margin:5px 0; }
+.kt-ways .wd{ min-width:0; }
+.w{ flex:none; font-size:.72rem; font-weight:700; padding:1px 0; width:5.6em; text-align:center; border-radius:3px; color:#fff; height:fit-content; margin-top:2px; }
+.w-book{ background:var(--c-kin); }
+.w-kok{ background:#1d4ed8; }
+.w-ten{ background:#6d28d9; }
+.w-col{ background:#be185d; }
+.w-train{ background:#15803d; }
+.w-none{ background:#c4c8cf; }
+.w-none + .wd{ color:#8a8f98; }
+.wk{ color:#5c6470; font-size:.8rem; }
+.dlc{ display:inline-block; font-size:.66rem; font-weight:700; border:1px solid #b45309; color:#b45309; border-radius:3px; padding:0 4px; margin-left:4px; vertical-align:1px; line-height:1.4; }
+.kt:target{ background:#fff8e6; }
+table.tensei td.r, table.tensei th.r{ text-align:right; }
+table.tensei td{ white-space:nowrap; }
+table.tensei td:last-child{ white-space:normal; }
+
+/* スマホでは、国際大会の評価の表を「評価と対象を見出しにした札」に並べ替える
+   （4列のままだと、上がる能力と特殊能力の列が細くなり、1〜3文字ずつ折り返して縦に伸びるため）。PC・iPadは表のまま */
+@media (max-width:600px){
+    #tbl thead{ display:none; }
+    #tbl, #tbl tbody, #tbl tr, #tbl td{ display:block; width:auto; }
+    #tbl tr{ padding:10px 12px; border-bottom:1px solid var(--line); }
+    #tbl td{ border:0; padding:0; }
+    #tbl td:nth-child(1), #tbl td:nth-child(2){ display:inline-block; vertical-align:middle; margin:0 8px 4px 0; }
+    #tbl td:nth-child(1) .eval{ font-size:15px; }
+    #tbl td.up{ margin:2px 0 6px; font-size:13px; line-height:1.6; }
+    #tbl td.none{ display:none; }
+    #tbl td.up br{ display:none; }
+    #tbl td.up .it{ display:inline-block; margin-right:12px; white-space:nowrap; }
+    #tbl td:nth-child(4){ line-height:1.9; }
+    #tbl td:nth-child(4) .skill{ display:inline-block; margin-right:10px; white-space:nowrap; }
+    #tbl td:nth-child(4) .up{ display:block; margin-top:2px; font-size:12.5px; }
+}
+@media (max-width:820px){
+    .kt-list{ grid-template-columns:1fr; }
+    .kt:nth-child(odd){ border-right:0; }
+}
+@media (max-width:600px){
+    .kt-filter, .kt{ padding-left:16px; padding-right:16px; }
+}
+
+/* スマホでは、サイト共通の左右の余白（20px）とページの余白が重なって本文が細くなるので、サイト共通の余白を12pxにしてページの余白はなくす（PC・iPadは変えない） */
+@media (max-width:600px){
+    body{ padding-left:12px; padding-right:12px; }
+    .page-wrapper{ padding-left:0; padding-right:0; }
+}
+</style>
+
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>【栄冠ナイン】金特本の入手方法</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "【栄冠ナイン】金特本の入手方法", "item": "https://tooldock.github.io/eikan-kintoku-hon/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="page-wrapper">
+
+<div class="td-banner">
+    <h1>【栄冠ナイン】金特本の入手方法</h1>
+    <p>パワプロ2026-2027の栄冠ナインで、金特本を手に入れる2つの方法（甲子園のOBの祝いの品・アイテム業者）と、業者に金特本が並んでいるかの見分け方をまとめました。おかわり・ストレートキラーなど、金特本でしか取れない金特も載せています。</p>
+</div>
+
+<main>
+
+<nav class="jump" aria-label="このページの中身">
+    <div class="jump-main">
+        <a href="#book-only" class="jump-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><span><b>金特本だけの金特</b><small>21種・国際大会や転生では取れない</small></span><span class="go" aria-hidden="true">↓</span></a>
+        <a href="/eikan-kintoku/#search" class="jump-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><span><b>金特から取り方を探す</b><small>全56種の取り方</small></span><span class="go" aria-hidden="true">→</span></a>
+    </div>
+    <div class="jump-sub">
+        <a href="#genteikintoku">おかわり・ストレートキラー</a>
+        <a href="/eikan-kokusai/">国際大会で金特を取る方法</a>
+        <a href="/eikan-tensei/">金特持ちの転生選手一覧</a>
+    </div>
+</nav>
+
+</main>
+
+</div>
+
+
+<article class="tool-article">
+
+<h2 id="book">金特本とは</h2>
+
+<p>
+金特本は、使うとその金特を覚えられるアイテムです。
+<strong>マイライフの<a href="/kintoku/">能力研究所の金特ミッション一覧</a>にある金特は、すべて金特本として出ます</strong>。マイライフには無い精神的支柱・闘魂・ささやき戦術・勝利の星・ギアチェンジ・バズーカ送球・トリックスター・クロスキャノンの8つも、栄冠ナインでは金特本で出ます。
+どの本が出るかは選べないので、出たものを使う形になります。入手先は2つあります。
+</p>
+
+<h3>甲子園の抽選会の翌日に、OBからもらう</h3>
+
+<p>
+甲子園に出場すると、抽選会の翌日にOBから祝いの品をもらえるイベントが起きます。
+日付は<strong>夏の甲子園なら8月3日、春の甲子園なら3月14日</strong>です。
+</p>
+
+<p>
+このイベントでは<strong>ランダムにアイテムを2つ</strong>受け取れて、
+そのなかに稀に金特本が混ざっています。
+</p>
+
+<p>
+抽選会が終わった時点で自動セーブが入ります。
+オンラインストレージが使えるなら、
+<strong>抽選会の日にセーブしてバックアップを取っておけば、
+金特本が出るまでやり直せます</strong>。
+前作はもらえるアイテムが1つだったので、
+2つになった今作のほうがやり直しの手間は軽い印象です。
+</p>
+
+<h3>アイテム業者から買う</h3>
+
+<p>
+今作から、アイテム業者で特殊能力本を買えるようになりました。
+業者は<strong>試合に5勝するたびに訪ねてきます</strong>。練習試合も勝数に数えます。
+</p>
+
+<p>
+買い物に使えるのは<strong>戦績ポイントだけ</strong>です。試合に勝つと貯まります。
+金特本の相場は<strong>6,000〜12,000P</strong>ほどなので、
+狙うなら普段からポイントを使い切らずに残しておくことになります。
+</p>
+
+<p>
+並ぶ商品のなかに金特本が入っていることがあります。
+見分ける手がかりがあり、
+マネージャーが<strong>「今日はとても珍しいアイテムを入荷しているみたいです！」</strong>と言ったときは、
+金特本が確実に入荷しています。
+</p>
+
+<figure class="shot">
+<img src="/img/eikan-item-vendor.jpg"
+     alt="アイテム業者が来たときのマネージャーの会話。「今日はとても珍しいアイテムを入荷しているみたいです！」と話し、続けて現在の戦績ポイントが表示されている画面"
+     width="1280" height="720" loading="lazy" decoding="async">
+<figcaption>
+「今日はとても珍しいアイテムを入荷しているみたいです！」が金特本の合図。
+続けて手持ちの戦績ポイントが出るので、そのまま買えるかどうか分かります。
+校名と選手名にはぼかしを入れています。
+</figcaption>
+</figure>
+
+<div class="callout">
+ただし、<strong>マネージャーが何も言わなくても金特本が並んでいることがあります</strong>。
+セリフが無いから今日は無い、と決めつけず、業者が来たら必ず品揃えを見てください。
+</div>
+
+<p>
+<strong>アップデートにより、商品一覧で金特本の名前が金色で表示されるようになりました。</strong>
+</p>
+
+<figure class="shot">
+<img src="/img/eikan-item-vendor-gold.jpg"
+     alt="アイテム業者の商品一覧。金特本である「切り込み隊長の本」だけ金色の文字で表示され、ほかの商品は白色になっている"
+     width="1280" height="720" loading="lazy" decoding="async">
+<figcaption>
+商品一覧で金色になっているのが金特本。この例では「切り込み隊長の本」が金特本です。
+</figcaption>
+</figure>
+
+<h3 id="genteikintoku">おかわり・ストレートキラー</h3>
+
+<p>
+<strong>おかわり</strong>（マルチ弾の上位。ホームランを打っているとパワーがとても上がる）と
+<strong>ストレートキラー</strong>（対ストレート○の上位。ストレートを打つのがとても上手くなる）は、
+パワプロ2026から加わった金特です。どちらも国際大会では取れません。
+おかわりは転生OBの<a href="/eikan-kintoku/#kt-おかわり">中村剛也（大阪・1999年度）</a>が持っていますが、
+ストレートキラーを持つ転生選手はいないので、金特本で出るのを待つことになります。
+なお、マイライフでも<a href="/kintoku/#okawari-sk">世界大会の遠征中に能力研究所で</a>取れます。
+</p>
+
+<!-- BOOK-ONLY -->
+<h3 id="book-only">金特本でしか取れない金特（21種）</h3>
+<p>次の金特は、国際大会では取れず、持っている転生選手もいません（2026年11月時点で分かっている範囲）。栄冠ナインで付けるには、<strong>金特本が出るのを待つしかありません</strong>。OBの祝いの品とアイテム業者を毎回確かめておきましょう。</p>
+<div class="chips"><a href="/eikan-kintoku/#kt-広角砲" class="chip">広角砲</a><a href="/eikan-kintoku/#kt-芸術的流し打ち" class="chip">芸術的流し打ち</a><a href="/eikan-kintoku/#kt-伝説のサヨナラ男" class="chip">伝説のサヨナラ男</a><a href="/eikan-kintoku/#kt-火事場の馬鹿力" class="chip">火事場の馬鹿力</a><a href="/eikan-kintoku/#kt-メッタ打ち" class="chip">メッタ打ち</a><a href="/eikan-kintoku/#kt-一球入魂" class="chip">一球入魂</a><a href="/eikan-kintoku/#kt-左腕キラー" class="chip">左腕キラー</a><a href="/eikan-kintoku/#kt-ストレートキラー" class="chip">ストレートキラー</a><a href="/eikan-kintoku/#kt-高球必打" class="chip">高球必打</a><a href="/eikan-kintoku/#kt-低球必打" class="chip">低球必打</a><a href="/eikan-kintoku/#kt-内角必打" class="chip">内角必打</a><a href="/eikan-kintoku/#kt-外角必打" class="chip">外角必打</a><a href="/eikan-kintoku/#kt-高速ベースラン" class="chip">高速ベースラン</a><a href="/eikan-kintoku/#kt-ロケットスタート" class="chip">ロケットスタート</a><a href="/eikan-kintoku/#kt-重戦車" class="chip">重戦車</a><a href="/eikan-kintoku/#kt-気迫ヘッド" class="chip">気迫ヘッド</a><a href="/eikan-kintoku/#kt-高速レーザー" class="chip">高速レーザー</a><a href="/eikan-kintoku/#kt-鉄の壁" class="chip">鉄の壁</a><a href="/eikan-kintoku/#kt-走者釘付" class="chip">走者釘付</a><a href="/eikan-kintoku/#kt-左キラー" class="chip">左キラー</a><a href="/eikan-kintoku/#kt-ハイスピンジャイロ" class="chip">ハイスピンジャイロ</a></div>
+<!-- /BOOK-ONLY -->
+
+<h2>栄冠ナインの金特の取り方（ほかの方法）</h2>
+<ul>
+<li><a href="/eikan-kintoku/">金特の取り方一覧（全56種）</a>：欲しい金特から、取り方をまとめて探せます</li>
+<li><a href="/eikan-kokusai/">国際大会で金特を取る方法</a>：代表に選ばれる条件、評価ごとに覚える金特、やり直し方</li>
+<li><a href="/eikan-tensei/">金特持ちの転生選手一覧</a>：金特を持つ転生OB・転生プロ・転生コラボ65人を、年度と都道府県で</li>
+</ul>
+
+<h2>よくある質問</h2>
+
+<h3>金特本からはどの金特が出ますか？</h3>
+<p>
+マイライフの能力研究所にある金特が、すべて金特本として出ます。おかわり・ストレートキラーや、マイライフには無い精神的支柱・闘魂・ささやき戦術・勝利の星・ギアチェンジ・バズーカ送球・トリックスター・クロスキャノンも出ます。
+どの本が出るかは選べません。
+</p>
+
+<h3>金特本はどこで手に入りますか？</h3>
+<p>
+2か所です。甲子園の抽選会の翌日（夏は8月3日、春は3月14日）にOBからもらう祝いの品と、
+アイテム業者からの購入です。業者は試合に5勝するたびに訪ねてきます。
+</p>
+
+<h3>アイテム業者に金特本が並んでいるか、事前に分かりますか？</h3>
+<p>
+マネージャーが「今日はとても珍しいアイテムを入荷しているみたいです！」と言ったときは、
+金特本が確実に入荷しています。ただしセリフが無いときにも並んでいることがあるため、
+業者が来たら品揃えは必ず確認してください。アップデート後は、商品一覧で金特本の名前が金色になっているので、そちらでも見分けられます。
+</p>
+
+<h3>金特本はいくらで買えますか？</h3>
+<p>
+アイテム業者での買い物に使えるのは戦績ポイントだけで、試合に勝つと貯まります。
+金特本の相場は6,000〜12,000Pほどです。
+</p>
+
+</article>
+
+<script>
+/* =========================
+   国際大会の表の絞り込み（行は静的なHTMLに書いてある）
+========================= */
+(() => {
+const rows  = [...document.querySelectorAll("#tbl tbody tr")];
+const seg   = document.getElementById("seg");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+if (!seg) return;
+let side = "all";
+function render() {
+  let shown = 0;
+  for (const tr of rows) {
+    const show = side === "all" || tr.dataset.side === side || tr.dataset.side === "n";
+    tr.hidden = !show;
+    if (show) shown++;
+  }
+  count.textContent = shown;
+  empty.hidden = shown > 0;
+}
+seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  side = b.dataset.side;
+  for (const o of seg.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
+  render();
+});
+render();
+})();
+
+/* =========================
+   金特から入手方法を探す
+   一覧は scripts/build_eikan_kintoku.py が静的なHTMLに書く（金特名・選手名で検索して来る人がいるため）
+========================= */
+(() => {
+const items = [...document.querySelectorAll("#ktList .kt")];
+const q = document.getElementById("ktq");
+const segS = document.getElementById("ktSide");
+const ways = document.getElementById("ktWays");
+const count = document.getElementById("ktCount");
+const empty = document.getElementById("ktEmpty");
+if (!q) return;
+let side = "all";
+const norm = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).toLowerCase().replace(/\s+/g, "");
+function render() {
+  const t = norm(q.value);
+  const need = [...ways.querySelectorAll("input:checked")].map(i => i.value);
+  let n = 0;
+  for (const el of items) {
+    const okS = side === "all" || el.dataset.side === side || el.dataset.side === "a";
+    const w = el.dataset.ways.split(" ");
+    const okW = need.every(x => w.includes(x));
+    const okQ = !t || el.dataset.q.includes(t);
+    const show = okS && okW && okQ;
+    el.hidden = !show;
+    if (show) n++;
+  }
+  count.textContent = n;
+  empty.hidden = n > 0;
+}
+q.addEventListener("input", render);
+ways.addEventListener("change", render);
+segS.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  side = b.dataset.side;
+  for (const o of segS.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
+  render();
+});
+render();
+})();
+
+/* =========================
+   金特を持つ選手から探す（表は scripts/build_eikan_kintoku.py が書く）
+========================= */
+(() => {
+const tbody = document.querySelector("#pTable tbody");
+if (!tbody) return;
+const rows = [...tbody.rows];
+const q = document.getElementById("pq");
+const heads = [...document.querySelectorAll("#pTable thead th")];
+const chips = document.getElementById("pChips");
+const count = document.getElementById("pCount");
+const empty = document.getElementById("pEmpty");
+const norm = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).toLowerCase().replace(/\s+/g, "");
+function render() {
+  const t = norm(q.value);
+  const need = [...chips.querySelectorAll("input:checked")].map(i => i.value);
+  // 「転生OB・プロ」と「転生コラボ」は、両方選んだらどちらでもよい
+  const kinds = need.filter(x => x === "ob" || x === "collab");
+  const rest = need.filter(x => x !== "ob" && x !== "collab");
+  let n = 0;
+  for (const tr of rows) {
+    const tags = tr.dataset.tags.split(" ");
+    const show = (!t || tr.dataset.q.includes(t)) && rest.every(x => tags.includes(x)) && (!kinds.length || kinds.some(x => tags.includes(x)));
+    tr.hidden = !show;
+    if (show) n++;
+  }
+  count.textContent = n;
+  empty.hidden = n > 0;
+}
+/* 列の見出しで並べ替え。☆と金特の数は、1回目が多い順（もう一度押すと少ない順）。ほかは1回目が昇順 */
+let sk = "order", dir = 1;
+function cmp(a, b) {
+  if (sk === "name") return a.dataset.name.localeCompare(b.dataset.name, "ja");
+  if (sk === "kin") return (a.dataset.kin - b.dataset.kin) || (a.dataset.star - b.dataset.star);
+  return a.dataset[sk] - b.dataset[sk];
+}
+function reorder() {
+  // どの並べ方でも、転生OB・プロ → にじさんじ → ダイヤのA の順にまとめる
+  rows.slice().sort((a, b) => (a.dataset.co - b.dataset.co) || dir * cmp(a, b) || (a.dataset.order - b.dataset.order)).forEach(tr => tbody.appendChild(tr));
+  for (const th of heads) {
+    const k = th.querySelector("button").dataset.k;
+    th.setAttribute("aria-sort", k === sk ? (dir > 0 ? "ascending" : "descending") : "none");
+  }
+}
+document.querySelector("#pTable thead").addEventListener("click", e => {
+  const b = e.target.closest("button.th-s"); if (!b) return;
+  const k = b.dataset.k;
+  if (k === sk) dir = -dir;
+  else { sk = k; dir = b.dataset.first === "desc" ? -1 : 1; }
+  reorder();
+});
+q.addEventListener("input", render);
+chips.addEventListener("change", render);
+render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "金特本からはどの金特が出ますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マイライフの能力研究所にある金特が、すべて金特本として出ます。おかわり・ストレートキラーや、マイライフには無い精神的支柱・闘魂・ささやき戦術・勝利の星・ギアチェンジ・バズーカ送球・トリックスター・クロスキャノンも出ます。どの本が出るかは選べません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "金特本はどこで手に入りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2か所です。甲子園の抽選会の翌日（夏は8月3日、春は3月14日）にOBからもらう祝いの品と、アイテム業者からの購入です。業者は試合に5勝するたびに訪ねてきます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "アイテム業者に金特本が並んでいるか、事前に分かりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マネージャーが「今日はとても珍しいアイテムを入荷しているみたいです！」と言ったときは、金特本が確実に入荷しています。ただしセリフが無いときにも並んでいることがあるため、業者が来たら品揃えは必ず確認してください。アップデート後は、商品一覧で金特本の名前が金色になっているので、そちらでも見分けられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "金特本はいくらで買えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "アイテム業者での買い物に使えるのは戦績ポイントだけで、試合に勝つと貯まります。金特本の相場は6,000〜12,000Pほどです。"
+      }
+    }
+  ]
+}
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/kyudan-clicker/" class="related-tool-card"><h3>球団経営クリッカー</h3><p>球場をタップしてファンを増やす、ドット絵の野球クリッカーゲーム。施設・試合・優勝・殿堂・実績とやり込み要素たっぷり。球団名とユニフォームの色も決められます。</p></a>
+<a href="/mylife/" class="related-tool-card"><h3>【マイライフ】攻略まとめ</h3><p>始め方・金特ミッション・尻尾・クリスタル・ノビの上げ方を、進める順番に沿ってまとめた入口のページ。</p></a>
+<a href="/mylife-nobi/" class="related-tool-card"><h3>【マイライフ】ノビの上げ方</h3><p>マイライフでノビを上げる2つの方法と、モデルグラブで装備品特性「ノビ」を取る手順を画像つきでまとめました。</p></a>
+<a href="/mylife-start/" class="related-tool-card"><h3>【マイライフ】始め方・アピールポイント</h3><p>経歴・ドラフト順位・アピールポイント・ウィークポイントによる初期能力とボーナスの解説です。</p></a>
+<a href="/eikan-kintoku/" class="related-tool-card"><h3>【栄冠ナイン】金特の取り方一覧</h3><p>栄冠ナインの全56種の金特ごとに、金特本・国際大会・転生選手のどれで取れるかを検索できます。</p></a>
+<a href="/eikan-tensei/" class="related-tool-card"><h3>【栄冠ナイン】金特持ちの転生選手一覧</h3><p>最初から金特を持つ転生OB・転生プロ・転生コラボ65人を、金特・年度・都道府県から探せます。</p></a>
+<a href="/eikan-kokusai/" class="related-tool-card"><h3>【栄冠ナイン】国際大会で金特を取る方法</h3><p>代表に選ばれる条件と、MVP・タイトル・ベストナインごとに覚える金特。やり直し方も。</p></a>
+<a href="/shippo/" class="related-tool-card"><h3>【マイライフ】尻尾 入手方法一覧</h3><p>尻尾12種の入手方法とオススメ度。晩成化MAXまで多くても9個なので、あと何個かも分かります。</p></a>
+<a href="/crystal-banno/" class="related-tool-card"><h3>【マイライフ】万能クリスタル（小）（大）入手方法一覧</h3><p>万能クリスタル（小）9通りと（大）の入手方法を、チェックしながら管理できる一覧。</p></a>
+<a href="/crystal/" class="related-tool-card"><h3>【マイライフ】イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
+<a href="/kintoku-list/" class="related-tool-card"><h3>【パワプロ2026】特殊能力一覧（青特・金特・赤特・緑特）</h3><p>青特・金特・赤特・緑特の効果（発動条件と数値）と査定値、ランクのある能力のS〜G、金特の取り方をまとめた一覧。</p></a>
+<a href="/kintoku/" class="related-tool-card"><h3>【マイライフ】能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
+<a href="/satei/" class="related-tool-card"><h3>【パワプロ2026】査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
+<a href="/mahjong-yaku/" class="related-tool-card"><h3>麻雀の役を超初心者向けに解説（役一覧と読み方）</h3><p>役が成り立つ条件を、牌の絵とやさしい言葉で説明。鳴くとリーチできない理由、チー・ポン・カンの違い、ドラ・本場・点数のめやすも。</p></a>
+<a href="/mahjong-words/" class="related-tool-card"><h3>麻雀用語集（読み方つき）</h3><p>麻雀の言葉を、読み方とやさしい意味つきで一覧に。聴牌・門前・振聴・本場・オーラスなど、初心者がつまずく言葉をすぐ調べられます。</p></a>
+<a href="/nanikiru/" class="related-tool-card"><h3>何切る問題道場（麻雀・初心者向け）</h3><p>麻雀の何切る問題が次々に出る練習ツール。1枚切ると、シャンテン数と受け入れ枚数で正解・惜しい・不正解を判定。正解数と連続正解を記録できます。自分の手牌を入れての答え合わせも。</p></a>
+<a href="/gacha/" class="related-tool-card"><h3>ガチャ確率計算・シミュレーター</h3><p>排出率と回数から、1回以上当たる確率・天井までに当たる確率を計算。10連・100連を引いて、上位何%の運かもわかります。</p></a>
+<a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
+<a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/stamen/" class="related-tool-card"><h3>パワプロ風 スタメン画像ジェネレーター</h3><p>名前・守備位置・調子を入れるだけで、パワプロ風のスターティングオーダーを画像・GIFアニメ・動画にできます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

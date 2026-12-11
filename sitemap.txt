@@ -9,7 +9,10 @@ https://tooldock.github.io/crystal-banno/
 https://tooldock.github.io/crystal/
 https://tooldock.github.io/draft/
 https://tooldock.github.io/ehou/
+https://tooldock.github.io/eikan-kintoku-hon/
 https://tooldock.github.io/eikan-kintoku/
+https://tooldock.github.io/eikan-kokusai/
+https://tooldock.github.io/eikan-tensei/
 https://tooldock.github.io/fukugyo/
 https://tooldock.github.io/fukuri/
 https://tooldock.github.io/gacha/
