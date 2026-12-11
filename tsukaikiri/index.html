@@ -363,7 +363,20 @@ $("budget").querySelectorAll("button").forEach(b => b.onclick = () => {
   if (spent() > v) { toast("使った額より少なくはできません"); return; }
   budget = v; syncBudget(); all();
 });
-$("reset").onclick = () => { if (!Object.keys(cnt).length || confirm("買ったものを全部取り消して、はじめからやり直しますか？")) { cnt = {}; all(); } };
+/* confirm() は、Googleアプリなどのアプリ内ブラウザで出ないことがあるので使わない。2回押しで確かめる */
+let resetArm = 0;
+$("reset").onclick = () => {
+  const b = $("reset");
+  if (Object.keys(cnt).length && Date.now() - resetArm > 4000) {
+    resetArm = Date.now();
+    b.textContent = "もう一度押すと、全部取り消します";
+    setTimeout(() => { if (Date.now() - resetArm >= 4000) b.textContent = "はじめからやり直す"; }, 4100);
+    return;
+  }
+  resetArm = 0; b.textContent = "はじめからやり直す";
+  cnt = {}; all(); toast("はじめからやり直します");
+  window.scrollTo({ top: $("budget").getBoundingClientRect().top + scrollY - 20, behavior: "smooth" });
+};
 
 let shareBox = null;
 function shareText() {
