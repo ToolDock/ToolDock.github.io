@@ -48,6 +48,7 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
   - `/nenmatsu-jumbo/`：12月31日の抽せん後、`nenmatsu-jumbo/results-2026.json` に当せん番号を入れて `python3 scripts/jumbo_results.py`（照合用の check.js と、ページの当せん番号の表を書く）
   - `/nenga-kuji/`：2027年1月25日の抽せん後、index.html の RESULTS に当せん番号を入れる。翌年は抽せん日・確率を次の年の分に
   - `/otoshidama/`：タイトルの年（2027）を毎年12月に更新
+  - `/hatsuyume/`（12月〜1月）：タイトル・本文の年（スクリプトの Y）を毎年12月に次の年へ
   - `/kotoshi-kanji/`（12月）・`/kakizome/`（1月）・`/yakudoshi/`（年末〜1月）：タイトルと本文の年を毎年更新。厄年は早見表の生まれ年も（スクリプトの Y を変えて作り直す）
   - `/ehou/`：恵方の向きと年を毎年更新（西暦の下1桁で決まる。2028年は南南東やや南）
   - `/nokori/`：平均寿命（いまは令和5年簡易生命表）を、新しい生命表が出たら更新
