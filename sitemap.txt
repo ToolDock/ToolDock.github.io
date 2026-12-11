@@ -12,6 +12,7 @@ https://tooldock.github.io/ehou/
 https://tooldock.github.io/eikan-kintoku-hon/
 https://tooldock.github.io/eikan-kintoku/
 https://tooldock.github.io/eikan-kokusai/
+https://tooldock.github.io/eikan-tanabata/
 https://tooldock.github.io/eikan-tensei/
 https://tooldock.github.io/fukugyo/
 https://tooldock.github.io/fukuri/
