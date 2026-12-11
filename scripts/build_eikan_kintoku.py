@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "eikan-kintoku" / "index.html"
+PAGES = [PAGE] + [PAGE.parent.parent / d / "index.html" for d in ("eikan-kintoku-hon", "eikan-kokusai", "eikan-tensei")]
 TSV = ROOT / "eikan-kintoku" / "tensei.tsv"
 KINTOKU_PAGE = ROOT / "kintoku" / "index.html"
 
@@ -295,12 +296,28 @@ def replace(page, tag, body):
 def main():
     rows = load_tensei()
     book = book_kintoku()
-    page = PAGE.read_text(encoding="utf-8")
-    page = replace(page, "KT-LIST", build_list(rows, book))
-    page = replace(page, "TENSEI-TABLE", build_table(rows))
-    page = replace(page, "PICKUP", build_pickup(rows, book))
-    page = replace(page, "BOOK-ONLY", build_book_only(rows, book))
-    PAGE.write_text(page, encoding="utf-8")
+    # 区間は4ページに分かれている（入口・金特本・国際大会・転生）。
+    # 入口以外のページでは、金特へのリンク（#kt-…）を入口のページへ向ける。
+    parts = {
+        "KT-LIST": build_list(rows, book),
+        "TENSEI-TABLE": build_table(rows),
+        "PICKUP": build_pickup(rows, book),
+        "BOOK-ONLY": build_book_only(rows, book),
+    }
+    done = set()
+    for path in PAGES:
+        page = path.read_text(encoding="utf-8")
+        for tag, body in parts.items():
+            if f"<!-- {tag} -->" not in page:
+                continue
+            if path != PAGE:
+                body = body.replace('href="#kt-', 'href="/eikan-kintoku/#kt-')
+            page = replace(page, tag, body)
+            done.add(tag)
+        path.write_text(page, encoding="utf-8")
+    missing = set(parts) - done
+    if missing:
+        sys.exit(f"どのページにも区間がありません：{sorted(missing)}")
     print(f"金特 {len(KINTOKU)}種・転生選手 {len(rows)}人を書き込みました")
 
 
