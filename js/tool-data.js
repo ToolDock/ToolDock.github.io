@@ -16,6 +16,18 @@ window.CATEGORY_NAMES = {
   baseball: "野球"
 };
 
+/* カテゴリの中の小見出し（トップの一覧と /category/ で、この順にまとめて並べる）。
+   ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
+window.SUBGROUPS = {
+  "game": [
+    ["パワプロ2026-2027 マイライフ攻略", ["mylife", "mylife-start", "kintoku", "shippo", "crystal", "crystal-banno", "mylife-nobi"]],
+    ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "kintoku-list", "satei"]],
+    ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
+    ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
+    ["そのほかのゲーム", ["gacha", "kyudan-clicker"]]
+  ]
+};
+
 /* 最近の更新・新しいツール（新しい順に、上へ足していく）。
    トップの「最近の更新」と、各ページの右レールの「最近の更新」に出す（scripts/build_index.py・js/sidebar.js）。
    id は下の TOOLS の id。kind は "new"（新しく公開）・"update"（アップデート）・"fix"（不具合の修正）。
@@ -31,6 +43,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-11", id: "mylife", kind: "update", text: "ゲームのカテゴリを「パワプロ2026-2027 マイライフ攻略」「栄冠ナイン・特殊能力・査定」「パワプロ風の画像づくり」「麻雀」などのまとまりに分けて表示" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "パワプロ系のページのタイトルを【マイライフ】【栄冠ナイン】【パワプロ2026】で始まる形にそろえました" },
   { date: "2026-12-10", id: "kintoku-list", kind: "update", text: "特殊能力一覧・査定ツール：国際大会〇／✕は野手の特殊能力なので、投手の一覧と選択肢から外しました" },
   { date: "2026-12-10", id: "huffman", kind: "update", text: "ハフマン符号化ツール：平均符号長・エントロピー・確率を、小数と分数の両方で表示（LZ符号化ツールの1文字あたりも）" },
