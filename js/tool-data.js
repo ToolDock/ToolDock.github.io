@@ -79,7 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
-  { date: "2026-12-11", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページを4つに分けました（金特の取り方一覧・金特持ち転生選手一覧・国際大会・金特本）" },
+  { date: "2026-12-11", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページを4つに分けました（金特の取り方一覧・金特持ちの転生選手一覧・国際大会・金特本）" },
   { date: "2026-12-11", id: "huffman", kind: "update", text: "すべてのカテゴリを、小見出しのまとまりに分けて表示（例：数学は「情報・デジタル」「線形代数」「方程式・式の計算」「統計・測定」）" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "ゲームのカテゴリを「パワプロ2026-2027 マイライフ攻略」「栄冠ナイン・特殊能力・査定」「パワプロ風の画像づくり」「麻雀」などのまとまりに分けて表示" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "パワプロ系のページのタイトルを【マイライフ】【栄冠ナイン】【パワプロ2026】で始まる形にそろえました" },
@@ -733,9 +733,9 @@ window.TOOLS = [
   },
   {
     id: "eikan-tensei",
-    title: "【栄冠ナイン】金特持ち転生選手一覧",
+    title: "【栄冠ナイン】金特持ちの転生選手一覧",
     desc: "最初から金特を持つ転生OB・転生プロ・転生コラボ65人を、金特・年度・都道府県から探せます。",
-    seoTitle: "【栄冠ナイン】金特持ち転生選手一覧｜OB・プロ・コラボ65人、年度と都道府県",
+    seoTitle: "【栄冠ナイン】金特持ちの転生選手一覧｜OB・プロ・コラボ65人、年度と都道府県",
     seoDesc: "パワプロ2026-2027の栄冠ナインで、最初から金特を持っている転生選手65人の一覧。王貞治・田淵幸一・イチロー・中村剛也などの転生OB・転生プロと、にじさんじ・ダイヤのAの転生コラボを、金特・年度・都道府県から探せます。金特を2つ以上持つ選手、出てくる条件もまとめました。",
     category: "game",
     url: "/eikan-tensei/"
