@@ -97,29 +97,107 @@
     }
 
     .box {
-        width: 200px;
-        height: 240px;
-        margin: 0 auto;
-        background:
-            linear-gradient(#c62b33 0 46%, #a81f27 46% 100%);
-        color: #f7e9c8;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2.4rem;
-        letter-spacing: 0.4em;
-        writing-mode: vertical-rl;
-        padding-left: 0.4em;
+        display: inline-block;
         cursor: pointer;
         user-select: none;
-        transition: transform 0.15s;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
     }
 
-    .box:hover {
+    .kuji-wrap {
+        position: relative;
+        width: 190px;
+        margin: 0 auto;
+        padding-top: 112px;
+        transform-origin: 50% 70%;
     }
 
-    .box:active {
-        transform: translateY(0) scale(0.98);
+    .kuji {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 190px;
+        height: auto;
+        filter: drop-shadow(0 10px 12px rgba(80, 20, 20, 0.25));
+    }
+
+    .stick {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 132px;
+        width: 22px;
+        height: 150px;
+        margin-left: -11px;
+        background: linear-gradient(90deg, #d9b97c, #f3dfb3 45%, #cfa968);
+        border-radius: 3px 3px 2px 2px;
+        box-shadow: inset 0 0 0 1px rgba(120, 80, 30, 0.35);
+        transition: transform 0.55s cubic-bezier(.2, .9, .3, 1.2);
+        text-align: center;
+        padding-top: 10px;
+        box-sizing: border-box;
+    }
+
+    .stick span {
+        display: inline-block;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        line-height: 1;
+        font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+        font-weight: 800;
+        font-size: 14px;
+        color: #3b2a18;
+        letter-spacing: 0.05em;
+    }
+
+    .stick.out {
+        transform: translateY(-118px);
+    }
+
+    .box:hover .kuji-wrap:not(.shaking) {
+        animation: wiggle 1.6s ease-in-out infinite;
+    }
+
+    .box:focus-visible .kuji {
+        outline: 3px solid #e8c35a;
+        outline-offset: 6px;
+    }
+
+    .kuji-wrap.shaking {
+        animation: shake 0.9s ease-in-out;
+    }
+
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(0); }
+        50% { transform: rotate(-2deg); }
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0); }
+        12% { transform: rotate(-14deg) translateY(-6px); }
+        26% { transform: rotate(12deg) translateY(-10px); }
+        40% { transform: rotate(-12deg) translateY(-6px); }
+        54% { transform: rotate(10deg) translateY(-8px); }
+        68% { transform: rotate(-6deg); }
+        84% { transform: rotate(3deg); }
+        100% { transform: rotate(0); }
+    }
+
+    .tap {
+        margin: 6px 0 0;
+        font-weight: 700;
+        color: #b3232c;
+        letter-spacing: 0.08em;
+    }
+
+    .tap::before {
+        content: "▶ ";
+        font-size: 0.8em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .kuji-wrap.shaking, .box:hover .kuji-wrap:not(.shaking) { animation: none; }
+        .stick { transition: none; }
     }
 
     .buttons {
@@ -246,7 +324,40 @@ padding: var(--pad); }
     </div>
 
     <div class="draw-area">
-        <div class="box" id="box" role="button" tabindex="0">おみくじ</div>
+        <div class="box" id="box" role="button" tabindex="0" aria-label="おみくじを引く">
+            <div class="kuji-wrap" id="kujiWrap">
+                <div class="stick" id="stick"><span id="stickNo"></span></div>
+                <svg class="kuji" viewBox="0 0 200 250" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="kjFront" x1="0" x2="1"><stop offset="0" stop-color="#b8262e"/><stop offset=".5" stop-color="#d23a40"/><stop offset="1" stop-color="#b8262e"/></linearGradient>
+                        <linearGradient id="kjTop" x1="0" x2="1"><stop offset="0" stop-color="#cfa968"/><stop offset=".5" stop-color="#f0d9a6"/><stop offset="1" stop-color="#cfa968"/></linearGradient>
+                    </defs>
+                    <!-- 六角形の箱：左・正面・右の面と、上のふた -->
+                    <polygon points="20,30 60,46 60,236 20,220" fill="#8f1a21"/>
+                    <polygon points="60,46 140,46 140,236 60,236" fill="url(#kjFront)"/>
+                    <polygon points="140,46 180,30 180,220 140,236" fill="#9e1d25"/>
+                    <polygon points="20,30 60,14 140,14 180,30 140,46 60,46" fill="url(#kjTop)" stroke="#a88442" stroke-width="1"/>
+                    <ellipse cx="100" cy="30" rx="9" ry="4.5" fill="#3a2414"/>
+                    <!-- 金の帯 -->
+                    <g fill="none" stroke="#e2b955" stroke-width="5">
+                        <polyline points="20,42 60,58 140,58 180,42"/>
+                        <polyline points="20,206 60,222 140,222 180,206"/>
+                    </g>
+                    <g fill="none" stroke="#a8791a" stroke-width="1">
+                        <polyline points="20,45 60,61 140,61 180,45"/>
+                        <polyline points="20,209 60,225 140,225 180,209"/>
+                    </g>
+                    <!-- 「御神籤」の札 -->
+                    <rect x="74" y="76" width="52" height="128" fill="#fbf5e6" stroke="#e2b955" stroke-width="2"/>
+                    <g font-family="'Shippori Mincho','Yu Mincho','Hiragino Mincho ProN',serif" font-weight="800" font-size="30" fill="#2e261f" text-anchor="middle">
+                        <text x="100" y="112">御</text>
+                        <text x="100" y="150">神</text>
+                        <text x="100" y="188">籤</text>
+                    </g>
+                </svg>
+            </div>
+            <p class="tap" id="tapText">タップしておみくじを引く</p>
+        </div>
         <canvas id="paper" width="1360" height="2160"></canvas>
     </div>
 
@@ -958,8 +1069,34 @@ function renderStats() {
     statsEl.textContent = `これまでに引いた回数：${stats.draws}回 ${rareText}`;
 }
 
+let pendingNo = 0;
+let drawing = false;
+
+/* 箱を振って、番号の書かれた棒が出てから紙を出す */
+function ritual() {
+    if (drawing) return;
+    drawing = true;
+    const wrap = document.getElementById("kujiWrap");
+    const stick = document.getElementById("stick");
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pendingNo = 1 + Math.floor(Math.random() * 100);
+    document.getElementById("stickNo").textContent = "第" + kanjiNum(pendingNo) + "番";
+    document.getElementById("tapText").textContent = "シャカシャカ…";
+    stick.classList.remove("out");
+    wrap.classList.remove("shaking");
+    void wrap.offsetWidth;
+    wrap.classList.add("shaking");
+    setTimeout(() => stick.classList.add("out"), reduce ? 0 : 900);
+    setTimeout(() => {
+        draw();
+        drawing = false;
+        document.getElementById("tapText").textContent = "タップしておみくじを引く";
+    }, reduce ? 500 : 1900);
+}
+
 function draw() {
     currentResult = buildResult();
+    if (pendingNo) { currentResult.no = pendingNo; pendingNo = 0; }
 
     drawPaper(currentResult);
 
@@ -987,20 +1124,23 @@ function draw() {
     }
 }
 
-box.addEventListener("click", draw);
+box.addEventListener("click", ritual);
 
 box.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        draw();
+        ritual();
     }
 });
 
 document.getElementById("againBtn").addEventListener("click", () => {
+    /* もう一度、箱を振るところから */
     canvas.classList.remove("shown");
-
-    /* アニメーションを付け直すため一度描画を挟む */
-    requestAnimationFrame(() => requestAnimationFrame(draw));
+    buttons.style.display = "none";
+    rareBanner.classList.remove("shown");
+    box.style.display = "";
+    document.getElementById("stick").classList.remove("out");
+    requestAnimationFrame(() => requestAnimationFrame(ritual));
 });
 
 /* =========================
