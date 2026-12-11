@@ -19,12 +19,48 @@ window.CATEGORY_NAMES = {
 /* カテゴリの中の小見出し（トップの一覧と /category/ で、この順にまとめて並べる）。
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
+  "life": [
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "valentine-jumbo", "nenga-kuji"]],
+    ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "kakizome", "yakudoshi", "ehou"]],
+    ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
+    ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
+    ["暮らしの便利ツール", ["whichcheap", "mojibake"]]
+  ],
+  "finance": [
+    ["投資・資産のシミュレーション", ["fukuri", "torikuzushi", "ikkatsu", "kuriage"]],
+    ["市場の動き", ["us-market"]]
+  ],
+  "tax": [
+    ["年収・手取り", ["tedori", "nenshu-kabe"]],
+    ["申告・手続き", ["nencho", "fukugyo", "zeikin-calendar"]]
+  ],
+  "work": [
+    ["文章を書く・数える", ["genkoyosi", "counter", "ai-checker"]],
+    ["ファイル変換・QRコード", ["img2pdf", "pdf2img", "qr"]],
+    ["時間・タスク管理", ["timer", "todolist"]],
+    ["開発者向け", ["seiki", "makejson"]]
+  ],
+  "math": [
+    ["情報・デジタル（符号化・n進数・論理回路）", ["huffman", "lz", "radix", "circuit"]],
+    ["線形代数（行列）", ["matrix", "hakidasi", "koyuchi"]],
+    ["方程式・式の計算", ["insubunkai", "renritsu", "ode"]],
+    ["統計・測定", ["hakohige", "yukosuji"]]
+  ],
+  "study": [
+    ["高校入試の内申点（2027年入試）", ["naishin-tokyo", "naishin-kanagawa", "naishin-saitama", "naishin-chiba", "naishin-aichi", "naishin-osaka"]],
+    ["大学・そのほかの学習", ["gpa", "typing-game"]]
+  ],
   "game": [
     ["パワプロ2026-2027 マイライフ攻略", ["mylife", "mylife-start", "kintoku", "shippo", "crystal", "crystal-banno", "mylife-nobi"]],
     ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "kintoku-list", "satei"]],
     ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
     ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
     ["そのほかのゲーム", ["gacha", "kyudan-clicker"]]
+  ],
+  "baseball": [
+    ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
+    ["選手・成績", ["player", "saber", "war", "milestone", "kings"]],
+    ["ドラフト", ["draft", "geneki-draft"]]
   ]
 };
 
@@ -43,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-11", id: "huffman", kind: "update", text: "すべてのカテゴリを、小見出しのまとまりに分けて表示（例：数学は「情報・デジタル」「線形代数」「方程式・式の計算」「統計・測定」）" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "ゲームのカテゴリを「パワプロ2026-2027 マイライフ攻略」「栄冠ナイン・特殊能力・査定」「パワプロ風の画像づくり」「麻雀」などのまとまりに分けて表示" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "パワプロ系のページのタイトルを【マイライフ】【栄冠ナイン】【パワプロ2026】で始まる形にそろえました" },
   { date: "2026-12-10", id: "kintoku-list", kind: "update", text: "特殊能力一覧・査定ツール：国際大会〇／✕は野手の特殊能力なので、投手の一覧と選択肢から外しました" },
