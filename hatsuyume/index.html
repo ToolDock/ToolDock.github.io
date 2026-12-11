@@ -28,7 +28,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "初夢はいつ見る夢のことですか？", "acceptedAnswer": {"@type": "Answer", "text": "いまは元日（1月1日）の夜から1月2日の朝にかけて見る夢を初夢とするのが一般的です。大みそかの夜から元日の朝、2日の夜から3日の朝とする考え方もあります。"}}, {"@type": "Question", "name": "一富士二鷹三茄子にはどんな意味がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "富士は「無事」「不死」、鷹は「高い」、なすびは「成す」に通じる縁起物です。続きに「四扇五煙草六座頭」もあります。"}}, {"@type": "Question", "name": "悪い初夢を見たらどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "夢占いでは、死ぬ夢や火事の夢のように、こわい夢がいいことの前ぶれ（逆夢）とされるものが多くあります。気にしすぎずに新しい年を始めましょう。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "初夢はいつ見る夢のことですか？", "acceptedAnswer": {"@type": "Answer", "text": "いまは元日（1月1日）の夜から1月2日の朝にかけて見る夢を初夢とするのが一般的です。大みそかの夜から元日の朝、2日の夜から3日の朝とする考え方もあります。"}}, {"@type": "Question", "name": "一富士二鷹三茄子にはどんな意味がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "富士は「無事」「不死」、鷹は「高い」、なすびは「成す」に通じる縁起物です。続きに「四扇五煙草六座頭」もあります。"}}, {"@type": "Question", "name": "悪い初夢を見たらどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "夢占いでは、死ぬ夢や火事の夢のように、こわい夢がいいことの前ぶれ（逆夢）とされるものが多くあります。気にしすぎずに新しい年を始めましょう。"}}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
 .container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
@@ -84,16 +84,22 @@ td.num{ text-align:right; white-space:nowrap; }
 .go{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:18px 0 6px; }
 .go .btn{ min-width:200px; font-size:1.05rem; }
 .picked{ text-align:center; font-size:.88rem; color:#5c6470; min-height:1.4em; }
-.res{ margin:16px auto 0; max-width:560px; border:3px solid #b8860b; background:linear-gradient(#fffaf0,#fff); padding:20px 18px; border-radius:12px; text-align:center; }
-.res .yr{ font-size:.9rem; color:#8a6d1a; font-weight:700; }
-.res .fortune{ font-size:clamp(44px, 13vw, 72px); font-weight:900; color:#c0392b; line-height:1.15; margin:4px 0; letter-spacing:.05em; }
-.res .lead{ font-weight:700; margin:0 0 10px; }
+.res{ position:relative; overflow:hidden; margin:16px auto 0; max-width:560px; color:#fdf6e3; padding:26px 20px 150px; border-radius:14px; text-align:center;
+  background:radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 86% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 8%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 24%, #fff 50%, transparent 51%),
+  linear-gradient(#0e1838 0%, #1d2b5c 55%, #7a3b52 82%, #f39a4a 100%); box-shadow:inset 0 0 0 3px #c9a227, inset 0 0 0 7px #0e1838, inset 0 0 0 8px #c9a227; font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif; }
+.res::before{ content:""; position:absolute; right:12%; bottom:46px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle, #ffe08a 0 42%, rgba(255,190,90,.75) 46%, rgba(255,160,80,0) 70%); }
+.res::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:120px; background:no-repeat center bottom/auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cpath d='M0 120 L110 120 L180 30 Q200 14 220 30 L290 120 L400 120 Z' fill='%23243a6b'/%3E%3Cpath d='M180 30 Q200 14 220 30 L234 48 L214 42 L206 54 L200 44 L194 54 L186 42 L166 48 Z' fill='%23f4f6fb'/%3E%3C/svg%3E"); }
+.res > *{ position:relative; z-index:1; }
+.res .yr{ font-size:.95rem; color:#e8c35a; font-weight:700; letter-spacing:.2em; }
+.res .fortune{ font-size:clamp(52px, 15vw, 84px); font-weight:800; line-height:1.1; margin:6px 0; letter-spacing:.08em; background:linear-gradient(#fff3c4, #e8c35a 55%, #b8862a); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(232,195,90,.25); }
+.res .lead{ font-weight:700; margin:0 0 12px; }
 .res .stars{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin:10px 0; text-align:left; }
-.res .stars div{ background:#fff; border:1px solid #ead9b0; padding:6px 10px; border-radius:8px; font-size:.92rem; }
-.res .stars b{ color:#c9a227; letter-spacing:1px; }
+.res .stars div{ background:rgba(255,255,255,.08); border:1px solid rgba(232,195,90,.45); padding:6px 10px; border-radius:8px; font-size:.92rem; }
+.res .stars b{ color:#ffd76a; letter-spacing:1px; }
 .res .mean{ text-align:left; margin:10px 0 0; padding:0; list-style:none; }
-.res .mean li{ padding:8px 0; border-top:1px dashed #e2cf9c; font-size:.93rem; }
-.res .lucky{ margin:10px 0 0; font-size:.92rem; }
+.res .mean li{ padding:8px 0; border-top:1px dashed rgba(232,195,90,.45); font-size:.93rem; }
+.res .lucky{ margin:12px 0 0; font-size:.92rem; }
+.res .lucky strong{ color:#ffd76a; }
 .acts{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 0; }
 
 </style>
@@ -247,30 +253,47 @@ function share() {
   if (!shareBox) shareBox = TDShare.attach($("shareBox"), () => `🌅 ${Y}年の初夢は「${last.ids.map(i => D[i][1]).join("・")}」。初夢占いの結果は【${last.f}】でした！`);
   shareBox.update();
 }
+const MIN = "'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif";
+if (document.fonts) { try { document.fonts.load(`800 40px "Shippori Mincho"`, "初夢占い年大中小末吉金運恋愛仕事健康見た夢ラッキーアイテムカラー開運アクション★☆" + D.map(d => d[1]).join("") + LUCKY_ITEM.join("") + LUCKY_COLOR.join("") + LUCKY_ACT.join("") + "最高の一年の幕開けいい流れに乗れる着実に運が育つ小さな幸せが積み重なる後半にかけて運が開けるとくにが好調です").catch(() => {}); } catch (e) {} }
 $("saveImg").onclick = () => {
   const o = last; if (!o) return;
-  const W = 720, H = 900, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const W = 720, H = 1000, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fff6e0"); g.addColorStop(1, "#ffffff");
+  /* 夜空から夜明けへ */
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#0e1838"); g.addColorStop(0.55, "#1d2b5c"); g.addColorStop(0.82, "#7a3b52"); g.addColorStop(1, "#f39a4a");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.strokeStyle = "#b8860b"; x.lineWidth = 8; x.strokeRect(20, 20, W - 40, H - 40);
-  x.textAlign = "center"; x.fillStyle = "#8a6d1a"; x.font = "700 30px 'Noto Sans JP', sans-serif"; x.fillText(Y + "年 初夢占い", W / 2, 90);
-  x.fillStyle = "#c0392b"; x.font = "900 140px 'Noto Sans JP', sans-serif"; x.fillText(o.f, W / 2, 250);
-  x.fillStyle = "#14161a"; x.font = "700 28px 'Noto Sans JP', sans-serif"; x.fillText(o.lead.replace("　", " "), W / 2, 315);
-  let dreams = "見た夢：" + o.ids.map(i => D[i][2] + D[i][1]).join("・");
-  x.font = "26px 'Noto Sans JP', sans-serif";
-  while (x.measureText(dreams).width > W - 100 && dreams.length > 6) dreams = dreams.slice(0, -2) + "…";
-  x.fillText(dreams, W / 2, 375);
-  const ks = ["金運", "恋愛運", "仕事運", "健康運"];
-  ks.forEach((k, j) => {
-    const yy = 450 + j * 62;
-    x.textAlign = "left"; x.fillStyle = "#14161a"; x.font = "700 32px 'Noto Sans JP', sans-serif"; x.fillText(k, 150, yy);
-    x.fillStyle = "#c9a227"; x.font = "36px 'Noto Sans JP', sans-serif"; x.fillText(star(o.st[j]), 330, yy);
+  for (let i = 0; i < 90; i++) { x.globalAlpha = 0.3 + Math.random() * 0.7; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H * 0.55, Math.random() * 1.6 + 0.3, 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+  /* 初日の出と富士山 */
+  const sx = W * 0.8, sy = H - 120, sg = x.createRadialGradient(sx, sy, 10, sx, sy, 140);
+  sg.addColorStop(0, "rgba(255,214,120,1)"); sg.addColorStop(0.4, "rgba(255,190,90,.8)"); sg.addColorStop(1, "rgba(255,160,80,0)");
+  x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, 140, 0, 7); x.fill();
+  x.fillStyle = "#ffe08a"; x.beginPath(); x.arc(sx, sy, 46, 0, 7); x.fill();
+  x.fillStyle = "#243a6b"; x.beginPath(); x.moveTo(0, H); x.lineTo(200, H); x.lineTo(320, H - 150); x.quadraticCurveTo(360, H - 176, 400, H - 150); x.lineTo(520, H); x.lineTo(W, H); x.closePath(); x.fill();
+  x.fillStyle = "#f4f6fb"; x.beginPath(); x.moveTo(320, H - 150); x.quadraticCurveTo(360, H - 176, 400, H - 150); x.lineTo(422, H - 122); x.lineTo(394, H - 130); x.lineTo(378, H - 114); x.lineTo(360, H - 132); x.lineTo(342, H - 114); x.lineTo(326, H - 130); x.lineTo(298, H - 122); x.closePath(); x.fill();
+  /* 金の枠 */
+  x.strokeStyle = "#c9a227"; x.lineWidth = 4; x.strokeRect(18, 18, W - 36, H - 36); x.lineWidth = 1.5; x.strokeRect(28, 28, W - 56, H - 56);
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.fillStyle = "#e8c35a"; x.font = `700 30px ${MIN}`; x.fillText(Y + "年　初夢占い", W / 2, 100);
+  const fg = x.createLinearGradient(0, 120, 0, 270); fg.addColorStop(0, "#fff3c4"); fg.addColorStop(0.55, "#e8c35a"); fg.addColorStop(1, "#b8862a");
+  x.fillStyle = fg; x.font = `800 150px ${MIN}`; x.fillText(o.f, W / 2, 262);
+  x.fillStyle = "#fdf6e3"; x.font = `700 30px ${MIN}`;
+  const [l1, l2] = o.lead.split("　"); x.fillText(l1, W / 2, 322); x.font = `500 26px ${MIN}`; x.fillText(l2 || "", W / 2, 362);
+  let dreams = "見た夢：" + o.ids.map(i => D[i][1]).join("・");
+  x.font = `500 24px ${MIN}`; x.fillStyle = "#e8c35a";
+  while (x.measureText(dreams).width > W - 120 && dreams.length > 6) dreams = dreams.slice(0, -2) + "…";
+  x.fillText(dreams, W / 2, 412);
+  ["金運", "恋愛運", "仕事運", "健康運"].forEach((k, j) => {
+    const yy = 482 + j * 56;
+    x.textAlign = "left"; x.fillStyle = "#fdf6e3"; x.font = `700 30px ${MIN}`; x.fillText(k, 170, yy);
+    x.fillStyle = "#ffd76a"; x.font = `34px ${MIN}`; x.fillText(star(o.st[j]), 330, yy);
   });
-  x.textAlign = "center"; x.fillStyle = "#14161a"; x.font = "26px 'Noto Sans JP', sans-serif";
-  x.fillText("ラッキーアイテム：" + o.item, W / 2, 730);
-  x.fillText("ラッキーカラー：" + o.color + "　開運アクション：" + o.act, W / 2, 775);
-  x.fillStyle = "#8a8f98"; x.font = "20px 'Noto Sans JP', sans-serif"; x.fillText("ToolDock 初夢占い" + Y, W / 2, H - 45);
+  x.textAlign = "center"; x.fillStyle = "#fdf6e3"; x.font = `500 25px ${MIN}`;
+  x.fillText("ラッキーアイテム　" + o.item, W / 2, 728);
+  x.fillText("ラッキーカラー　" + o.color, W / 2, 766);
+  x.fillText("開運アクション　" + o.act, W / 2, 804);
+  x.textAlign = "left"; x.fillStyle = "rgba(253,246,227,.8)"; x.font = `18px ${MIN}`; x.fillText("tooldock.github.io/hatsuyume/", 44, H - 44);
   c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "hatsuyume-" + Y + ".png" }]); }, "image/png");
 };
 })();

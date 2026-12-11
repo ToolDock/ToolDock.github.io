@@ -30,6 +30,10 @@
 
 <meta name="keywords" content="おみくじ,無料おみくじ,大吉,大凶,超大吉,運勢,占い,オンラインおみくじ,画像,共有">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+
 <style>
     body {
         font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
@@ -586,147 +590,248 @@ const PAPER_H = 1080;
 const canvas = document.getElementById("paper");
 const ctx = canvas.getContext("2d");
 
-const MINCHO = '"Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "MS Mincho", serif';
+const MINCHO = '"Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "MS Mincho", serif';
+
+/* ---- 縦書きの描き方 ---- */
+const V_ROTATE = "ー－―‐〜～…‥-「」『』（）()【】";
+const V_SMALL = "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
+const V_PUNCT = "、。，．";
+
+function vChar(c, ch, x, y, size) {
+    c.save();
+    c.translate(x, y);
+    if (V_ROTATE.includes(ch)) {
+        c.rotate(Math.PI / 2);
+    } else if (V_PUNCT.includes(ch)) {
+        c.translate(size * 0.6, -size * 0.6);
+    } else if (V_SMALL.includes(ch)) {
+        c.translate(size * 0.12, -size * 0.12);
+    }
+    c.fillText(ch, 0, 0);
+    c.restore();
+}
+
+/* 1列に収まる文字数で区切る。行頭に句読点が来ないよう、前の列へ送る */
+function vColumns(text, perCol) {
+    /* 「。」で終わる文ごとに列を改める */
+    const sentences = text.match(/[^。]+。?/g) || [text];
+    if (sentences.length > 1) return sentences.flatMap(t => vColumns(t, perCol));
+    /* 長い文は「、」で列を改める */
+    if ([...text].length > perCol + 2 && text.includes("、")) {
+        const parts = text.match(/[^、]+、?/g);
+        if (parts.length > 1) return parts.flatMap(t => vColumns(t, perCol));
+    }
+    const chars = [...text];
+    const cols = [];
+    let i = 0;
+    while (i < chars.length) {
+        let end = Math.min(i + perCol, chars.length);
+        if (chars.length - end <= 2) end = chars.length;  /* 残り2文字までは同じ列に入れる */
+        else if (V_PUNCT.includes(chars[end])) end++;
+        cols.push(chars.slice(i, end));
+        i = end;
+    }
+    return cols;
+}
+
+/* 右の列から左へ。x は1列目の中心 */
+function vText(c, text, x, top, size, opts = {}) {
+    const step = size * (opts.lh || 1.08);
+    const perCol = opts.perCol || 99;
+    const gap = opts.gap || size * 1.6;
+    const cols = vColumns(text, perCol);
+    cols.forEach((col, k) => {
+        col.forEach((ch, j) => vChar(c, ch, x - k * gap, top + step * j + size / 2, size));
+    });
+    return cols.length;
+}
+
+function kanjiNum(n) {
+    const d = "〇一二三四五六七八九";
+    if (n === 100) return "百";
+    const t = Math.floor(n / 10), o = n % 10;
+    return (t ? (t > 1 ? d[t] : "") + "十" : "") + (o ? d[o] : "");
+}
+
+/* 角印（四角いはんこ） */
+function drawHanko(c, cx, cy, color) {
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(-0.06);
+    c.globalAlpha = 0.88;
+    c.fillStyle = color;
+    const s = 74;
+    c.beginPath();
+    c.roundRect ? c.roundRect(-s / 2, -s / 2, s, s, 8) : c.rect(-s / 2, -s / 2, s, s);
+    c.fill();
+    /* かすれ */
+    c.globalCompositeOperation = "destination-out";
+    for (let i = 0; i < 90; i++) {
+        c.globalAlpha = Math.random() * 0.5;
+        c.fillRect(-s / 2 + Math.random() * s, -s / 2 + Math.random() * s, Math.random() * 3 + 1, Math.random() * 3 + 1);
+    }
+    c.globalCompositeOperation = "source-over";
+    c.globalAlpha = 1;
+    c.fillStyle = "#fffaf0";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = `800 22px ${MINCHO}`;
+    vChar(c, "開", 14, -14, 22); vChar(c, "運", 14, 14, 22);
+    vChar(c, "之", -14, -14, 22); vChar(c, "印", -14, 14, 22);
+    c.restore();
+}
+
+let fontLoadedFor = "";
 
 function drawPaper(result) {
+    if (!result.no) result.no = 1 + Math.floor(Math.random() * 100);
+
+    /* 明朝体（Webフォント）が読み込めたら描き直す */
+    const allText = "御神籤第番" + kanjiNum(result.no) + result.fortune.name + result.message +
+        result.items.map(i => i.label + i.value).join("") + "開運之印0123456789年月日";
+    if (document.fonts && fontLoadedFor !== allText) {
+        const want = allText;
+        Promise.all([
+            document.fonts.load(`500 20px "Shippori Mincho"`, want),
+            document.fonts.load(`800 20px "Shippori Mincho"`, want)
+        ]).then(() => {
+            fontLoadedFor = want;
+            if (currentResult === result) drawPaper(result);
+        }).catch(() => { fontLoadedFor = want; });
+    }
+
     ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-
     const { fortune } = result;
+    const W = PAPER_W, H = PAPER_H;
+    const red = fortune.gold ? "#a8791a" : "#b3232c";
+    const ink = "#2e261f";
 
-    /* --- 紙地 --- */
-
-    ctx.fillStyle = fortune.gold ? "#fdf8e8" : "#faf6ec";
-    ctx.fillRect(0, 0, PAPER_W, PAPER_H);
-
-    /* 和紙の繊維風の点 */
-    for (let i = 0; i < 900; i++) {
-        const x = Math.random() * PAPER_W;
-        const y = Math.random() * PAPER_H;
-        const a = Math.random() * 0.05;
-
-        ctx.fillStyle = `rgba(120, 100, 60, ${a})`;
-        ctx.fillRect(x, y, Math.random() * 6 + 1, 1);
+    /* --- 和紙 --- */
+    ctx.fillStyle = fortune.gold ? "#fbf4de" : "#f8f2e4";
+    ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1400; i++) {
+        ctx.fillStyle = `rgba(120, 100, 60, ${Math.random() * 0.06})`;
+        ctx.save();
+        ctx.translate(Math.random() * W, Math.random() * H);
+        ctx.rotate(Math.random() * Math.PI);
+        ctx.fillRect(0, 0, Math.random() * 10 + 2, 0.8);
+        ctx.restore();
+    }
+    /* 折り目（横に2本） */
+    for (const fy of [H / 3, H * 2 / 3]) {
+        const g = ctx.createLinearGradient(0, fy - 10, 0, fy + 10);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(0.5, "rgba(90,70,40,0.10)");
+        g.addColorStop(0.52, "rgba(255,255,255,0.35)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, fy - 10, W, 20);
     }
 
     /* --- 枠 --- */
-
-    const frameColor = fortune.gold ? "#c9a227" : "#b3232c";
-
-    ctx.strokeStyle = frameColor;
-    ctx.lineWidth = 8;
-    ctx.strokeRect(26, 26, PAPER_W - 52, PAPER_H - 52);
-
-    ctx.lineWidth = 2;
-    ctx.strokeRect(42, 42, PAPER_W - 84, PAPER_H - 84);
-
-    /* --- 見出し --- */
+    ctx.strokeStyle = red;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(22, 22, W - 44, H - 44);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(32, 32, W - 64, H - 64);
+    /* 四隅の飾り */
+    ctx.fillStyle = red;
+    for (const [x, y] of [[32, 32], [W - 32, 32], [32, H - 32], [W - 32, H - 32]]) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-6, -6, 12, 12);
+        ctx.restore();
+    }
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    ctx.fillStyle = frameColor;
-    ctx.font = `28px ${MINCHO}`;
-
-    ctx.fillText("御 神 籤", PAPER_W / 2, 104);
-
-    ctx.beginPath();
-    ctx.moveTo(PAPER_W / 2 - 90, 132);
-    ctx.lineTo(PAPER_W / 2 + 90, 132);
-    ctx.strokeStyle = frameColor;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    /* --- 運勢 --- */
-
-    const rankY = 268;
-
+    /* --- 見出しの帯 --- */
+    const bandTop = 44, bandH = 66;
     if (fortune.gold) {
-        const grad = ctx.createLinearGradient(0, rankY - 80, 0, rankY + 80);
-        grad.addColorStop(0, "#e8c35a");
-        grad.addColorStop(0.5, "#a8791a");
-        grad.addColorStop(1, "#e8c35a");
-        ctx.fillStyle = grad;
+        const g = ctx.createLinearGradient(0, bandTop, W, bandTop);
+        g.addColorStop(0, "#b8862a"); g.addColorStop(0.5, "#e8c35a"); g.addColorStop(1, "#b8862a");
+        ctx.fillStyle = g;
+    } else {
+        ctx.fillStyle = red;
+    }
+    ctx.fillRect(44, bandTop, W - 88, bandH);
+    ctx.fillStyle = "#fffaf0";
+    ctx.font = `800 38px ${MINCHO}`;
+    ctx.fillText("御　神　籤", W / 2, bandTop + bandH / 2 + 2);
+
+    /* --- 上の段：番号・運勢・お言葉（右から左へ） --- */
+    const upTop = 136, upBottom = 560;
+
+    /* 第○番 */
+    ctx.fillStyle = ink;
+    ctx.font = `500 24px ${MINCHO}`;
+    vText(ctx, "第" + kanjiNum(result.no) + "番", W - 82, upTop + 6, 24, { lh: 1.15 });
+
+    /* 運勢（赤い枠の中に大きく縦書き） */
+    const fx = W - 196, boxW = 140, boxTop = upTop, boxH = upBottom - upTop;
+    ctx.strokeStyle = red; ctx.lineWidth = 3;
+    ctx.strokeRect(fx - boxW / 2, boxTop, boxW, boxH);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(fx - boxW / 2 + 6, boxTop + 6, boxW - 12, boxH - 12);
+    const n = [...fortune.name].length;
+    const fsz = n >= 3 ? 104 : 132;
+    const fstep = fsz * 1.05;
+    const ftop = boxTop + (boxH - fstep * n) / 2;
+    if (fortune.gold) {
+        const g = ctx.createLinearGradient(0, ftop, 0, ftop + fstep * n);
+        g.addColorStop(0, "#e8c35a"); g.addColorStop(0.5, "#9a6c12"); g.addColorStop(1, "#e8c35a");
+        ctx.fillStyle = g;
     } else {
         ctx.fillStyle = fortune.color;
     }
+    ctx.font = `800 ${fsz}px ${MINCHO}`;
+    vText(ctx, fortune.name, fx, ftop, fsz, { lh: 1.05 });
+    if (fortune.gold) drawSparkles(ctx, fx, boxTop + boxH / 2);
 
-    /* 3文字の「超大吉」は少し縮めて収める */
-    const rankSize = fortune.name.length >= 3 ? 108 : 140;
-    ctx.font = `bold ${rankSize}px ${MINCHO}`;
-
-    ctx.fillText(fortune.name, PAPER_W / 2, rankY);
-
-    if (fortune.gold) {
-        drawSparkles(ctx, PAPER_W / 2, rankY);
-    }
-
-    /* --- 一言 --- */
-
-    ctx.fillStyle = "#3b3229";
-    ctx.font = `26px ${MINCHO}`;
-
-    const lines = wrapText(ctx, result.message, PAPER_W - 160);
-
-    /* 行数が変わっても以降のレイアウトがずれないよう、
-       一言は固定位置（MESSAGE_CENTER）を中心に上下へ振り分ける */
-
-    const MESSAGE_CENTER = 424;
-    const LINE_HEIGHT = 38;
-
-    const messageTop =
-        MESSAGE_CENTER - ((lines.length - 1) * LINE_HEIGHT) / 2;
-
-    lines.forEach((line, i) => {
-        ctx.fillText(line, PAPER_W / 2, messageTop + i * LINE_HEIGHT);
-    });
+    /* お言葉 */
+    ctx.fillStyle = ink;
+    ctx.font = `500 26px ${MINCHO}`;
+    const perCol = Math.floor((boxH - 16) / (26 * 1.06));
+    vText(ctx, result.message, fx - boxW / 2 - 50, upTop + 10, 26, { lh: 1.06, perCol, gap: 46 });
 
     /* --- 区切り --- */
+    const divY = 590;
+    ctx.strokeStyle = red; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(60, divY); ctx.lineTo(W / 2 - 18, divY); ctx.moveTo(W / 2 + 18, divY); ctx.lineTo(W - 60, divY); ctx.stroke();
+    ctx.save(); ctx.translate(W / 2, divY); ctx.rotate(Math.PI / 4); ctx.fillStyle = red; ctx.fillRect(-6, -6, 12, 12); ctx.restore();
 
-    const tableTop = 502;
-
-    ctx.beginPath();
-    ctx.moveTo(80, tableTop);
-    ctx.lineTo(PAPER_W - 80, tableTop);
-    ctx.strokeStyle = "rgba(179, 35, 44, 0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    /* --- 項目 --- */
-
-    const rowHeight = 46;
-
-    result.items.forEach((item, i) => {
-        const y = tableTop + 46 + i * rowHeight;
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = frameColor;
-        ctx.font = `26px ${MINCHO}`;
-        ctx.fillText(item.label, 96, y);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#3b3229";
-        ctx.font = `25px ${MINCHO}`;
-        ctx.fillText(item.value, PAPER_W - 96, y);
-
-        ctx.beginPath();
-        ctx.moveTo(96, y + 22);
-        ctx.lineTo(PAPER_W - 96, y + 22);
-        ctx.strokeStyle = "rgba(60, 50, 40, 0.12)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
+    /* --- 下の段：項目（右から左へ縦書き） --- */
+    const items = result.items;
+    const left = 54, right = W - 54;
+    const colW = (right - left) / items.length;
+    const lTop = 614, lH = 64, vTop = lTop + lH + 14;
+    items.forEach((item, i) => {
+        const cx = right - colW * (i + 0.5);
+        /* 見出し（赤地に白） */
+        ctx.fillStyle = red;
+        ctx.fillRect(cx - 17, lTop, 34, lH);
+        ctx.fillStyle = "#fffaf0";
+        ctx.font = `800 22px ${MINCHO}`;
+        vText(ctx, item.label, cx, lTop + 8, 22, { lh: 1.1 });
+        /* 中身 */
+        ctx.fillStyle = ink;
+        ctx.font = `500 23px ${MINCHO}`;
+        vText(ctx, item.value, cx, vTop, 23, { lh: 1.1, perCol: 11, gap: 26 });
+        /* 列の区切り */
+        if (i < items.length - 1) {
+            ctx.strokeStyle = "rgba(179, 35, 44, 0.22)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(cx - colW / 2, lTop); ctx.lineTo(cx - colW / 2, 970); ctx.stroke();
+        }
     });
 
-    /* --- 落款と日付 --- */
-
-    drawSeal(ctx, PAPER_W - 118, PAPER_H - 118, frameColor);
-
+    /* --- 日付・はんこ --- */
     ctx.textAlign = "left";
     ctx.fillStyle = "#7a6a55";
-    ctx.font = `22px ${MINCHO}`;
-    ctx.fillText(formatDate(new Date()), 96, PAPER_H - 130);
-
-    ctx.font = `20px ${MINCHO}`;
-    ctx.fillText("tooldock.github.io/omikuji/", 96, PAPER_H - 96);
+    ctx.font = `500 20px ${MINCHO}`;
+    ctx.fillText(formatDate(new Date()), 60, H - 82);
+    ctx.font = `500 16px ${MINCHO}`;
+    ctx.fillText("tooldock.github.io/omikuji/", 60, H - 56);
+    drawHanko(ctx, W - 96, H - 92, red);
 }
 
 function wrapText(context, text, maxWidth) {

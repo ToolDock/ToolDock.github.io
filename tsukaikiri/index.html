@@ -28,7 +28,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "値段は本物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年の相場をもとにした目安です。たとえばタワマンや別荘、絵画などは、場所や物によって値段が大きく変わります。"}}, {"@type": "Question", "name": "宝くじの当せん金に税金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "宝くじの当せん金は非課税で、所得税も住民税もかかりません。ただし、当たったお金を家族にあげると贈与税がかかることがあります。"}}, {"@type": "Question", "name": "レシートの画像はどうやって保存しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「レシートを画像で保存」を押すと、PNG画像で保存できます。スマホでは共有の画面が開くので、「画像を保存」を選んでください。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "値段は本物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年の相場をもとにした目安です。たとえばタワマンや別荘、絵画などは、場所や物によって値段が大きく変わります。"}}, {"@type": "Question", "name": "宝くじの当せん金に税金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "宝くじの当せん金は非課税で、所得税も住民税もかかりません。ただし、当たったお金を家族にあげると贈与税がかかることがあります。"}}, {"@type": "Question", "name": "レシートの画像はどうやって保存しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「レシートを画像で保存」を押すと、PNG画像で保存できます。スマホでは共有の画面が開くので、「画像を保存」を選んでください。"}}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
 body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
 .container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
@@ -105,14 +105,22 @@ td.num{ text-align:right; white-space:nowrap; }
 .it .n{ min-width:1.6em; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; }
 .it.has{ border-color:var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
 .recv{ margin:18px 0 0; }
-.receipt{ max-width:420px; margin:0 auto; background:#fff; border:1px solid var(--line); padding:18px 18px 14px; font-variant-numeric:tabular-nums; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-.receipt h3{ text-align:center; margin:0 0 2px; font-size:1.1rem; }
-.receipt .sub{ text-align:center; font-size:.8rem; color:#5c6470; margin:0 0 10px; }
-.receipt table{ width:100%; border-collapse:collapse; font-size:.85rem; }
-.receipt td{ padding:2px 0; vertical-align:top; }
+.receipt{ --rc:#fbfaf6; max-width:400px; margin:0 auto; background:var(--rc); color:#26231f; padding:26px 22px 22px; font-family:"DotGothic16","Noto Sans JP",monospace; font-variant-numeric:tabular-nums; filter:drop-shadow(0 2px 4px rgba(0,0,0,.12));
+  position:relative; margin-top:14px; margin-bottom:14px; }
+.receipt::before, .receipt::after{ content:""; position:absolute; left:0; right:0; height:14px; background:linear-gradient(-45deg, var(--rc) 7px, transparent 0) 0 0/14px 14px repeat-x, linear-gradient(45deg, var(--rc) 7px, transparent 0) 0 0/14px 14px repeat-x; }
+.receipt::before{ top:-14px; transform:scaleY(-1); }
+.receipt::after{ bottom:-14px; }
+.receipt h3{ text-align:center; margin:0 0 2px; font-size:1.25rem; letter-spacing:.08em; font-weight:400; }
+.receipt .sub{ text-align:center; font-size:.82rem; color:#5c5850; margin:0 0 4px; }
+.receipt .hr{ border:0; border-top:1px dashed #8a857a; margin:10px 0; }
+.receipt table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+.receipt td{ padding:3px 0; vertical-align:top; }
 .receipt td.r{ text-align:right; white-space:nowrap; padding-left:8px; }
-.receipt .sum td{ border-top:1px dashed #999; padding-top:6px; font-weight:800; }
-.receipt .empty{ text-align:center; color:#5c6470; font-size:.88rem; padding:10px 0; }
+.receipt .q td{ padding-top:0; color:#5c5850; font-size:.8rem; }
+.receipt .big td{ font-size:1.15rem; padding-top:6px; }
+.receipt .verdict{ margin:12px 0 4px; text-align:center; border:2px solid #26231f; padding:6px; font-size:1.05rem; }
+.receipt .bars{ height:44px; margin:12px auto 2px; width:80%; background:repeating-linear-gradient(90deg,#26231f 0 2px,transparent 2px 4px,#26231f 4px 7px,transparent 7px 9px,#26231f 9px 10px,transparent 10px 13px); }
+.receipt .empty{ text-align:center; color:#5c5850; font-size:.9rem; padding:10px 0; }
 .acts{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 0; }
 .toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#14161a; color:#fff; padding:8px 14px; border-radius:99px; font-size:.9rem; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
 .toast.on{ opacity:.95; }
@@ -254,12 +262,19 @@ function verdict() {
   if (p >= 0.5) return "半分以上使いました";
   return "まだまだ残っています";
 }
+const RNO = String(Math.floor(Math.random() * 9000000) + 1000000);
+function ymd() { const d = new Date(); const z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}/${z(d.getMonth() + 1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
+const yenc = n => "¥" + n.toLocaleString();
 function receipt() {
   const ls = lines();
-  $("receipt").innerHTML = `<h3>使い道レシート</h3><p class="sub">当せん金 ${yen(budget)}</p>` +
-    (ls.length ? `<table>${ls.map(([it, n]) => `<tr><td>${it[3]} ${it[1]}${n > 1 ? " ×" + n : ""}</td><td class="r">${yen(it[2] * n)}</td></tr>`).join("")}
-    <tr class="sum"><td>合計</td><td class="r">${yen(spent())}</td></tr><tr><td>残り</td><td class="r">${yen(left())}</td></tr></table><p class="sub" style="margin:8px 0 0">${verdict()}</p>`
-    : `<p class="empty">まだ何も買っていません</p>`);
+  const head = `<h3>★使い道レシート★</h3><p class="sub">ToolDock 宝くじ7億円使い切り店</p><p class="sub">${ymd()}　No.${RNO}</p><hr class="hr">`;
+  if (!ls.length) { $("receipt").innerHTML = head + `<p class="empty">まだ何も買っていません</p>`; return; }
+  $("receipt").innerHTML = head + `<table>${ls.map(([it, n]) => `<tr><td>${it[1]}</td><td class="r">${yenc(it[2] * n)}</td></tr>` + (n > 1 ? `<tr class="q"><td>　${yenc(it[2])} × ${n}</td><td></td></tr>` : "")).join("")}</table>
+    <hr class="hr"><table><tr><td>点数</td><td class="r">${ls.reduce((a, x) => a + x[1], 0)}点</td></tr>
+    <tr class="big"><td>合計</td><td class="r">${yenc(spent())}</td></tr>
+    <tr><td>お預り（当せん金）</td><td class="r">${yenc(budget)}</td></tr>
+    <tr class="big"><td>残り</td><td class="r">${yenc(left())}</td></tr></table>
+    <div class="verdict">${verdict()}</div><div class="bars"></div><p class="sub">またのご当せんをお待ちしております</p>`;
 }
 function all() { bar(); items(); receipt(); share(); save(); }
 $("items").addEventListener("click", e => {
@@ -290,31 +305,54 @@ function share() {
   if (!shareBox) shareBox = TDShare.attach($("shareBox"), shareText);
   shareBox.update();
 }
-$("saveImg").onclick = () => {
-  const ls = lines(), W = 720, lh = 40, top = 190, H = top + Math.max(1, ls.length) * lh + 230;
+/* 画像に使うフォントは、開いたときに読み込んでおく（保存ボタンを押してから待つと、スマホで共有の画面が開けない） */
+if (document.fonts) { try { document.fonts.load(`32px "DotGothic16"`, "使い道レシート★0123456789¥,合計残りお預当せん金点数またのご当せんをお待ちしております宝くじ7億円使い切り店半分以上使いましたまだまだ残っていますあと少しで達成" + ITEMS.map(x => x[1]).join("")).catch(() => {}); } catch (e) {} }
+function drawReceipt() {
+  const F = "'DotGothic16', 'Noto Sans JP', monospace";
+  const ls = lines(), W = 760, pad = 56, lh = 46;
+  const rows = ls.reduce((a, x) => a + (x[1] > 1 ? 2 : 1), 0) || 1;
+  const H = 330 + rows * lh + 520;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
-  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#14161a"; x.textAlign = "center";
-  x.font = "900 40px 'Noto Sans JP', sans-serif"; x.fillText("使い道レシート", W / 2, 70);
-  x.font = "26px 'Noto Sans JP', sans-serif"; x.fillStyle = "#5c6470"; x.fillText("宝くじ " + yen(budget) + " が当たったら", W / 2, 115);
-  x.strokeStyle = "#999"; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(40, 145); x.lineTo(W - 40, 145); x.stroke();
-  x.fillStyle = "#14161a"; x.font = "26px 'Noto Sans JP', sans-serif";
-  let y = top;
-  if (!ls.length) { x.textAlign = "center"; x.fillText("まだ何も買っていません", W / 2, y); y += lh; }
+  /* 紙（上下はギザギザ） */
+  x.fillStyle = "#e9e6df"; x.fillRect(0, 0, W, H);
+  x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = 18; x.shadowOffsetY = 4;
+  x.beginPath(); const z = 14, m = 24;
+  x.moveTo(m, m + z);
+  for (let px = m; px < W - m; px += z * 2) { x.lineTo(px + z, m); x.lineTo(Math.min(px + z * 2, W - m), m + z); }
+  x.lineTo(W - m, H - m - z);
+  for (let px = W - m; px > m; px -= z * 2) { x.lineTo(px - z, H - m); x.lineTo(Math.max(px - z * 2, m), H - m - z); }
+  x.closePath(); x.fillStyle = "#fbfaf6"; x.fill(); x.restore();
+  const L = m + pad, R = W - m - pad;
+  x.fillStyle = "#26231f"; x.textBaseline = "alphabetic";
+  const t = (s, y, size, align = "left", xx) => { x.font = `${size}px ${F}`; x.textAlign = align; x.fillText(s, xx !== undefined ? xx : (align === "left" ? L : align === "right" ? R : W / 2), y); };
+  const dash = y => { x.save(); x.strokeStyle = "#8a857a"; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke(); x.restore(); };
+  let y = 120;
+  t("★使い道レシート★", y, 44, "center"); y += 48;
+  x.fillStyle = "#5c5850"; t("ToolDock 宝くじ7億円使い切り店", y, 24, "center"); y += 34;
+  t(ymd() + "  No." + RNO, y, 24, "center"); y += 30; x.fillStyle = "#26231f";
+  dash(y); y += 50;
+  if (!ls.length) { t("まだ何も買っていません", y, 28, "center"); y += lh; }
   for (const [it, n] of ls) {
-    x.textAlign = "left";
-    let name = it[3] + " " + it[1] + (n > 1 ? " ×" + n : "");
-    while (x.measureText(name).width > 430 && name.length > 4) name = name.slice(0, -2) + "…";
-    x.fillText(name, 40, y);
-    x.textAlign = "right"; x.fillText(yen(it[2] * n), W - 40, y); y += lh;
+    let name = it[1]; x.font = `30px ${F}`;
+    while (x.measureText(name).width > R - L - 240 && name.length > 3) name = name.slice(0, -2) + "…";
+    t(name, y, 30); t(yenc(it[2] * n), y, 30, "right"); y += lh;
+    if (n > 1) { x.fillStyle = "#5c5850"; t("  " + yenc(it[2]) + " × " + n, y - 12, 24); x.fillStyle = "#26231f"; y += lh - 12; }
   }
-  x.beginPath(); x.moveTo(40, y - 10); x.lineTo(W - 40, y - 10); x.stroke();
-  x.font = "800 30px 'Noto Sans JP', sans-serif";
-  x.textAlign = "left"; x.fillText("合計", 40, y + 30); x.textAlign = "right"; x.fillText(yen(spent()), W - 40, y + 30);
-  x.textAlign = "left"; x.fillText("残り", 40, y + 75); x.textAlign = "right"; x.fillText(yen(left()), W - 40, y + 75);
-  x.textAlign = "center"; x.fillStyle = "#c0392b"; x.font = "900 32px 'Noto Sans JP', sans-serif"; x.fillText(verdict(), W / 2, y + 135);
-  x.fillStyle = "#8a8f98"; x.font = "20px 'Noto Sans JP', sans-serif"; x.fillText("ToolDock 宝くじ7億円使い切りシミュレーター", W / 2, H - 25);
+  dash(y - 18); y += 30;
+  t("点数", y, 28); t(ls.reduce((a, q) => a + q[1], 0) + "点", y, 28, "right"); y += 54;
+  t("合計", y, 38); t(yenc(spent()), y, 38, "right"); y += 50;
+  t("お預り（当せん金）", y, 28); t(yenc(budget), y, 28, "right"); y += 54;
+  t("残り", y, 38); t(yenc(left()), y, 38, "right"); y += 40;
+  x.lineWidth = 3; x.strokeRect(L, y, R - L, 70); t(verdict(), y + 47, 32, "center"); y += 110;
+  /* バーコード */
+  let bx = L + 60; while (bx < R - 60) { const w = 1 + Math.floor(Math.random() * 4); x.fillRect(bx, y, w, 70); bx += w + 1 + Math.floor(Math.random() * 4); }
+  y += 110; x.fillStyle = "#5c5850"; t("またのご当せんをお待ちしております", y, 24, "center");
+  y += 34; t("tooldock.github.io/tsukaikiri/", y, 20, "center");
+  return c;
+}
+$("saveImg").onclick = () => {
+  const c = drawReceipt();
   c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "tsukaimichi-receipt.png" }]); }, "image/png");
 };
 syncBudget(); tabs(); all();
