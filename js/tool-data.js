@@ -52,7 +52,7 @@ window.SUBGROUPS = {
   ],
   "game": [
     ["パワプロ2026-2027 マイライフ攻略", ["mylife", "mylife-start", "kintoku", "shippo", "crystal", "crystal-banno", "mylife-nobi"]],
-    ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "eikan-tensei", "eikan-kokusai", "eikan-kintoku-hon", "kintoku-list", "satei"]],
+    ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "eikan-tensei", "eikan-kokusai", "eikan-kintoku-hon", "eikan-tanabata", "kintoku-list", "satei"]],
     ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
     ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
     ["そのほかのゲーム", ["gacha", "kyudan-clicker"]]
@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-11", id: "eikan-tanabata", kind: "new", text: "【栄冠ナイン】七夕イベントの選択肢とおすすめを公開（画像つき）" },
   { date: "2026-12-11", id: "eikan-kintoku", kind: "update", text: "栄冠ナインの金特ページを4つに分けました（金特の取り方一覧・金特持ちの転生選手一覧・国際大会・金特本）" },
   { date: "2026-12-11", id: "huffman", kind: "update", text: "すべてのカテゴリを、小見出しのまとまりに分けて表示（例：数学は「情報・デジタル」「線形代数」「方程式・式の計算」「統計・測定」）" },
   { date: "2026-12-11", id: "mylife", kind: "update", text: "ゲームのカテゴリを「パワプロ2026-2027 マイライフ攻略」「栄冠ナイン・特殊能力・査定」「パワプロ風の画像づくり」「麻雀」などのまとまりに分けて表示" },
@@ -730,6 +731,15 @@ window.TOOLS = [
     seoDesc: "パワプロ2026-2027の栄冠ナインで金特を取る方法は、金特本・国際大会・転生選手の3つ。全56種の金特ごとに、どの方法で取れるかを検索できます。おかわり・ストレートキラーは金特本か転生、国際大会はタイトルを取れば狙った金特が確定。",
     category: "game",
     url: "/eikan-kintoku/"
+  },
+  {
+    id: "eikan-tanabata",
+    title: "【栄冠ナイン】七夕イベントの選択肢とおすすめ",
+    desc: "7月7日に必ず起きる七夕イベントの、短冊の願い3択の効果と選び方。基本は「野球がうまく」。",
+    seoTitle: "【栄冠ナイン】七夕イベントの選択肢とおすすめ｜7月7日の願い3択の効果",
+    seoDesc: "パワプロ2026-2027の栄冠ナインで、7月7日に必ず起きる七夕イベント。短冊の願い3択（みんな野球がうまくなりますように・みんなの学力が上がりますように・甲子園大会に出場したい）の効果と、どれを選べばいいかを画像つきでまとめました。基本は「野球がうまく」、勝ちを優先するなら「甲子園」。どれを選んでもリスクはありません。",
+    category: "game",
+    url: "/eikan-tanabata/"
   },
   {
     id: "eikan-tensei",
