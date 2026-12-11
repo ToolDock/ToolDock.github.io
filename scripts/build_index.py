@@ -44,6 +44,31 @@ def parse_tools():
     return categories, tools
 
 
+def parse_subgroups():
+    """tool-data.js の window.SUBGROUPS（カテゴリの中の小見出し）を読む。{カテゴリ: [(見出し, [id…]), …]}"""
+    import json
+    js = DATA.read_text(encoding="utf-8")
+    m = re.search(r"window\.SUBGROUPS\s*=\s*(\{.*?\n\});", js, re.S)
+    return {k: [(g[0], g[1]) for g in v] for k, v in json.loads(m.group(1)).items()} if m else {}
+
+
+def group_items(key, items, subgroups):
+    """カテゴリ key のツールを、小見出しごとに分ける。[(見出し or None, [tool…]), …]"""
+    groups = subgroups.get(key)
+    if not groups:
+        return [(None, items)]
+    by_id = {t["id"]: t for t in items}
+    out, used = [], set()
+    for name, ids in groups:
+        g = [by_id[i] for i in ids if i in by_id]
+        used.update(t["id"] for t in g)
+        out.append([name, g])
+    rest = [t for t in items if t["id"] not in used]
+    if rest:
+        out[-1][1].extend(rest)
+    return [(n, g) for n, g in out if g]
+
+
 def parse_id_list(name):
     """tool-data.js の window.<name> = ["id", …]; を読む"""
     js = DATA.read_text(encoding="utf-8")
@@ -161,25 +186,38 @@ def render(categories, tools):
         out.append(f'  <section class="cat c-{key}" id="cat-{key}">')
         out.append(f'  <h2>{html.escape(labels[key])}'
                    f'<span class="cat-n">{len(items)}</span></h2>')
-        out.append('  <ul class="tool-grid">')
-        for t in items:
-            out.append(card(t))
-        out.append("  </ul>")
+        for sub, g in group_items(key, items, SUBS):
+            if sub:
+                out.append(f'  <h3 class="sub-h">{html.escape(sub)}<span class="cat-n">{len(g)}</span></h3>')
+            out.append('  <ul class="tool-grid">')
+            for t in g:
+                out.append(card(t))
+            out.append("  </ul>")
         out.append("  </section>")
     out.append(END)
     return "\n".join(out)
 
 
 CATEGORY = ROOT / "category" / "index.html"
+SUBS = parse_subgroups()
 
 
 def render_category(tools):
     """「すべてのツール」のページ（/category/）のカード。?cat= での絞り込みは、ページのJSが data-cat を見て行う"""
     out = [BEGIN]
-    for t in tools:
-        cat = html.escape(t["category"])
-        out.append(f'  <a class="tool-card c-{cat}" data-cat="{cat}" href="{html.escape(t["url"])}">'
-                   f'<h2>{html.escape(t["title"])}</h2><p>{html.escape(t["desc"])}</p></a>')
+    order = []
+    for t in tools:                       # カテゴリが最初に出てくる順を保つ
+        if t["category"] not in order:
+            order.append(t["category"])
+    for key in order:
+        items = [t for t in tools if t["category"] == key]
+        cat = html.escape(key)
+        for sub, g in group_items(key, items, SUBS):
+            if sub:
+                out.append(f'  <h3 class="sub-h c-{cat}" data-cat="{cat}">{html.escape(sub)}</h3>')
+            for t in g:
+                out.append(f'  <a class="tool-card c-{cat}" data-cat="{cat}" href="{html.escape(t["url"])}">'
+                           f'<h2>{html.escape(t["title"])}</h2><p>{html.escape(t["desc"])}</p></a>')
     out.append(END)
     return "\n".join(out)
 
