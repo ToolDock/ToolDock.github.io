@@ -80,6 +80,7 @@ td.num{ text-align:right; white-space:nowrap; }
 .answer{ border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:14px 16px; margin:0 0 18px; }
 .answer p{ margin:0 0 6px; } .answer p:last-child{ margin:0; }
 .answer .h{ font-weight:800; font-size:1.05rem; }
+.wish-t th:first-child{ width:38%; } .wish-t th:last-child, .wish-t td.mk{ width:3em; text-align:center; white-space:nowrap; } .wish-t td.mk{ font-size:1.2rem; font-weight:800; color:var(--c); } .wish-t tr.rec td{ background:color-mix(in srgb, var(--c) 7%, #fff); }
 .shot{ margin:10px 0 14px; } .shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); }
 .shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
 .wish{ display:grid; gap:10px; margin:0 0 16px; }
@@ -112,11 +113,14 @@ td.num{ text-align:right; white-space:nowrap; }
 </div>
 
 <h2>3つの願いと効果</h2>
-<div class="wish">
-<div><b>みんな野球がうまくなりますように！<span class="tag">おすすめ</span></b><p>部員全員が、個別練習で練習している項目の経験値をもらえます。</p></div>
-<div><b>みんなの学力が上がりますように！</b><p>部員全員の偏差値が3.0上がります。</p></div>
-<div><b>甲子園大会に出場したい！<span class="tag sub">勝ち優先なら</span></b><p>部員全員の信頼度とテンションが上がります。信頼度が高いと、試合で活躍しやすくなります。</p></div>
-</div>
+<div class="table-scroll"><table class="plain wish-t">
+<thead><tr><th>選択肢</th><th>効果（部員全員）</th><th>評価</th></tr></thead>
+<tbody>
+<tr class="rec"><td><strong>みんな野球がうまくなりますように！</strong></td><td>個別練習で練習している項目の経験値をもらえる</td><td class="mk">◎</td></tr>
+<tr><td><strong>みんなの学力が上がりますように！</strong></td><td>偏差値が3.0上がる</td><td class="mk">△</td></tr>
+<tr><td><strong>甲子園大会に出場したい！</strong></td><td>信頼度とテンションが上がる（信頼度が高いと試合で活躍しやすい）</td><td class="mk">○</td></tr>
+</tbody></table></div>
+<p class="note">◎ 基本はこれ　○ 勝つことを優先するなら　△ 選ぶ理由が少ない</p>
 <figure class="shot"><img src="/eikan-tanabata/img/tanabata-wish.jpg" width="1280" height="720" alt="七夕イベントの選択肢。「みんな野球がうまくなりますように！」「みんなの学力が上がりますように！」「甲子園大会に出場したい！」の3つから選ぶ画面" loading="lazy" decoding="async"><figcaption>短冊に書く願いは3択。上から順に、練習の経験値・偏差値・信頼度とテンション。</figcaption></figure>
 
 </div>
