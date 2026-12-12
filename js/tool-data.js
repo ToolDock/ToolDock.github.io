@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-12", id: "kyudan-clicker", kind: "fix", text: "Googleアプリなどで「消す」「やり直す」「優勝してシーズンを終える」が押せなかったのを修正（タイピング練習・何切る問題道場・7億円使い切りも）" },
   { date: "2026-12-12", id: "tsukaikiri", kind: "update", text: "7億円使い切り：長押しで加速しながら一気に買えるように。買うときにお金の音が鳴ります（消すこともできます）" },
   { date: "2026-12-11", id: "eikan-tanabata", kind: "update", text: "七夕イベントの選択肢と効果を表にまとめました。7億円使い切りシミュレーターの品目を見やすく" },
   { date: "2026-12-11", id: "omikuji", kind: "update", text: "おみくじの箱を、振ると番号の棒が出てくる六角形の御神籤箱に作り直しました" },

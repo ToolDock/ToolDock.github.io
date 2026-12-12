@@ -23,6 +23,7 @@
 <script> const CURRENT_TOOL = "kyudan-clicker"; </script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
+<script src="/js/two-step.js"></script>
 <script src="/js/analytics.js"></script>
 
 <!-- Google AdSense -->
@@ -1086,7 +1087,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     const add = pennantsFor(S.allTime) - S.flags; if (add < 1 || retirePending) return;
     const keep = KEEP[pk("keep")];
     const wb = winBonus();
-    if (!confirm("優勝してシーズンを終えますか？\nペナント +" + add + "本（生産 +" + add * 10 + "%）、殿堂ポイント +" + hallGain(add, wb) + "pt（ペナント分 " + add + " ×やり込み倍率 +" + wb.rate + "% ＋ やり込みボーナス " + wb.total + "）をもらえます。\nファン・強化は最初から、施設は" + (keep ? Math.round(keep * 100) + "%を残して" : "") + "最初からになります。")) return;
+    if (!twoStepArm($("win"), "もう一度押すと、優勝してシーズンを終えます（ファン・強化・施設は最初から）", 6000)) { toast("ペナント +" + add + "本、殿堂ポイント +" + hallGain(add, wb) + "pt。ファン・強化は最初から、施設は" + (keep ? Math.round(keep * 100) + "%を残して" : "") + "最初からになります"); return; }
     if (!S.rookies.length) { finishWin(-1); return; }
     retirePending = true; w8();
     const used = S.retired.map(r => r.no);
@@ -1132,12 +1133,12 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
   $("exportBtn").addEventListener("click", () => { save(); $("saveText").value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $("saveText").select(); toast("書き出しました。文字をコピーしてください"); });
   $("importBtn").addEventListener("click", () => {
     try { const v = JSON.parse(decodeURIComponent(escape(atob($("saveText").value.trim())))); if (!v || typeof v !== "object" || !("allTime" in v)) throw 0;
-      if (!confirm("読み込むと、いまのデータは上書きされます。よろしいですか？")) return;
+      if (!twoStepArm($("importBtn"), "もう一度押すと上書き")) return;
       S = load(v); S.saved = now(); save(); syncTeamForm(); townKey = ""; buildTown(); refresh(true); updateText(); toast("読み込みました");
     } catch (e) { toast("読み込めませんでした。文字が全部コピーされているか確かめてください"); }
   });
   $("reset").addEventListener("click", () => {
-    if (!confirm("データをすべて消して最初からやり直しますか？\nペナント・殿堂・実績も消え、元に戻せません。")) return;
+    if (!twoStepArm($("reset"), "もう一度押すと、ペナント・殿堂・実績もすべて消えます（元に戻せません）", 5000)) return;
     S = fresh(); save(); syncTeamForm(); townKey = ""; buildTown(); refresh(true); updateText(); toast("最初からはじめます");
   });
 
@@ -1161,7 +1162,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     const wbx = winBonus();
     $("winInfo").innerHTML = "優勝でもらえる殿堂ポイント：" + hallGain(Math.max(0, add), wbx) + "pt（ペナント分 " + Math.max(0, add) + " ×やり込み倍率 +" + wbx.rate + "% ＋ やり込みボーナス " + wbx.total + "）<br>" +
       wbx.parts.map(p => p[0] + " +" + p[1]).join("　") + "<br>やり込むほどボーナスと倍率が増えます（ボーナス1につき倍率 +5%。本拠地の格・今シーズンのファン・施設100ごと・強化10ごと・10勝ごと・指名した新人）";
-    if (add >= 1) w.textContent = "優勝してシーズンを終える（ペナント +" + add + "・殿堂 +" + hallGain(add, wbx) + "pt）";
+    if (add >= 1 && w.dataset.armed !== "1") w.textContent = "優勝してシーズンを終える（ペナント +" + add + "・殿堂 +" + hallGain(add, wbx) + "pt）";
     else { const need = Math.pow(S.flags + 1, 3) * 1e6; w.textContent = "優勝まで あと " + fmt(Math.max(0, need - S.allTime)) + "人"; }
     $("wl").textContent = S.w + "勝" + S.l + "敗" + (S.streak >= 2 ? "（" + S.streak + "連勝中）" : "");
     $("games").innerHTML = S.games.map(g => `<span class="${g ? "w" : "l"}">${g ? "○" : "●"}</span>`).join("");

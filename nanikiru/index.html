@@ -26,6 +26,7 @@ if (/[?&]q=\d/.test(location.search)) { document.documentElement.classList.add("
 </script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
+<script src="/js/two-step.js"></script>
 <script src="/js/analytics.js"></script>
 
 <!-- Google AdSense -->
@@ -752,7 +753,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     });
     $("answer").addEventListener("click", () => { if (chosen >= 0) judge(chosen); });
     $("next").addEventListener("click", nextQ);
-    $("resetScore").addEventListener("click", () => { if (!confirm("段位と戦績を消しますか？")) return; const lv = rec.lv, md = rec.mode; rec = blank(); rec.lv = lv; rec.mode = md; saveRec(); showRec(); location.reload(); });
+    $("resetScore").addEventListener("click", () => { if (!twoStepArm($("resetScore"), "もう一度押すと、段位と戦績を消します")) return; const lv = rec.lv, md = rec.mode; rec = blank(); rec.lv = lv; rec.mode = md; saveRec(); showRec(); location.reload(); });
     /* ホーム：モード（と、トレーニングなら難易度）を選んで開始 */
     const curMode = () => homeMode;
     function syncMode() {

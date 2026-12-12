@@ -39,4 +39,36 @@
       action();
     });
   };
+
+  /*
+   * 条件を確かめてから2回押しにしたいとき用。押されたときに呼ぶと、
+   * 1回目はボタンを「もう一度押すと…」にして false、数秒以内の2回目は true を返す。
+   * 確かめている間は btn.dataset.armed が "1" になる（ほかの処理でボタンの文字を書き換えないための目印）。
+   *
+   *   if (!twoStepArm(btn, "もう一度押すと、記録を消します")) return;
+   */
+  window.twoStepArm = function (btn, armedText, ms) {
+    if (!btn) return true;
+    if (btn.dataset.armed === "1") {
+      clearTimeout(btn._tsTimer);
+      btn._tsRestore();
+      return true;
+    }
+    var original = btn.textContent;
+    var saved = { color: btn.style.color, borderColor: btn.style.borderColor, fontWeight: btn.style.fontWeight };
+    btn._tsRestore = function () {
+      delete btn.dataset.armed;
+      btn.textContent = original;
+      btn.style.color = saved.color;
+      btn.style.borderColor = saved.borderColor;
+      btn.style.fontWeight = saved.fontWeight;
+    };
+    btn.dataset.armed = "1";
+    btn.textContent = armedText || "もう一度押すと実行します";
+    btn.style.color = "#dc2626";
+    btn.style.borderColor = "#dc2626";
+    btn.style.fontWeight = "700";
+    btn._tsTimer = setTimeout(btn._tsRestore, ms || 4000);
+    return false;
+  };
 })();

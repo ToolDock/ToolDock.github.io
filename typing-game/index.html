@@ -23,6 +23,7 @@
 <script> const CURRENT_TOOL = "typing-game"; </script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
+<script src="/js/two-step.js"></script>
 <script src="/js/analytics.js"></script>
 
 <!-- Google AdSense -->
@@ -1007,7 +1008,7 @@ function histSvg(runs) {
 function bindClear() {
   const b = $("clearBtn"); if (!b) return;
   b.onclick = () => {
-    if (!confirm("これまでの記録・分析・ローマ字のクセをすべて消します。よろしいですか？")) return;
+    if (!twoStepArm(b, "もう一度押すと、記録・分析・ローマ字のクセをすべて消します")) return;
     S.hist = []; S.agg = emptyAgg(); S.pref = {}; save();
     renderHist(); renderAna();
   };
