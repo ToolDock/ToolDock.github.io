@@ -20,7 +20,7 @@ window.CATEGORY_NAMES = {
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
   "life": [
-    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "nenga-kuji"]],
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
     ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-13", id: "loto7", kind: "new", text: "ロト7・ロト6・ナンバーズ・ビンゴ5の専用シミュレーターを公開。1等の確率、何口買えば当たるか、期待値をまとめました" },
   { date: "2026-12-12", id: "kyudan-clicker", kind: "fix", text: "Googleアプリなどで「消す」「やり直す」「優勝してシーズンを終える」が押せなかったのを修正（タイピング練習・何切る問題道場・7億円使い切りも）" },
   { date: "2026-12-12", id: "tsukaikiri", kind: "update", text: "7億円使い切り：長押しで加速しながら一気に買えるように。買うときにお金の音が鳴ります（消すこともできます）" },
   { date: "2026-12-11", id: "eikan-tanabata", kind: "update", text: "七夕イベントの選択肢と効果を表にまとめました。7億円使い切りシミュレーターの品目を見やすく" },
@@ -862,6 +863,42 @@ window.TOOLS = [
     seoDesc: "2026年の年末ジャンボ宝くじ（第1134回・1等7億円）と年末ジャンボミニ（第1135回）の発売期間は11月24日〜12月25日、抽せん日は12月31日。手元の券の組と番号を入れておけば、抽せんのあとに当たりが分かります。公式発表の当せん金と本数のとおりに買ったつもりで抽せんもでき、等級ごとの確率、30枚・100枚・300枚買ったときに当たる確率、期待値、去年（2025年）との違い、ミニとどちらがいいかも載せています。",
     category: "life",
     url: "/nenmatsu-jumbo/"
+  },
+  {
+    id: "loto7",
+    title: "ロト7シミュレーター",
+    desc: "ロト7を好きな口数だけ抽せん。1等の確率、何口買えば当たるか、期待値。",
+    seoTitle: "ロト7シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値",
+    seoDesc: "ロト7を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は1,029万5,472分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口300円で約134円）、キャリーオーバーをまとめました。",
+    category: "life",
+    url: "/loto7/"
+  },
+  {
+    id: "loto6",
+    title: "ロト6シミュレーター",
+    desc: "ロト6・ミニロトを好きな口数だけ抽せん。1等の確率、何口買えば当たるか、期待値。",
+    seoTitle: "ロト6シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値",
+    seoDesc: "ロト6を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は609万6,454分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口200円で約90円）、キャリーオーバーをまとめました。ミニロトも試せます。",
+    category: "life",
+    url: "/loto6/"
+  },
+  {
+    id: "numbers",
+    title: "ナンバーズシミュレーター",
+    desc: "ナンバーズ3・4のストレート・ボックスを抽せん。確率と期待値、何回で当たるか。",
+    seoTitle: "ナンバーズシミュレーター｜ナンバーズ3・4のストレート・ボックスの確率と期待値",
+    seoDesc: "ナンバーズ4・ナンバーズ3を好きな口数だけ買ったつもりで抽せんするシミュレーター。ストレートの確率はナンバーズ4が1万分の1、ナンバーズ3が1,000分の1。ボックスとの違い、当せん金（理論値）、何口買えば当たるか、期待値をまとめました。",
+    category: "life",
+    url: "/numbers/"
+  },
+  {
+    id: "bingo5",
+    title: "ビンゴ5シミュレーター",
+    desc: "ビンゴ5を好きな口数だけ抽せん。ライン数ごとの確率と期待値。",
+    seoTitle: "ビンゴ5シミュレーター｜1等の確率とライン数ごとの当せん金・期待値",
+    seoDesc: "ビンゴ5を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等（8ライン）の確率は39万625分の1。ライン数ごとの当せん金（理論値）と確率、何口買えば当たるか、期待値（1口200円で約90円）をまとめました。",
+    category: "life",
+    url: "/bingo5/"
   },
   {
     id: "valentine-jumbo",

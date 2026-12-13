@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ビンゴ5シミュレーター｜1等の確率とライン数ごとの当せん金・期待値 - ToolDock</title>
+<meta name="description" content="ビンゴ5を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等（8ライン）の確率は39万625分の1。ライン数ごとの当せん金（理論値）と確率、何口買えば当たるか、期待値（1口200円で約90円）をまとめました。">
+<link rel="canonical" href="https://tooldock.github.io/bingo5/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="ビンゴ5シミュレーター｜1等の確率とライン数ごとの当せん金・期待値 | ToolDock">
+<meta property="og:description" content="ビンゴ5を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等（8ライン）の確率は39万625分の1。ライン数ごとの当せん金（理論値）と確率、何口買えば当たるか、期待値（1口200円で約90円）をまとめました。">
+<meta property="og:url" content="https://tooldock.github.io/bingo5/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/bingo5.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "bingo5"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<meta name="keywords" content="ビンゴ5,シミュレーター,シュミレーター,当選確率,1等,何口買えば当たる,期待値,当せん金,抽せん日">
+
+<style>
+    body {
+        font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 20px;
+        color: var(--ink);
+        line-height: 1.7;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto 24px;
+        background: var(--surface);
+        --pad: 30px;
+        padding: var(--pad);
+        border: 1px solid var(--line);
+        box-sizing: border-box;
+    }
+
+    h2 {
+        margin-top: 32px;
+        font-size: var(--fs-h2);
+        border-bottom: 2px solid var(--c);
+        padding-bottom: 8px;
+    }
+
+    h3 {
+        margin: 24px 0 8px;
+        font-size: var(--fs-h3);
+    }
+
+    /* ===== 入力 ===== */
+
+    .form {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 14px 18px;
+        align-items: center;
+        margin: 0 0 20px;
+    }
+
+    .form > label,
+    .form > .label {
+        font-weight: 700;
+        font-size: var(--fs-m);
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: var(--fs-b);
+    }
+
+    #lottery { width: 100%; max-width: 460px; }
+
+    .count-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #count { width: 150px; text-align: right; }
+
+    .count-row .unit { font-weight: 700; }
+
+    .count-row .cost {
+        margin-left: 4px;
+        font-weight: 700;
+    }
+
+    .count-limit {
+        margin: 6px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    .count-limit.over {
+        color: #b91c1c;
+        font-weight: 700;
+    }
+
+    .quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .quick button,
+    .seg label,
+    .tiers-edit button,
+    .sub-btn {
+        padding: 5px 12px;
+        border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: var(--fs-s);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .quick button:hover,
+    .sub-btn:hover { border-color: var(--c); }
+
+    .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .seg input:checked + span {
+        color: #fff;
+    }
+
+    .seg label:has(input:checked) {
+        background: var(--c);
+        border-color: var(--c);
+        color: #fff;
+    }
+
+    .seg-note {
+        margin: 6px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    .run {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .run button, #chkAdd {
+        padding: 12px 28px;
+        border: 0;
+        border-radius: var(--r-ctl);
+        background: var(--c);
+        color: #fff;
+        font: inherit;
+        font-size: var(--fs-b);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .run button:hover, #chkAdd:hover { filter: brightness(0.92); }
+
+    .lottery-meta {
+        margin: 0;
+        font-size: var(--fs-s);
+    }
+
+    /* ===== 結果 ===== */
+
+    .result[hidden] { display: none; }
+
+    .result-title {
+        margin: 28px 0 10px;
+        font-size: var(--fs-h3);
+        font-weight: 700;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 2px solid var(--ink);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+        padding: 12px 14px;
+        border-left: 1px solid var(--line-soft);
+    }
+
+    .stat:first-child { border-left: 0; }
+
+    .stat .k {
+        display: block;
+        font-size: var(--fs-s);
+        font-weight: 700;
+    }
+
+    .stat .v {
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .stat .v small {
+        font-size: var(--fs-s);
+        font-weight: 700;
+    }
+
+    .plus { color: #15803d; }
+    .minus { color: #b91c1c; }
+
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table.tiers {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 0;
+        font-size: var(--fs-m);
+        font-variant-numeric: tabular-nums;
+    }
+
+    table.tiers th,
+    table.tiers td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    table.tiers th:first-child,
+    table.tiers td:first-child { text-align: left; }
+
+    table.tiers thead th {
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+        font-size: var(--fs-s);
+    }
+
+    table.tiers tr.hit td {
+        background: var(--gold-soft);
+        font-weight: 700;
+    }
+
+    table.tiers tr.hit td:nth-child(4) { color: var(--gold); }
+
+    table.tiers tfoot td {
+        border-top: 2px solid var(--ink);
+        border-bottom: 0;
+        font-weight: 700;
+    }
+
+    .note {
+        margin: 8px 0 0;
+        font-size: var(--fs-s);
+    }
+
+    /* 1万回くり返したとき */
+    .many {
+        margin: 28px 0 0;
+    }
+
+    .many-lead {
+        margin: 0 0 10px;
+        font-size: var(--fs-m);
+    }
+
+    .dist {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--fs-s);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dist li {
+        display: grid;
+        grid-template-columns: 210px 1fr 64px;
+        gap: 10px;
+        align-items: center;
+        padding: 3px 0;
+    }
+
+    .dist .bar {
+        position: relative;
+        height: 14px;
+        background: var(--surface-2);
+    }
+
+    .dist .bar i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: var(--c);
+    }
+
+    .dist li.gain .bar i { background: #15803d; }
+
+    .dist .pct { text-align: right; font-weight: 700; }
+
+    /* 自分で入力 */
+    .tiers-edit[hidden] { display: none; }
+
+    .tiers-edit {
+        margin: 0 0 20px;
+        padding: 14px 0 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .tiers-edit table {
+        border-collapse: collapse;
+        font-size: var(--fs-m);
+    }
+
+    .tiers-edit th,
+    .tiers-edit td {
+        padding: 4px 6px 4px 0;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .tiers-edit th { font-size: var(--fs-s); }
+
+    .tiers-edit input.name { width: 110px; }
+    .tiers-edit input.prize { width: 150px; text-align: right; }
+    .tiers-edit input.odds { width: 150px; text-align: right; }
+
+    .tiers-edit .row-del {
+        padding: 4px 10px;
+    }
+
+    .tiers-edit .edit-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .tiers-edit .edit-foot label { font-weight: 700; }
+
+    #customPrice { width: 100px; text-align: right; }
+
+    #copySource { max-width: 100%; }
+
+    .guide-table {
+        border-collapse: collapse;
+        font-size: var(--fs-m);
+    }
+
+    .guide-table th,
+    .guide-table td {
+        padding: 6px 12px 6px 0;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: left;
+    }
+
+    .guide-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .guide-table td.num, .guide-table td:first-child { white-space: nowrap; }
+
+    .nen-link {
+        margin: 0 0 18px;
+        padding: 10px 14px;
+        border-left: 4px solid var(--c);
+        background: var(--bg);
+        font-size: var(--fs-m);
+    }
+
+    footer.container {
+        font-size: var(--fs-s);
+    }
+
+    @media (max-width: 760px) {
+        body { padding: 12px; }
+        .container { --pad: 18px; }
+        .form { grid-template-columns: 1fr; gap: 6px; }
+        .form > label, .form > .label { margin-top: 10px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat:nth-child(3) { border-left: 0; }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+        .stat .v { font-size: 20px; }
+        table.tiers { font-size: var(--fs-s); }
+        table.tiers th, table.tiers td { padding: 7px 6px; }
+        .dist li { grid-template-columns: 1fr 64px; }
+        .dist .bar { grid-column: 1 / -1; grid-row: 2; }
+        .tiers-edit input { font-size: var(--fs-m); padding: 6px; }
+        .tiers-edit input.prize { width: 104px; }
+        .tiers-edit input.odds { width: 92px; }
+        .tiers-edit input.name { width: 62px; }
+        .tiers-edit .row-del { padding: 4px 6px; }
+    }
+
+    /* ===== 当せん番号の確認 ===== */
+    .chk-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+    .chk-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: var(--fs-s); }
+    .chk-form input[type="text"], .chk-form select {
+        box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line-input);
+        border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+    }
+    #chkAdd { padding: 9px 22px; }
+    #chkKumi { width: 5em; }
+    #chkBan { width: 8em; }
+    #chkN { width: 6em; box-sizing: border-box; padding: 8px 10px; font-size: 16px; }
+    .chk-err { color: #b91c1c; font-weight: 700; margin: 8px 0 4px; min-height: 1em; }
+    .chk-list { list-style: none; margin: 12px 0 0; padding: 0; }
+    .chk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-ctl); margin-bottom: 8px; }
+    .chk-list .t { font-weight: 700; flex: 1 1 auto; }
+    .chk-list .r { flex: 1 1 100%; order: 3; }
+    .chk-list li.win { background: #fef3c7; border-color: #f59e0b; }
+    .chk-list .sub-btn { margin-left: auto; }
+    .chk-sum { font-weight: 700; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ビンゴ5の1等が当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "39万625分の1です。8マスの数字がすべて当たり、8ラインそろったときに1等になります。"}}, {"@type": "Question", "name": "ビンゴ5の抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎週水曜日です。"}}, {"@type": "Question", "name": "ビンゴ5で何か当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1ライン以上そろって7等以上が当たる確率は、1口で約16.6%です。"}}]}</script>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>ビンゴ5シミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "ビンゴ5シミュレーター", "item": "https://tooldock.github.io/bingo5/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+
+    <div class="td-banner">
+      <h1>ビンゴ5シミュレーター</h1>
+
+      <p class="description">
+          ビンゴ5を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。ライン数ごとの確率もまとめました。
+      </p>
+    </div>
+
+    <p class="nen-link"><a href="#rule"><strong>ビンゴ5のルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>
+    <p class="nen-link"><a href="/takarakuji/"><strong>ジャンボ宝くじやほかのくじは、宝くじシミュレーターへ</strong></a></p>
+
+    <div class="form">
+        <label for="lottery">宝くじ</label>
+        <div>
+            <select id="lottery"></select>
+            <p class="lottery-meta" id="lotteryMeta"></p>
+        </div>
+
+        <label for="count">買う数</label>
+        <div>
+            <div class="count-row">
+                <input type="number" id="count" min="1" step="1" value="30" inputmode="numeric">
+                <span class="unit" id="countUnit">枚</span>
+                <span class="cost" id="cost"></span>
+            </div>
+            <p class="count-limit" id="countLimit"></p>
+            <div class="quick" id="quick"></div>
+        </div>
+
+        <span class="label" id="howLabel">買い方</span>
+        <div id="howBox">
+            <div class="seg" role="radiogroup" aria-labelledby="howLabel">
+                <label><input type="radio" name="how" value="renban" checked><span>連番</span></label>
+                <label><input type="radio" name="how" value="bara"><span>バラ</span></label>
+            </div>
+            <p class="seg-note" id="howNote"></p>
+        </div>
+    </div>
+
+    <div class="tiers-edit" id="tiersEdit" hidden>
+        <p class="note" style="margin:0 0 8px">当せん金と確率を自分で入れられます。確率は「◯分の1」の◯を入れてください。</p>
+        <div class="table-scroll"><table>
+            <thead><tr><th>等級</th><th>当せん金（円）</th><th>確率（◯分の1）</th><th></th></tr></thead>
+            <tbody id="editRows"></tbody>
+        </table></div>
+        <div class="edit-foot">
+            <button type="button" class="sub-btn" id="addRow">等級を足す</button>
+            <label for="customPrice">1枚の値段</label>
+            <span><input type="number" id="customPrice" min="1" step="1" value="300"> 円</span>
+            <button type="button" class="sub-btn" id="copyFrom">ほかの宝くじの数字を読み込む</button>
+            <select id="copySource" aria-label="読み込む宝くじ"></select>
+        </div>
+    </div>
+
+    <div class="run">
+        <button type="button" id="draw">抽せんする</button>
+        <span class="note" id="theory" style="margin:0"></span>
+    </div>
+
+    <div class="result" id="result" hidden>
+
+        <p class="result-title" id="resultTitle"></p>
+
+        <div class="stats">
+            <div class="stat"><span class="k">買った金額</span><span class="v" id="sCost"></span></div>
+            <div class="stat"><span class="k">当せん金</span><span class="v" id="sWin"></span></div>
+            <div class="stat"><span class="k">収支</span><span class="v" id="sNet"></span></div>
+            <div class="stat"><span class="k">回収率</span><span class="v" id="sRate"></span></div>
+        </div>
+
+        <div class="table-scroll">
+            <table class="tiers">
+                <thead>
+                    <tr>
+                        <th>等級</th>
+                        <th>当せん金</th>
+                        <th>確率</th>
+                        <th>当たった数</th>
+                        <th>当せん金の計</th>
+                        <th>1つ以上当たる確率</th>
+                    </tr>
+                </thead>
+                <tbody id="tierRows"></tbody>
+                <tfoot><tr><td>合計</td><td></td><td></td><td id="totalHits"></td><td id="totalWin"></td><td id="anyHit"></td></tr></tfoot>
+            </table>
+        </div>
+        <p class="note" id="tierNote"></p>
+
+        <div class="many" id="many">
+            <p class="result-title" id="manyTitle"></p>
+            <p class="many-lead" id="manyLead"></p>
+
+            <div class="stats">
+                <div class="stat"><span class="k">黒字になった割合</span><span class="v" id="mPlus"></span></div>
+                <div class="stat"><span class="k">収支の真ん中</span><span class="v" id="mMedian"></span></div>
+                <div class="stat"><span class="k">回収率の平均</span><span class="v" id="mMean"></span></div>
+                <div class="stat"><span class="k">いちばん良かった回</span><span class="v" id="mBest"></span></div>
+            </div>
+
+            <ul class="dist" id="dist" aria-label="回収率の分かれ方"></ul>
+            <p class="note" id="manyNote"></p>
+        </div>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>ほかの数字選択式くじ</b><br>・<a href="/loto6/">ロト6シミュレーター</a><br>・<a href="/loto7/">ロト7シミュレーター</a><br>・<a href="/numbers/">ナンバーズシミュレーター</a><br>・<a href="/tsukaikiri/">宝くじ7億円使い切りシミュレーター</a>：当たったら何に使う？</div>
+
+    <h2>使い方</h2>
+    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口200円で、最大1,000万口まで試せます。</p>
+
+    <h2 id="rule">ビンゴ5のルールと抽せん日</h2>
+    <ul>
+        <li>3×3のマスのうち、真ん中（FREE）を除く<strong>8マス</strong>に、それぞれ決まった5つの数字から1つずつ選びます。1口<strong>200円</strong>です。</li>
+        <li>抽せんは<strong>毎週水曜日</strong>。8マスそれぞれの当せん数字が選ばれます。</li>
+        <li>当たったマスでそろった縦・横・ななめの<strong>ライン数</strong>で等級が決まります。8ラインそろえば1等です。</li>
+    </ul>
+
+    <h2>当せん金と確率</h2>
+    <div class="table-scroll"><table>
+<thead><tr><th>等級</th><th>当せん金（理論値）</th><th>確率</th></tr></thead>
+<tbody>
+<tr><td>1等（8ライン）</td><td class="num">5,556,200円</td><td class="num">390,625分の1</td></tr>
+<tr><td>2等（6ライン）</td><td class="num">30万円</td><td class="num">24,414分の1</td></tr>
+<tr><td>3等（5ライン）</td><td class="num">45,000円</td><td class="num">8,138分の1</td></tr>
+<tr><td>4等（4ライン）</td><td class="num">18,200円</td><td class="num">2,035分の1</td></tr>
+<tr><td>5等（3ライン）</td><td class="num">2,500円</td><td class="num">313分の1</td></tr>
+<tr><td>6等（2ライン）</td><td class="num">700円</td><td class="num">59分の1</td></tr>
+<tr><td>7等（1ライン）</td><td class="num">200円</td><td class="num">6.9分の1</td></tr>
+</tbody></table></div>
+    <p class="note">当せん金は理論値です。実際の金額は、その回の売り上げと当せん口数で決まります。</p>
+
+    <h2>何口買えば当たる？</h2>
+    <div class="table-scroll"><table>
+<thead><tr><th>買う口数</th><th>金額</th><th>7等以上</th><th>5等以上</th><th>3等以上</th></tr></thead>
+<tbody>
+<tr><td>1口</td><td class="num">200円</td><td class="num">16.6%</td><td class="num">0.39%</td><td class="num">0.02%</td></tr>
+<tr><td>10口</td><td class="num">2,000円</td><td class="num">83.8%</td><td class="num">3.8%</td><td class="num">0.17%</td></tr>
+<tr><td>50口</td><td class="num">1万円</td><td class="num">99.9%以上</td><td class="num">17.6%</td><td class="num">0.83%</td></tr>
+<tr><td>100口</td><td class="num">2万円</td><td class="num">99.9%以上</td><td class="num">32.0%</td><td class="num">1.7%</td></tr>
+<tr><td>1,000口</td><td class="num">20万円</td><td class="num">99.9%以上</td><td class="num">97.9%</td><td class="num">15.3%</td></tr>
+</tbody></table></div>
+    <p>
+        7等（1ライン・200円）以上は、1口でも約16.6%の確率で当たります。
+        1等は39万625分の1なので、ロト6やロト7よりはずっと当たりやすいくじです。
+    </p>
+
+    <h2>期待値と回収率</h2>
+    <p>
+        理論値の当せん金で計算すると、1口200円に対して戻ってくる平均は<strong>約90円</strong>（回収率 約45%）です。
+        買う口数を増やしても回収率は上がりません。
+    </p>
+
+    <h2>よくある質問</h2>
+
+    <p><strong>Q. ビンゴ5の1等が当たる確率は？</strong><br>
+    A. 39万625分の1です。8マスの数字がすべて当たり、8ラインそろったときに1等になります。</p>
+
+    <p><strong>Q. ビンゴ5の抽せん日はいつですか？</strong><br>
+    A. 毎週水曜日です。</p>
+
+    <p><strong>Q. ビンゴ5で何か当たる確率は？</strong><br>
+    A. 1ライン以上そろって7等以上が当たる確率は、1口で約16.6%です。</p>
+
+
+    <h2>注意</h2>
+    <ul>
+        <li>結果は確率どおりに作った架空の抽せんです。実際の当せん番号とは関係ありません。</li>
+        <li>当せん金は理論値です。実際の当せん金は回ごとに変わります。</li>
+        <li>数字選択式の宝くじの当せん金も、宝くじと同じく非課税です。</li>
+    </ul>
+
+</div>
+
+<footer class="container">
+    このツールは完全にブラウザ上で動作します。入力した内容が外部に送信されることはありません。
+</footer>
+
+<script>window.TK_ONLY = ["bingo5"];</script>
+<script src="/takarakuji/sim.js"></script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
+<a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
+<a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
+<a href="/hatsuyume/" class="related-tool-card"><h3>初夢占い2027</h3><p>初夢で見た夢を選ぶと、夢の意味と2027年の運勢を占います。一富士二鷹三茄子から、歯が抜ける夢まで約45種。</p></a>
+<a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
+<a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
+<a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
+<a href="/loto7/" class="related-tool-card"><h3>ロト7シミュレーター</h3><p>ロト7を好きな口数だけ抽せん。1等の確率、何口買えば当たるか、期待値。</p></a>
+<a href="/loto6/" class="related-tool-card"><h3>ロト6シミュレーター</h3><p>ロト6・ミニロトを好きな口数だけ抽せん。1等の確率、何口買えば当たるか、期待値。</p></a>
+<a href="/numbers/" class="related-tool-card"><h3>ナンバーズシミュレーター</h3><p>ナンバーズ3・4のストレート・ボックスを抽せん。確率と期待値、何回で当たるか。</p></a>
+<a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
+<a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
+<a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
+<a href="/kotoshi-kanji/" class="related-tool-card"><h3>今年の漢字メーカー2026</h3><p>6つの質問であなたの2026年を表す漢字を診断し、筆で書いたような画像に。自分で選んだ漢字も書けます。</p></a>
+<a href="/yakudoshi/" class="related-tool-card"><h3>厄年2027 チェッカー・早見表</h3><p>生まれ年を入れるだけで、2027年（令和9年）が本厄・前厄・後厄かがわかる。家族まとめて確認でき、次の厄年も。</p></a>
+<a href="/ehou/" class="related-tool-card"><h3>恵方巻の方角2027 恵方コンパス</h3><p>2027年の恵方は北北西やや北。スマホをかざすと恵方の向きを矢印で教えてくれるコンパス。</p></a>
+<a href="/kakizome/" class="related-tool-card"><h3>書き初めジェネレーター2027</h3><p>好きな言葉と名前を入れるだけで、半紙に筆で書いたような書き初めの画像が作れます。</p></a>
+<a href="/nokori/" class="related-tool-card"><h3>人生の残り回数カウンター</h3><p>生年月日から、あと何回お正月・桜・誕生日を迎えられるか、心臓があと何億回動くかなど30以上の残り回数を数えます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

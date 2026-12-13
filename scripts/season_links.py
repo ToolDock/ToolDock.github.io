@@ -25,12 +25,16 @@ LINK = {
     "otoshidama": ("お年玉の相場", "年齢別の金額のめやす"),
     "yakudoshi": ("厄年の早見表", "今年の本厄・前厄・後厄"),
     "ehou": ("今年の恵方", "恵方の向き（恵方巻・節分）"),
+    "loto7": ("ロト7シミュレーター", "1等の確率と、何口買えば当たるか"),
+    "loto6": ("ロト6シミュレーター", "ミニロトも。1等の確率と期待値"),
+    "numbers": ("ナンバーズシミュレーター", "ナンバーズ3・4のストレート・ボックス"),
+    "bingo5": ("ビンゴ5シミュレーター", "ライン数ごとの確率と期待値"),
 }
 
 # ページ: (案内するページ, 入れる場所)。"article" は本文のいちばん上、"before:…" はその見出しの前
 PLAN = {
     "nenmatsu-jumbo": (["tsukaikiri", "nenga-kuji"], "before:<h2>使い方</h2>"),
-    "takarakuji": (["tsukaikiri", "nenmatsu-jumbo"], "before:<h2>使い方</h2>"),
+    "takarakuji": (["tsukaikiri", "nenmatsu-jumbo", "loto7", "loto6", "numbers", "bingo5"], "before:<h2>使い方</h2>"),
     "valentine-jumbo": (["tsukaikiri", "nenmatsu-jumbo"], "before:<h2>使い方</h2>"),
     "omikuji": (["hatsuyume", "kakizome"], "before:<h2>出現確率</h2>"),
     "nenga-kuji": (["nenmatsu-jumbo", "otoshidama"], "article"),
