@@ -1,6 +1,7 @@
 https://tooldock.github.io/
 https://tooldock.github.io/about/
 https://tooldock.github.io/ai-checker/
+https://tooldock.github.io/bingo5/
 https://tooldock.github.io/category/
 https://tooldock.github.io/circuit/
 https://tooldock.github.io/contact/
@@ -35,6 +36,8 @@ https://tooldock.github.io/kintoku/
 https://tooldock.github.io/kotoshi-kanji/
 https://tooldock.github.io/koyuchi/
 https://tooldock.github.io/kyudan-clicker/
+https://tooldock.github.io/loto6/
+https://tooldock.github.io/loto7/
 https://tooldock.github.io/lz/
 https://tooldock.github.io/magic/
 https://tooldock.github.io/mahjong-words/
@@ -54,6 +57,7 @@ https://tooldock.github.io/nenshu-kabe/
 https://tooldock.github.io/nokori/
 https://tooldock.github.io/nouryoku-pitcher/
 https://tooldock.github.io/nouryoku/
+https://tooldock.github.io/numbers/
 https://tooldock.github.io/ode/
 https://tooldock.github.io/omikuji/
 https://tooldock.github.io/otoshidama/
