@@ -290,6 +290,15 @@ window.TOOLS = [
   },
 
   {
+    id: "blog",
+    title: "管理人のブログ",
+    desc: "ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。",
+    category: "life",
+    url: "/blog/",
+    hidden: true
+  },
+
+  {
     id: "torikuzushi",
     title: "取り崩しシミュレーター",
     desc: "貯めた資産を取り崩すと何歳まで持つのか、資産が尽きる確率を出すツール。",
