@@ -31,25 +31,54 @@ SITE = "https://tooldock.github.io"
 BLOG_NAME = "管理人のブログ"
 
 CSS = """
-body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; }
-.container{ max-width:820px; margin:0 auto; background:var(--surface); padding:28px; border:1px solid var(--line); }
-.tool-article{ max-width:820px; }
-.post-meta{ font-size:.9rem; margin:6px 0 0; opacity:.9; }
-.post-list{ list-style:none; margin:0; padding:0; }
-.post-list li{ border:1px solid var(--line); background:#fff; padding:14px 16px; margin:0 0 10px; }
-.post-list a{ font-weight:800; font-size:1.08rem; text-decoration:none; }
-.post-list a:hover{ text-decoration:underline; }
-.post-list .d{ display:block; font-size:.85rem; color:#5c6470; margin:2px 0 4px; }
-.post-list p{ margin:0; font-size:.93rem; }
-.blog-body figure{ margin:14px 0; }
-.blog-body figure img{ display:block; width:100%; height:auto; border:1px solid var(--line); }
-.blog-body figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
-.blog-body table{ width:100%; border-collapse:collapse; font-size:.93rem; margin:8px 0 14px; }
-.blog-body th, .blog-body td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
-.blog-body th{ background:var(--surface-2, #f4f4f2); }
+/* ツールのページ（灰色の地に白い枠）とは別の、note のような読みもの向けの見た目 */
+html, body{ background:#fff !important; }
+body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; }
+.blog-wrap{ max-width:680px; margin:0 auto; padding:8px 20px 0; }
+.post-head{ box-sizing:border-box; max-width:680px; margin:28px auto 0; padding:0 20px; }
+.post-head h1{ font-size:30px; line-height:1.5; font-weight:800; margin:0 0 18px; letter-spacing:.01em; }
+.post-head .lead{ font-size:16px; line-height:1.9; color:#555; margin:0 0 18px; }
+.byline{ display:flex; align-items:center; gap:10px; margin:0 0 8px; }
+.byline .av{ width:38px; height:38px; border-radius:50%; background:#1f2328; color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px; letter-spacing:.02em; flex:none; }
+.byline .nm{ font-weight:700; font-size:14px; line-height:1.3; }
+.byline .dt{ font-size:13px; color:#888; line-height:1.3; }
+.blog-body.tool-article{ max-width:680px; margin:28px auto 0; padding:0 20px; background:transparent; border:0; font-size:17px; line-height:2; color:#222; }
+.blog-body.tool-article p{ margin:0 0 1.7em; }
+.blog-body.tool-article h2{ font-size:23px; line-height:1.5; margin:2.6em 0 .9em; padding:0; border:0; font-weight:800; }
+.blog-body.tool-article h3{ font-size:19px; line-height:1.5; margin:2em 0 .7em; font-weight:800; }
+.blog-body.tool-article h2:first-child, .blog-body.tool-article h3:first-child{ margin-top:0; }
+.blog-body.tool-article ul{ margin:0 0 1.7em; padding-left:1.4em; }
+.blog-body.tool-article li{ margin:0 0 .5em; }
+.blog-body.tool-article a{ color:#1f8a70; text-decoration:underline; text-underline-offset:3px; }
+.blog-body.tool-article strong{ font-weight:800; background:linear-gradient(transparent 62%, #fff3a8 62%); }
+.blog-body figure{ margin:2em 0; }
+.blog-body figure img{ display:block; width:100%; height:auto; border-radius:8px; }
+.blog-body figcaption{ font-size:13px; color:#888; margin-top:8px; text-align:center; line-height:1.6; }
+.blog-body.tool-article table{ width:100%; border-collapse:collapse; font-size:15px; line-height:1.7; margin:0 0 1.7em; }
+.blog-body.tool-article th, .blog-body.tool-article td{ border:0; border-bottom:1px solid #e6e6e6; padding:10px 8px; text-align:left; vertical-align:top; }
+.blog-body.tool-article th{ background:#f6f6f6; font-weight:700; }
 .table-scroll{ overflow-x:auto; }
-.blog-nav{ margin:24px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:.95rem; }
-@media (max-width:600px){ body{ padding:12px; } .container{ padding:16px; } }
+.blog-body .td-ad-mid{ margin:2.4em 0; }
+.blog-nav{ margin:3.4em 0 0; padding-top:24px; border-top:1px solid #e6e6e6; font-size:15px; line-height:1.9; }
+.blog-nav .h{ font-weight:800; margin:0 0 8px; }
+.blog-nav ul{ list-style:none; padding:0 !important; }
+.post-list{ list-style:none; margin:0; padding:0; }
+.post-list li{ padding:22px 0; border-bottom:1px solid #e6e6e6; margin:0 !important; }
+.post-list li:first-child{ padding-top:4px; }
+.post-list a{ display:block; color:#222 !important; text-decoration:none !important; font-weight:800; font-size:20px; line-height:1.55; }
+.post-list a:hover{ color:#1f8a70 !important; }
+.post-list .d{ display:block; font-size:13px; color:#888; margin:6px 0 6px; }
+.post-list p{ margin:0 !important; font-size:15px; line-height:1.8; color:#555; }
+nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:border-box; }
+@media (max-width:600px){
+  .post-head{ margin-top:18px; padding:0 16px; }
+  .post-head h1{ font-size:24px; }
+  .blog-body.tool-article{ padding:0 16px; font-size:16px; line-height:1.95; }
+  .blog-body.tool-article h2{ font-size:20px; }
+  .blog-body.tool-article h3{ font-size:17px; }
+  .post-list a{ font-size:18px; }
+  nav.breadcrumb{ padding:12px 16px 0; }
+}
 """
 
 
@@ -141,6 +170,10 @@ def date_ja(d):
     return f"{int(y)}年{int(m)}月{int(dd)}日"
 
 
+BYLINE = ('<div class="byline"><span class="av" aria-hidden="true">TD</span>'
+          '<span><span class="nm">ToolDockの管理人</span><br><span class="dt">{date}</span></span></div>')
+
+
 def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="max-image-preview:large">\n'
     nav = ' <span class="bc-sep">›</span> '.join(
@@ -174,15 +207,13 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
 <style>{CSS}</style>
 </head>
 
-<body>
+<body class="blog">
 <nav class="breadcrumb" aria-label="パンくずリスト">{nav}</nav>
 
-<div class="container">
-<div class="td-banner">
+<header class="post-head">
     <h1>{esc(h1)}</h1>
-    <p class="post-meta">{lead}</p>
-</div>
-</div>
+    {lead}
+</header>
 
 <article class="tool-article blog-body">
 {content}
@@ -204,12 +235,12 @@ def main(argv):
         others = [q for q in public if q["slug"] != p["slug"]][:5]
         content += '\n\n<div class="blog-nav">'
         if others:
-            content += "<strong>ほかの記事</strong><ul>" + "".join(f'<li><a href="/blog/{q["slug"]}/">{esc(q["title"])}</a></li>' for q in others) + "</ul>"
+            content += '<p class="h">ほかの記事</p><ul>' + "".join(f'<li><a href="/blog/{q["slug"]}/">{esc(q["title"])}</a></li>' for q in others) + "</ul>"
         content += f'<p><a href="/blog/">{BLOG_NAME}の記事一覧へ</a></p></div>'
         d = OUT / p["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(
             p["title"], p["description"], url, p["title"],
-            f'{date_ja(p["date"])}　{BLOG_NAME}' + ("（下書き）" if p["draft"] else ""), content,
+            BYLINE.format(date=date_ja(p["date"]) + ("（下書き）" if p["draft"] else "")), content,
             noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None))), encoding="utf-8")
     if public:
         lst = '<ul class="post-list">' + "".join(
@@ -219,7 +250,7 @@ def main(argv):
         lst = "<p>記事を準備しています。</p>"
     (OUT / "index.html").write_text(page(
         f"{BLOG_NAME}｜ToolDockの運営記と、ゲーム・資格の体験記", "ToolDockの管理人のブログです。サイト運営の記録や、パワプロ栄冠ナインのやり込み、資格試験の体験記などを書いています。",
-        "/blog/", BLOG_NAME, "ToolDockの管理人が、サイト運営やゲーム、資格のことを書いています。", lst,
+        "/blog/", BLOG_NAME, '<p class="lead">ToolDockの管理人が、サイト運営やゲーム、資格のことを書いています。</p>' + BYLINE.format(date="ToolDock"), lst,
         noindex=not public, crumbs=((BLOG_NAME, None),)), encoding="utf-8")
     print(f"公開 {len(public)}本" + (f"・下書き {len(built) - len(public)}本（プレビュー）" if preview else ""))
 
