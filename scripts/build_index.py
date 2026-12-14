@@ -128,7 +128,23 @@ def render_updates(tools):
     if not rows:
         return []
     return ['  <section class="cat" id="updates">', "  <h2>最近の更新</h2>",
-            '  <ul class="update-list">', *rows, "  </ul>", "  </section>"]
+            '  <ul class="update-list">', *rows, "  </ul>", *blog_line(), "  </section>"]
+
+
+def blog_line():
+    """「最近の更新」の下に、管理人のブログの新しい記事を1行（blog/posts の draft でない記事）"""
+    posts = []
+    for f in (ROOT / "blog" / "posts").glob("*.md") if (ROOT / "blog" / "posts").exists() else []:
+        head = f.read_text(encoding="utf-8").partition("\n---\n")[0]
+        meta = dict(ln.split(":", 1) for ln in head.splitlines() if ":" in ln)
+        meta = {k.strip(): v.strip() for k, v in meta.items()}
+        if meta.get("draft", "").lower() in ("true", "yes", "1") or not meta.get("title"):
+            continue
+        posts.append((meta.get("date", ""), meta["title"], f.stem))
+    if not posts:
+        return []
+    date, title, slug = max(posts)
+    return [f'  <p class="up-blog"><a href="/blog/">管理人のブログ</a>：<a href="/blog/{slug}/">{html.escape(title)}</a></p>']
 
 
 # トップの人気ランキング（通算・今月）に出す数（tool-data.js の POPULAR_ALL・POPULAR_MONTH の順。4列で2行）
