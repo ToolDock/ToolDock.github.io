@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-15", id: "eikan-tensei", kind: "update", text: "管理人のブログをはじめました。1本目は「栄冠ナインでカンスト選手を量産する話」（オンラインストレージでリセマラ、金特の理論値は12個）" },
   { date: "2026-12-13", id: "loto7", kind: "new", text: "ロト7・ロト6・ナンバーズ・ビンゴ5の専用シミュレーターを公開。1等の確率、何口買えば当たるか、期待値をまとめました" },
   { date: "2026-12-12", id: "kyudan-clicker", kind: "fix", text: "Googleアプリなどで「消す」「やり直す」「優勝してシーズンを終える」が押せなかったのを修正（タイピング練習・何切る問題道場・7億円使い切りも）" },
   { date: "2026-12-12", id: "tsukaikiri", kind: "update", text: "7億円使い切り：長押しで加速しながら一気に買えるように。買うときにお金の音が鳴ります（消すこともできます）" },
@@ -287,6 +288,15 @@ window.TOOLS = [
     seoDesc: "毎月の積立額・元本（初期投資額）・利回り・年数から将来の資産額を計算する無料の積立シミュレーター。新NISAの枠と非課税の効果、目標金額からの逆算、取り崩し、信託報酬とインフレ、1,000通りのリスク計算、「◯歳で◯％」の暴落と過去の暴落データ、条件の比較、一括投資か積立か、繰り上げ返済か投資か、72の法則まで1ページで。S&P500・オルカンの目安つき。",
     category: "finance",
     url: "/fukuri/"
+  },
+
+  {
+    id: "blog",
+    title: "管理人のブログ",
+    desc: "ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。",
+    category: "life",
+    url: "/blog/",
+    hidden: true
   },
 
   {
