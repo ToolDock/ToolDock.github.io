@@ -5,6 +5,7 @@
     title: 記事のタイトル
     date: 2026-12-14
     description: 検索結果に出る説明（120字くらい）
+    image: /blog/img/xxx/title.jpg   ← サムネイル（記事の一番上・SNSの共有画像・一覧）。無くてもよい
     draft: true            ← 下書きのあいだは付けておく（公開しない）
     ---
     本文。空行で段落を分ける。
@@ -63,6 +64,9 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-nav .h{ font-weight:800; margin:0 0 8px; }
 .blog-nav ul{ list-style:none; padding:0 !important; }
 .post-list{ list-style:none; margin:0; padding:0; }
+.post-head .hero{ display:block; width:100%; height:auto; border-radius:10px; margin:6px 0 0; }
+.post-list a.th{ margin:0 0 12px; }
+.post-list a.th img{ display:block; width:100%; height:auto; border-radius:8px; }
 .post-list li{ padding:22px 0; border-bottom:1px solid #e6e6e6; margin:0 !important; }
 .post-list li:first-child{ padding-top:4px; }
 .post-list a{ display:block; color:#222 !important; text-decoration:none !important; font-weight:800; font-size:20px; line-height:1.55; }
@@ -174,7 +178,7 @@ BYLINE = ('<div class="byline"><span class="av" aria-hidden="true">TD</span>'
           '<span><span class="nm">ToolDockの管理人</span><br><span class="dt">{date}</span></span></div>')
 
 
-def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
+def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=None, hero=False):
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="max-image-preview:large">\n'
     nav = ' <span class="bc-sep">›</span> '.join(
         [f'<a href="/">ToolDock</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f"<span>{esc(n)}</span>" for n, u in crumbs])
@@ -193,7 +197,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{url}">
-<meta property="og:image" content="{SITE}/ogp.png">
+<meta property="og:image" content="{SITE}{image or '/ogp.png'}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script> const CURRENT_TOOL = "blog"; </script>
@@ -213,6 +217,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
 <header class="post-head">
     <h1>{esc(h1)}</h1>
     {lead}
+    {f'<img class="hero" src="{esc(image)}" alt="" width="1280" height="720" decoding="async">' if (hero and image) else ''}
 </header>
 
 <article class="tool-article blog-body">
@@ -222,6 +227,13 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=()):
 </body>
 </html>
 '''
+
+
+def list_item(p):
+    url = f"/blog/{p['slug']}/"
+    th = f'<a class="th" href="{url}"><img src="{esc(p["image"])}" alt="" loading="lazy"></a>' if p.get("image") else ""
+    return (f'<li>{th}<a href="{url}">{esc(p["title"])}</a>'
+            f'<span class="d">{date_ja(p["date"])}</span><p>{esc(p["description"])}</p></li>')
 
 
 def main(argv):
@@ -241,11 +253,9 @@ def main(argv):
         (d / "index.html").write_text(page(
             p["title"], p["description"], url, p["title"],
             BYLINE.format(date=date_ja(p["date"]) + ("（下書き）" if p["draft"] else "")), content,
-            noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None))), encoding="utf-8")
+            noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None)), image=p.get("image"), hero=True), encoding="utf-8")
     if public:
-        lst = '<ul class="post-list">' + "".join(
-            f'<li><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a><span class="d">{date_ja(p["date"])}</span><p>{esc(p["description"])}</p></li>'
-            for p in public) + "</ul>"
+        lst = '<ul class="post-list">' + "".join(list_item(p) for p in public) + "</ul>"
     else:
         lst = "<p>記事を準備しています。</p>"
     (OUT / "index.html").write_text(page(
