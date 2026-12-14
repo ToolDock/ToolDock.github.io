@@ -144,9 +144,9 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 
 <div class="container">
 
-<p class="stamp"><span>成績：<strong id="stamp">2026年 最終成績</strong></span><span>最終更新：2026年12月13日 14:57</span></p>
+<p class="stamp"><span>成績：<strong id="stamp">2026年 最終成績</strong></span><span>最終更新：2026年12月14日 18:59</span></p>
 
-<div class="panel" id="app" data-kind="bat">
+<div class="panel" id="app" data-kind="bat" data-ad-wait>
     <div class="seg" role="group" aria-label="野手・投手の切り替え">
         <button type="button" data-kind="bat" aria-pressed="true">野手</button>
         <button type="button" data-kind="pit" aria-pressed="false">投手</button>
@@ -194,7 +194,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 
 <article>
 
-<h2 id="wrc-plus">wRC+とは（意味と見方のめやす）</h2>
+<h2 id="wrc-plus" data-ad-spot>wRC+とは（意味と見方のめやす）</h2>
 <p><strong>wRC+（ダブリュー・アール・シー・プラス）は、打者が打席でどれだけ得点を生んだかを、リーグ平均を100として表した指標</strong>です。130ならリーグ平均の打者より30%多く得点を生み、80なら20%少ない、と読みます。</p>
 <p>打率は単打も本塁打も同じ1本として数え、四球を入れません。OPSは出塁と長打を足しただけなので、それぞれの価値の差が正しく入りません。wRC+は四球・単打・二塁打・三塁打・本塁打それぞれが実際に生む得点の大きさで重みをつけ、さらにその年のリーグ平均と比べます。そのため、打高の年と投低の年、セ・リーグとパ・リーグのように条件が違っても、同じものさしで比べられます。</p>
 <h3>wRC+のめやす</h3>
@@ -432,6 +432,8 @@ function load(year){
         fillTeams();
         state.shown = PAGE;
         render();
+        // 表を描き終えたら広告の場所を決めてよいと知らせる
+        if (app.dataset.adWait !== "ready"){ app.dataset.adWait = "ready"; document.dispatchEvent(new Event("td:content-ready")); }
     };
     if (cache[year]) return go(cache[year]);
     $("count").textContent = "読み込み中…";

@@ -488,7 +488,7 @@
      1と3は白い枠の中には置かず、枠をその手前で2つに切って、あいだ（灰色の地の上）に置く
      （2026-11-17：説明の中は1つ、機能・表の中は2つまで、そのかわり機能と説明のあいだに1つ。
       2026-12：持ち主の了承で、どちらも3つまで。説明の中は長さに応じて MID_MORE_SCREENS 枚ごとに1つ増やす） */
-  function mountMidSlot() {
+  function mountMidSlot(late = false) {
     if (document.querySelector(".td-ad-mid")) return;
 
     const vh = window.innerHeight;
@@ -558,6 +558,9 @@
     /* 白い枠（説明・一覧の入れ物）の中には置かない。途中に置くときは、その見出し・地域の手前で枠を2つに切り、
        そのあいだ（灰色の地の上）に置く。下から順に切ると、上の置き場所の入れ物が変わらない */
     for (const h of picks.slice().reverse()) {
+      // あとから入れるとき、見ている位置より上に入る枠の分だけ画面を下げてずれを打ち消す
+      const above = late && h.getBoundingClientRect && h.getBoundingClientRect().top < 0;
+      const was = above ? h.getBoundingClientRect().top : 0;
       const box = document.createElement("div");
       box.className = "td-ad-mid";
 
@@ -573,6 +576,8 @@
         <div class="td-ad-label">スポンサーリンク</div>
         ${placeholder(w, hh)}
       `;
+
+      if (above) window.scrollBy(0, h.getBoundingClientRect().top - was);
 
       whenNear(box, () => fillPlaceholders(box, SLOT_MID), LAZY_PX_MID);
     }
@@ -795,7 +800,22 @@
     /* 「同じカテゴリのツール」の上の細い枠は、すぐ下のページ末尾の枠と並んでいて、
        どちらも視認可能率が33%ほどだった（2026-11-17〜23）。ページの下の広告を減らすため、やめる（2026-11-24） */
     /* 記事の高さは、ほかの欄（共有・同じカテゴリ）が入ってから測る */
-    if (SLOT_MID) setTimeout(mountMidSlot, 0);
+    if (SLOT_MID) {
+      // 表をあとから描くページ（data-ad-wait）は、描き終わりの合図を待ってから場所を決める
+      const wait = document.querySelector("[data-ad-wait]");
+      if (wait) {
+        let done = false;
+        const run = () => { if (!done) { done = true; mountMidSlot(true); } };
+        if (wait.dataset.adWait === "ready") setTimeout(run, 0);
+        else {
+          document.addEventListener("td:content-ready", () => setTimeout(run, 0), { once: true });
+          // 合図が来ないときは3秒で今までどおり決める
+          setTimeout(run, 3000);
+        }
+      } else {
+        setTimeout(mountMidSlot, 0);
+      }
+    }
   }
 
   if (document.readyState === "loading") {
