@@ -114,6 +114,7 @@ def group_updates(updates):
 def render_updates(tools):
     """「最近の更新」。日付・種類・ツール名（リンク）・ひとこと。同じツールの更新は1行にまとめる"""
     by_id = {t["id"]: t for t in tools}
+    by_id["blog"] = {"id": "blog", "title": "管理人のブログ", "url": "/blog/"}  # ブログはツールの一覧に出さない（hidden）が、お知らせには出す
     rows = []
     for u in group_updates([u for u in parse_updates() if u["id"] in by_id]):
         t = by_id[u["id"]]
