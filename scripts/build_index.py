@@ -129,7 +129,7 @@ def render_updates(tools):
     if not rows:
         return []
     return ['  <section class="cat" id="updates">', "  <h2>最近の更新</h2>",
-            '  <ul class="update-list">', *rows, "  </ul>", *blog_line(), "  </section>"]
+            '  <ul class="update-list">', *rows, "  </ul>", "  </section>"]
 
 
 def blog_line():

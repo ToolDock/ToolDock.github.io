@@ -46,6 +46,7 @@
 :root[data-cat="study"],    .c-study    { --c: #be185d; }
 :root[data-cat="game"],     .c-game     { --c: #bf0000; }
 :root[data-cat="baseball"], .c-baseball { --c: #1c1d1f; }
+:root[data-cat="blog"],     .c-blog     { --c: #8a5a2b; }
 
 /* サイト共通のフォントは Noto Sans JP（head.js で Google Fonts から読み込む）。
    各ページのCSSも同じ並びで指定している */

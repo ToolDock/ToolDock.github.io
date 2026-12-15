@@ -22,7 +22,7 @@
      （Search Console のクリック数の順）。ここに直書きすると、実際のアクセスとすぐズレる */
   const POPULAR_COUNT = 5;
 
-  const CATEGORY_ORDER = ["math", "study", "work", "life", "finance", "tax", "game", "baseball"];
+  const CATEGORY_ORDER = ["math", "study", "work", "life", "finance", "tax", "game", "baseball", "blog"];
 
   /* ---- 背景の明るさから配色を決める ---- */
 

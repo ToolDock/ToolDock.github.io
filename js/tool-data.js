@@ -13,7 +13,8 @@ window.CATEGORY_NAMES = {
   math: "数学",
   study: "学習",
   game: "ゲーム",
-  baseball: "野球"
+  baseball: "野球",
+  blog: "ブログ"
 };
 
 /* カテゴリの中の小見出し（トップの一覧と /category/ で、この順にまとめて並べる）。
@@ -61,6 +62,9 @@ window.SUBGROUPS = {
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
     ["選手・成績", ["player", "saber", "war", "milestone", "kings"]],
     ["ドラフト", ["draft", "geneki-draft"]]
+  ],
+  "blog": [
+    ["管理人のブログ", ["blog"]]
   ]
 };
 
@@ -79,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-15", id: "blog", kind: "update", text: "上のメニューに「ブログ」を追加。管理人のブログは、ほかのツールと同じようにカテゴリから開けます" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "ブログ2本目「栄冠ナインのカンスト育成理論」（戦術試合の指示と経験値、練習効率、学年ごとのカンストの目安）" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "管理人のブログをはじめました。1本目は「栄冠ナインでカンスト選手を量産する話」（オンラインストレージでリセマラ、金特の理論値は12個）" },
   { date: "2026-12-13", id: "loto7", kind: "new", text: "ロト7・ロト6・ナンバーズ・ビンゴ5の専用シミュレーターを公開。1等の確率、何口買えば当たるか、期待値をまとめました" },
@@ -289,15 +294,6 @@ window.TOOLS = [
     seoDesc: "毎月の積立額・元本（初期投資額）・利回り・年数から将来の資産額を計算する無料の積立シミュレーター。新NISAの枠と非課税の効果、目標金額からの逆算、取り崩し、信託報酬とインフレ、1,000通りのリスク計算、「◯歳で◯％」の暴落と過去の暴落データ、条件の比較、一括投資か積立か、繰り上げ返済か投資か、72の法則まで1ページで。S&P500・オルカンの目安つき。",
     category: "finance",
     url: "/fukuri/"
-  },
-
-  {
-    id: "blog",
-    title: "管理人のブログ",
-    desc: "ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。",
-    category: "life",
-    url: "/blog/",
-    hidden: true
   },
 
   {
@@ -1210,6 +1206,24 @@ window.TOOLS = [
     seoDesc: "ToolDockの無料Webツールをカテゴリ別に一覧できます。生活・業務・数学・ゲーム・野球の分野に分かれており、登録不要・インストール不要でその場で使えるツールを探せます。",
     category: "",
     url: "/category/",
+    hidden: true
+  },
+
+  {
+    id: "blog",
+    title: "管理人のブログ",
+    desc: "ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。",
+    category: "blog",
+    url: "/blog/"
+  },
+
+  /* ブログの一覧・記事のページが使う id（ページの見た目とタイトルは build_blog.py が書く） */
+  {
+    id: "blog-page",
+    title: "管理人のブログ",
+    desc: "ToolDockの管理人のブログ。",
+    category: "blog",
+    url: "/blog/",
     hidden: true
   }
 ];

@@ -21,7 +21,6 @@
   const LINKS = [
     { href: "/", label: "ホーム" },
     { href: "/category/", label: "ツール一覧" },
-    { href: "/blog/", label: "管理人のブログ" },
     { href: "/about/", label: "このサイトについて" },
     { href: "/contact/", label: "お問い合わせ" },
     { href: "/privacy/", label: "プライバシーポリシー" },
