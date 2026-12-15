@@ -241,7 +241,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
 <header class="post-head">
     {kicker}<h1>{esc(h1)}</h1>
     {lead}
-    {f'<img class="hero" src="{esc(image)}" alt="" width="1280" height="720" decoding="async">' if (hero and image) else ''}
+    {f'<img class="hero" src="{esc(image)}" alt="" decoding="async">' if (hero and image) else ''}
     {top_nav}
 </header>
 
