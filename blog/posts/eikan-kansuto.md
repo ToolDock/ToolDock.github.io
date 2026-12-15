@@ -69,7 +69,7 @@ no: 1
 
 Switchのホームから「設定」を開きます。
 
-![Switchのホーム画面で「設定」を選んだところ](/blog/img/eikan-kansuto/switch-home.jpg "Switchのホームで「設定」へ")
+![Switchのホーム画面で「設定」を選んだところ](/blog/img/eikan-kansuto/switch-home-2.jpg "Switchのホームで「設定」へ")
 
 「データ管理」の中に「セーブデータお預かり」があります。
 
