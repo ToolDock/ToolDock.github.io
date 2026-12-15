@@ -14,7 +14,7 @@
     ## 見出し / ### 小見出し
     - 箇条書き
     | 表 | の | 行 |     （1行目が見出し。2行目の |---| は無くてもよい）
-    **太字**、[リンク](/eikan-kintoku/)
+    **太字**、[リンク](/eikan-kintoku/)、!!赤字!!（注意点）、**!!太い赤字!!**（特に大事な注意）
     ![画像の説明](/blog/img/xxx.jpg "画像の下に出す文")
     ![a](/x/a.webp) ![b](/x/b.webp) …   ← 1行に画像を並べると、小さく横に並ぶ（カードの一覧など）
 
@@ -55,6 +55,8 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-body.tool-article li{ margin:0 0 .5em; }
 .blog-body.tool-article a{ color:#1f8a70; text-decoration:underline; text-underline-offset:3px; }
 .blog-body.tool-article strong{ font-weight:800; background:linear-gradient(transparent 62%, #fff3a8 62%); }
+.blog-body.tool-article .warn{ color:#d32f2f; }
+.blog-body.tool-article strong.warn{ background:none; }
 .blog-body figure{ margin:2em 0; }
 .blog-body figure img{ display:block; width:100%; height:auto; border-radius:8px; }
 .blog-body figcaption{ font-size:13px; color:#888; margin-top:8px; text-align:center; line-height:1.6; }
@@ -110,7 +112,9 @@ def esc(s):
 
 def inline(s):
     s = esc(s)
+    s = re.sub(r"\*\*!!(.+?)!!\*\*", r'<strong class="warn">\1</strong>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"!!(.+?)!!", r'<span class="warn">\1</span>', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return s
 
