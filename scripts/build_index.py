@@ -155,7 +155,9 @@ POPULAR = 8
 def card(t, rank=None):
     """ツール1件のカード。一覧は <div id="tool-list"> の中に置くので </div> は使わない"""
     badge = f'<span class="tc-rank">{rank}</span>' if rank else ""
-    return (f'    <li><a class="tool-card c-{html.escape(t["category"])}" '
+    # 管理人のブログは、説明が入りきるようにツール2つ分の幅にする
+    li = '<li class="wide">' if t["id"] == "blog" else "<li>"
+    return (f'    {li}<a class="tool-card c-{html.escape(t["category"])}" '
             f'href="{html.escape(t["url"])}">{badge}'
             f'<span class="tc-title">{html.escape(t["title"])}</span>'
             f'<span class="tc-desc">{html.escape(t["desc"])}</span></a></li>')
