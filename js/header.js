@@ -148,7 +148,13 @@
 
       @media (max-width: 600px) {
         .td-header-inner { gap: 2px 10px; }
-        .td-header-nav a { padding: 3px 7px; font-size: 12px; }
+        .td-header-nav { gap: 2px; }
+        .td-header-nav a { padding: 3px 5px; font-size: 12px; }
+      }
+
+      /* 幅の狭いスマホでも、カテゴリが1行に収まるように */
+      @media (max-width: 380px) {
+        .td-header-nav a { padding: 3px 3px; }
       }
 
       @media print {
@@ -214,6 +220,7 @@
     return cats.map(c => {
       /* カテゴリ一覧（/category/?cat=game など）では、絞り込んでいる分野を示す */
       const here = (current && !current.hidden && current.category === c)
+        || (c === "blog" && location.pathname.startsWith("/blog/"))
         || (location.pathname === "/category/"
             && new URLSearchParams(location.search).get("cat") === c);
       return `<a href="/category/?cat=${encodeURIComponent(c)}"${

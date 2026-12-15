@@ -228,7 +228,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
 <meta property="og:image" content="{SITE}{image or '/ogp.png'}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script> const CURRENT_TOOL = "blog"; </script>
+<script> const CURRENT_TOOL = "blog-page"; </script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
 <script src="/js/analytics.js"></script>
