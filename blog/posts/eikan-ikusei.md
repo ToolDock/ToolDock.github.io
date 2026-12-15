@@ -1,6 +1,7 @@
 title: 栄冠ナインのカンスト育成理論
 date: 2026-12-15
 description: パワプロ2026-2027の栄冠ナインで、カンスト選手を作るための育成の考え方。名門以上・戦術試合で進める理由、転生選手と性格の選び方、野手は練習「万能」、国際大会に1年から出す準備と、学年ごとのカンストの目安（1年オール79・2年86・3年93）。
+image: /blog/img/eikan-ikusei/senjutsu-yashu.jpg
 draft: true
 ---
 [栄冠ナインでカンスト選手を量産する話](/blog/eikan-kansuto/)の続きです。前回はオンラインストレージでリセマラする話でしたが、今回は育成そのものの考え方をまとめます。
@@ -140,6 +141,14 @@ draft: true
 
 ![マシン打撃](/blog/img/eikan-ikusei/cards/machine-batting.webp) ![ベンチプレス](/blog/img/eikan-ikusei/cards/bench-press.webp) ![ハードル](/blog/img/eikan-ikusei/cards/hurdle.webp) ![ラットマシン](/blog/img/eikan-ikusei/cards/lat-machine.webp) ![マシンガンノック](/blog/img/eikan-ikusei/cards/machinegun-knock.webp) ![いやしのひととき](/blog/img/eikan-ikusei/cards/iyashi.webp) ![マッスラー](/blog/img/eikan-ikusei/cards/mussler.webp) ![コース的当て](/blog/img/eikan-ikusei/cards/course-matoate.webp) ![ローラー](/blog/img/eikan-ikusei/cards/roller.webp) ![変化球研究](/blog/img/eikan-ikusei/cards/henkakyu-kenkyu.webp) ![総合練習](/blog/img/eikan-ikusei/cards/sogo.webp) ![特打](/blog/img/eikan-ikusei/cards/tokuda.webp) ![特守](/blog/img/eikan-ikusei/cards/tokushu.webp)
 
+## 投手の変化球は「1つMAXにしてから次」
+
+投手の変化球は、1つをMAXにしてから次の変化球を覚える方式を取ります。
+
+球種の数が増えるほど、変化球を1伸ばすのに必要な経験値が増える仕様なので、球種を増やすタイミングはなるべく引き延ばしたいところです。
+
+あとは、練習や試合の指示で、変化球が伸びるもの（変化球研究、緩急重視、変化球中心など）を積極的に狙いましょう。
+
 ## 国際大会に1年から出す
 
 [国際大会](/eikan-kokusai/)に1年から出場させるため、金特本を与えて☆450以上にしておきます。
@@ -170,3 +179,9 @@ draft: true
 | 椎名唯華 | 一 | 勝負師・大番狂わせ |
 | 五十嵐梨花 | 投 | 勝利の星・変幻自在 |
 | 舞元啓介 | 捕 | ささやき戦術 |
+
+## おわりに
+
+カンスト育成でやることは、意外と多くありません。名門以上の学校で、金特持ちの転生選手を、戦術試合で育てる。あとは練習と指示を積み重ねるだけです。
+
+[前回のオンラインストレージの話](/blog/eikan-kansuto/)と組み合わせれば、カンスト選手は量産できます。気が向いたら、ぜひ試してみてください。
