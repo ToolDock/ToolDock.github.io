@@ -6,6 +6,8 @@
     date: 2026-12-14
     description: 検索結果に出る説明（120字くらい）
     image: /blog/img/xxx/title.jpg   ← サムネイル（記事の一番上・SNSの共有画像・一覧）。無くてもよい
+    series: 栄冠ナインのカンスト育成   ← 同じテーマの続きものは、同じ名前と番号（no）を付ける。#1・#2 と前後の記事へのリンクが付く
+    no: 1
     draft: true            ← 下書きのあいだは付けておく（公開しない）
     ---
     本文。空行で段落を分ける。
@@ -70,6 +72,13 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-nav .h{ font-weight:800; margin:0 0 8px; }
 .blog-nav ul{ list-style:none; padding:0 !important; }
 .post-list{ list-style:none; margin:0; padding:0; }
+.post-head .kicker{ margin:0 0 6px; font-size:13px; font-weight:700; color:#1f8a70; letter-spacing:.04em; }
+.series-nav{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:3em 0 0; }
+.series-nav a{ display:block; padding:12px 14px; border:1px solid #e6e6e6; border-radius:10px; text-decoration:none !important; color:#222 !important; line-height:1.6; }
+.series-nav a:hover{ border-color:#1f8a70; }
+.series-nav .next{ text-align:right; }
+.series-nav .lb{ display:block; font-size:13px; color:#1f8a70; font-weight:700; }
+.series-nav .tt{ display:block; font-size:14px; font-weight:700; }
 .post-head .hero{ display:block; width:100%; height:auto; border-radius:10px; margin:6px 0 0; }
 .post-list a.th{ margin:0 0 12px; }
 .post-list a.th img{ display:block; width:100%; height:auto; border-radius:8px; }
@@ -190,7 +199,7 @@ BYLINE = ('<div class="byline"><span class="av" aria-hidden="true">TD</span>'
           '<span><span class="nm">ToolDockの管理人</span><br><span class="dt">{date}</span></span></div>')
 
 
-def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=None, hero=False):
+def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=None, hero=False, kicker=""):
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="max-image-preview:large">\n'
     nav = ' <span class="bc-sep">›</span> '.join(
         [f'<a href="/">ToolDock</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f"<span>{esc(n)}</span>" for n, u in crumbs])
@@ -227,7 +236,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
 <nav class="breadcrumb" aria-label="パンくずリスト">{nav}</nav>
 
 <header class="post-head">
-    <h1>{esc(h1)}</h1>
+    {kicker}<h1>{esc(h1)}</h1>
     {lead}
     {f'<img class="hero" src="{esc(image)}" alt="" width="1280" height="720" decoding="async">' if (hero and image) else ''}
 </header>
@@ -241,10 +250,27 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
 '''
 
 
+def series_nav(p, public):
+    """同じシリーズの前後の記事へのリンク"""
+    if not p.get("series"):
+        return ""
+    same = sorted((q for q in public if q.get("series") == p["series"]), key=lambda q: int(q.get("no") or 0))
+    i = next((k for k, q in enumerate(same) if q["slug"] == p["slug"]), None)
+    prev = same[i - 1] if i is not None and i > 0 else None
+    nxt = same[i + 1] if i is not None and i + 1 < len(same) else None
+    if not (prev or nxt):
+        return ""
+    cell = lambda q, cls, label: (f'<a class="{cls}" href="/blog/{q["slug"]}/"><span class="lb">{label}</span>'
+                                  f'<span class="tt">#{q["no"]} {esc(q["title"])}</span></a>') if q else f'<span class="{cls}"></span>'
+    return ('\n\n<nav class="series-nav" aria-label="前後の記事">'
+            + cell(prev, "prev", "◁ 前の記事へ") + cell(nxt, "next", "次の記事へ ▷") + "</nav>")
+
+
 def list_item(p):
     url = f"/blog/{p['slug']}/"
     th = f'<a class="th" href="{url}"><img src="{esc(p["image"])}" alt="" loading="lazy"></a>' if p.get("image") else ""
-    return (f'<li>{th}<a href="{url}">{esc(p["title"])}</a>'
+    no = f'#{p["no"]} ' if p.get("series") else ""
+    return (f'<li>{th}<a href="{url}">{no}{esc(p["title"])}</a>'
             f'<span class="d">{date_ja(p["date"])}</span><p>{esc(p["description"])}</p></li>')
 
 
@@ -257,6 +283,7 @@ def main(argv):
         url = f"/blog/{p['slug']}/"
         content = to_html(p["body"])
         others = [q for q in public if q["slug"] != p["slug"]][:5]
+        content += series_nav(p, public)
         content += '\n\n<div class="blog-nav">'
         if others:
             content += '<p class="h">ほかの記事</p><ul>' + "".join(f'<li><a href="/blog/{q["slug"]}/">{esc(q["title"])}</a></li>' for q in others) + "</ul>"
@@ -265,7 +292,8 @@ def main(argv):
         (d / "index.html").write_text(page(
             p["title"], p["description"], url, p["title"],
             BYLINE.format(date=date_ja(p["date"]) + ("（下書き）" if p["draft"] else "")), content,
-            noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None)), image=p.get("image"), hero=True), encoding="utf-8")
+            noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None)), image=p.get("image"), hero=True,
+            kicker=(f'<p class="kicker">{esc(p["series"])} #{p["no"]}</p>' if p.get("series") else "")), encoding="utf-8")
     if public:
         lst = '<ul class="post-list">' + "".join(list_item(p) for p in public) + "</ul>"
     else:
