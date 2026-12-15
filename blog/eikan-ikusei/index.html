@@ -63,6 +63,13 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-nav .h{ font-weight:800; margin:0 0 8px; }
 .blog-nav ul{ list-style:none; padding:0 !important; }
 .post-list{ list-style:none; margin:0; padding:0; }
+.post-head .kicker{ margin:0 0 6px; font-size:13px; font-weight:700; color:#1f8a70; letter-spacing:.04em; }
+.series-nav{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:3em 0 0; }
+.series-nav a{ display:block; padding:12px 14px; border:1px solid #e6e6e6; border-radius:10px; text-decoration:none !important; color:#222 !important; line-height:1.6; }
+.series-nav a:hover{ border-color:#1f8a70; }
+.series-nav .next{ text-align:right; }
+.series-nav .lb{ display:block; font-size:13px; color:#1f8a70; font-weight:700; }
+.series-nav .tt{ display:block; font-size:14px; font-weight:700; }
 .post-head .hero{ display:block; width:100%; height:auto; border-radius:10px; margin:6px 0 0; }
 .post-list a.th{ margin:0 0 12px; }
 .post-list a.th img{ display:block; width:100%; height:auto; border-radius:8px; }
@@ -89,7 +96,7 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/blog/">管理人のブログ</a> <span class="bc-sep">›</span> <span>栄冠ナインのカンスト育成理論</span></nav>
 
 <header class="post-head">
-    <h1>栄冠ナインのカンスト育成理論</h1>
+    <p class="kicker">栄冠ナインのカンスト育成 #2</p><h1>栄冠ナインのカンスト育成理論</h1>
     <div class="byline"><span class="av" aria-hidden="true">TD</span><span><span class="nm">ToolDockの管理人</span><br><span class="dt">2026年12月15日</span></span></div>
     <img class="hero" src="/blog/img/eikan-ikusei/senjutsu-yashu.jpg" alt="" width="1280" height="720" decoding="async">
 </header>
@@ -236,6 +243,8 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 <p>カンスト育成でやることは、意外と多くありません。名門以上の学校で、金特持ちの転生選手を、戦術試合で育てる。あとは練習と指示を積み重ねるだけです。</p>
 
 <p><a href="/blog/eikan-kansuto/">前回のオンラインストレージの話</a>と組み合わせれば、カンスト選手は量産できます。気が向いたら、ぜひ試してみてください。</p>
+
+<nav class="series-nav" aria-label="前後の記事"><a class="prev" href="/blog/eikan-kansuto/"><span class="lb">◁ 前の記事へ</span><span class="tt">#1 栄冠ナインでカンスト選手を量産する話</span></a><span class="next"></span></nav>
 
 <div class="blog-nav"><p class="h">ほかの記事</p><ul><li><a href="/blog/eikan-kansuto/">栄冠ナインでカンスト選手を量産する話</a></li></ul><p><a href="/blog/">管理人のブログの記事一覧へ</a></p></div>
 </article>

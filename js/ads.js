@@ -522,7 +522,8 @@
       const height = art.getBoundingClientRect().height;
 
       /* 2. 機能・表と説明のあいだ */
-      if (top > vh && top - last > vh) picks.push(art);
+      /* ブログ（body.blog）は置かない。タイトルの画像のすぐ下に来て、ページ上の広告と本文の頭を挟んでしまうため */
+      if (!document.body.classList.contains("blog") && top > vh && top - last > vh) picks.push(art);
 
       /* 3. 説明の中：白い枠を2つに切ってそのあいだに置くので、切れた前後がどちらも短くなりすぎないよう、
          説明の高さの30%〜70%にある見出しのうち、まん中にいちばん近いものを選ぶ（h2 を優先し、無ければ h3） */
