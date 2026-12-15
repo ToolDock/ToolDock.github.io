@@ -117,6 +117,27 @@ draft: true
 | 代打で起用 | | 3 | 3 | |
 | 代走で起用 | | | | 6 |
 
+## 練習の選び方
+
+育成中は1人に集中するので、練習進行アイコン（これが正式名称らしいです）は、野手なら野手の練習、投手なら投手の練習を積極的に選びます。
+
+![メイン画面の下に並ぶ練習進行アイコン](/blog/img/eikan-ikusei/../eikan-kansuto/calendar.jpg "画面の下に並んでいるのが練習進行アイコン")
+
+### 練習効率が上がるマス
+
+![観戦](/blog/img/eikan-ikusei/cards/kansen.webp) ![他校調査](/blog/img/eikan-ikusei/cards/takochosa.webp) ![グラウンド整備](/blog/img/eikan-ikusei/cards/ground.webp)
+
+- **観戦**：2ターンのあいだ、練習効率が2倍
+- **グラウンド整備・他校調査**：1ターン、練習効率が2倍
+
+観戦は、アイドルの「新曲披露」（1ターン、練習効率4倍）と合わせると、2ターン4倍とかなりの経験値になります。アイドルが新曲披露をするまでリセットしてもいいですが、そこまでしなくてもカンストには届くので、やるかは自由です。アイドルと観戦が狙えそうなときは、踏みに行きましょう。
+
+### 効率が上がっているときは、効果の高い練習を
+
+練習効率が上がっているときは、迷わず練習効果が高い、5マス進む練習を選びましょう。選択肢になければ、スケジュール変更手帳などで出しましょう。練習効果が高い練習は、次のとおりです。
+
+![マシン打撃](/blog/img/eikan-ikusei/cards/machine-batting.webp) ![ベンチプレス](/blog/img/eikan-ikusei/cards/bench-press.webp) ![ハードル](/blog/img/eikan-ikusei/cards/hurdle.webp) ![ラットマシン](/blog/img/eikan-ikusei/cards/lat-machine.webp) ![マシンガンノック](/blog/img/eikan-ikusei/cards/machinegun-knock.webp) ![いやしのひととき](/blog/img/eikan-ikusei/cards/iyashi.webp) ![マッスラー](/blog/img/eikan-ikusei/cards/mussler.webp) ![コース的当て](/blog/img/eikan-ikusei/cards/course-matoate.webp) ![ローラー](/blog/img/eikan-ikusei/cards/roller.webp) ![変化球研究](/blog/img/eikan-ikusei/cards/henkakyu-kenkyu.webp) ![総合練習](/blog/img/eikan-ikusei/cards/sogo.webp) ![特打](/blog/img/eikan-ikusei/cards/tokuda.webp)
+
 ## 国際大会に1年から出す
 
 [国際大会](/eikan-kokusai/)に1年から出場させるため、金特本を与えて☆450以上にしておきます。
