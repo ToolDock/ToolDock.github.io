@@ -14,6 +14,7 @@
     | 表 | の | 行 |     （1行目が見出し。2行目の |---| は無くてもよい）
     **太字**、[リンク](/eikan-kintoku/)
     ![画像の説明](/blog/img/xxx.jpg "画像の下に出す文")
+    ![a](/x/a.webp) ![b](/x/b.webp) …   ← 1行に画像を並べると、小さく横に並ぶ（カードの一覧など）
 
     python3 scripts/build_blog.py            公開する記事だけ作る
     python3 scripts/build_blog.py --preview  下書きも作る（noindex。一覧には出さない）
@@ -59,6 +60,8 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-body.tool-article th, .blog-body.tool-article td{ border:0; border-bottom:1px solid #e6e6e6; padding:10px 8px; text-align:left; vertical-align:top; }
 .blog-body.tool-article th{ background:#f6f6f6; font-weight:700; }
 .table-scroll{ overflow-x:auto; }
+.blog-body .cards{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 1.7em; }
+.blog-body .cards img{ width:84px; height:auto; }
 .blog-body.tool-article td:first-child, .blog-body.tool-article th:first-child{ white-space:nowrap; }
 .blog-body.tool-article td:not(:first-child), .blog-body.tool-article th:not(:first-child){ text-align:center; white-space:nowrap; }
 @media (max-width:600px){ .blog-body.tool-article table{ font-size:14px; } .blog-body.tool-article th, .blog-body.tool-article td{ padding:8px 6px; } }
@@ -118,6 +121,12 @@ def to_html(md):
             flush()
             n = len(m.group(1))
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
+            i += 1; continue
+        imgs = re.findall(r'!\[([^\]]*)\]\((\S+?)\)', ln)
+        if len(imgs) >= 2 and re.fullmatch(r'(\s*!\[[^\]]*\]\(\S+?\)\s*)+', ln):
+            flush()
+            out.append('<div class="cards">' + "".join(
+                f'<img src="{esc(src)}" alt="{esc(alt)}" width="100" height="116" loading="lazy" decoding="async">' for alt, src in imgs) + "</div>")
             i += 1; continue
         m = re.match(r'^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$', ln.strip())
         if m:

@@ -79,6 +79,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-15", id: "blog", kind: "new", text: "ブログ2本目「栄冠ナインのカンスト育成理論」（戦術試合の指示と経験値、練習効率、学年ごとのカンストの目安）" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "管理人のブログをはじめました。1本目は「栄冠ナインでカンスト選手を量産する話」（オンラインストレージでリセマラ、金特の理論値は12個）" },
   { date: "2026-12-13", id: "loto7", kind: "new", text: "ロト7・ロト6・ナンバーズ・ビンゴ5の専用シミュレーターを公開。1等の確率、何口買えば当たるか、期待値をまとめました" },
   { date: "2026-12-12", id: "kyudan-clicker", kind: "fix", text: "Googleアプリなどで「消す」「やり直す」「優勝してシーズンを終える」が押せなかったのを修正（タイピング練習・何切る問題道場・7億円使い切りも）" },
