@@ -73,6 +73,9 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .blog-nav ul{ list-style:none; padding:0 !important; }
 .post-list{ list-style:none; margin:0; padding:0; }
 .post-head .kicker{ margin:0 0 6px; font-size:13px; font-weight:700; color:#1f8a70; letter-spacing:.04em; }
+.series-top{ display:flex; justify-content:space-between; gap:10px; margin:14px 0 0; font-size:14px; font-weight:700; }
+.series-top a{ color:#1f8a70; text-decoration:none; }
+.series-top a:hover{ text-decoration:underline; }
 .series-nav{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:3em 0 0; }
 .series-nav a{ display:block; padding:12px 14px; border:1px solid #e6e6e6; border-radius:10px; text-decoration:none !important; color:#222 !important; line-height:1.6; }
 .series-nav a:hover{ border-color:#1f8a70; }
@@ -199,7 +202,7 @@ BYLINE = ('<div class="byline"><span class="av" aria-hidden="true">TD</span>'
           '<span><span class="nm">ToolDockの管理人</span><br><span class="dt">{date}</span></span></div>')
 
 
-def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=None, hero=False, kicker=""):
+def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=None, hero=False, kicker="", top_nav=""):
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="max-image-preview:large">\n'
     nav = ' <span class="bc-sep">›</span> '.join(
         [f'<a href="/">ToolDock</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f"<span>{esc(n)}</span>" for n, u in crumbs])
@@ -239,6 +242,7 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
     {kicker}<h1>{esc(h1)}</h1>
     {lead}
     {f'<img class="hero" src="{esc(image)}" alt="" width="1280" height="720" decoding="async">' if (hero and image) else ''}
+    {top_nav}
 </header>
 
 <article class="tool-article blog-body">
@@ -248,6 +252,25 @@ def page(title, desc, url, h1, lead, content, noindex=False, crumbs=(), image=No
 </body>
 </html>
 '''
+
+
+def series_around(p, public):
+    if not p.get("series"):
+        return None, None
+    same = sorted((q for q in public if q.get("series") == p["series"]), key=lambda q: int(q.get("no") or 0))
+    i = next((k for k, q in enumerate(same) if q["slug"] == p["slug"]), None)
+    if i is None:
+        return None, None
+    return (same[i - 1] if i > 0 else None), (same[i + 1] if i + 1 < len(same) else None)
+
+
+def series_top(p, public):
+    """記事の冒頭（タイトルまわり）に置く、短い前後のリンク"""
+    prev, nxt = series_around(p, public)
+    if not (prev or nxt):
+        return ""
+    a = lambda q, label: f'<a href="/blog/{q["slug"]}/" title="#{q["no"]} {esc(q["title"])}">{label}</a>' if q else "<span></span>"
+    return '<nav class="series-top" aria-label="前後の記事">' + a(prev, "◁ 前の記事へ") + a(nxt, "次の記事へ ▷") + "</nav>"
 
 
 def series_nav(p, public):
@@ -293,7 +316,8 @@ def main(argv):
             p["title"], p["description"], url, p["title"],
             BYLINE.format(date=date_ja(p["date"]) + ("（下書き）" if p["draft"] else "")), content,
             noindex=p["draft"], crumbs=((BLOG_NAME, "/blog/"), (p["title"], None)), image=p.get("image"), hero=True,
-            kicker=(f'<p class="kicker">{esc(p["series"])} #{p["no"]}</p>' if p.get("series") else "")), encoding="utf-8")
+            kicker=(f'<p class="kicker">{esc(p["series"])} #{p["no"]}</p>' if p.get("series") else ""),
+            top_nav=series_top(p, public)), encoding="utf-8")
     if public:
         lst = '<ul class="post-list">' + "".join(list_item(p) for p in public) + "</ul>"
     else:
