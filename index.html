@@ -149,6 +149,9 @@
       list-style:none; margin:0; padding:0;
       display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:8px;
     }
+    /* ツール2つ分の幅の札（管理人のブログ）。1列のときはそのまま、説明は省略しない */
+    @media (min-width:600px){ .tool-grid li.wide{ grid-column:span 2; } }
+    .tool-grid li.wide .tc-desc{ -webkit-line-clamp:unset; }
     /* ツールの札。上の辺だけ分野の色 */
     .top .tool-card{
       display:flex; flex-direction:column; gap:4px; height:100%; box-sizing:border-box;
@@ -170,7 +173,6 @@
     .update-list{ list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line); }
     .update-list li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:10px 16px; border-top:1px solid var(--line); }
     .update-list li:first-child{ border-top:0; }
-    .up-blog{ margin:10px 2px 0; font-size:.92rem; }
     .update-list time{ font-size:var(--fs-s); font-variant-numeric:tabular-nums; min-width:2.8em; }
     .up-kind{ font-size:var(--fs-xs); font-weight:800; padding:1px 7px; color:#fff; background:#1d4fbf; letter-spacing:.04em; }
     .up-new{ background:#bf0000; }
@@ -483,7 +485,7 @@ ToolDockは、ブラウザだけで使える無料のWebツールを集めたサ
   <h2>ブログ<span class="cat-n">1</span></h2>
   <h3 class="sub-h">管理人のブログ<span class="cat-n">1</span></h3>
   <ul class="tool-grid">
-    <li><a class="tool-card c-blog" href="/blog/"><span class="tc-title">管理人のブログ</span><span class="tc-desc">ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。</span></a></li>
+    <li class="wide"><a class="tool-card c-blog" href="/blog/"><span class="tc-title">管理人のブログ</span><span class="tc-desc">ToolDockの管理人が、サイト運営やゲーム、資格のことを書いています。</span></a></li>
   </ul>
   </section>
   <!-- ここまで -->

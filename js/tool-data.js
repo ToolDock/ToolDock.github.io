@@ -1212,7 +1212,7 @@ window.TOOLS = [
   {
     id: "blog",
     title: "管理人のブログ",
-    desc: "ToolDockの管理人のブログ。サイト運営の記録や、ゲーム・資格の体験記。",
+    desc: "ToolDockの管理人が、サイト運営やゲーム、資格のことを書いています。",
     category: "blog",
     url: "/blog/"
   },
