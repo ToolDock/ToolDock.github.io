@@ -136,7 +136,7 @@ draft: true
 
 練習効率が上がっているときは、迷わず練習効果が高い、5マス進む練習を選びましょう。選択肢になければ、スケジュール変更手帳などで出しましょう。練習効果が高い練習は、次のとおりです。
 
-![マシン打撃](/blog/img/eikan-ikusei/cards/machine-batting.webp) ![ベンチプレス](/blog/img/eikan-ikusei/cards/bench-press.webp) ![ハードル](/blog/img/eikan-ikusei/cards/hurdle.webp) ![ラットマシン](/blog/img/eikan-ikusei/cards/lat-machine.webp) ![マシンガンノック](/blog/img/eikan-ikusei/cards/machinegun-knock.webp) ![いやしのひととき](/blog/img/eikan-ikusei/cards/iyashi.webp) ![マッスラー](/blog/img/eikan-ikusei/cards/mussler.webp) ![コース的当て](/blog/img/eikan-ikusei/cards/course-matoate.webp) ![ローラー](/blog/img/eikan-ikusei/cards/roller.webp) ![変化球研究](/blog/img/eikan-ikusei/cards/henkakyu-kenkyu.webp) ![総合練習](/blog/img/eikan-ikusei/cards/sogo.webp) ![特打](/blog/img/eikan-ikusei/cards/tokuda.webp)
+![マシン打撃](/blog/img/eikan-ikusei/cards/machine-batting.webp) ![ベンチプレス](/blog/img/eikan-ikusei/cards/bench-press.webp) ![ハードル](/blog/img/eikan-ikusei/cards/hurdle.webp) ![ラットマシン](/blog/img/eikan-ikusei/cards/lat-machine.webp) ![マシンガンノック](/blog/img/eikan-ikusei/cards/machinegun-knock.webp) ![いやしのひととき](/blog/img/eikan-ikusei/cards/iyashi.webp) ![マッスラー](/blog/img/eikan-ikusei/cards/mussler.webp) ![コース的当て](/blog/img/eikan-ikusei/cards/course-matoate.webp) ![ローラー](/blog/img/eikan-ikusei/cards/roller.webp) ![変化球研究](/blog/img/eikan-ikusei/cards/henkakyu-kenkyu.webp) ![総合練習](/blog/img/eikan-ikusei/cards/sogo.webp) ![特打](/blog/img/eikan-ikusei/cards/tokuda.webp) ![特守](/blog/img/eikan-ikusei/cards/tokushu.webp)
 
 ## 国際大会に1年から出す
 
