@@ -60,7 +60,7 @@ window.SUBGROUPS = {
   ],
   "baseball": [
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
-    ["選手・成績", ["player", "saber", "war", "milestone", "kings"]],
+    ["選手・成績", ["player", "saber", "hensachi", "war", "milestone", "kings"]],
     ["ドラフト", ["draft", "geneki-draft"]]
   ],
   "blog": [
@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-17", id: "hensachi", kind: "new", text: "プロ野球成績の偏差値ランキングを公開。2005年以降の本塁打・打率・防御率などを偏差値で比べ、20年で最も突出した成績が分かります" },
   { date: "2026-12-17", id: "blog", kind: "new", text: "ブログ3本目「基本情報技術者試験に大学1年の夏、一発合格した話」（参考書、過去問道場の使い方、科目Bの対策、CBT会場の当日の様子）" },
   { date: "2026-12-15", id: "blog", kind: "update", text: "上のメニューに「ブログ」を追加。管理人のブログは、ほかのツールと同じようにカテゴリから開けます" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "ブログ2本目「栄冠ナインのカンスト育成理論」（戦術試合の指示と経験値、練習効率、学年ごとのカンストの目安）" },
@@ -1120,6 +1121,16 @@ window.TOOLS = [
     themeColor: "#111827",
     category: "baseball",
     url: "/saber/"
+  },
+  {
+    id: "hensachi",
+    title: "プロ野球成績の偏差値ランキング",
+    desc: "本塁打・打率・防御率などを、同じ年・同じリーグの規定到達者の中での偏差値で比較。2005年以降の歴代ランキングも。",
+    seoTitle: "プロ野球成績の偏差値ランキング｜歴代の本塁打・打率・防御率を年度ごとの偏差値で比べる",
+    seoDesc: "プロ野球2005年以降の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。打高・投低の年の違いをならして、成績の突出度が分かります。",
+    themeColor: "#111827",
+    category: "baseball",
+    url: "/hensachi/"
   },
   {
     id: "draft",
