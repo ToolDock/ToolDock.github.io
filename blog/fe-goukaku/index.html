@@ -14,7 +14,7 @@
 <meta property="og:title" content="基本情報技術者試験に大学1年の夏、一発合格した話">
 <meta property="og:description" content="大学1年の夏に基本情報技術者試験に一発合格したときの話。科目A710点・科目B780点。使った参考書、過去問道場の使い方（★おすすめで新しい年度に絞る）、正答率が6割前半から8割近くまで上がった流れ、科目Bの対策、CBT会場の当日の様子までまとめます。">
 <meta property="og:url" content="https://tooldock.github.io/blog/fe-goukaku/">
-<meta property="og:image" content="https://tooldock.github.io/ogp.png">
+<meta property="og:image" content="https://tooldock.github.io/blog/img/fe-goukaku/title.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script> const CURRENT_TOOL = "blog-page"; </script>
@@ -103,7 +103,7 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 <header class="post-head">
     <h1>基本情報技術者試験に大学1年の夏、一発合格した話</h1>
     <div class="byline"><span class="av" aria-hidden="true">TD</span><span><span class="nm">ToolDockの管理人</span><br><span class="dt">2026年12月17日</span></span></div>
-    
+    <img class="hero" src="/blog/img/fe-goukaku/title.jpg" alt="" decoding="async">
     
 </header>
 
@@ -122,9 +122,9 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <h2>受けたときの私</h2>
 
-<h3>きっかけは「就活に使えそう」</h3>
+<h3>きっかけは「就活に使えると言われている」こと</h3>
 
-<p>受けようと思ったのは、将来の就活に使えるだろう、という安直な考えからです。実際、ある程度は使えています。もちろん応用情報が取れるなら、そっちも目指したいところです。</p>
+<p>受けようと思ったのは、就活に使えると言われているから、という安直な考えからです。もちろん応用情報が取れるなら、そっちも目指したいところです。</p>
 
 <h3>ITパスポートとC言語の下地があった</h3>
 
@@ -160,7 +160,7 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <h3>過去問道場をひたすら解く</h3>
 
-<p>参考書を読み終えたら、あとは過去問道場をひたすらやりました。</p>
+<p>参考書を読み終えたら、あとは<a href="https://www.fe-siken.com/fekakomon.php">過去問道場</a>をひたすらやりました。</p>
 
 <figure><img src="/blog/img/fe-goukaku/report.jpg" alt="過去問道場の成績レポート。出題数1057問、正解数737問、正答率69.7%" loading="lazy" decoding="async"><figcaption>科目Aの成績レポート（全期間）。1057問解いて、正答率は69.7%</figcaption></figure>
 
@@ -180,9 +180,9 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <div data-shop-item="1"></div>
 
-<p>擬似言語の問題は、たとえばこんな形です。私が作ったオリジナルの例で、点数の配列から、基準点以上の人数を数えるプログラムです。空欄のaとbに入るものを考えてみてください。</p>
+<p>擬似言語の問題は、たとえばこんな形です。点数の配列から、基準点以上の人数を数えるプログラムです。空欄のaとbに入るものを考えてみてください。</p>
 
-<figure><img src="/blog/img/fe-goukaku/pseudo.jpg" alt="擬似言語のプログラムの例。countPass関数で、scoresの各要素を調べ、空欄aの条件のときにcountを空欄bにする" loading="lazy" decoding="async"><figcaption>オリジナルの例。空欄a・bに入るものは？</figcaption></figure>
+<figure><img src="/blog/img/fe-goukaku/pseudo.jpg" alt="擬似言語のプログラムの例。countPass関数で、scoresの各要素を調べ、空欄aの条件のときにcountを空欄bにする" loading="lazy" decoding="async"><figcaption>空欄a・bに入るものは？（図はイメージです）</figcaption></figure>
 
 <p>答えは、aが「scores[i] ≧ border」、bが「count + 1」です。たとえば scores に {710, 580, 780, 640}、border に 600 を渡すと、3 が返ります。</p>
 
