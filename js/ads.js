@@ -576,7 +576,10 @@
         rest.parentNode.insertBefore(box, rest);
       }
 
-      const [w, hh] = box.clientWidth >= 740 ? [728, 90] : [300, 250];
+      /* 必ず置く枠（ブログの例題の答えの前など）は、広い画面でも横長にせず 336×280 にして、答えまでの距離を取る */
+      const must = h.dataset && h.dataset.adSpot === "must";
+      const [w, hh] = must ? (box.clientWidth >= 360 ? [336, 280] : [300, 250])
+                           : box.clientWidth >= 740 ? [728, 90] : [300, 250];
       box.innerHTML = `
         <div class="td-ad-label">スポンサーリンク</div>
         ${placeholder(w, hh)}
