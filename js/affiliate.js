@@ -47,6 +47,28 @@
         url: "https://hb.afl.rakuten.co.jp/ichiba/56810aaa.3e1f3e18.56810aab.82f597d8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16269109%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
         image: "https://hbb.afl.rakuten.co.jp/hgb/56810aaa.3e1f3e18.56810aab.82f597d8/?me_id=1213310&item_id=19967706&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F4638%2F9784410154638.jpg%3F_ex%3D240x240&s=240x240&t=picttext"
       }
+    ],
+
+    /* ブログ：基本情報の合格体験記。本文の [[楽天:番号]] に、この順番の番号で置く */
+    "/blog/fe-goukaku/": [
+      {
+        title: "令和08年 基本情報技術者 合格教本（技術評論社）",
+        note: "運営者が実際に使っていた参考書です",
+        url: "https://hb.afl.rakuten.co.jp/ichiba/56810aaa.3e1f3e18.56810aab.82f597d8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18400866%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/56810aaa.3e1f3e18.56810aab.82f597d8/?me_id=1213310&item_id=21763796&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F2635%2F9784297152635_1_34.jpg%3F_ex%3D240x240&s=240x240&t=picttext"
+      },
+      {
+        title: "情報処理教科書 出るとこだけ！基本情報技術者［科目B］テキスト 第5版（翔泳社）",
+        note: "運営者が科目Bの対策に使っていた本の新しい版です",
+        url: "https://hb.afl.rakuten.co.jp/ichiba/56810aaa.3e1f3e18.56810aab.82f597d8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18721313%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/56810aaa.3e1f3e18.56810aab.82f597d8/?me_id=1213310&item_id=22030924&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F5681%2F9784798195681_1_141.jpg%3F_ex%3D240x240&s=240x240&t=picttext"
+      },
+      {
+        title: "キタミ式イラストIT塾 基本情報技術者 令和09年（技術評論社）",
+        note: "イラストが多く、直感的にわかりやすいシリーズです",
+        url: "https://hb.afl.rakuten.co.jp/ichiba/56810aaa.3e1f3e18.56810aab.82f597d8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18891721%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/56810aaa.3e1f3e18.56810aab.82f597d8/?me_id=1213310&item_id=22158610&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F1033%2F9784297161033_1_7.jpg%3F_ex%3D240x240&s=240x240&t=picttext"
+      }
     ]
 
   };
@@ -167,6 +189,46 @@
         color: #94a3b8;
         line-height: 1.6;
       }
+
+      .td-shop-inline {
+        max-width: none;
+        margin: 0 0 1.7em;
+        padding: 12px 14px;
+      }
+
+      .td-shop-inline .td-shop-head {
+        margin-bottom: 8px;
+      }
+
+      .td-shop-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: #7c2d12;
+      }
+
+      .td-shop-inline .td-shop-list {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-article .td-shop-inline ul.td-shop-list {
+        margin: 0;
+        padding: 0;
+      }
+
+      .tool-article .td-shop-inline ul.td-shop-list li {
+        margin: 0;
+      }
+
+      .tool-article .td-shop-inline .td-shop-list a {
+        color: #1e293b;
+        text-decoration: none;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .tool-article .td-shop-inline p.td-shop-foot {
+        margin: 10px 0 0;
+      }
     `;
 
     document.head.appendChild(style);
@@ -182,19 +244,8 @@
       .replace(/"/g, "&quot;");
   }
 
-  function mount() {
-    const box = document.createElement("aside");
-
-    box.className = "td-shop";
-
-    box.innerHTML = `
-      <div class="td-shop-head">
-        <h2>このページに関連する商品</h2>
-        <span class="td-shop-tag">PR</span>
-      </div>
-
-      <ul class="td-shop-list">
-        ${items.map(item => `
+  function itemHtml(item) {
+    return `
           <li>
             <a href="${escape(item.url)}" target="_blank" rel="nofollow sponsored noopener">
               ${item.image ? `
@@ -212,7 +263,22 @@
               </div>
             </a>
           </li>
-        `).join("")}
+    `;
+  }
+
+  function mount(rest) {
+    const box = document.createElement("aside");
+
+    box.className = "td-shop";
+
+    box.innerHTML = `
+      <div class="td-shop-head">
+        <h2>このページに関連する商品</h2>
+        <span class="td-shop-tag">PR</span>
+      </div>
+
+      <ul class="td-shop-list">
+        ${rest.map(itemHtml).join("")}
       </ul>
 
       <p class="td-shop-foot">
@@ -241,9 +307,41 @@
     }
   }
 
+  /* 本文の中に置く場所（data-shop-item="番号"）があるページは、
+     その番号の商品をそこに1つずつ置く。置いたものは末尾の枠から外す。
+     置き場所はブログの [[楽天:番号]] から作られる */
+
+  function mountSlots() {
+    const used = new Set();
+
+    document.querySelectorAll("[data-shop-item]").forEach(slot => {
+      const n = Number(slot.getAttribute("data-shop-item"));
+      const item = items[n];
+
+      if (!item) return;
+
+      used.add(n);
+      slot.className = "td-shop td-shop-inline";
+      slot.innerHTML = `
+        <div class="td-shop-head">
+          <span class="td-shop-label">紹介した商品</span>
+          <span class="td-shop-tag">PR</span>
+        </div>
+        <ul class="td-shop-list">${itemHtml(item)}</ul>
+        <p class="td-shop-foot">楽天アフィリエイトのリンクです。購入された場合、当サイトに紹介料が支払われることがあります。</p>
+      `;
+    });
+
+    return used;
+  }
+
   function start() {
     injectStyle();
-    mount();
+
+    const used = mountSlots();
+    const rest = items.filter((_, n) => !used.has(n));
+
+    if (rest.length > 0) mount(rest);
   }
 
   if (document.readyState === "loading") {
