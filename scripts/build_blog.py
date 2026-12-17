@@ -17,6 +17,7 @@
     **太字**、[リンク](/eikan-kintoku/)、!!赤字!!（注意点）、**!!太い赤字!!**（特に大事な注意）
     ![画像の説明](/blog/img/xxx.jpg "画像の下に出す文")
     ![a](/x/a.webp) ![b](/x/b.webp) …   ← 1行に画像を並べると、小さく横に並ぶ（カードの一覧など）
+    [[広告]]               ← その場所に必ず広告を1つ置く（例題の答えを、広告をはさんで問題から離すときなど）
     [[楽天:0]]             ← 楽天の商品を本文のその場所に置く。番号は js/affiliate.js でこの記事に並べた順（0から）
 
     python3 scripts/build_blog.py            公開する記事だけ作る
@@ -144,6 +145,10 @@ def to_html(md):
             flush()
             out.append('<div class="cards">' + "".join(
                 f'<img src="{esc(src)}" alt="{esc(alt)}" width="100" height="116" loading="lazy" decoding="async">' for alt, src in imgs) + "</div>")
+            i += 1; continue
+        if ln.strip() == "[[広告]]":
+            flush()
+            out.append('<div class="ad-break" data-ad-spot="must"></div>')
             i += 1; continue
         m = re.fullmatch(r"\[\[楽天:(\d+)\]\]", ln.strip())
         if m:
