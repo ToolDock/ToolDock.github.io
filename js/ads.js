@@ -503,7 +503,10 @@
       const end = Y(lastR) + lastR.getBoundingClientRect().height;
       regions.slice(1).forEach(r => tool.push({ el: r, y: Y(r), end }));
     }
-    document.querySelectorAll("[data-ad-spot]").forEach(el => tool.push({ el, y: Y(el), end: Infinity }));
+    /* data-ad-spot="must" は、間隔や数に関係なく必ず置く（2026-12：ブログの例題で、答えを広告の下に離すため） */
+    const musts = [...document.querySelectorAll('[data-ad-spot="must"]')];
+    musts.forEach(el => picks.push(el));
+    document.querySelectorAll('[data-ad-spot]:not([data-ad-spot="must"])').forEach(el => tool.push({ el, y: Y(el), end: Infinity }));
     tool.sort((a, b) => a.y - b.y);
     /* 長い読み物ページは、data-ad-spot-max="6" のように数を増やせる（2026-12：麻雀の役講座、持ち主の希望で6つ） */
     const maxEl = document.querySelector("[data-ad-spot-max]");
@@ -511,6 +514,7 @@
     let last = 0, toolPicks = 0;
     for (const c of tool) {
       if (c.y - last < vh * MID_GAP_SCREENS || c.end - c.y < vh * 0.8) continue;
+      if (musts.some(m => Math.abs(Y(m) - c.y) < vh * 2)) continue;
       picks.push(c.el);
       last = c.y;
       if (++toolPicks >= toolMax) break;
@@ -534,7 +538,7 @@
         const auto = 1 + Math.floor(height / (vh * MID_MORE_SCREENS));
         const n = Math.max(1, Math.min(3, parseInt(art.dataset.adMid || "", 10) || auto));
         const span = n === 1 ? 0.2 : 0.5 / (n + 1);
-        const used = [];
+        const used = musts.slice();   /* 必ず置く枠の近く（画面2枚以内）には、説明の中の枠を置かない */
         for (let k = 1; k <= n; k++) {
           const at = top + height * k / (n + 1);
           const pickIn = (sel) => {
