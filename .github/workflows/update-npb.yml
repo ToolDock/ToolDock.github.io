@@ -2,6 +2,7 @@
 #   /magic/  マジックナンバー（勝敗表から）
 #   /war/    WAR計算ツールのリーグ平均（league.json）
 #   /saber/  セイバーメトリクス ランキング
+#   /hensachi/  成績の偏差値ランキング
 #   /draft/  ドラフト答え合わせ
 #   /pythagorean/  運ランキング（ピタゴラス勝率）
 #   /milestone/  記録達成カウントダウン
@@ -77,6 +78,10 @@ jobs:
         if: steps.npb.outputs.ok == 'true'
         run: python npb/build_saber.py --data npb/data --league war/league.json --out saber
 
+      - name: 成績の偏差値ランキングを作成
+        if: steps.npb.outputs.ok == 'true'
+        run: python npb/build_hensachi.py --data npb/data --league war/league.json --out hensachi
+
       - name: ドラフトの指名選手をWikipediaから取る（NPB公式に届かないとき）
         if: steps.npb.outputs.ok != 'true'
         # NPB公式の一覧を保存済みの年は上書きしない。記事が書きかけでも読めた分だけ書き、次の実行で増える
@@ -123,14 +128,14 @@ jobs:
           # 「最終更新」の時刻だけが変わった場合はコミットしない。
           # テンプレートを直したときは本文が変わるので、それはコミットする。
           # 新しく増えたファイル（新しい年のデータ・ページ）があればコミットする
-          if git diff --quiet -I '最終更新' -- magic war/league.json saber draft pythagorean milestone kings standings player npb/data sitemap.xml sitemap.txt sitemap-tools.xml sitemap-lastmod.json js/tool-data.js index.html category/index.html \
-             && [ -z "$(git status --porcelain --untracked-files=all -- saber draft pythagorean milestone kings standings player npb/data | grep '^??')" ]; then
+          if git diff --quiet -I '最終更新' -- magic war/league.json saber hensachi draft pythagorean milestone kings standings player npb/data sitemap.xml sitemap.txt sitemap-tools.xml sitemap-lastmod.json js/tool-data.js index.html category/index.html \
+             && [ -z "$(git status --porcelain --untracked-files=all -- saber hensachi draft pythagorean milestone kings standings player npb/data | grep '^??')" ]; then
             echo "成績に変化なし。コミットしません。"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add magic war/league.json saber draft geneki-draft pythagorean milestone kings standings player npb/data sitemap.xml sitemap.txt sitemap-tools.xml sitemap-lastmod.json js/tool-data.js index.html category/index.html
+          git add magic war/league.json saber hensachi draft geneki-draft pythagorean milestone kings standings player npb/data sitemap.xml sitemap.txt sitemap-tools.xml sitemap-lastmod.json js/tool-data.js index.html category/index.html
           git commit -m "chore: プロ野球データを更新 ($(date -u '+%Y-%m-%d %H:%M UTC'))"
           for i in 1 2 3; do
             git push && break

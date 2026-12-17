@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- このファイルは npb/template_hensachi.html から npb/build_hensachi.py が生成する。
+     hensachi/index.html を直接書き換えても、次の自動更新で消える -->
+<title>プロ野球成績の偏差値ランキング｜歴代の本塁打・打率・防御率を年度ごとの偏差値で比べる</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="https://tooldock.github.io/hensachi/">
+
+<script> const CURRENT_TOOL = "hensachi"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+<meta name="keywords" content="プロ野球,偏差値,ランキング,歴代,本塁打,打率,防御率,OPS,NPB,突出">
+
+<style>
+*{ box-sizing:border-box; }
+:root{ --ink-strong:var(--ink); --ink-sub:var(--ink); --ink-mute:var(--ink); --head-bg:var(--surface-2); --tint:var(--surface-2); }
+body{ margin:0; padding:0 0 48px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+      color:var(--ink); line-height:1.75; background:var(--bg); max-width:none; }
+.page-wrapper{ max-width:1100px; margin:0; padding:0 20px; }
+body .td-rail-inline{ max-width:1100px; margin:40px 0 0; padding:0 20px; }
+h2{ margin:30px 0 12px; padding-bottom:6px; font-size:1.15rem; color:var(--ink-strong); border-bottom:2px solid var(--c); }
+h3{ margin:20px 0 8px; font-size:1rem; color:var(--ink-strong); }
+p{ margin:0 0 12px; }
+.stamp{ font-size:0.86rem; color:var(--ink-sub); margin:0 0 10px; display:flex; flex-wrap:wrap; gap:4px 16px; }
+.stamp strong{ color:var(--ink-strong); }
+
+.panel{ background:var(--surface); border:1px solid var(--line); padding:14px; margin-bottom:14px; }
+.seg{ display:flex; gap:6px; margin-bottom:12px; }
+.seg button{ flex:1; font:inherit; font-size:0.98rem; font-weight:700; padding:9px; border:1px solid var(--line);
+             border-radius:var(--r-ctl); background:var(--surface); color:var(--ink-sub); cursor:pointer; }
+.seg button[aria-pressed="true"]{ background:var(--ink-strong); border-color:var(--ink-strong); color:#fff; }
+.filters{ display:grid; gap:10px 12px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); }
+.filters label{ display:flex; flex-direction:column; gap:3px; font-size:0.78rem; font-weight:700; color:var(--ink-sub); min-width:0; }
+.filters select, .filters input{ font:inherit; font-size:0.92rem; padding:6px 8px; border:1px solid var(--line);
+    border-radius:var(--r-ctl); background:var(--surface); color:var(--ink); width:100%; min-width:0; }
+
+.count{ font-size:0.86rem; color:var(--ink-sub); margin:10px 0 6px; }
+.tbl-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--surface); border:1px solid var(--line); }
+table{ border-collapse:collapse; width:100%; font-size:0.86rem; font-variant-numeric:tabular-nums; }
+th, td{ padding:7px 8px; border-bottom:1px solid var(--line-soft); text-align:right; white-space:nowrap; }
+thead th{ background:var(--head-bg); font-size:0.78rem; color:var(--ink-sub); }
+td.rk{ color:var(--ink-mute); text-align:center; width:2.8em; }
+td.pl, th.pl{ text-align:left; }
+.nm{ font-weight:700; color:var(--ink-strong); }
+.nm a{ color:inherit; text-decoration:none; border-bottom:1px dotted var(--ink-mute); }
+.nm a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
+.tm{ display:block; font-size:0.72rem; color:var(--ink-mute); }
+td.key{ font-weight:800; color:var(--ink-strong); font-size:0.98rem; }
+/* 偏差値の棒。30〜90の範囲で、50が真ん中より左 */
+.bar{ display:block; height:5px; margin-top:3px; background:var(--line-soft); min-width:70px; }
+.bar i{ display:block; height:100%; background:var(--c); }
+tbody tr:hover td{ background:var(--tint); }
+.more{ display:block; margin:10px auto 0; font:inherit; font-size:0.9rem; padding:8px 18px; border:1px solid var(--line);
+       border-radius:var(--r-ctl); background:var(--surface); color:var(--ink-sub); cursor:pointer; }
+.more[hidden]{ display:none; }
+.lg-grid{ display:grid; gap:0 20px; grid-template-columns:1fr; }
+
+article{ background:var(--surface); border:1px solid var(--line); padding:4px 20px 18px; margin-top:26px; }
+article table{ border-collapse:collapse; width:100%; font-size:0.9rem; margin:0 0 14px; }
+article th, article td{ border:1px solid var(--line-soft); padding:6px 10px; text-align:left; white-space:normal; }
+article thead th{ background:var(--head-bg); }
+.note{ font-size:0.84rem; color:var(--ink-mute); }
+footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
+/* スマホでは、年度を名前の下に入れ、年度とリーグ平均の列を省いて偏差値まで1画面に収める */
+.yr{ display:none; }
+.sp-br{ display:none; }
+@media (max-width:600px){
+    .yr{ display:inline; }
+    .sp-br{ display:inline; }
+    .hide-sp{ display:none; }
+    .bar{ min-width:46px; }
+    td.key{ font-size:0.9rem; }
+    .panel{ padding:12px; }
+    .filters{ grid-template-columns:repeat(2,1fr); }
+    th, td{ padding:6px 6px; font-size:0.8rem; }
+    article{ padding:2px 14px 14px; }
+}
+@media (max-width:400px){
+    th, td{ padding:6px 3px; }
+    .bar{ min-width:40px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+<div class="td-banner">
+    <h1>プロ野球成績の偏差値ランキング</h1>
+    <p>本塁打・打率・防御率などを、同じ年・同じリーグの規定到達者の中での偏差値に直して比べます。年度をまたいだ歴代ランキングも</p>
+</div>
+
+<div class="container">
+
+<p class="stamp"><span>対象：<strong>{{STAMP}}</strong></span><span>最終更新：{{UPDATED}}</span></p>
+
+<div class="panel" id="app" data-ad-wait>
+    <div class="seg" role="group" aria-label="野手・投手の切り替え">
+        <button type="button" data-kind="bat" aria-pressed="true">打者</button>
+        <button type="button" data-kind="pit" aria-pressed="false">投手</button>
+    </div>
+    <div class="filters">
+        <label>成績<select id="f-key"></select></label>
+        <label>年度<select id="f-year"><option value="">歴代（{{FIRST}}〜{{LATEST}}年）</option>{{YEAR_OPTIONS}}</select></label>
+        <label>リーグ<select id="f-lg"><option value="">両リーグ</option><option value="central">セ・リーグ</option><option value="pacific">パ・リーグ</option></select></label>
+        <label>球団<select id="f-team"><option value="">全球団</option></select></label>
+        <label>選手名<input id="f-name" type="search" placeholder="例：中村剛也"></label>
+    </div>
+</div>
+
+<p class="count" id="count">読み込み中…</p>
+<div class="tbl-wrap"><table id="board"><thead></thead><tbody></tbody></table></div>
+<button type="button" class="more" id="more" hidden>もっと見る</button>
+
+<h2>20年で最も突出した成績（歴代の偏差値トップ10）</h2>
+<div class="lg-grid">
+{{ALL_TIME}}
+</div>
+
+<article>
+
+<h2 data-ad-spot>成績を偏差値で比べると何が分かる？</h2>
+<p>同じ30本塁打でも、ボールが飛ぶ年と飛ばない年では、すごさがまったく違います。テストの点数だけを見ても、その問題が難しかったのか簡単だったのか分からないのと同じです。</p>
+<p>そこで、このページでは成績を<strong>偏差値</strong>に直しています。同じ年・同じリーグの規定到達者の中で、平均からどれだけ離れているかを表すので、打高の年と投低の年、セ・リーグとパ・リーグのように条件が違っても、同じものさしで比べられます。</p>
+
+<h3>例：2012年の中村剛也と、2026年の牧秀悟の本塁打</h3>
+{{EXAMPLE}}
+<p>本数だけなら牧のほうが多いのに、偏差値では中村が大きく上回ります。2012年は統一球の影響で本塁打が極端に出にくい年で、その中での27本はリーグで頭ひとつ抜けた数字でした。</p>
+
+<h2>偏差値の見方</h2>
+<table>
+<thead><tr><th style="white-space:nowrap">偏差値</th><th>めやす（成績が正規分布に近いとき）</th></tr></thead>
+<tbody>
+<tr><td>80以上</td><td>歴史的な突出。リーグの中で、ほかに並ぶ選手がいないレベル</td></tr>
+<tr><td>70前後</td><td>上位約2%。タイトル争いの中心</td></tr>
+<tr><td>60前後</td><td>上位約16%。チームの主力級</td></tr>
+<tr><td>50</td><td>規定到達者の平均</td></tr>
+<tr><td>40以下</td><td>規定到達者の中では下のほう</td></tr>
+</tbody>
+</table>
+<p class="note">比べる相手は規定到達者なので、偏差値50でも「レギュラーとして規定に届いた選手の平均」です。プロ野球の選手全体の平均ではありません。</p>
+
+<h2>計算のしかた</h2>
+<p>偏差値 ＝ 50 ＋ 10 ×（その選手の成績 − 平均）÷ 標準偏差</p>
+<ul>
+<li><strong>比べる相手</strong>：同じ年・同じリーグで、規定打席（所属球団の試合数×3.1）または規定投球回（試合数×1.0）に到達した選手</li>
+<li><strong>小さいほうが良い成績</strong>（防御率・WHIP）：向きを逆にして、高いほど良いにそろえています</li>
+<li><strong>球団で絞ったとき</strong>：1つの球団の規定到達者は数人しかいないため、球団の中だけで偏差値を出すと数字が意味を持ちません。リーグ内の偏差値のまま、その球団の選手だけを並べます</li>
+<li><strong>シーズン途中の移籍</strong>：2球団の成績を合わせて1人として数えます</li>
+</ul>
+<p class="note">投手は規定投球回に届く選手が1リーグで10人前後と少ないため、打者より偏差値が大きく振れやすくなります。</p>
+
+<h2>よくある質問</h2>
+<p><strong>Q. 偏差値が高いほど、すごい成績ですか？</strong><br>
+A. その年・そのリーグの中で、どれだけ突出していたかを表します。打者の数が多い年や、成績が団子になった年は偏差値が出にくく、1人だけ抜けた年は高く出ます。</p>
+<p><strong>Q. いつの成績が見られますか？</strong><br>
+A. {{FIRST}}年から{{LATEST}}年までです。シーズン中は、NPB公式の成績をもとに自動で更新します。</p>
+<p><strong>Q. 球団の中での偏差値は出せますか？</strong><br>
+A. 球団の規定到達者は数人しかいないため、球団の中だけの偏差値は出していません。球団で絞ると、リーグ内の偏差値でその球団の選手を並べます。</p>
+
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "偏差値が高いほど、すごい成績ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "その年・そのリーグの中で、どれだけ突出していたかを表します。打者の数が多い年や、成績が団子になった年は偏差値が出にくく、1人だけ抜けた年は高く出ます。" } },
+    { "@type": "Question", "name": "いつの成績が見られますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "{{FIRST}}年から{{LATEST}}年までです。シーズン中は、NPB公式の成績をもとに自動で更新します。" } },
+    { "@type": "Question", "name": "球団の中での偏差値は出せますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "球団の規定到達者は数人しかいないため、球団の中だけの偏差値は出していません。球団で絞ると、リーグ内の偏差値でその球団の選手を並べます。" } }
+  ]
+}
+</script>
+
+<footer class="disclaimer">
+成績はNPB（日本野球機構）公式サイトの個人成績をもとに、当サイトが独自に計算したものです。
+</footer>
+
+</div>
+</div>
+
+<script>
+"use strict";
+var PAGE = 50;
+var LG = { central: "セ", pacific: "パ" };
+var data = null;
+var state = { kind: "bat", shown: PAGE };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;" }[c]; }); }
+function norm(s){ return String(s).normalize("NFKC").toLowerCase().replace(/\s/g, ""); }
+function fmt(v, d){
+    if (v === null || v === undefined) return "―";
+    if (d === 3){ var s = v.toFixed(3); return s.replace(/^0\./, "."); }
+    return d ? v.toFixed(d) : String(Math.round(v));
+}
+function part(){ return data[state.kind]; }
+function objs(){
+    var p = part(), c = {};
+    p.cols.forEach(function(k, i){ c[k] = i; });
+    return p.rows.map(function(r){ var o = {}; for (var k in c) o[k] = r[c[k]]; return o; });
+}
+var cacheKind = null, cacheRows = null;
+function rows(){
+    if (cacheKind !== state.kind){ cacheKind = state.kind; cacheRows = objs(); }
+    return cacheRows;
+}
+function metric(){
+    var k = $("f-key").value;
+    return part().metrics.filter(function(m){ return m[0] === k; })[0];
+}
+function fillKeys(){
+    var cur = $("f-key").value;
+    $("f-key").innerHTML = part().metrics.map(function(m){ return '<option value="' + m[0] + '">' + m[1] + "</option>"; }).join("");
+    if (part().metrics.some(function(m){ return m[0] === cur; })) $("f-key").value = cur;
+}
+function fillTeams(){
+    var y = $("f-year").value, cur = $("f-team").value, set = {};
+    rows().forEach(function(o){ if (!y || String(o.year) === y) o.teams.forEach(function(t){ set[t] = 1; }); });
+    var names = Object.keys(set).sort();
+    $("f-team").innerHTML = '<option value="">全球団</option>' + names.map(function(t){ return "<option>" + esc(t) + "</option>"; }).join("");
+    if (set[cur]) $("f-team").value = cur;
+}
+function render(){
+    var m = metric(), k = m[0], d = m[2];
+    var y = $("f-year").value, lg = $("f-lg").value, tm = $("f-team").value, q = norm($("f-name").value);
+    var list = rows().filter(function(o){
+        return o["d_" + k] !== null && (!y || String(o.year) === y) && (!lg || o.lg === lg)
+            && (!tm || o.teams.indexOf(tm) >= 0) && (!q || norm(o.name).indexOf(q) >= 0);
+    }).sort(function(a, b){ return b["d_" + k] - a["d_" + k]; });
+    var head = "<tr><th>順位</th><th class=\"pl\">選手</th><th class=\"hide-sp\">年度</th><th>" + m[1] + "</th><th class=\"hide-sp\">リーグ平均</th><th>偏差値</th><th>リーグ<br class=\"sp-br\">順位</th></tr>";
+    $("board").tHead.innerHTML = head;
+    $("board").tBodies[0].innerHTML = list.slice(0, state.shown).map(function(o, i){
+        var nm = esc(o.name);
+        if (o.id) nm = '<a href="/player/' + o.id + '/">' + nm + "</a>";
+        var dv = o["d_" + k], w = Math.max(0, Math.min(100, (dv - 30) / 60 * 100));
+        return "<tr><td class=\"rk\">" + (i + 1) + "</td><td class=\"pl\"><span class=\"nm\">" + nm + "</span><span class=\"tm\">"
+            + esc(o.teams.join("・")) + "<span class=\"yr\">・" + o.year + "年</span></span></td><td class=\"hide-sp\">" + o.year + "年（" + LG[o.lg] + "）</td><td>" + fmt(o[k], d)
+            + "</td><td class=\"hide-sp\">" + fmt(o["m_" + k], d || 1) + "</td><td class=\"key\">" + dv.toFixed(1)
+            + "<span class=\"bar\"><i style=\"width:" + w.toFixed(0) + "%\"></i></span></td><td>" + o["r_" + k] + "位<span class=\"hide-sp\">／" + o["n"] + "人</span></td></tr>";
+    }).join("");
+    var label = (y ? y + "年" : "歴代") + (lg ? "・" + (lg === "central" ? "セ・リーグ" : "パ・リーグ") : "") + (tm ? "・" + tm : "");
+    $("count").textContent = label + "の" + m[1] + "の偏差値：" + list.length + "件" + (list.length > state.shown ? "（上位" + state.shown + "件を表示）" : "");
+    $("more").hidden = list.length <= state.shown;
+    writeUrl();
+}
+function writeUrl(){
+    var p = new URLSearchParams();
+    if (state.kind !== "bat") p.set("kind", state.kind);
+    if ($("f-key").value !== part().metrics[0][0]) p.set("key", $("f-key").value);
+    ["year", "lg", "team", "name"].forEach(function(n){ var v = $("f-" + n).value; if (v) p.set(n, v); });
+    var s = p.toString();
+    history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+}
+function readUrl(){
+    var p = new URLSearchParams(location.search);
+    state.kind = p.get("kind") === "pit" ? "pit" : "bat";
+    fillKeys();
+    if (p.get("key")) $("f-key").value = p.get("key");
+    if (!metric()) $("f-key").selectedIndex = 0;
+    ["year", "lg", "name"].forEach(function(n){ if (p.get(n)) $("f-" + n).value = p.get(n); });
+    fillTeams();
+    if (p.get("team")) $("f-team").value = p.get("team");
+    syncSeg();
+}
+function syncSeg(){
+    document.querySelectorAll(".seg button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.kind === state.kind ? "true" : "false"); });
+}
+document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+        state.kind = b.dataset.kind; state.shown = PAGE; syncSeg(); fillKeys(); fillTeams(); render();
+    });
+});
+["f-key", "f-lg", "f-team"].forEach(function(id){ $(id).addEventListener("change", function(){ state.shown = PAGE; render(); }); });
+$("f-year").addEventListener("change", function(){ state.shown = PAGE; fillTeams(); render(); });
+$("f-name").addEventListener("input", function(){ state.shown = PAGE; render(); });
+$("more").addEventListener("click", function(){ state.shown += PAGE; render(); });
+fetch("/hensachi/data.json").then(function(r){ return r.json(); }).then(function(d){
+    data = d; readUrl(); render();
+}).catch(function(){ $("count").textContent = "データを読み込めませんでした。ページを読み込み直してください。"; });
+</script>
+
+</body>
+</html>
