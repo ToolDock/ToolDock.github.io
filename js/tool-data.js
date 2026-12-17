@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-17", id: "blog", kind: "new", text: "ブログ3本目「基本情報技術者試験に大学1年の夏、一発合格した話」（参考書、過去問道場の使い方、科目Bの対策、CBT会場の当日の様子）" },
   { date: "2026-12-15", id: "blog", kind: "update", text: "上のメニューに「ブログ」を追加。管理人のブログは、ほかのツールと同じようにカテゴリから開けます" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "ブログ2本目「栄冠ナインのカンスト育成理論」（戦術試合の指示と経験値、練習効率、学年ごとのカンストの目安）" },
   { date: "2026-12-15", id: "blog", kind: "new", text: "管理人のブログをはじめました。1本目は「栄冠ナインでカンスト選手を量産する話」（オンラインストレージでリセマラ、金特の理論値は12個）" },
