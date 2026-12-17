@@ -184,11 +184,35 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <div data-shop-item="1"></div>
 
-<p>擬似言語の問題は、たとえばこんな形です（問題は、この記事のために作ったものです）。毎日の天気（晴れなら true）が入った配列から、晴れが続いた最長の日数を求めるプログラムです。空欄のaとbに入るものを考えてみてください。</p>
+<p>擬似言語の問題は、たとえばこんな形です（問題は、この記事のために作ったものです）。毎日の天気（晴れなら true）が入った配列から、晴れが続いた最長の日数を求めるプログラムです。空欄のaとbに入れる正しい答えを、解答群の中から選んでみてください。</p>
 
 <figure><img src="/blog/img/fe-goukaku/pseudo-2.jpg" alt="擬似言語のプログラムの例。longestRun関数で、sunnyの各要素を調べ、晴れなら run を空欄aに、晴れでなければ空欄bにして、いちばん長かった日数を best に残す" loading="lazy" decoding="async"><figcaption>空欄a・bに入るものは？</figcaption></figure>
 
-<p>答えは、aが「run + 1」、bが「0」です。晴れが続くあいだは run を1ずつ増やし、晴れでない日に0へ戻します。たとえば sunny に {true, true, false, true, true, true, false} を渡すと、3 が返ります。</p>
+<p><strong>解答群</strong></p>
+
+<div class="table-scroll"><table><thead><tr><th></th><th>a</th><th>b</th></tr></thead><tbody><tr><td>ア</td><td>best + 1</td><td>0</td></tr><tr><td>イ</td><td>run + 1</td><td>0</td></tr><tr><td>ウ</td><td>run + 1</td><td>best</td></tr><tr><td>エ</td><td>i</td><td>0</td></tr></tbody></table></div>
+
+<h3>答えと考え方</h3>
+
+<p>答えは<strong>イ</strong>（aが「run + 1」、bが「0」）です。</p>
+
+<p>run は「今日まで晴れが何日続いているか」、best は「これまでで一番長く続いた日数」です。晴れの日は、続いている日数が1日増えるので run + 1。晴れでない日は、連続が途切れるので0に戻します。</p>
+
+<p>sunny に {true, true, false, true, true, true, false} を渡したとき、イの動きを表にするとこうなります。</p>
+
+<div class="table-scroll"><table><thead><tr><th>i</th><th>sunny[i]</th><th>run</th><th>best</th></tr></thead><tbody><tr><td>1</td><td>true</td><td>1</td><td>1</td></tr><tr><td>2</td><td>true</td><td>2</td><td>2</td></tr><tr><td>3</td><td>false</td><td>0</td><td>2</td></tr><tr><td>4</td><td>true</td><td>1</td><td>2</td></tr><tr><td>5</td><td>true</td><td>2</td><td>2</td></tr><tr><td>6</td><td>true</td><td>3</td><td>3</td></tr><tr><td>7</td><td>false</td><td>0</td><td>3</td></tr></tbody></table></div>
+
+<p>最後に best の 3 が返ります。4日目から6日目までの3日間が、一番長い晴れの連続です。</p>
+
+<p>ほかの選択肢は、同じように表で追うと間違いが分かります。</p>
+
+<ul>
+<li><strong>ア</strong>（a が best + 1）：4日目に run が 3 になり、途切れたあとも前の記録の続きから数えてしまいます。返る値は 5 です</li>
+<li><strong>ウ</strong>（b が best）：3日目の雨で run が 0 ではなく 2 に戻り、連続が途切れたことになりません。返る値は 5 です</li>
+<li><strong>エ</strong>（a が i）：i は「何日目か」で、続いた日数ではありません。4日目に run がいきなり 4 になり、返る値は 6 です</li>
+</ul>
+
+<p>科目Bでは、このように<strong>変数の中身を表にして1行ずつ追う</strong>のが基本です。慣れると、選択肢を当てはめて確かめるのも速くなります。</p>
 
 <p>基本情報は科目Bも選択式なので、プログラミングの基本的な知識と参考書の知識で、問題なく解けました。科目Aと被るところも多いので、正直そんなに苦労しませんでした。</p>
 
