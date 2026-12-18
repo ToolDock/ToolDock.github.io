@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-18", id: "player", kind: "update", text: "選手ページに、成績の偏差値（規定到達のシーズン）・通算記録の節目まであといくつか・FA権の取得の目安を追加しました" },
   { date: "2026-12-17", id: "hensachi", kind: "new", text: "プロ野球成績の偏差値ランキングを公開。2005年以降の本塁打・打率・防御率などを偏差値で比べ、20年で最も突出した成績が分かります" },
   { date: "2026-12-17", id: "blog", kind: "new", text: "ブログ3本目「基本情報技術者試験に大学1年の夏、一発合格した話」（参考書、過去問道場の使い方、科目Bの対策、CBT会場の当日の様子）" },
   { date: "2026-12-15", id: "blog", kind: "update", text: "上のメニューに「ブログ」を追加。管理人のブログは、ほかのツールと同じようにカテゴリから開けます" },

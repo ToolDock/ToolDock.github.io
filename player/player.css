@@ -106,3 +106,17 @@ h2.list-head{ margin-top:34px; }
     dl.prof{ grid-template-columns:1fr; gap:0 0; }
     dl.prof dd{ margin-bottom:6px; }
 }
+
+table.stats.dev td b{ font-size:0.95rem; }
+table.stats.dev td small{ display:block; font-size:0.7rem; font-weight:400; }
+table.stats.dev td.hi b{ color:var(--accent); }
+ul.ms{ list-style:none; margin:0 0 10px; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:8px; }
+ul.ms li{ background:var(--surface); border:1px solid var(--line); padding:10px 14px; }
+.ms-h{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.ms-h b{ font-size:var(--fs-b); }
+.ms-h span{ font-weight:800; color:var(--accent); }
+.ms-bar{ height:6px; background:var(--line-soft); margin:6px 0 4px; }
+.ms-bar i{ display:block; height:100%; background:var(--c); }
+.ms-s{ font-size:var(--fs-xs); }
+ul.fa{ margin:0 0 10px; padding-left:1.2em; font-size:var(--fs-m); }
+ul.fa span{ font-weight:700; }
