@@ -166,16 +166,20 @@ def fa_section(name, kind, bat, pit, prof, picks, active, foreign, cur_year):
         join = int(m.group(1)) if m else None
     if join is None:
         return ""
-    origin = (signed[0].get("from") if signed else "") or (prof.get("経歴") or "").split(" - ")[-1].strip()
-    if not origin:
+    # 入団の直前の所属は、経歴（「〇〇高 - 〇〇大 - 〇〇」）の最後。国内FA権の年数はこれで決まる
+    # （2007年以降の入団：高校から直接は8シーズン、大学・社会人・独立リーグ・海外などを経た選手は7シーズン）
+    parts = [x.strip() for x in (prof.get("経歴") or "").split(" - ") if x.strip()]
+    if not parts:
         return ""
-    # 高校からの入団か：出身校の名前（「〜高」）か、ドラフトの年の学年（生年月日から。高3は18歳になる学年）
-    m = re.match(r"(\d{4})年(\d{1,2})月", prof.get("生年月日") or "")
-    grade_age = (join - (int(m.group(1)) - (1 if int(m.group(2)) < 4 else 0))) if m else None
-    if ("高" in origin and "大" not in origin) or (grade_age is not None and grade_age <= 19 and "大" not in origin):
-        domestic, route = 8, "高卒"
+    last = parts[-1]
+    if re.search(r"(高|高校|高等学校)$", last) or (len(parts) == 1 and not re.search(r"(大|大学|大学院)$", last)):
+        hs = True        # 「八重山商工」「熊本工」のように「高」が付かない高校も、経歴が1つだけなら高校
+        route = "高校から直接入団した選手"
+    elif re.search(r"(大|大学|大学院)$", last):
+        hs, route = False, "大学から入団した選手"
     else:
-        domestic, route = (7 if join >= 2007 else 8), ("大卒" if "大" in origin else "社会人など")
+        hs, route = False, f"{last}を経て入団した選手"
+    domestic = 8 if hs or join < 2007 else 7
     years = {}
     for r in bat:
         years.setdefault(r["y"], [0, 0, 0])[0] += r.get("g") or 0
@@ -192,7 +196,7 @@ def fa_section(name, kind, bat, pit, prof, picks, active, foreign, cur_year):
             lines.append(f"<li><b>{label}</b>（{need}シーズン）：<span>取得の条件を満たしている目安</span></li>")
         else:
             lines.append(f"<li><b>{label}</b>（{need}シーズン）：<span>あと約{left}日（約{left / FA_DAYS:.1f}シーズン）</span></li>")
-    head = (f"{join}年のドラフトで入団した{route}の選手で、国内FA権は{domestic}シーズン、海外FA権は9シーズンの"
+    head = (f"{join}年のドラフトで{route}で、国内FA権は{domestic}シーズン、海外FA権は9シーズンの"
             f"出場選手登録で取得できます。一軍の出場から推し量った登録は、これまでに約{credit:.1f}シーズン（約{days}日）です。")
     return (f'<h2>FA権の取得の目安</h2><p>{esc(head)}</p><ul class="fa">{"".join(lines)}</ul>'
             '<p class="note">・FA権は、出場選手登録の日数（145日で1シーズン）で決まります。登録日数は公表されていないため、'
