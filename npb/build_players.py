@@ -32,6 +32,7 @@ import build_draft as bd  # noqa: E402
 import build_kings as bk  # noqa: E402
 from build_saber import season_rows  # noqa: E402
 import player_profile  # noqa: E402
+import player_extras as px  # noqa: E402
 from people import People, franchise, is_foreign_style, key  # noqa: E402
 from team_colors import team_style  # noqa: E402
 
@@ -608,7 +609,7 @@ def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, 
 
 
 def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_of_text, final, related="", fld=None,
-                  cur=None, cur_year=None, titles=None):
+                  cur=None, cur_year=None, titles=None, devs=None, latest=None):
     """cur：球団の選手一覧で、いま在籍している球団と育成か (球団, 育成か)。退団・引退していれば None。
     cur_year：その選手一覧の年度（一覧が無いときは None で、成績だけで判断する）"""
     name = disp(person["name"])
@@ -721,7 +722,20 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         body.insert(2, title_html)
     story_html, _ = career_story(name, kind, bat if show_bat or kind != "p" else [], pit, picks, prof, person, titles,
                                  war, first, last, cur, cur_year, summary)
+    # まとめの文に、偏差値でいちばん突出していたシーズンを足す
+    _, dev_text = px.devs_section(name, kind, devs)
+    if dev_text:
+        story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
     body.insert(2, story_html)
+    # ほかのサイトに無い情報：偏差値・通算記録の節目・FA権の目安
+    active = bool(cur) if cur_year else last >= (latest or last)
+    dev_html, _ = px.devs_section(name, kind, devs)
+    ms_html = px.milestones_section(kind, bat if show_bat or kind != "p" else [], pit, t_bat, t_pit, active, latest or last)
+    fa_html = px.fa_section(name, kind, bat, pit, prof, picks, active and not (cur and cur[1]),
+                            is_foreign_style(person["name"]), cur_year)
+    for extra_html in (dev_html, ms_html, fa_html):
+        if extra_html:
+            body.append(extra_html)
     if trend:
         body.append(trend)
     if pit:
@@ -1311,12 +1325,13 @@ def main(argv=None):
         print(f"player: プロフィールを{got}人分取得")
     people, by_pid, picks, profiles, stores, last_season, fielding = load(data, league)
     titles = load_titles(data, people)
+    devs = px.load_devs(data, league)
     as_of = st_latest.get("as_of") or f"{latest}-12-31"
     d = datetime.strptime(as_of, "%Y-%m-%d")
     as_of_text = f"{d.year}年{d.month}月{d.day}日" if not final else f"{latest}年シーズン終了"
 
     out.mkdir(parents=True, exist_ok=True)
-    (out / "player.css").write_text(CSS, encoding="utf-8")
+    (out / "player.css").write_text(CSS + px.CSS, encoding="utf-8")
     entries = []
     data = {}
     for pid, rows in by_pid.items():
@@ -1362,7 +1377,8 @@ def main(argv=None):
         person, profile, bat, pit, seen = data[pid]
         html_text = render_player(pid, person, people.display(pid), seen, bat, pit, picks.get(pid, []),
                                   profile, as_of_text, final, related_html(pid, entries, data, picks),
-                                  fielding.get(pid), people.current.get(pid), people.current_year, titles.get(pid))
+                                  fielding.get(pid), people.current.get(pid), people.current_year, titles.get(pid),
+                                  devs.get(pid), latest)
         d_ = out / pid
         d_.mkdir(exist_ok=True)
         (d_ / "index.html").write_text(html_text, encoding="utf-8")
