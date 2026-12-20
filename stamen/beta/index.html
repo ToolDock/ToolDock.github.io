@@ -879,6 +879,10 @@ function drawStaffStatic(ctx) {
             ctx.fillStyle = "#FFFFFF"; ctx.font = "900 17px " + FONT_ROUND;
             ctx.textAlign = "center"; ctx.textBaseline = "middle";
             var ch = Array.from(s.g.label), lh = 19, top = s.y + s.h / 2 - (ch.length - 1) * lh / 2;
+            /* 字は、帯の色を暗くした色で縁取ってから白で塗る（本家の見出しの字と同じ） */
+            ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = shade(s.g.band, -0.45);
+            ch.forEach(function (c, k) { ctx.strokeText(c, 30, top + k * lh); });
+            ctx.fillStyle = "#FFFFFF";
             ch.forEach(function (c, k) { ctx.fillText(c, 30, top + k * lh); });
             return;
         }
