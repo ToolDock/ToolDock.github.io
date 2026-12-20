@@ -3027,6 +3027,2562 @@
 "group": "外野手",
 "ikusei": true
 }
+],
+"巨人": [
+{
+"no": "11",
+"name": "田中将大",
+"disp": "田中将大",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "15",
+"name": "大勢",
+"disp": "大勢",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "17",
+"name": "西舘勇陽",
+"disp": "西舘勇陽",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "19",
+"name": "山﨑伊織",
+"disp": "山﨑伊織",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "20",
+"name": "戸郷翔征",
+"disp": "戸郷翔征",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "21",
+"name": "竹丸和幸",
+"disp": "竹丸和幸",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "30",
+"name": "田和廉",
+"disp": "田和廉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "31",
+"name": "赤星優志",
+"disp": "赤星優志",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "36",
+"name": "山城京平",
+"disp": "山城京平",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "41",
+"name": "中川皓太",
+"disp": "中川皓太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "43",
+"name": "則本昂大",
+"disp": "則本昂大",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "45",
+"name": "田中瑛斗",
+"disp": "田中瑛斗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "46",
+"name": "又木鉄平",
+"disp": "又木鉄平",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "47",
+"name": "森田駿哉",
+"disp": "森田駿哉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "48",
+"name": "代木大和",
+"disp": "代木大和",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "53",
+"name": "高梨雄平",
+"disp": "高梨雄平",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "54",
+"name": "平田玲翔",
+"disp": "平田玲翔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "57",
+"name": "宮原駿介",
+"disp": "宮原駿介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "58",
+"name": "船迫大雅",
+"disp": "船迫大雅",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "62",
+"name": "横川凱",
+"disp": "横川凱",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "64",
+"name": "杉本真滉",
+"disp": "杉本真滉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "65",
+"name": "石川達也",
+"disp": "石川達也",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "66",
+"name": "平内龍太",
+"disp": "平内龍太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "68",
+"name": "松平快聖",
+"disp": "松平快聖",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "91",
+"name": "堀田賢慎",
+"disp": "堀田賢慎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "92",
+"name": "ライデル・マルティネス",
+"disp": "マルティネス",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "97",
+"name": "井上温大",
+"disp": "井上温大",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "98",
+"name": "小笠原慎之介",
+"disp": "小笠原慎之介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "22",
+"name": "小林誠司",
+"disp": "小林誠司",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "24",
+"name": "大城卓三",
+"disp": "大城卓三",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "27",
+"name": "岸田行倫",
+"disp": "岸田行倫",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "67",
+"name": "山瀬慎之助",
+"disp": "山瀬慎之助",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "0",
+"name": "増田大輝",
+"disp": "増田大輝",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "2",
+"name": "吉川尚輝",
+"disp": "吉川尚輝",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "6",
+"name": "坂本勇人",
+"disp": "坂本勇人",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "23",
+"name": "石塚裕惺",
+"disp": "石塚裕惺",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "29",
+"name": "ボビー・ダルベック",
+"disp": "ダルベック",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "32",
+"name": "浦田俊輔",
+"disp": "浦田俊輔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "33",
+"name": "小濱佑斗",
+"disp": "小濱佑斗",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "35",
+"name": "泉口友汰",
+"disp": "泉口友汰",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "38",
+"name": "門脇誠",
+"disp": "門脇誠",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "52",
+"name": "砂川リチャード",
+"disp": "リチャード",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "56",
+"name": "池田聖摩",
+"disp": "池田聖摩",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "59",
+"name": "伊藤櫂人",
+"disp": "伊藤櫂人",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "60",
+"name": "荒巻悠",
+"disp": "荒巻悠",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "61",
+"name": "増田陸",
+"disp": "増田陸",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "63",
+"name": "小森航大郎",
+"disp": "小森航大郎",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "69",
+"name": "平山功太",
+"disp": "平山功太",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "99",
+"name": "藤井健翔",
+"disp": "藤井健翔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "8",
+"name": "丸佳浩",
+"disp": "丸佳浩",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "9",
+"name": "松本剛",
+"disp": "松本剛",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "13",
+"name": "トレイ・キャベッジ",
+"disp": "キャベッジ",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "39",
+"name": "皆川岳飛",
+"disp": "皆川岳飛",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "40",
+"name": "中山礼都",
+"disp": "中山礼都",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "44",
+"name": "佐々木俊輔",
+"disp": "佐々木俊輔",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "50",
+"name": "フリアン・ティマ",
+"disp": "ティマ",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "95",
+"name": "笹原操希",
+"disp": "笹原操希",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "011",
+"name": "冨重英二郎",
+"disp": "冨重英二郎",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "012",
+"name": "林燦",
+"disp": "林燦",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "014",
+"name": "堀江正太郎",
+"disp": "堀江正太郎",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "015",
+"name": "鈴木圭晋",
+"disp": "鈴木圭晋",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "016",
+"name": "千葉隆広",
+"disp": "千葉隆広",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "018",
+"name": "木下幹也",
+"disp": "木下幹也",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "019",
+"name": "園田純規",
+"disp": "園田純規",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "023",
+"name": "田村朋輝",
+"disp": "田村朋輝",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "029",
+"name": "西川歩",
+"disp": "西川歩",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "030",
+"name": "吹田志道",
+"disp": "吹田志道",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "041",
+"name": "黃錦豪",
+"disp": "黃錦豪",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "047",
+"name": "河野優作",
+"disp": "河野優作",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "063",
+"name": "花田侑樹",
+"disp": "花田侑樹",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "090",
+"name": "石田充冴",
+"disp": "石田充冴",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "099",
+"name": "京本眞",
+"disp": "京本眞",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "006",
+"name": "松井蓮太朗",
+"disp": "松井蓮太朗",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "009",
+"name": "李健熙",
+"disp": "李健熙",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "020",
+"name": "牧原巧汰",
+"disp": "牧原巧汰",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "022",
+"name": "亀田啓太",
+"disp": "亀田啓太",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "024",
+"name": "坂本達也",
+"disp": "坂本達也",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "027",
+"name": "谷渕瑛仁",
+"disp": "谷渕瑛仁",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "002",
+"name": "中田歩夢",
+"disp": "中田歩夢",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "003",
+"name": "勝又琉偉",
+"disp": "勝又琉偉",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "004",
+"name": "村山源",
+"disp": "村山源",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "005",
+"name": "柳井球汰",
+"disp": "柳井球汰",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "025",
+"name": "竹下徠空",
+"disp": "竹下徠空",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "067",
+"name": "川原田純平",
+"disp": "川原田純平",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "001",
+"name": "松田陸斗",
+"disp": "松田陸斗",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "008",
+"name": "相澤白虎",
+"disp": "相澤白虎",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "049",
+"name": "クリスチャン・フェリス",
+"disp": "フェリス",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "055",
+"name": "嶋武仁",
+"disp": "嶋武仁",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "059",
+"name": "鈴木大和",
+"disp": "鈴木大和",
+"group": "外野手",
+"ikusei": true
+}
+],
+"日本ハム": [
+{
+"no": "13",
+"name": "生田目翼",
+"disp": "生田目翼",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "14",
+"name": "加藤貴之",
+"disp": "加藤貴之",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "15",
+"name": "北山亘基",
+"disp": "北山亘基",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "16",
+"name": "達孝太",
+"disp": "達孝太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "18",
+"name": "山﨑福也",
+"disp": "山﨑福也",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "19",
+"name": "玉井大翔",
+"disp": "玉井大翔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "20",
+"name": "上原健太",
+"disp": "上原健太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "22",
+"name": "菰田陽生",
+"disp": "菰田陽生",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "24",
+"name": "金村尚真",
+"disp": "金村尚真",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "25",
+"name": "宮西尚生",
+"disp": "宮西尚生",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "26",
+"name": "田中正義",
+"disp": "田中正義",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "27",
+"name": "大川慈英",
+"disp": "大川慈英",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "28",
+"name": "河野竜生",
+"disp": "河野竜生",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "29",
+"name": "細野晴希",
+"disp": "細野晴希",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "30",
+"name": "タナー・レイニー",
+"disp": "レイニー",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "31",
+"name": "柴田獅子",
+"disp": "柴田獅子",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "32",
+"name": "藤田琉生",
+"disp": "藤田琉生",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "34",
+"name": "堀瑞輝",
+"disp": "堀瑞輝",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "35",
+"name": "浅利太門",
+"disp": "浅利太門",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "37",
+"name": "古林睿煬",
+"disp": "古林睿煬",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "40",
+"name": "島本浩也",
+"disp": "島本浩也",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "43",
+"name": "末吉良丞",
+"disp": "末吉良丞",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "45",
+"name": "福島蓮",
+"disp": "福島蓮",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "46",
+"name": "畔柳亨丞",
+"disp": "畔柳亨丞",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "47",
+"name": "柳川大晟",
+"disp": "柳川大晟",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "48",
+"name": "齋藤友貴哉",
+"disp": "齋藤友貴哉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "52",
+"name": "池田隆英",
+"disp": "池田隆英",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "55",
+"name": "菊地大稀",
+"disp": "菊地大稀",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "59",
+"name": "加藤宇",
+"disp": "加藤宇",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "62",
+"name": "清水大暉",
+"disp": "清水大暉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "63",
+"name": "山城航太郎",
+"disp": "山城航太郎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "64",
+"name": "大竹風雅",
+"disp": "大竹風雅",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "65",
+"name": "岡本翔斗",
+"disp": "岡本翔斗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "67",
+"name": "山本拓実",
+"disp": "山本拓実",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "74",
+"name": "有原航平",
+"disp": "有原航平",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "96",
+"name": "孫易磊",
+"disp": "孫易磊",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "2",
+"name": "アリエル・マルティネス",
+"disp": "マルティネス",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "3",
+"name": "郡司裕也",
+"disp": "郡司裕也",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "9",
+"name": "田宮裕涼",
+"disp": "田宮裕涼",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "10",
+"name": "清水優心",
+"disp": "清水優心",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "33",
+"name": "進藤勇也",
+"disp": "進藤勇也",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "38",
+"name": "林家正",
+"disp": "リン",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "57",
+"name": "藤森海斗",
+"disp": "藤森海斗",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "60",
+"name": "吉田賢吾",
+"disp": "吉田賢吾",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "5",
+"name": "野村佑希",
+"disp": "野村佑希",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "6",
+"name": "水野達稀",
+"disp": "水野達稀",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "21",
+"name": "清宮幸太郎",
+"disp": "清宮幸太郎",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "39",
+"name": "有薗直輝",
+"disp": "有薗直輝",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "49",
+"name": "大塚瑠晏",
+"disp": "大塚瑠晏",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "51",
+"name": "半田南十",
+"disp": "半田南十",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "54",
+"name": "山縣秀",
+"disp": "山縣秀",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "56",
+"name": "細川凌平",
+"disp": "細川凌平",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "58",
+"name": "奈良間大己",
+"disp": "奈良間大己",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "95",
+"name": "常谷拓輝",
+"disp": "常谷拓輝",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "7",
+"name": "西川遥輝",
+"disp": "西川遥輝",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "8",
+"name": "淺間大基",
+"disp": "淺間大基",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "12",
+"name": "矢澤宏太",
+"disp": "矢澤宏太",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "36",
+"name": "宮崎一樹",
+"disp": "宮崎一樹",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "41",
+"name": "牟禮翔",
+"disp": "牟禮翔",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "42",
+"name": "エドポロケイン",
+"disp": "エドポロケイン",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "50",
+"name": "五十幡亮汰",
+"disp": "五十幡亮汰",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "53",
+"name": "水谷瞬",
+"disp": "水谷瞬",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "61",
+"name": "今川優馬",
+"disp": "今川優馬",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "66",
+"name": "万波中正",
+"disp": "万波中正",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "99",
+"name": "フランミル・レイエス",
+"disp": "レイエス",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "121",
+"name": "川勝空人",
+"disp": "川勝空人",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "122",
+"name": "澁谷純希",
+"disp": "澁谷純希",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "123",
+"name": "藤井悠貴",
+"disp": "藤井悠貴",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "124",
+"name": "横山永遠",
+"disp": "横山永遠",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "153",
+"name": "長谷川威展",
+"disp": "長谷川威展",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "154",
+"name": "安西叶翔",
+"disp": "安西叶翔",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "159",
+"name": "根本悠楓",
+"disp": "根本悠楓",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "120",
+"name": "日渡騰輝",
+"disp": "日渡騰輝",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "160",
+"name": "郡拓也",
+"disp": "郡拓也",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "111",
+"name": "濵田泰希",
+"disp": "濵田泰希",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "113",
+"name": "小島慎也",
+"disp": "小島慎也",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "114",
+"name": "今津慶介",
+"disp": "今津慶介",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "125",
+"name": "半杭奏太",
+"disp": "半杭奏太",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "112",
+"name": "岡田光平",
+"disp": "岡田光平",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "168",
+"name": "星野ひので",
+"disp": "星野ひので",
+"group": "外野手",
+"ikusei": true
+}
+],
+"西武": [
+{
+"no": "11",
+"name": "川尻啓人",
+"disp": "川尻啓人",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "12",
+"name": "渡邉勇太朗",
+"disp": "渡邉勇太朗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "15",
+"name": "與座海人",
+"disp": "與座海人",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "16",
+"name": "隅田知一郎",
+"disp": "隅田知一郎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "17",
+"name": "松本航",
+"disp": "松本航",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "19",
+"name": "佐藤隼輔",
+"disp": "佐藤隼輔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "20",
+"name": "岩城颯空",
+"disp": "岩城颯空",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "21",
+"name": "武内夏暉",
+"disp": "武内夏暉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "23",
+"name": "柿本晟弥",
+"disp": "柿本晟弥",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "28",
+"name": "森脇亮介",
+"disp": "森脇亮介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "29",
+"name": "沢山優介",
+"disp": "沢山優介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "30",
+"name": "津田淳哉",
+"disp": "津田淳哉",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "34",
+"name": "甲斐野央",
+"disp": "甲斐野央",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "36",
+"name": "山田陽翔",
+"disp": "山田陽翔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "40",
+"name": "堀越啓太",
+"disp": "堀越啓太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "41",
+"name": "成田晴風",
+"disp": "成田晴風",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "42",
+"name": "浜屋将太",
+"disp": "浜屋将太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "43",
+"name": "羽田慎之介",
+"disp": "羽田慎之介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "45",
+"name": "トレイ・ウィンゲンター",
+"disp": "ウィンゲンター",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "46",
+"name": "狩生聖真",
+"disp": "狩生聖真",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "47",
+"name": "杉山遙希",
+"disp": "杉山遙希",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "48",
+"name": "上田大河",
+"disp": "上田大河",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "52",
+"name": "篠原響",
+"disp": "篠原響",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "54",
+"name": "黒木優太",
+"disp": "黒木優太",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "57",
+"name": "黒田将矢",
+"disp": "黒田将矢",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "67",
+"name": "冨士大和",
+"disp": "冨士大和",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "70",
+"name": "豆田泰志",
+"disp": "豆田泰志",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "71",
+"name": "菅井信也",
+"disp": "菅井信也",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "75",
+"name": "佐藤爽",
+"disp": "佐藤爽",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "10",
+"name": "小島大河",
+"disp": "小島大河",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "22",
+"name": "古賀悠斗",
+"disp": "古賀悠斗",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "27",
+"name": "炭谷銀仁朗",
+"disp": "炭谷銀仁朗",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "37",
+"name": "柘植世那",
+"disp": "柘植世那",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "53",
+"name": "田中諒",
+"disp": "田中諒",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "64",
+"name": "龍山暖",
+"disp": "龍山暖",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "65",
+"name": "是澤涼輔",
+"disp": "是澤涼輔",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "00",
+"name": "仲田慶介",
+"disp": "仲田慶介",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "0",
+"name": "児玉亮涼",
+"disp": "児玉亮涼",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "2",
+"name": "齋藤大翔",
+"disp": "齋藤大翔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "4",
+"name": "石井一成",
+"disp": "石井一成",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "5",
+"name": "外崎修汰",
+"disp": "外崎修汰",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "6",
+"name": "源田壮亮",
+"disp": "源田壮亮",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "8",
+"name": "渡部聖弥",
+"disp": "渡部聖弥",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "26",
+"name": "タイラー・ネビン",
+"disp": "ネビン",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "38",
+"name": "佐藤太陽",
+"disp": "佐藤太陽",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "39",
+"name": "平沢大河",
+"disp": "平沢大河",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "50",
+"name": "髙松渡",
+"disp": "髙松渡",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "59",
+"name": "横田蒼和",
+"disp": "横田蒼和",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "60",
+"name": "中村剛也",
+"disp": "中村剛也",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "62",
+"name": "滝澤夏央",
+"disp": "滝澤夏央",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "99",
+"name": "村田怜音",
+"disp": "村田怜音",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "7",
+"name": "桑原将志",
+"disp": "桑原将志",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "9",
+"name": "蛭間拓哉",
+"disp": "蛭間拓哉",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "25",
+"name": "アレクサンダー・カナリオ",
+"disp": "カナリオ",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "33",
+"name": "中津大和",
+"disp": "中津大和",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "35",
+"name": "秋山俊",
+"disp": "秋山俊",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "49",
+"name": "若林楽人",
+"disp": "若林楽人",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "51",
+"name": "西川愛也",
+"disp": "西川愛也",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "55",
+"name": "仲三河優太",
+"disp": "仲三優太",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "63",
+"name": "長谷川信哉",
+"disp": "長谷川信哉",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "66",
+"name": "川田悠慎",
+"disp": "川田悠慎",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "68",
+"name": "岸潤一郎",
+"disp": "岸潤一郎",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "73",
+"name": "林安可",
+"disp": "林安可",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "114",
+"name": "上間永遠",
+"disp": "上間永遠",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "115",
+"name": "青山美夏人",
+"disp": "青山美夏人",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "116",
+"name": "中村祐太",
+"disp": "中村祐太",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "117",
+"name": "宮澤太成",
+"disp": "宮澤太成",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "118",
+"name": "斎藤佳紳",
+"disp": "斎藤佳紳",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "121",
+"name": "三浦大輝",
+"disp": "三浦大輝",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "124",
+"name": "浜岡蒼太",
+"disp": "浜岡蒼太",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "127",
+"name": "三浦遼大",
+"disp": "三浦遼大",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "128",
+"name": "平口寛人",
+"disp": "平口寛人",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "129",
+"name": "川下将勲",
+"disp": "川下将勲",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "131",
+"name": "木瀬翔太",
+"disp": "木瀬翔太",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "133",
+"name": "川島謙心",
+"disp": "川島謙心",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "134",
+"name": "正木悠馬",
+"disp": "正木悠馬",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "136",
+"name": "高橋礼",
+"disp": "高橋礼",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "141",
+"name": "イサビレ・ムサ・アゼッド",
+"disp": "ムサ",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "144",
+"name": "ホルヘ・ゴンザレス",
+"disp": "ゴンザレス",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "146",
+"name": "アクシャイ・モーレ",
+"disp": "モーレ",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "113",
+"name": "野田海人",
+"disp": "野田海人",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "120",
+"name": "野村大樹",
+"disp": "野村大樹",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "122",
+"name": "牧野翔矢",
+"disp": "牧野翔矢",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "148",
+"name": "後藤幸樹",
+"disp": "後藤幸樹",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "111",
+"name": "新井唯斗",
+"disp": "新井唯斗",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "112",
+"name": "今岡拓夢",
+"disp": "今岡拓夢",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "119",
+"name": "古賀輝希",
+"disp": "古賀輝希",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "126",
+"name": "谷口朝陽",
+"disp": "谷口朝陽",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "130",
+"name": "金子功児",
+"disp": "金子功児",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "138",
+"name": "福尾遥真",
+"disp": "福尾遥真",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "140",
+"name": "フアン・コルニエル",
+"disp": "コルニエル",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "147",
+"name": "フランシスコ・アポンテ",
+"disp": "アポンテ",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "123",
+"name": "古川雄大",
+"disp": "古川雄大",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "125",
+"name": "林冠臣",
+"disp": "林冠臣",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "132",
+"name": "ラタナヤケ・ラマル・ギービン",
+"disp": "ラマル",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "135",
+"name": "安藤銀杜",
+"disp": "安藤銀杜",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "137",
+"name": "澤田遥斗",
+"disp": "澤田遥斗",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "139",
+"name": "ウメビンユオオケム明",
+"disp": "オケム",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "142",
+"name": "ルー・ヘルミグ",
+"disp": "ヘルミグ",
+"group": "外野手",
+"ikusei": true
+}
+],
+"オリックス": [
+{
+"no": "00",
+"name": "アンダーソン・エスピノーザ",
+"disp": "エスピノーザ",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "11",
+"name": "山下舜平大",
+"disp": "山下舜平大",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "12",
+"name": "角田楓斗",
+"disp": "角田楓斗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "13",
+"name": "寺西成騎",
+"disp": "寺西成騎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "15",
+"name": "椋木蓮",
+"disp": "椋木蓮",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "18",
+"name": "宮城大弥",
+"disp": "宮城大弥",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "19",
+"name": "山岡泰輔",
+"disp": "山岡泰輔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "20",
+"name": "仲井慎",
+"disp": "仲井慎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "21",
+"name": "山﨑颯一郎",
+"disp": "山﨑颯一郎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "22",
+"name": "九里亜蓮",
+"disp": "九里亜蓮",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "23",
+"name": "吉田輝星",
+"disp": "吉田輝星",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "26",
+"name": "齋藤響介",
+"disp": "齋藤響介",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "27",
+"name": "藤浪晋太郎",
+"disp": "藤浪晋太郎",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "28",
+"name": "富山凌雅",
+"disp": "富山凌雅",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "29",
+"name": "田嶋大樹",
+"disp": "田嶋大樹",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "35",
+"name": "古田島成龍",
+"disp": "古田島成龍",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "36",
+"name": "森陽樹",
+"disp": "森陽樹",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "40",
+"name": "岩嵜翔",
+"disp": "岩嵜翔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "41",
+"name": "佐藤龍月",
+"disp": "佐藤龍月",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "42",
+"name": "アンドレス・マチャド",
+"disp": "マチャド",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "43",
+"name": "髙谷舟",
+"disp": "髙谷舟",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "45",
+"name": "カイル・ニコラス",
+"disp": "ニコラス",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "47",
+"name": "山口廉王",
+"disp": "山口廉王",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "48",
+"name": "東松快征",
+"disp": "東松快征",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "49",
+"name": "片山楽生",
+"disp": "片山楽生",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "54",
+"name": "東山玲士",
+"disp": "東山玲士",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "56",
+"name": "野村亮輔",
+"disp": "野村亮輔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "57",
+"name": "千葉汐凱",
+"disp": "千葉汐凱",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "63",
+"name": "近藤琉唯斗",
+"disp": "近藤琉唯斗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "65",
+"name": "宮國凌空",
+"disp": "宮國凌空",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "66",
+"name": "鈴木博志",
+"disp": "博志",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "67",
+"name": "仲地礼亜",
+"disp": "仲地礼亜",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "68",
+"name": "入山海斗",
+"disp": "入山海斗",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "92",
+"name": "陳睦衡",
+"disp": "陳睦衡",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "95",
+"name": "才木海翔",
+"disp": "才木海翔",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "96",
+"name": "髙島泰都",
+"disp": "髙島泰都",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "98",
+"name": "権田琉成",
+"disp": "権田琉成",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "2",
+"name": "若月健矢",
+"disp": "若月健矢",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "3",
+"name": "戸柱恭孝",
+"disp": "戸柱恭孝",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "4",
+"name": "森友哉",
+"disp": "森友哉",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "32",
+"name": "福永奨",
+"disp": "福永奨",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "37",
+"name": "石川亮",
+"disp": "石川亮",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "62",
+"name": "堀柊那",
+"disp": "堀柊那",
+"group": "捕手",
+"ikusei": false
+},
+{
+"no": "1",
+"name": "太田椋",
+"disp": "太田椋",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "6",
+"name": "紅林弘太郎",
+"disp": "紅林弘太郎",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "9",
+"name": "野口智哉",
+"disp": "野口智哉",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "10",
+"name": "大城滉二",
+"disp": "大城滉二",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "25",
+"name": "内藤鵬",
+"disp": "内藤鵬",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "30",
+"name": "廣岡大志",
+"disp": "廣岡大志",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "34",
+"name": "横山聖哉",
+"disp": "横山聖哉",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "53",
+"name": "宜保翔",
+"disp": "宜保翔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "0",
+"name": "渡部遼人",
+"disp": "渡部遼人",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "7",
+"name": "西川龍馬",
+"disp": "西川龍馬",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "8",
+"name": "麦谷祐介",
+"disp": "麦谷祐介",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "33",
+"name": "杉澤龍",
+"disp": "杉澤龍",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "38",
+"name": "来田涼斗",
+"disp": "来田涼斗",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "39",
+"name": "池田陵真",
+"disp": "池田陵真",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "50",
+"name": "山中稜真",
+"disp": "山中稜真",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "55",
+"name": "春山陽登",
+"disp": "春山陽登",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "58",
+"name": "窪田洋祐",
+"disp": "窪田洋祐",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "61",
+"name": "平沼翔太",
+"disp": "平沼翔太",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "99",
+"name": "杉本裕太郎",
+"disp": "杉本裕太郎",
+"group": "外野手",
+"ikusei": false
+},
+{
+"no": "002",
+"name": "シャピロマシュー一郎",
+"disp": "マシュー",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "004",
+"name": "渡邉一生",
+"disp": "渡邉一生",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "011",
+"name": "黒川凌大",
+"disp": "黒川凌大",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "017",
+"name": "曽谷龍平",
+"disp": "曽谷龍平",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "053",
+"name": "上原堆我",
+"disp": "上原堆我",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "056",
+"name": "乾健斗",
+"disp": "乾健斗",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "120",
+"name": "小木田敦也",
+"disp": "小木田敦也",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "121",
+"name": "宇田川優希",
+"disp": "宇田川優希",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "123",
+"name": "横山楓",
+"disp": "横山楓",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "124",
+"name": "東晃平",
+"disp": "東晃平",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "125",
+"name": "藤川敦也",
+"disp": "藤川敦也",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "126",
+"name": "酒居知史",
+"disp": "酒居知史",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "128",
+"name": "前佑囲斗",
+"disp": "前佑囲斗",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "129",
+"name": "シンクレアジョセフ孝ノ助",
+"disp": "シンクレア",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "131",
+"name": "許宸緯",
+"disp": "チェンウェイ",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "135",
+"name": "河内康介",
+"disp": "河内康介",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "012",
+"name": "井尻琉斗",
+"disp": "井尻琉斗",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "013",
+"name": "吉田健吾",
+"disp": "吉田健吾",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "055",
+"name": "田島光祐",
+"disp": "田島光祐",
+"group": "捕手",
+"ikusei": true
+},
+{
+"no": "003",
+"name": "中西創大",
+"disp": "中西創大",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "014",
+"name": "河田ハウエルエバン盛児",
+"disp": "盛児",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "015",
+"name": "若藤季柊",
+"disp": "若藤季柊",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "045",
+"name": "河野聡太",
+"disp": "河野聡太",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "051",
+"name": "今坂幸暉",
+"disp": "今坂幸暉",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "052",
+"name": "清水武蔵",
+"disp": "清水武蔵",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "122",
+"name": "大里昂生",
+"disp": "大里昂生",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "133",
+"name": "入江大樹",
+"disp": "入江大樹",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "144",
+"name": "頓宮裕真",
+"disp": "頓宮裕真",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "153",
+"name": "張乙安",
+"disp": "イーアン",
+"group": "内野手",
+"ikusei": true
+},
+{
+"no": "001",
+"name": "三方陽登",
+"disp": "三方陽登",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "016",
+"name": "菅原大奨",
+"disp": "菅原大奨",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "054",
+"name": "寺本聖一",
+"disp": "寺本聖一",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "127",
+"name": "元謙太",
+"disp": "元謙太",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "130",
+"name": "レアンドロ・ピネダ",
+"disp": "ピネダ",
+"group": "外野手",
+"ikusei": true
+}
 ]
 }
 }
