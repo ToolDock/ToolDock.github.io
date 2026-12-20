@@ -121,8 +121,7 @@ def main(argv=None):
 
     # 昨季（いちばん新しいシーズン）の成績。セイバー指標のランキングと同じ計算
     # 成績の一行：いちばん新しいシーズン（シーズン中は今季、オフは昨季）。
-    # 今季の出場がまだ少ない選手（開幕直後など）は、その前のシーズンの成績。
-    # 前のシーズンに記録がなければ、少ない打席・投球回でも今季の成績を入れる
+    # 1打席・1登板でもあれば、そのシーズンの成績を入れる（今季に出場がなければ前のシーズン）
     stat, role = {}, {}
     for year in (latest - 1, latest):
         sab = Path("saber/data") / f"{year}.json"
@@ -132,16 +131,15 @@ def main(argv=None):
         bc = {k: i for i, k in enumerate(s["bcols"])}
         pc = {k: i for i, k in enumerate(s["pcols"])}
         for r in s["bat"]:
-            if r[bc["id"]] and (r[bc["pa"]] >= 30 or (r[bc["pa"]] > 0 and r[bc["id"]] not in stat)):
+            if r[bc["id"]] and r[bc["pa"]] >= 1:
                 stat[r[bc["id"]]] = (f'{f3(r[bc["avg"]])} {r[bc["hr"]]}本 {r[bc["rbi"]]}点 {r[bc["sb"]]}盗')
         for r in s["pit"]:
             pid = r[pc["id"]]
             if not pid:
                 continue
-            if r[pc["outs"]] >= 30 or pid not in role:
-                role[pid] = pitcher_colors(r[pc["g"]], r[pc["outs"]])
-            if r[pc["outs"]] < 30 and (r[pc["outs"]] == 0 or pid in stat):
+            if r[pc["g"]] < 1:
                 continue
+            role[pid] = pitcher_colors(r[pc["g"]], r[pc["outs"]])
             if r[pc["role"]] == "先発":
                 stat[pid] = f'{r[pc["w"]]}勝{r[pc["l"]]}敗 防御率{r[pc["era"]]:.2f}'
             else:
