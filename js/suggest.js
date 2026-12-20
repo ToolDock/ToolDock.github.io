@@ -197,7 +197,7 @@
     style.id = "td-suggest-style";
     style.textContent = `
       .td-suggest {
-        position: fixed;
+        position: absolute;
         z-index: 10000;
         box-sizing: border-box;
         margin: 0;
@@ -275,10 +275,12 @@
       return cache;
     }
 
+    /* ページの座標で置く（position:absolute）。画面に固定すると、スクロールで入力欄から離れて取り残されるうえ、
+       iPad などでキーボードが出ているときは、画面の座標がずれて入力欄の上に重なる（2026-12） */
     function place() {
       const r = input.getBoundingClientRect();
-      list.style.left = r.left + "px";
-      list.style.top = r.bottom + "px";
+      list.style.left = (r.left + window.scrollX) + "px";
+      list.style.top = (r.bottom + window.scrollY) + "px";
       list.style.width = Math.max(r.width, 220) + "px";
     }
 
