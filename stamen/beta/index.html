@@ -213,7 +213,7 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
         <label for="opt-team">名簿から選ぶ</label>
         <select id="opt-team"><option value="">球団を選ぶ</option></select>
         <label class="chk"><input type="checkbox" id="opt-autostat" checked> 選んだ選手の成績を入れる（シーズン中は今季、オフは昨季）</label>
-        <p class="hint" id="rosterHint">球団を選ぶと、名前の欄で背番号や名前の一部を入れたときに、その球団の選手が候補に出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
+        <p class="hint" id="rosterHint">球団を選ぶと、名前の欄に名前・読み・背番号のどれか（一部でも）を入れたときに、その球団の選手が候補に出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
     </div>
     <div class="options pit-only">
         <label><input type="checkbox" id="opt-pface" checked> 調子の顔を出す</label>
@@ -1062,7 +1062,7 @@ function buildRows() {
             boxes.forEach(function (b) { b.disabled = full && !b.checked; });
         }
         syncBoxes();
-        nm.setAttribute("list", "rosterList");
+        attachSuggest(nm, false);
         nm.addEventListener("change", function () { nm.dispatchEvent(new Event("input")); });
         nm.addEventListener("input", function () {
             var p = pickFromRoster(nm.value);
@@ -1282,6 +1282,22 @@ function fillRosterList() {
     var t = rosterTeam(state.team);
     rosterListEl.innerHTML = t ? t.players.map(function (p) { return '<option value="' + optLabel(p).replace(/"/g, "&quot;") + '">'; }).join("") : "";
 }
+/* 名前の欄の候補（js/suggest.js）。名前・読み仮名・背番号のどこを打っても、その球団の選手が出る
+   （iPad の Safari の datalist は、先頭から一致するものしか出さないため使わない）。
+   選ぶと「#背番号 名前…」を入れて input を出すので、名前の欄の処理（pickFromRoster）で選手に戻る */
+function suggestItems(pitchersOnly) {
+    var t = rosterTeam(state.team);
+    if (!t) return [];
+    return t.players.filter(function (p) { return !pitchersOnly || p.p === "投"; }).map(function (p) {
+        return { label: p.f, value: optLabel(p), keys: [p.n, String(p.no), "#" + p.no, p.k || ""],
+                 sub: "#" + p.no + (p.c.length ? "・" + POS_WORD[p.c[0]] : "") + (p.ik ? "・育成" : "") };
+    });
+}
+function attachSuggest(input, pitchersOnly) {
+    (window.tdSuggest = window.tdSuggest || []).push(function (S) {
+        S.attach(input, { items: function () { return suggestItems(pitchersOnly); }, limit: 10 });
+    });
+}
 function pickFromRoster(v) {
     var t = rosterTeam(state.team);
     /* 候補を選ぶと「#背番号 名前…」が入る。背番号で選手に戻す（入力欄の長さで後ろが切れても戻せるように） */
@@ -1337,7 +1353,7 @@ function buildStaff() {
                   '<button type="button" class="mv-down" aria-label="' + label + 'を1つ下へ"' + (i === g.n - 1 ? " disabled" : "") + '>▼</button>'
                 : "";
             div.innerHTML = '<span class="no"><b>' + SHORT[g.key] + (g.n > 1 ? (i + 1) : "") + '</b>' + mv + '</span>' +
-                '<input type="text" class="nm" maxlength="10" list="rosterListP" placeholder="あき" aria-label="' + label + 'の投手">' +
+                '<input type="text" class="nm" maxlength="10" placeholder="あき" aria-label="' + label + 'の投手">' +
                 '<select class="cd" aria-label="' + label + 'の調子">' + CONDITIONS.map(function (c) { return '<option value="' + c.key + '">' + c.label + '</option>'; }).join("") + '</select>' +
                 '<input type="text" class="st" maxlength="30" placeholder="成績・説明（例：10勝5敗 防御率2.85）" aria-label="' + label + 'の成績・説明">' +
                 '<div class="colors">' + COLOR_KEYS.map(function (k) {
@@ -1346,6 +1362,7 @@ function buildStaff() {
             var nm = div.querySelector(".nm"), cd = div.querySelector(".cd"), st = div.querySelector(".st");
             var boxes = Array.prototype.slice.call(div.querySelectorAll(".colors input"));
             nm.value = d.name; cd.value = d.cond; st.value = d.stat;
+            attachSuggest(nm, true);
             /* 名前の欄の色（3色まで、選んだ順に左から）。空なら区分の色（先発は赤、中継ぎはピンク）で描く */
             function syncBoxes() {
                 boxes.forEach(function (b) {
