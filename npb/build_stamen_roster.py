@@ -143,7 +143,8 @@ def main(argv=None):
             if r[pc["role"]] == "先発":
                 stat[pid] = f'{r[pc["w"]]}勝{r[pc["l"]]}敗 防御率{r[pc["era"]]:.2f}'
             else:
-                extra = f' {r[pc["sv"]]}S' if r[pc["sv"]] else (f' {r[pc["hld"]]}H' if r[pc["hld"]] else "")
+                # セーブとホールドは、あるほうを両方とも出す（中継ぎの「1S」だけ、のようにならないように）
+                extra = (f' {r[pc["sv"]]}S' if r[pc["sv"]] else "") + (f' {r[pc["hld"]]}H' if r[pc["hld"]] else "")
                 stat[pid] = f'{r[pc["g"]]}登板{extra} 防御率{r[pc["era"]]:.2f}'
 
     pitched = {pid for pid, rows in by_pid.items() for y, b, p in rows if p}
