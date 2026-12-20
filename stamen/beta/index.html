@@ -88,13 +88,11 @@ p{ margin:0 0 12px; }
 
 /* ── 入力 ── */
 .editor{ background:#fff; border:1px solid var(--line); padding:16px; }
-.roster, .flagbox{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:10px; font-size:0.9rem; }
+.roster{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:10px; font-size:0.9rem; }
 .roster > label:first-child{ font-weight:700; }
-.roster select, .flagbox select{ font:inherit; font-size:0.9rem; padding:5px 8px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; }
-.roster .chk, .flagbox .chk{ display:flex; align-items:center; gap:5px; cursor:pointer; }
+.roster select{ font:inherit; font-size:0.9rem; padding:5px 8px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; }
+.roster .chk{ display:flex; align-items:center; gap:5px; cursor:pointer; }
 .roster .hint{ flex-basis:100%; margin:0; font-size:0.8rem; }
-.flag-opts{ display:flex; flex-wrap:wrap; gap:6px; }
-.flag-opts[hidden], #opt-flagimg[hidden]{ display:none; }
 .options{ display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:12px; font-size:0.9rem; }
 .options label{ display:flex; align-items:center; gap:5px; cursor:pointer; }
 .options input[type="text"]{ font:inherit; font-size:0.9rem; padding:5px 8px; border:1px solid var(--line); border-radius:var(--r-ctl); width:13em; }
@@ -192,14 +190,6 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
         <select id="opt-team"><option value="">球団を選ぶ</option></select>
         <label class="chk"><input type="checkbox" id="opt-autostat" checked> 選んだ選手の昨季の成績を入れる</label>
         <p class="hint" id="rosterHint">球団を選ぶと、名前の欄で背番号や名前の一部を入れたときに、その球団の選手が候補に出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
-    </div>
-    <div class="flagbox">
-        <label class="chk"><input type="checkbox" id="opt-flag"> 球団旗を入れる</label>
-        <span class="flag-opts" id="flagOpts" hidden>
-            <select id="opt-side" aria-label="先攻・後攻"><option value="">先攻・後攻なし</option><option value="先攻">先攻</option><option value="後攻">後攻</option></select>
-            <select id="opt-flagsrc" aria-label="球団旗の種類"><option value="auto">球団の色と1文字</option><option value="img">自分の画像</option></select>
-            <input type="file" id="opt-flagimg" accept="image/*" hidden>
-        </span>
     </div>
     <div class="options">
         <label><input type="checkbox" id="opt-face" checked> 調子の顔を出す</label>
@@ -362,7 +352,7 @@ var STORAGE_KEY = "tooldock:order:v1";   /* 試作版も同じ保存先（本番
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function defaultState() {
     return { rows: randomRows(), pitcher: true, title: "スターティングオーダー", showFace: true, showStats: false,
-             team: "", autoStat: true, flag: { on: false, side: "", src: "auto", img: "" } };
+             team: "", autoStat: true };
 }
 var state = defaultState();
 
@@ -795,31 +785,6 @@ function drawFace(ctx, cy0, key, t) {
     ctx.restore();
 }
 
-/* 球団旗：自分の画像か、球団の色の旗に1文字（「巨」「De」など） */
-var flagImg = null;
-function drawFlag(ctx, x, y, w, h) {
-    ctx.save();
-    rr(ctx, x, y, w, h, 3);
-    ctx.clip();
-    if (state.flag.src === "img" && flagImg) {
-        /* 枠いっぱいに、縦横の比を保って中央を切り出す */
-        var k = Math.max(w / flagImg.width, h / flagImg.height);
-        var iw = flagImg.width * k, ih = flagImg.height * k;
-        ctx.drawImage(flagImg, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
-    } else {
-        var t = rosterTeam(state.team) || { short: "?", color: ["#5C6470", "#FFFFFF", "#9AA3AE"] };
-        ctx.fillStyle = t.color[0]; ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = t.color[2]; ctx.fillRect(x, y + h - 5, w, 5);
-        ctx.fillStyle = t.color[1];
-        ctx.font = "900 " + (t.short.length > 1 ? 15 : 19) + "px " + FONT_ROUND;
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(t.short, x + w / 2, y + h / 2 - 2);
-    }
-    ctx.restore();
-    rr(ctx, x, y, w, h, 3);
-    ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.stroke();
-}
-
 /* 動かない部分（枠・見出し・数字・名前・札）。調子の顔は毎コマ上から描く */
 function visibleRows() {
     var rows = state.rows.slice(0, 9).map(function (r, i) { return { r: r, label: String(i + 1) }; });
@@ -847,21 +812,7 @@ function drawStatic(ctx) {
     rr(ctx, 18, 15, W - 36, 34, 5);
     ctx.fillStyle = vgrad(ctx, 15, 49, [[0, "#E6F3FE"], [0.5, "#BCDCF6"], [1, "#94C3EC"]]);
     ctx.fill();
-    /* 球団旗と先攻・後攻（入れるときだけ）。見出しの右に並べ、そのぶん見出しの字の幅を減らす */
     var right = W - 22;
-    if (state.flag && state.flag.on) {
-        if (state.flag.side) {
-            var sw = 52;
-            rr(ctx, right - sw, 19, sw, 26, 6);
-            ctx.fillStyle = "#FFFFFF"; ctx.fill();
-            ctx.lineWidth = 2; ctx.strokeStyle = "#6E9CCB"; ctx.stroke();
-            ctx.font = "800 17px " + FONT_ROUND; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillStyle = "#2B5C9A"; ctx.fillText(state.flag.side, right - sw / 2, 33);
-            right -= sw + 6;
-        }
-        drawFlag(ctx, right - 40, 18, 40, 28);
-        right -= 46;
-    }
     var title = state.title || "";
     var left = 26, maxW = right - left - 4;
     var size = 22;
@@ -1074,7 +1025,6 @@ function normalizeState(s) {
     s.rows.forEach(function (r) { if (r.stat === undefined) r.stat = ""; });
     if (s.team === undefined) s.team = "";
     if (s.autoStat === undefined) s.autoStat = true;
-    if (!s.flag) s.flag = { on: false, side: "", src: "auto", img: "" };
     return s;
 }
 function load() {
@@ -1210,54 +1160,11 @@ fetch("/stamen/roster.json").then(function (r) { return r.json(); }).then(functi
 teamSel.addEventListener("change", function () { state.team = teamSel.value; fillRosterList(); invalidate(); });
 document.getElementById("opt-autostat").addEventListener("change", function (e) { state.autoStat = e.target.checked; save(); });
 
-/* 球団旗 */
-function syncFlagForm() {
-    var f = state.flag;
-    document.getElementById("opt-flag").checked = f.on;
-    document.getElementById("flagOpts").hidden = !f.on;
-    document.getElementById("opt-side").value = f.side;
-    document.getElementById("opt-flagsrc").value = f.src;
-    document.getElementById("opt-flagimg").hidden = !(f.on && f.src === "img");
-}
-function loadFlagImg() {
-    flagImg = null;
-    if (!state.flag.img) return;
-    var im = new Image();
-    im.onload = function () { flagImg = im; staticCache.dirty = true; };
-    im.src = state.flag.img;
-}
-document.getElementById("opt-flag").addEventListener("change", function (e) { state.flag.on = e.target.checked; syncFlagForm(); invalidate(); });
-document.getElementById("opt-side").addEventListener("change", function (e) { state.flag.side = e.target.value; invalidate(); });
-document.getElementById("opt-flagsrc").addEventListener("change", function (e) {
-    state.flag.src = e.target.value; syncFlagForm(); invalidate();
-    if (state.flag.src === "img" && !state.flag.img) document.getElementById("opt-flagimg").click();
-});
-/* 自分の画像は、小さくしてこのブラウザに保存する（次に開いたときも出るように） */
-document.getElementById("opt-flagimg").addEventListener("change", function (e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    var rd = new FileReader();
-    rd.onload = function () {
-        var im = new Image();
-        im.onload = function () {
-            var k = Math.min(1, 160 / Math.max(im.width, im.height));
-            var cv = document.createElement("canvas");
-            cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
-            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-            state.flag.img = cv.toDataURL("image/png");
-            loadFlagImg(); invalidate();
-        };
-        im.src = rd.result;
-    };
-    rd.readAsDataURL(file);
-});
-
 function applyStateToForm() {
     document.getElementById("opt-autostat").checked = state.autoStat;
     teamSel.value = state.team || "";
     fillRosterList();
-    syncFlagForm();
-    loadFlagImg();
+
     document.getElementById("opt-pitcher").checked = state.pitcher;
     document.getElementById("opt-face").checked = state.showFace;
     document.getElementById("opt-stats").checked = state.showStats;
