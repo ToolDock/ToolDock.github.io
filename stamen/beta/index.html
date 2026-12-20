@@ -1153,7 +1153,10 @@ fetch("/stamen/roster.json").then(function (r) { return r.json(); }).then(functi
     roster = d;
     teamSel.innerHTML = '<option value="">球団を選ぶ</option>' + d.teams.map(function (t) { return '<option>' + t.name + '</option>'; }).join("");
     teamSel.value = state.team || "";
-    document.getElementById("rosterHint").textContent += "（" + d.year + "年度の名簿）";
+    var asof = d.as_of ? d.as_of.split("-") : null;
+    document.getElementById("rosterHint").textContent += asof
+        ? "（" + Number(asof[1]) + "月" + Number(asof[2]) + "日時点の名簿。入団・移籍が発表された選手まで入っています）"
+        : "（" + d.year + "年度の名簿）";
     fillRosterList();
     invalidate();
 }).catch(function () { document.getElementById("rosterHint").textContent = "名簿を読み込めませんでした。名前は手で入力できます。"; });

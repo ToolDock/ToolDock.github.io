@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_players as bp  # noqa: E402
+from people import key  # noqa: E402
 
 TEAMS = [("巨人", "巨"), ("阪神", "神"), ("DeNA", "De"), ("中日", "中"), ("広島", "広"), ("ヤクルト", "ヤ"),
          ("ソフトバンク", "ソ"), ("日本ハム", "日"), ("ロッテ", "ロ"), ("楽天", "楽"), ("西武", "西"), ("オリックス", "オ")]
@@ -45,6 +46,47 @@ def f3(x):
         return ""
     s = f"{x:.3f}"
     return s[1:] if s.startswith("0") else s
+
+
+def load_wiki(data, roster, people):
+    """Wikipedia の選手一覧（npb/roster_wiki.py）→ {球団: [選手]}。NPB公式の名簿と同じ形にそろえる。
+    選手ID（pid）は、①同じ球団の同じ名前、②同じ球団の同じ背番号（外国人選手は表記が違うため）、
+    ③ほかの球団の名簿にいる同じ名前（FA・トレードで移った選手）、の順で結びつける。
+    結びつかない選手（新人・新外国人）は pid なしで、名前はドラフトの記録か、Wikipedia の表示のまま"""
+    path = data / "wiki_roster.json"
+    if not path.exists():
+        return {}
+    w = json.loads(path.read_text(encoding="utf-8"))
+    by_key = defaultdict(list)
+    for p in roster["players"]:
+        by_key[key(p["name"])].append(p)
+    drafted = {}
+    for f in sorted(data.glob("draft_*.json"))[-2:]:
+        for d in json.loads(f.read_text(encoding="utf-8")).get("picks", []):
+            drafted[key(d["name"])] = d["name"]
+    out = {}
+    for team, rows in w.get("teams", {}).items():
+        mine = [p for p in roster["players"] if p["team"] == team]
+        res = []
+        for r in rows:
+            k = key(r["name"])
+            hit = [p for p in mine if key(p["name"]) == k]
+            if not hit:
+                hit = [p for p in mine if str(p.get("no")) == r["no"]
+                       and (key(short_name(p["name"])) in k or key(r["disp"]) in key(p["name"]))]
+            if not hit:
+                cands = by_key.get(k, [])
+                hit = cands if len(cands) == 1 else []
+            if hit:
+                name = hit[0]["name"]
+                pid = hit[0]["id"]
+            else:
+                name = drafted.get(k) or r["disp"]
+                pid = None
+            res.append({"id": pid, "name": name, "team": team, "no": r["no"], "ikusei": r["ikusei"],
+                        "group": r["group"]})
+        out[team] = res
+    return out
 
 
 def main(argv=None):
@@ -86,16 +128,22 @@ def main(argv=None):
                 stat[pid] = f'{r[pc["g"]]}登板{extra} 防御率{r[pc["era"]]:.2f}'
 
     pitched = {pid for pid, rows in by_pid.items() for y, b, p in rows if p}
-    out = {"year": roster["year"], "as_of": roster.get("as_of"), "teams": []}
+    wiki = load_wiki(data, roster, people)
+    out = {"year": roster["year"], "as_of": roster.get("as_of"), "teams": [],
+           "source": "wikipedia" if wiki else "npb"}
+    if wiki:
+        out["as_of"] = json.loads((data / "wiki_roster.json").read_text(encoding="utf-8")).get("fetched")
     for team, short in TEAMS:
-        rows = [p for p in roster["players"] if p["team"] == team and not p.get("left")]
+        rows = wiki.get(team) or [p for p in roster["players"] if p["team"] == team and not p.get("left")]
         names = defaultdict(int)
         for p in rows:
             names[short_name(p["name"])] += 1
         players = []
         for p in rows:
-            pid = p["id"]
-            prof = (profiles.get(pid) or {}).get("profile", {})
+            pid = p.get("id")
+            prof = (profiles.get(pid) or {}).get("profile", {}) if pid else {}
+            if not prof.get("ポジション") and p.get("group"):
+                prof = dict(prof, ポジション=p["group"])
             full = p["name"]
             nm = short_name(full)
             if names[nm] > 1 and "\u3000" in full:
@@ -103,6 +151,8 @@ def main(argv=None):
             colors, pos = [], ""
             pos_prof = prof.get("ポジション", "")
             is_p = pos_prof == "投手" or (not pos_prof and pid in pitched and pid not in fielding)
+            if p.get("group") and p["group"] != "投手":
+                is_p = False
             if is_p:
                 colors, pos = (["red"] if role.get(pid, "先発") == "先発" else ["pink"]), "投"
             else:

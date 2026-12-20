@@ -83,8 +83,11 @@ jobs:
         run: python npb/build_hensachi.py --data npb/data --league war/league.json --out hensachi
 
       - name: スタメン画像ジェネレーターの名簿を作成
-        if: steps.npb.outputs.ok == 'true'
-        run: python npb/build_stamen_roster.py --data npb/data --league war/league.json --out stamen/roster.json
+        # 名簿は Wikipedia の球団の選手テンプレート（入団・移籍の発表で書き換わる）を優先する。
+        # npb.jp に届かない日も、Wikipedia には届くので毎日作り直す
+        run: |
+          python npb/roster_wiki.py --data npb/data
+          python npb/build_stamen_roster.py --data npb/data --league war/league.json --out stamen/roster.json
 
       - name: ドラフトの指名選手をWikipediaから取る（NPB公式に届かないとき）
         if: steps.npb.outputs.ok != 'true'
