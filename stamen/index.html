@@ -228,6 +228,7 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
     </div>
     <div class="rows bat-only" id="rows"></div>
     <p class="note bat-only">名前の欄の色は3色まで選べます（複数でツートン・スリートーン）。色は選んだ順に左から並び、色の横の数字がその順番です（メインの守備位置の色を先に選んでください）。守備位置を変えても、色はそのままです。入力した内容はこのブラウザに保存されます。</p>
+    <button type="button" class="reset" id="btnClear">全員外す</button>
     <button type="button" class="reset" id="btnReset">初期値に戻す</button>
 </div>
 
@@ -259,6 +260,7 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
 <li>先発投手を出さないときは「投手（P）の欄を出す」のチェックを外します</li>
 <li>よく使うオーダーは、「いまの内容を登録」で1〜15番の枠に登録できます。「プリセット」で番号を選ぶと、登録した内容（調子・色・見出し・欄の設定も）に切り替わります</li>
 <li>上の「投手陣」に切り替えると、パワプロの投手登録画面のような画像を作れます（下の「投手陣の画像を作る」）</li>
+<li>「全員外す」を押すと、名前と成績を空にして、最初から入力できます（いま開いている野手か投手陣のどちらかだけ。守備位置や見出しはそのまま）</li>
 <li>保存する形式（静止画・GIFアニメ・動画）を選び、PCは「ダウンロード」、スマートフォンは「共有して保存」で保存します</li>
 </ol>
 
@@ -1211,6 +1213,21 @@ document.getElementById("opt-title").addEventListener("input", function (e) {
     state.title = e.target.value;
     invalidate();
 });
+/* 全員外す（2回押し）。いま開いている側（野手か投手陣）の名前・成績を空にする。守備位置・見出し・欄の設定はそのまま */
+twoStepButton(document.getElementById("btnClear"), function () {
+    if (state.mode === "pit") {
+        STAFF.forEach(function (g) {
+            state.staff[g.key] = state.staff[g.key].map(function () { return { name: "", cond: "futsu", colors: [], stat: "" }; });
+        });
+    } else {
+        state.rows.forEach(function (r) {
+            r.name = ""; r.stat = ""; r.cond = "futsu";
+            r.colors = [r.pos === "DH" ? "yellow" : (POS_COLOR[r.pos] || "yellow")];
+        });
+    }
+    applyStateToForm();
+    invalidate();
+}, "もう一度押すと、全員外します");
 /* 初期値に戻す（2回押し。js/two-step.js） */
 twoStepButton(document.getElementById("btnReset"), function () {
     state = defaultState();
