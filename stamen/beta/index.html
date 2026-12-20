@@ -88,6 +88,13 @@ p{ margin:0 0 12px; }
 
 /* ── 入力 ── */
 .editor{ background:#fff; border:1px solid var(--line); padding:16px; }
+.ask-pop{ position:absolute; z-index:50; width:260px; padding:10px 12px 12px; background:#1C1D1F; color:#fff; border-radius:10px;
+           box-shadow:0 6px 18px rgba(0,0,0,0.25); font-size:0.88rem; }
+.ask-pop::before{ content:""; position:absolute; top:-7px; left:var(--ax, 24px); border:8px solid transparent; border-top:0; border-bottom-color:#1C1D1F; }
+.ask-pop p{ margin:0 22px 8px 0; font-weight:700; line-height:1.5; }
+.ask-btns{ display:flex; flex-wrap:wrap; gap:6px; }
+.ask-btns button{ font:inherit; font-weight:700; padding:6px 12px; border:0; border-radius:var(--r-ctl); background:#fff; color:#1C1D1F; cursor:pointer; }
+.ask-x{ position:absolute; top:4px; right:6px; border:0; background:none; color:#fff; font-size:1.2rem; cursor:pointer; }
 .mode{ display:flex; gap:6px; margin-bottom:12px; }
 .mode button{ flex:1; font:inherit; font-weight:700; padding:9px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; cursor:pointer; }
 .mode button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
@@ -873,7 +880,7 @@ function drawStaffStatic(ctx) {
         }
         PLATE.x = s.x;
         if (s.d.name) {
-            drawPlate(ctx, s.y, [s.g.color]);
+            drawPlate(ctx, s.y, s.d.colors && s.d.colors.length ? s.d.colors : [s.g.color]);
             drawName(ctx, s.y, s.d.name);
         } else {
             /* 空き枠：うすい色で「あき」 */
@@ -902,13 +909,13 @@ function drawStatic(ctx) {
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, W, h);
     rr(ctx, 4, 4, W - 8, h - 8, 14);
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#B9CBE3";
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#7FA4D4";
     ctx.stroke();
 
     /* 見出し */
     rr(ctx, 18, 15, W - 36, 34, 5);
-    ctx.fillStyle = vgrad(ctx, 15, 49, [[0, "#E6F3FE"], [0.5, "#BCDCF6"], [1, "#94C3EC"]]);
+    ctx.fillStyle = vgrad(ctx, 15, 49, [[0, "#CFE5FB"], [0.5, "#8DBEEB"], [1, "#5C9AD8"]]);
     ctx.fill();
     var right = W - 22;
     var title = (state.mode === "pit" ? state.ptitle : state.title) || "";
@@ -921,7 +928,7 @@ function drawStatic(ctx) {
     ctx.font = "800 " + size + "px " + FONT_ROUND;
     while (size > 14 && ctx.measureText(title).width > maxW) { size--; ctx.font = "800 " + size + "px " + FONT_ROUND; }
     ctx.lineWidth = size >= 18 ? 4 : 3;
-    ctx.strokeStyle = "#6E9CCB";
+    ctx.strokeStyle = "#3F72B0";
     var tw = ctx.measureText(title).width;
     ctx.save();
     ctx.translate((left + right) / 2, 33);
@@ -1043,6 +1050,7 @@ function buildRows() {
                 if (p.c.length) r.colors = p.c.slice();
                 if (i === 9) r.pos = "投";
                 if (state.autoStat) { r.stat = p.s || ""; st.value = r.stat; }   // 一軍の成績が無い選手は空欄
+                if (p.q) askRole(nm, p.p === "投", function (c) { r.colors = c; syncBoxes(); invalidate(); });
                 ps.value = r.pos;
                 syncBoxes();
             } else {
@@ -1301,7 +1309,14 @@ function buildStaff() {
             nm.value = d.name; cd.value = d.cond;
             nm.addEventListener("input", function () {
                 var p = pickFromRoster(nm.value);
-                if (p) nm.value = p.n;
+                if (p) {
+                    nm.value = p.n;
+                    d.colors = p.c.slice();
+                    /* 一軍の成績が無い投手（新人・新外国人）は、先発か中継ぎかを聞く */
+                    if (p.q) askRole(nm, true, function (c) { d.colors = c; invalidate(); });
+                } else if (!nm.value) {
+                    d.colors = [];
+                }
                 d.name = nm.value;
                 invalidate();
             });
@@ -1322,6 +1337,35 @@ document.querySelectorAll(".mode button").forEach(function (b) {
 });
 document.getElementById("opt-pface").addEventListener("change", function (e) { state.pShowFace = e.target.checked; invalidate(); });
 document.getElementById("opt-ptitle").addEventListener("input", function (e) { state.ptitle = e.target.value; invalidate(); });
+
+/* 一軍の成績が無い選手（新人・新外国人など）を選んだときに、名前の欄の下に黒い吹き出しを出して、
+   守備位置（投手なら先発か中継ぎか）だけを聞く。選ぶと名前の欄の色が決まる */
+var askEl = null;
+function closeAsk() { if (askEl) { askEl.remove(); askEl = null; } }
+function askRole(input, pitcher, done) {
+    closeAsk();
+    var opts = pitcher
+        ? [["先発", ["red"]], ["中継ぎ", ["pink"]], ["先発・中継ぎ", ["red", "pink"]]]
+        : [["捕手", ["water"]], ["内野手", ["yellow"]], ["外野手", ["green"]]];
+    askEl = document.createElement("div");
+    askEl.className = "ask-pop";
+    askEl.setAttribute("role", "dialog");
+    askEl.innerHTML = '<p>' + (pitcher ? "一軍の登板がない投手です。先発？中継ぎ？" : "一軍の出場がない選手です。守備位置は？") + '</p><div class="ask-btns">' +
+        opts.map(function (o, k) { return '<button type="button" data-k="' + k + '">' + o[0] + '</button>'; }).join("") +
+        '</div><button type="button" class="ask-x" aria-label="閉じる">×</button>';
+    var r = input.getBoundingClientRect();
+    askEl.style.left = Math.max(8, Math.min(window.innerWidth - 268, r.left + window.scrollX)) + "px";
+    askEl.style.top = (r.bottom + window.scrollY + 10) + "px";
+    askEl.style.setProperty("--ax", Math.max(14, r.left + window.scrollX - parseFloat(askEl.style.left) + 22) + "px");
+    document.body.appendChild(askEl);
+    askEl.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.k !== undefined) done(opts[Number(b.dataset.k)][1].slice());
+        closeAsk();
+    });
+}
+document.addEventListener("pointerdown", function (e) { if (askEl && !askEl.contains(e.target)) closeAsk(); });
 
 function applyStateToForm() {
     document.getElementById("opt-pface").checked = state.pShowFace;
