@@ -260,7 +260,7 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
 <li>先発投手を出さないときは「投手（P）の欄を出す」のチェックを外します</li>
 <li>よく使うオーダーは、「いまの内容を登録」で1〜15番の枠に登録できます。「プリセット」で番号を選ぶと、登録した内容（調子・色・見出し・欄の設定も）に切り替わります</li>
 <li>上の「投手陣」に切り替えると、パワプロの投手登録画面のような画像を作れます（下の「投手陣の画像を作る」）</li>
-<li>「全員外す」を押すと、名前と成績を空にして、最初から入力できます（いま開いている野手か投手陣のどちらかだけ。守備位置や見出しはそのまま）</li>
+<li>「全員外す」を押すと、名前・守備位置・色・成績を空にして、最初から入力できます（いま開いている野手か投手陣のどちらかだけ。見出しや欄の設定はそのまま）。空いた打順は、うすい欄になります。名簿から選手を選ぶと、その選手の主な守備位置が入ります</li>
 <li>保存する形式（静止画・GIFアニメ・動画）を選び、PCは「ダウンロード」、スマートフォンは「共有して保存」で保存します</li>
 </ol>
 
@@ -590,6 +590,14 @@ function drawOrderNo(ctx, y, label) {
 
 /* 守備位置の札 */
 function drawBadge(ctx, y, pos) {
+    if (!pos) {
+        /* 守備位置なし（全員外したあと）：うすい灰色の札だけ */
+        var ex = BADGE.x, ey = y + (ROW_H - BADGE.h) / 2;
+        rr(ctx, ex, ey, BADGE.w, BADGE.h, 8);
+        ctx.fillStyle = "rgba(220,224,230,0.55)"; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(170,178,190,0.7)"; ctx.stroke();
+        return;
+    }
     var key = pos === "DH" ? "purple" : POS_COLOR[pos] || "yellow";
     var s = BADGE_STYLE[key];
     var x = BADGE.x, yy = y + (ROW_H - BADGE.h) / 2, w = BADGE.w, h = BADGE.h;
@@ -1040,17 +1048,25 @@ function drawStatic(ctx) {
     visibleRows().forEach(function (v, i) {
         var y = ROW_Y0 + i * ROW_STEP;
         drawOrderNo(ctx, y, v.label);
-        drawPlate(ctx, y, v.r.colors);
-        drawName(ctx, y, v.r.name);
+        if (isEmptyRow(v.r)) {
+            /* 空き：うすい色の欄だけ（投手陣の「あき」と同じ見せ方。字は出さない） */
+            ctx.save(); ctx.globalAlpha = 0.4; drawPlate(ctx, y, v.r.colors.length ? v.r.colors : ["water"]); ctx.restore();
+        } else {
+            drawPlate(ctx, y, v.r.colors);
+            drawName(ctx, y, v.r.name);
+        }
         drawBadge(ctx, y, v.r.pos);
         if (state.showStats) drawStats(ctx, y, v.r.stat || "");
     });
 }
 
+/* 名前も守備位置もない打順（「全員外す」のあと） */
+function isEmptyRow(r) { return !r.name && !r.pos; }
 function drawFaces(ctx, t) {
     if (state.mode === "pit") { drawStaffFaces(ctx, t); return; }
     if (!state.showFace) return;
     visibleRows().forEach(function (v, i) {
+        if (isEmptyRow(v.r)) return;
         drawFace(ctx, ROW_Y0 + i * ROW_STEP + ROW_H / 2, v.r.cond, t);
     });
 }
@@ -1116,7 +1132,7 @@ function buildRows() {
                          '<button type="button" class="mv-down" aria-label="' + label + '番を1つ下へ"' + (i === 8 ? ' disabled' : '') + '>▼</button>' : '') +
             '</span>' +
             '<input type="text" class="nm" maxlength="10" aria-label="' + label + '番の選手名">' +
-            '<select class="ps" aria-label="' + label + '番の守備位置">' + POSITIONS.map(function (p) { return '<option>' + p + '</option>'; }).join("") + '</select>' +
+            '<select class="ps" aria-label="' + label + '番の守備位置">' + ['<option value="">－</option>'].concat(POSITIONS.map(function (p) { return '<option>' + p + '</option>'; })).join("") + '</select>' +
             '<select class="cd" aria-label="' + label + '番の調子">' + CONDITIONS.map(function (c) { return '<option value="' + c.key + '">' + c.label + '</option>'; }).join("") + '</select>' +
             '<input type="text" class="st" maxlength="30" placeholder="成績・説明（例：.285 12本 45点）" aria-label="' + label + '番の成績・説明">' +
             '<div class="colors">' + COLOR_KEYS.map(function (k) {
@@ -1147,6 +1163,7 @@ function buildRows() {
                 r.name = p.n;
                 if (p.c.length) r.colors = p.c.slice();
                 if (i === 9) r.pos = "投";
+                else if (!r.pos && POSITIONS.indexOf(p.p) >= 0) r.pos = p.p;   // 守備位置が空なら、その選手の主な守備位置
                 if (state.autoStat) { r.stat = p.s || ""; st.value = r.stat; }   // 一軍の成績が無い選手は空欄
                 if (p.q) askRole(nm, p.p === "投", function (c) { r.colors = c; syncBoxes(); invalidate(); });
                 ps.value = r.pos;
@@ -1161,7 +1178,7 @@ function buildRows() {
             /* 名前の欄の色は、その選手が守れる位置（メインが左）を表すので、今日の守備位置を変えても変えない。
                （内野手が今日は外野、のようなときに、色が外野の緑に変わってしまわないように）。色が無いときだけ入れる */
             r.pos = ps.value;
-            if (!r.colors.length) r.colors = [POS_COLOR[r.pos] || "yellow"];
+            if (r.pos && !r.colors.length) r.colors = [POS_COLOR[r.pos] || "yellow"];
             syncBoxes(); invalidate();
         });
         boxes.forEach(function (b) {
@@ -1213,17 +1230,14 @@ document.getElementById("opt-title").addEventListener("input", function (e) {
     state.title = e.target.value;
     invalidate();
 });
-/* 全員外す（2回押し）。いま開いている側（野手か投手陣）の名前・成績を空にする。守備位置・見出し・欄の設定はそのまま */
+/* 全員外す（2回押し）。いま開いている側（野手か投手陣）の名前・守備位置・色・成績を空にする。見出し・欄の設定はそのまま */
 twoStepButton(document.getElementById("btnClear"), function () {
     if (state.mode === "pit") {
         STAFF.forEach(function (g) {
             state.staff[g.key] = state.staff[g.key].map(function () { return { name: "", cond: "futsu", colors: [], stat: "" }; });
         });
     } else {
-        state.rows.forEach(function (r) {
-            r.name = ""; r.stat = ""; r.cond = "futsu";
-            r.colors = [r.pos === "DH" ? "yellow" : (POS_COLOR[r.pos] || "yellow")];
-        });
+        state.rows.forEach(function (r) { r.name = ""; r.pos = ""; r.stat = ""; r.cond = "futsu"; r.colors = []; });
     }
     applyStateToForm();
     invalidate();
