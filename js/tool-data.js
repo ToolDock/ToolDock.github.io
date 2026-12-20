@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：「全員外す」ボタンを追加。名前と成績を空にして、最初から入力できます" },
   { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：12球団の名簿から選手を選べるように（名前の色・成績も自動で入ります）。パワプロの投手登録画面のような「投手陣」の画像も作れるようになりました" },
   { date: "2026-12-20", id: "genkoyosi", kind: "update", text: "原稿用紙エディタ：スマホでは原稿用紙1枚が画面に収まる「画面に合わせる」で表示。縦書きの数字・英字を立てて表示し、縦書きは1行目から見えるように" },
   { date: "2026-12-18", id: "player", kind: "update", text: "選手ページに、成績の偏差値（規定到達のシーズン）・通算記録の節目まであといくつか・FA権の取得の目安を追加しました" },
