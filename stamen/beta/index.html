@@ -1178,25 +1178,42 @@ function load() {
 /* ============================================================
    プリセット（1〜15番の枠）。このブラウザに保存する
    ============================================================ */
-var PRESET_KEY = "tooldock:order:presets:v1";
+/* プリセットは、野手（スタメン）と投手陣で別々に15枠ずつ。
+   野手はこれまでと同じ保存先（前の版で登録した分がそのまま野手に残る）。投手陣は新しい保存先 */
+var PRESET_KEYS = { bat: "tooldock:order:presets:v1", pit: "tooldock:order:presets:pit:v1" };
 var PRESET_MAX = 15;
-var presets = [];
+var PIT_FIELDS = ["staff", "ptitle", "pShowFace", "pShowStats"];
+var presetBox = { bat: [], pit: [] };
+var presets = presetBox.bat;
 function loadPresets() {
-    presets = [];
-    try {
-        var a = JSON.parse(localStorage.getItem(PRESET_KEY) || "[]");
-        if (Array.isArray(a)) presets = a.slice(0, PRESET_MAX);
-    } catch (e) { /* 壊れていれば空 */ }
-    while (presets.length < PRESET_MAX) presets.push(null);
+    ["bat", "pit"].forEach(function (m) {
+        var list = [];
+        try {
+            var a = JSON.parse(localStorage.getItem(PRESET_KEYS[m]) || "[]");
+            if (Array.isArray(a)) list = a.slice(0, PRESET_MAX);
+        } catch (e) { /* 壊れていれば空 */ }
+        while (list.length < PRESET_MAX) list.push(null);
+        presetBox[m] = list;
+    });
+    presets = presetBox[state.mode === "pit" ? "pit" : "bat"];
 }
 function savePresets() {
-    try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); return true; } catch (e) { return false; }
+    try { localStorage.setItem(PRESET_KEYS[state.mode === "pit" ? "pit" : "bat"], JSON.stringify(presets)); return true; } catch (e) { return false; }
 }
-/* 枠の名前：番号と、1〜3番の選手名 */
+/* いまのモードの分だけを取り出す（野手のプリセットに投手陣を、投手陣のプリセットに野手を入れない） */
+function presetPart() {
+    var c = clone(state), out = {};
+    if (state.mode === "pit") { PIT_FIELDS.forEach(function (k) { out[k] = c[k]; }); return out; }
+    PIT_FIELDS.forEach(function (k) { delete c[k]; });
+    delete c.mode;
+    return c;
+}
+/* 枠の名前：番号と、野手は1〜3番、投手陣は先発1〜3の名前 */
 function presetLabel(i) {
     var p = presets[i];
     if (!p || !p.state) return (i + 1) + "　（空き）";
-    var names = p.state.rows.slice(0, 3).map(function (r) { return r.name || "―"; }).join("・");
+    var rows = state.mode === "pit" ? ((p.state.staff || {}).sp || []) : (p.state.rows || []);
+    var names = rows.slice(0, 3).map(function (r) { return (r && r.name) || "―"; }).join("・");
     return (i + 1) + "　" + names + "…";
 }
 var presetLoadEl = document.getElementById("presetLoad");
@@ -1224,7 +1241,19 @@ function renderPresets() {
 presetLoadEl.addEventListener("change", function () {
     var i = Number(presetLoadEl.value);
     var p = presetLoadEl.value === "" ? null : presets[i];
-    var s = p && normalizeState(clone(p.state));
+    if (!p || !p.state) return;
+    var s;
+    if (state.mode === "pit") {
+        /* 投手陣だけを入れ替える（野手のオーダーはそのまま） */
+        s = clone(state);
+        PIT_FIELDS.forEach(function (k) { if (p.state[k] !== undefined) s[k] = clone(p.state[k]); });
+    } else {
+        /* 野手だけを入れ替える。前の版のプリセット（全部入り）でも、いまの投手陣は消さない */
+        s = clone(p.state);
+        PIT_FIELDS.forEach(function (k) { s[k] = clone(state[k]); });
+    }
+    s.mode = state.mode;
+    s = normalizeState(s);
     if (!s) return;
     state = s;
     applyStateToForm();
@@ -1254,7 +1283,7 @@ btnPresetSave.addEventListener("click", function () {
         return;
     }
     disarmPresetSave();
-    presets[i] = { state: clone(state), saved: new Date().toISOString() };
+    presets[i] = { state: presetPart(), saved: new Date().toISOString() };
     if (!savePresets()) {
         presetMsgEl.textContent = "このブラウザでは保存できませんでした（プライベートモードなど）";
         return;
@@ -1441,7 +1470,12 @@ function syncMode() {
     document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" || !!state.showStats);
 }
 document.querySelectorAll(".mode button").forEach(function (b) {
-    b.addEventListener("click", function () { state.mode = b.dataset.mode; syncMode(); invalidate(); });
+    b.addEventListener("click", function () {
+        state.mode = b.dataset.mode;
+        presets = presetBox[state.mode === "pit" ? "pit" : "bat"];
+        disarmPresetSave(); presetMsgEl.textContent = "";
+        renderPresets(); syncMode(); invalidate();
+    });
 });
 document.getElementById("opt-pface").addEventListener("change", function (e) { state.pShowFace = e.target.checked; staffEl.classList.toggle("no-face", !state.pShowFace); invalidate(); });
 document.getElementById("opt-pstats").addEventListener("change", function (e) { state.pShowStats = e.target.checked; staffEl.classList.toggle("with-stats", !!state.pShowStats); invalidate(); });
