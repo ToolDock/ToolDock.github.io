@@ -213,7 +213,7 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
         <label for="opt-team">名簿から選ぶ</label>
         <select id="opt-team"><option value="">球団を選ぶ</option></select>
         <label class="chk"><input type="checkbox" id="opt-autostat" checked> 選んだ選手の成績を入れる（シーズン中は今季、オフは昨季）</label>
-        <p class="hint" id="rosterHint">球団を選ぶと、名前の欄に名前・読み・背番号のどれか（一部でも）を入れたときに、その球団の選手が候補に出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
+        <p class="hint" id="rosterHint">名前の欄に名前・読み・背番号のどれか（一部でも）を入れると、選手が候補に出ます。球団を選んでおくとその球団の選手が、選ばなければ12球団で6人以下にしぼれたときに出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
     </div>
     <div class="options pit-only">
         <label><input type="checkbox" id="opt-pface" checked> 調子の顔を出す</label>
@@ -1063,7 +1063,6 @@ function buildRows() {
         }
         syncBoxes();
         attachSuggest(nm, false);
-        nm.addEventListener("change", function () { nm.dispatchEvent(new Event("input")); });
         nm.addEventListener("input", function () {
             var p = pickFromRoster(nm.value);
             if (p) {
@@ -1285,20 +1284,40 @@ function fillRosterList() {
 /* 名前の欄の候補（js/suggest.js）。名前・読み仮名・背番号のどこを打っても、その球団の選手が出る
    （iPad の Safari の datalist は、先頭から一致するものしか出さないため使わない）。
    選ぶと「#背番号 名前…」を入れて input を出すので、名前の欄の処理（pickFromRoster）で選手に戻る */
-function suggestItems(pitchersOnly) {
+var pickMap = {};     // 候補として出した文字 → 選手（選んだ文字から選手に戻すため）
+function suggestItem(p, t, withTeam) {
+    var value = optLabel(p) + (withTeam ? "・" + t.name : "");
+    pickMap[value] = p;
+    return { label: p.f, value: value, keys: [p.n, String(p.no), "#" + p.no, p.k || ""],
+             sub: "#" + p.no + (p.c.length ? "・" + POS_WORD[p.c[0]] : "") + (p.ik ? "・育成" : "") + (withTeam ? "・" + t.name : "") };
+}
+/* 球団を選んでいれば、その球団の選手を候補に。選んでいなければ、12球団から一致する選手が
+   6人以下にしぼれたときだけ出す（「あず」で東 克樹（DeNA）・東 晃平（オリックス）など） */
+var CROSS_MAX = 6;
+function suggestItems(pitchersOnly, input) {
+    if (!roster) return [];
+    var ok = function (p) { return !pitchersOnly || p.p === "投"; };
     var t = rosterTeam(state.team);
-    if (!t) return [];
-    return t.players.filter(function (p) { return !pitchersOnly || p.p === "投"; }).map(function (p) {
-        return { label: p.f, value: optLabel(p), keys: [p.n, String(p.no), "#" + p.no, p.k || ""],
-                 sub: "#" + p.no + (p.c.length ? "・" + POS_WORD[p.c[0]] : "") + (p.ik ? "・育成" : "") };
+    if (t) return t.players.filter(ok).map(function (p) { return suggestItem(p, t, false); });
+    var S = window.TDSuggest, q = S ? S.norm(input.value) : "";
+    if (!q) return [];
+    var hits = [];
+    roster.teams.forEach(function (tm) {
+        tm.players.forEach(function (p) {
+            if (!ok(p)) return;
+            var keys = [p.f, p.n, String(p.no), p.k || ""].map(S.norm);
+            if (keys.some(function (k) { return k && k.indexOf(q) >= 0; })) hits.push(suggestItem(p, tm, true));
+        });
     });
+    return hits.length <= CROSS_MAX ? hits : [];
 }
 function attachSuggest(input, pitchersOnly) {
     (window.tdSuggest = window.tdSuggest || []).push(function (S) {
-        S.attach(input, { items: function () { return suggestItems(pitchersOnly); }, limit: 10 });
+        S.attach(input, { items: function () { return suggestItems(pitchersOnly, input); }, limit: 10 });
     });
 }
 function pickFromRoster(v) {
+    if (pickMap[v]) return pickMap[v];
     var t = rosterTeam(state.team);
     /* 候補を選ぶと「#背番号 名前…」が入る。背番号で選手に戻す（入力欄の長さで後ろが切れても戻せるように） */
     var m = /^#(\S+)\s/.exec(v || "");
@@ -1381,7 +1400,6 @@ function buildStaff() {
                     syncBoxes(); invalidate();
                 });
             });
-            nm.addEventListener("change", function () { nm.dispatchEvent(new Event("input")); });
             nm.addEventListener("input", function () {
                 var p = pickFromRoster(nm.value);
                 if (p) {
