@@ -301,8 +301,8 @@
         if (head.length >= limit) break;
       }
       shown = head.concat(part).slice(0, limit);
-      // 入力がそのまま候補1つと同じなら、もう出さない
-      if (!shown.length || (shown.length === 1 && norm(shown[0].label) === q)) return close();
+      // 入力がそのまま候補1つと同じなら、もう出さない（keepExact のときは出す。選ぶと中身が入る欄のため）
+      if (!shown.length || (!opts.keepExact && shown.length === 1 && norm(shown[0].label) === q)) return close();
       active = -1;
       list.innerHTML = shown.map((it, i) =>
         `<li role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="false"><b>${esc(it.label)}</b>` +
