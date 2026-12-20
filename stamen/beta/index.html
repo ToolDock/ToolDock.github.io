@@ -1343,7 +1343,17 @@ function suggestItems(pitchersOnly, input) {
 }
 function attachSuggest(input, pitchersOnly) {
     (window.tdSuggest = window.tdSuggest || []).push(function (S) {
-        S.attach(input, { items: function () { return suggestItems(pitchersOnly, input); }, limit: 10 });
+        S.attach(input, {
+            items: function () { return suggestItems(pitchersOnly, input); },
+            limit: 10,
+            /* 候補を押したら、選手を入れて候補を閉じ、入力を終える（スマホ・iPad ではキーボードも閉じる） */
+            pick: function (it) {
+                input.value = it.value;
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                input.blur();
+                document.querySelectorAll(".td-suggest").forEach(function (l) { l.hidden = true; });
+            }
+        });
     });
 }
 function pickFromRoster(v) {
