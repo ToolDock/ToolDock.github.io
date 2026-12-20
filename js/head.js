@@ -356,7 +356,7 @@ function addJsonLd(data){
 ========================= */
 
 {
-  const PARTS_VERSION = 57;
+  const PARTS_VERSION = 58;
 
   const parts = [
     "/js/sidebar.js",

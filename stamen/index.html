@@ -1451,6 +1451,7 @@ function attachSuggest(input, pitchersOnly) {
         S.attach(input, {
             items: function () { return suggestItems(pitchersOnly, input); },
             limit: 10,
+            keepExact: true,   // 名前を最後まで打っても候補を出す（選ぶと、色・成績が入るので）
             /* 候補を押したら、選手を入れて候補を閉じ、入力を終える（スマホ・iPad ではキーボードも閉じる） */
             pick: function (it) {
                 input.value = it.value;
