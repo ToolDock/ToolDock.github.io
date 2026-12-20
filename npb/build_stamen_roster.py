@@ -196,7 +196,8 @@ def main(argv=None):
                     colors, pos = [PROF_COLOR[pos_prof]], PROF_LETTER[pos_prof]
             ask = not stat.get(pid) and not (pid and (pid in fielding or pid in role))
             players.append({"n": nm, "f": full.replace("\u3000", " "), "no": p.get("no", ""), "c": colors, "p": pos, "q": ask,
-                            "h": prof.get("投打", ""), "s": stat.get(pid, ""), "ik": bool(p.get("ikusei"))})
+                            "h": prof.get("投打", ""), "s": stat.get(pid, ""), "ik": bool(p.get("ikusei")),
+                            "k": bp.clean_kana((profiles.get(pid) or {}).get("kana", "")) if pid else ""})
         players.sort(key=lambda x: (x["ik"], int(x["no"]) if str(x["no"]).isdigit() else 999))
         out["teams"].append({"name": team, "short": short, "color": bp.team_style(team) and None, "players": players})
     from team_colors import TEAM_COLORS
