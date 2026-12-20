@@ -80,7 +80,7 @@ def parse(text):
             group = m.group(2)
             if group not in GROUPS:
                 continue
-            for li in re.finditer(r"\{\{\s*nowrap\s*\|\s*([0-9]+)\s+\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", m.group(3)):
+            for li in re.finditer(r"\{\{\s*nowrap\s*\|\s*([0-9]+)\s+\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", m.group(3), re.I):
                 page = re.sub(r"\s*\(.*?\)$", "", li.group(2)).strip()
                 disp = (li.group(3) or page).strip()
                 out.append({"no": li.group(1), "name": page, "disp": disp, "group": group, "ikusei": ikusei})
