@@ -293,7 +293,7 @@
 
     function open() {
       const q = norm(input.value);
-      if (!q) return close();
+      if (!q || document.activeElement !== input) return close();
       const head = [], part = [];
       for (const p of prepared()) {
         if (p.keys.some(k => k.startsWith(q))) head.push(p.it);
@@ -336,6 +336,8 @@
     }
 
     input.addEventListener("input", open);
+    // 別の入力欄に移ったら、この欄の候補は閉じる（前の欄の候補が残って邪魔をしないように）
+    document.addEventListener("focusin", e => { if (e.target !== input && !list.hidden) close(); });
     input.addEventListener("focus", () => { if (input.value) open(); });
     input.addEventListener("blur", () => setTimeout(close, 150));
 
