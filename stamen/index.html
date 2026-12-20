@@ -1210,8 +1210,8 @@ function syncModeClasses() {
     rowsEl.classList.toggle("with-stats", !!state.showStats);
     rowsEl.classList.toggle("no-face", !state.showFace);
     /* 成績の欄を出すと画像が横に長くなるので、画像の下に入力を並べる */
-    /* 投手陣は2列でも横に長いので、野手の成績つきと同じく、入力を画像の下に並べる */
-    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" || !!state.showStats);
+    /* 投手陣も、成績の欄を出したときだけ画像の下に並べる（出さないときは野手と同じく左右） */
+    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" ? !!state.pShowStats : !!state.showStats);
 }
 document.getElementById("opt-face").addEventListener("change", function (e) {
     state.showFace = e.target.checked;
@@ -1581,8 +1581,8 @@ function syncMode() {
     ed.dataset.mode = state.mode;
     document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false"); });
     document.getElementById("editorHead").textContent = state.mode === "pit" ? "投手陣を入力" : "オーダーを入力";
-    /* 投手陣は2列でも横に長いので、野手の成績つきと同じく、入力を画像の下に並べる */
-    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" || !!state.showStats);
+    /* 投手陣も、成績の欄を出したときだけ画像の下に並べる（出さないときは野手と同じく左右） */
+    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" ? !!state.pShowStats : !!state.showStats);
 }
 document.querySelectorAll(".mode button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1593,7 +1593,7 @@ document.querySelectorAll(".mode button").forEach(function (b) {
     });
 });
 document.getElementById("opt-pface").addEventListener("change", function (e) { state.pShowFace = e.target.checked; staffEl.classList.toggle("no-face", !state.pShowFace); invalidate(); });
-document.getElementById("opt-pstats").addEventListener("change", function (e) { state.pShowStats = e.target.checked; staffEl.classList.toggle("with-stats", !!state.pShowStats); invalidate(); });
+document.getElementById("opt-pstats").addEventListener("change", function (e) { state.pShowStats = e.target.checked; staffEl.classList.toggle("with-stats", !!state.pShowStats); syncModeClasses(); invalidate(); });
 document.getElementById("opt-ptitle").addEventListener("input", function (e) { state.ptitle = e.target.value; invalidate(); });
 
 /* 一軍の成績が無い選手（新人・新外国人など）を選んだときに、名前の欄の下に黒い吹き出しを出して、
