@@ -48,6 +48,22 @@ def f3(x):
     return s[1:] if s.startswith("0") else s
 
 
+def pitcher_colors(g, outs):
+    """登板数と投球回から、先発（赤）・中継ぎ（ピンク）を決める。先発した試合の数は公式の成績に無いので、
+    先発1試合を5.5回、救援1試合を1回とみなして見積もる（先発の数 ≒（投球回 − 登板数）÷ 4.5）。
+    先発と救援が同じくらいなら2色（多いほうが左）"""
+    if not g:
+        return ["pink"]
+    ip = outs / 3
+    starts = min(g, max(0.0, (ip - g) / 4.5))
+    share = starts / g
+    if share >= 0.75:
+        return ["red"]
+    if share <= 0.25:
+        return ["pink"]
+    return ["red", "pink"] if share >= 0.5 else ["pink", "red"]
+
+
 def load_wiki(data, roster, people):
     """Wikipedia の選手一覧（npb/roster_wiki.py）→ {球団: [選手]}。NPB公式の名簿と同じ形にそろえる。
     選手ID（pid）は、①同じ球団の同じ名前、②同じ球団の同じ背番号（外国人選手は表記が違うため）、
@@ -121,7 +137,8 @@ def main(argv=None):
             pid = r[pc["id"]]
             if not pid:
                 continue
-            role[pid] = r[pc["role"]]
+            if r[pc["outs"]] >= 30 or pid not in role:
+                role[pid] = pitcher_colors(r[pc["g"]], r[pc["outs"]])
             if r[pc["outs"]] < 30:
                 continue
             if r[pc["role"]] == "先発":
@@ -157,7 +174,7 @@ def main(argv=None):
             if p.get("group") and p["group"] != "投手":
                 is_p = False
             if is_p:
-                colors, pos = (["red"] if role.get(pid, "先発") == "先発" else ["pink"]), "投"
+                colors, pos = role.get(pid) or ["red"], "投"
             else:
                 g = defaultdict(int)
                 for r in fielding.get(pid, []):
@@ -177,7 +194,8 @@ def main(argv=None):
                             break
                 elif pos_prof in PROF_COLOR:
                     colors, pos = [PROF_COLOR[pos_prof]], PROF_LETTER[pos_prof]
-            players.append({"n": nm, "f": full.replace("\u3000", " "), "no": p.get("no", ""), "c": colors, "p": pos,
+            ask = not stat.get(pid) and not (pid and (pid in fielding or pid in role))
+            players.append({"n": nm, "f": full.replace("\u3000", " "), "no": p.get("no", ""), "c": colors, "p": pos, "q": ask,
                             "h": prof.get("投打", ""), "s": stat.get(pid, ""), "ik": bool(p.get("ikusei"))})
         players.sort(key=lambda x: (x["ik"], int(x["no"]) if str(x["no"]).isdigit() else 999))
         out["teams"].append({"name": team, "short": short, "color": bp.team_style(team) and None, "players": players})
