@@ -420,6 +420,11 @@ textarea{
     direction:ltr;
 }
 
+/* 縦書きの英数字は、横に寝かせず立てて置く（原稿用紙の書き方どおり） */
+.page.tate .cell.up{
+    text-orientation:upright;
+}
+
 /* 行頭に置けない文字を、前の行の最後のマスの外に出す */
 /* はみ出す文字は1文字ずつ別の要素にし、--i 番目として並べる。
    1つの要素にまとめると、マスの幅に合わせて折り返されてしまう。
@@ -595,6 +600,7 @@ textarea{
     </select>
 
     <select id="size" aria-label="マスの大きさ">
+      <option value="fit">画面に合わせる</option>
       <option value="44">マス大</option>
       <option value="40" selected>マス中</option>
       <option value="30">マス小</option>
@@ -1177,7 +1183,8 @@ function renderPages(lines, linesPerPage) {
               `<span class="hanging" style="--i:${i}">${escapeHtml(c)}</span>`).join("")
           : "";
 
-        html += `<div class="cell">${escapeHtml(cell.ch)}${hanging}</div>`;
+        const up = tate && /^[A-Za-z0-9]$/.test(cell.ch) ? " up" : "";
+        html += `<div class="cell${up}">${escapeHtml(cell.ch)}${hanging}</div>`;
       }
     }
 
@@ -1242,6 +1249,7 @@ function save() {
       tate: isTate(),
       paper: el.paper.value,
       size: el.size.value,
+      v: 2,   /* 2：「画面に合わせる」を足した版。前の版で保存した大きさは、スマホでは使わない */
       indent: el.indent.checked,
       zenkaku: el.zenkaku.checked,
       goal: el.goal.value
@@ -1250,6 +1258,11 @@ function save() {
     /* 保存できない設定でも、ツール自体は問題なく使える */
   }
 }
+
+/* マスの大きさを、保存した設定から戻したか（戻していなければ、スマホでは「画面に合わせる」から始める） */
+let sizeChosen = false;
+/* 縦書きのとき、次の描画で1行目（右端）が見える位置に送るか。入力中は送らない（見ている位置が飛ばないように） */
+let toStart = true;
 
 function restore() {
 
@@ -1271,6 +1284,7 @@ function restore() {
 
   if (saved.paper) el.paper.value = saved.paper;
   if (saved.size) el.size.value = saved.size;
+  sizeChosen = !!saved.size && saved.v === 2;
   if (saved.goal) el.goal.value = saved.goal;
 
   if (typeof saved.indent === "boolean") el.indent.checked = saved.indent;
@@ -1281,14 +1295,29 @@ function restore() {
    起動と再描画
 ========================= */
 
+/* マスの大きさ。「画面に合わせる」は、原稿用紙1枚が横にはみ出さない大きさにする
+   （1枚の幅 ＝ マス ×（列の数 ＋ 余白1.8マス分）＋ 枠の線） */
+function cellSize() {
+  if (el.size.value !== "fit") return Number(el.size.value);
+  const cols = isTate() ? Number(el.paper.value) : CHARS_PER_LINE;
+  const w = el.preview.clientWidth - 8;
+  return Math.max(12, Math.min(44, Math.floor(w / (cols + 1.8))));
+}
+
 function render() {
 
-  document.documentElement.style.setProperty("--cell", el.size.value + "px");
+  document.documentElement.style.setProperty("--cell", cellSize() + "px");
 
   const linesPerPage = Number(el.paper.value);
 
   const lines = buildLines();
   const pageCount = renderPages(lines, linesPerPage);
+
+  /* 縦書きは右から書き始めるので、はみ出すときは右端（1行目）が見える位置にする */
+  if (toStart && isTate() && el.preview.scrollWidth > el.preview.clientWidth) {
+    el.preview.scrollLeft = el.preview.scrollWidth;
+  }
+  toStart = false;
 
   updateStats(lines, pageCount, linesPerPage);
 }
@@ -1316,7 +1345,9 @@ function scheduleSave() {
   saveTimer = setTimeout(save, 400);
 }
 
-function onChange() {
+function onChange(e) {
+  /* 書き方・用紙・マスの大きさを変えたときは、1行目が見える位置に戻す */
+  if (e && [el.paper, el.size].concat([...document.querySelectorAll('input[name="dir"]')]).includes(e.target)) toStart = true;
   scheduleRender();
   scheduleSave();
 }
@@ -1452,7 +1483,16 @@ twoStepButton(el.clear, () => {
 }, "もう一度押すと、文章・題名・氏名を消します");
 
 restore();
+if (!sizeChosen && window.innerWidth < 700) el.size.value = "fit";
 render();
+
+/* 「画面に合わせる」は、画面の向きや幅が変わったら合わせ直す */
+let lastW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (el.size.value !== "fit" || window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  scheduleRender();
+});
 
 })();
 </script>
