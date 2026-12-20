@@ -88,6 +88,14 @@ p{ margin:0 0 12px; }
 
 /* ── 入力 ── */
 .editor{ background:#fff; border:1px solid var(--line); padding:16px; }
+.mode{ display:flex; gap:6px; margin-bottom:12px; }
+.mode button{ flex:1; font:inherit; font-weight:700; padding:9px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; cursor:pointer; }
+.mode button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+.editor[data-mode="bat"] .pit-only, .editor[data-mode="pit"] .bat-only{ display:none !important; }
+.staff h4{ margin:12px 0 6px; font-size:0.92rem; }
+.staff .slot{ display:grid; grid-template-columns:4.2em minmax(0, 1fr) 84px; gap:6px; align-items:center; margin-bottom:6px; }
+.staff .slot span{ font-size:0.82rem; font-weight:700; }
+.staff input, .staff select{ font:inherit; font-size:16px; padding:6px 8px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; min-width:0; }
 .roster{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:10px; font-size:0.9rem; }
 .roster > label:first-child{ font-weight:700; }
 .roster select{ font:inherit; font-size:0.9rem; padding:5px 8px; border:1px solid var(--line); border-radius:var(--r-ctl); background:#fff; }
@@ -175,8 +183,12 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
     </div>
 </div>
 
-<div class="editor">
-    <h3>オーダーを入力</h3>
+<div class="editor" data-mode="bat">
+    <div class="mode" role="group" aria-label="作る画像">
+        <button type="button" data-mode="bat" aria-pressed="true">スタメン（野手）</button>
+        <button type="button" data-mode="pit" aria-pressed="false">投手陣</button>
+    </div>
+    <h3 id="editorHead">オーダーを入力</h3>
     <div class="presets">
         <div class="grp"><label for="presetLoad">プリセット</label>
             <select id="presetLoad"></select></div>
@@ -188,17 +200,22 @@ footer.disclaimer{ margin-top:30px; font-size:0.82rem; color:var(--ink-mute); bo
     <div class="roster">
         <label for="opt-team">名簿から選ぶ</label>
         <select id="opt-team"><option value="">球団を選ぶ</option></select>
-        <label class="chk"><input type="checkbox" id="opt-autostat" checked> 選んだ選手の昨季の成績を入れる</label>
+        <label class="chk bat-only"><input type="checkbox" id="opt-autostat" checked> 選んだ選手の成績を入れる（シーズン中は今季、オフは昨季）</label>
         <p class="hint" id="rosterHint">球団を選ぶと、名前の欄で背番号や名前の一部を入れたときに、その球団の選手が候補に出ます。選ぶと、名前・守備位置の色・成績が入ります。</p>
     </div>
-    <div class="options">
+    <div class="options pit-only">
+        <label><input type="checkbox" id="opt-pface" checked> 調子の顔を出す</label>
+        <label>見出し <input type="text" id="opt-ptitle" value="投手1軍登録" maxlength="30"></label>
+    </div>
+    <div class="staff pit-only" id="staff"></div>
+    <div class="options bat-only">
         <label><input type="checkbox" id="opt-face" checked> 調子の顔を出す</label>
         <label><input type="checkbox" id="opt-stats"> 成績・説明の欄を出す</label>
         <label><input type="checkbox" id="opt-pitcher" checked> 投手（P）の欄を出す</label>
         <label>見出し <input type="text" id="opt-title" value="スターティングオーダー" maxlength="30"></label>
     </div>
-    <div class="rows" id="rows"></div>
-    <p class="note">名前の欄の色は3色まで選べます（複数でツートン・スリートーン）。色は選んだ順に左から並び、色の横の数字がその順番です（メインの守備位置の色を先に選んでください）。守備位置を変えても、色はそのままです。入力した内容はこのブラウザに保存されます。</p>
+    <div class="rows bat-only" id="rows"></div>
+    <p class="note bat-only">名前の欄の色は3色まで選べます（複数でツートン・スリートーン）。色は選んだ順に左から並び、色の横の数字がその順番です（メインの守備位置の色を先に選んでください）。守備位置を変えても、色はそのままです。入力した内容はこのブラウザに保存されます。</p>
     <button type="button" class="reset" id="btnReset">初期値に戻す</button>
 </div>
 
@@ -352,8 +369,17 @@ var STORAGE_KEY = "tooldock:order:v1";   /* 試作版も同じ保存先（本番
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function defaultState() {
     return { rows: randomRows(), pitcher: true, title: "スターティングオーダー", showFace: true, showStats: false,
-             team: "", autoStat: true };
+             team: "", autoStat: true, mode: "bat", ptitle: "投手1軍登録", pShowFace: true, staff: defaultStaff() };
 }
+var PW = 548;
+var STAFF = [
+    { key: "sp", label: "先発", n: 6, color: "red", band: "#EE7486" },
+    { key: "mid", label: "先中", n: 2, color: "red", band: "#F29AA8" },
+    { key: "rp", label: "中継ぎ", n: 9, color: "pink", band: "#D68FE0" },
+    { key: "cl", label: "抑え", n: 1, color: "pink", band: "#E58FC0" }
+];
+var S_Y0 = 88, S_STEP = 52, S_GAP = 12;
+var S_COLS = [{ x: 58, face: 274 }, { x: 304, face: 520 }];
 var state = defaultState();
 
 /* ============================================================
@@ -792,12 +818,84 @@ function visibleRows() {
     return rows;
 }
 function canvasHeight() {
+    if (state.mode === "pit") { W = PW; return staffHeight(); }
     applyLayout();
     return state.pitcher ? H : H - ROW_STEP;
 }
 
+/* ============================================================
+   投手陣（パワプロの「投手1軍登録」の形）：先発6・先中2・中継ぎ9・抑え1。2列に並べ、名前と調子だけ
+   ============================================================ */
+function defaultStaff() {
+    var o = {};
+    STAFF.forEach(function (g) { o[g.key] = []; for (var i = 0; i < g.n; i++) o[g.key].push({ name: "", cond: "futsu" }); });
+    return o;
+}
+/* 枠の位置。区分ごとに、枠を2列に詰めていく */
+function staffSlots() {
+    var out = [], y = S_Y0;
+    STAFF.forEach(function (g) {
+        var rows = Math.ceil(g.n / 2);
+        out.push({ band: true, g: g, y: y, h: rows * S_STEP - (S_STEP - ROW_H) });
+        for (var i = 0; i < g.n; i++) {
+            out.push({ g: g, i: i, x: S_COLS[i % 2].x, face: S_COLS[i % 2].face, y: y + Math.floor(i / 2) * S_STEP,
+                       d: state.staff[g.key][i] });
+        }
+        y += rows * S_STEP + S_GAP;
+    });
+    return out;
+}
+function staffHeight() {
+    var rows = STAFF.reduce(function (a, g) { return a + Math.ceil(g.n / 2); }, 0);
+    return S_Y0 + rows * S_STEP + (STAFF.length - 1) * S_GAP + 8;
+}
+/* カタカナだけの名前は外国人選手として数える（パワプロの「投13（3）」のかっこの中） */
+function isForeign(name) { return /^[ァ-ヶー・＝]+$/.test(name || ""); }
+function drawStaffStatic(ctx) {
+    var slots = staffSlots();
+    var filled = slots.filter(function (s) { return !s.band && s.d.name; });
+    var fr = filled.filter(function (s) { return isForeign(s.d.name); }).length;
+    ctx.font = "800 17px " + FONT_ROUND; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#2B5C9A";
+    ctx.fillText("1軍 投手 " + filled.length + "人" + (fr ? "（うち外国人 " + fr + "人）" : ""), W / 2, 68);
+    var keep = { x: PLATE.x, w: PLATE.w };
+    PLATE.w = 190;
+    slots.forEach(function (s) {
+        if (s.band) {
+            /* 区分の帯（先発・先中・中継ぎ・抑え）。縦書き */
+            rr(ctx, 12, s.y, 36, s.h, 8);
+            ctx.fillStyle = s.g.band; ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.font = "900 17px " + FONT_ROUND;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            var ch = Array.from(s.g.label), lh = 19, top = s.y + s.h / 2 - (ch.length - 1) * lh / 2;
+            ch.forEach(function (c, k) { ctx.fillText(c, 30, top + k * lh); });
+            return;
+        }
+        PLATE.x = s.x;
+        if (s.d.name) {
+            drawPlate(ctx, s.y, [s.g.color]);
+            drawName(ctx, s.y, s.d.name);
+        } else {
+            /* 空き枠：うすい色で「あき」 */
+            ctx.save(); ctx.globalAlpha = 0.4; drawPlate(ctx, s.y, [s.g.color]); drawName(ctx, s.y, "あき"); ctx.restore();
+        }
+    });
+    PLATE.x = keep.x; PLATE.w = keep.w;
+}
+function drawStaffFaces(ctx, t) {
+    if (!state.pShowFace) return;
+    var keep = FACE.cx;
+    staffSlots().forEach(function (s) {
+        if (s.band || !s.d.name) return;
+        FACE.cx = s.face;
+        drawFace(ctx, s.y + ROW_H / 2, s.d.cond, t);
+    });
+    FACE.cx = keep;
+}
+
+
 function drawStatic(ctx) {
-    applyLayout();
+    canvasHeight();
     var h = canvasHeight();
     ctx.clearRect(0, 0, W, h);
     /* 背景は白。GIFは透明を扱いにくいので、透明にはしない */
@@ -813,7 +911,7 @@ function drawStatic(ctx) {
     ctx.fillStyle = vgrad(ctx, 15, 49, [[0, "#E6F3FE"], [0.5, "#BCDCF6"], [1, "#94C3EC"]]);
     ctx.fill();
     var right = W - 22;
-    var title = state.title || "";
+    var title = (state.mode === "pit" ? state.ptitle : state.title) || "";
     var left = 26, maxW = right - left - 4;
     var size = 22;
     ctx.textAlign = "center";
@@ -833,6 +931,7 @@ function drawStatic(ctx) {
     ctx.fillText(title, 0, 0);
     ctx.restore();
 
+    if (state.mode === "pit") { drawStaffStatic(ctx); return; }
     visibleRows().forEach(function (v, i) {
         var y = ROW_Y0 + i * ROW_STEP;
         drawOrderNo(ctx, y, v.label);
@@ -844,6 +943,7 @@ function drawStatic(ctx) {
 }
 
 function drawFaces(ctx, t) {
+    if (state.mode === "pit") { drawStaffFaces(ctx, t); return; }
     if (!state.showFace) return;
     visibleRows().forEach(function (v, i) {
         drawFace(ctx, ROW_Y0 + i * ROW_STEP + ROW_H / 2, v.r.cond, t);
@@ -942,7 +1042,7 @@ function buildRows() {
                 r.name = p.n;
                 if (p.c.length) r.colors = p.c.slice();
                 if (i === 9) r.pos = "投";
-                if (state.autoStat && p.s) { r.stat = p.s; st.value = p.s; }
+                if (state.autoStat) { r.stat = p.s || ""; st.value = r.stat; }   // 一軍の成績が無い選手は空欄
                 ps.value = r.pos;
                 syncBoxes();
             } else {
@@ -987,7 +1087,7 @@ function syncModeClasses() {
     rowsEl.classList.toggle("with-stats", !!state.showStats);
     rowsEl.classList.toggle("no-face", !state.showFace);
     /* 成績の欄を出すと画像が横に長くなるので、画像の下に入力を並べる */
-    document.querySelector(".workspace").classList.toggle("wide", !!state.showStats);
+    document.querySelector(".workspace").classList.toggle("wide", state.mode !== "pit" && !!state.showStats);
 }
 document.getElementById("opt-face").addEventListener("change", function (e) {
     state.showFace = e.target.checked;
@@ -1025,6 +1125,15 @@ function normalizeState(s) {
     s.rows.forEach(function (r) { if (r.stat === undefined) r.stat = ""; });
     if (s.team === undefined) s.team = "";
     if (s.autoStat === undefined) s.autoStat = true;
+    /* 投手陣は、この版で足した。前の版で保存した内容には無い */
+    if (s.mode !== "pit") s.mode = "bat";
+    if (s.ptitle === undefined) s.ptitle = "投手1軍登録";
+    if (s.pShowFace === undefined) s.pShowFace = true;
+    if (!s.staff) s.staff = defaultStaff();
+    STAFF.forEach(function (g) {
+        if (!Array.isArray(s.staff[g.key])) s.staff[g.key] = [];
+        while (s.staff[g.key].length < g.n) s.staff[g.key].push({ name: "", cond: "futsu" });
+    });
     return s;
 }
 function load() {
@@ -1153,6 +1262,7 @@ fetch("/stamen/roster.json").then(function (r) { return r.json(); }).then(functi
     roster = d;
     teamSel.innerHTML = '<option value="">球団を選ぶ</option>' + d.teams.map(function (t) { return '<option>' + t.name + '</option>'; }).join("");
     teamSel.value = state.team || "";
+    fillRosterListP();
     var asof = d.as_of ? d.as_of.split("-") : null;
     document.getElementById("rosterHint").textContent += asof
         ? "（" + Number(asof[1]) + "月" + Number(asof[2]) + "日時点の名簿。入団・移籍が発表された選手まで入っています）"
@@ -1160,10 +1270,65 @@ fetch("/stamen/roster.json").then(function (r) { return r.json(); }).then(functi
     fillRosterList();
     invalidate();
 }).catch(function () { document.getElementById("rosterHint").textContent = "名簿を読み込めませんでした。名前は手で入力できます。"; });
-teamSel.addEventListener("change", function () { state.team = teamSel.value; fillRosterList(); invalidate(); });
+teamSel.addEventListener("change", function () { state.team = teamSel.value; fillRosterList(); fillRosterListP(); invalidate(); });
 document.getElementById("opt-autostat").addEventListener("change", function (e) { state.autoStat = e.target.checked; save(); });
 
+var rosterListPEl = document.createElement("datalist");
+rosterListPEl.id = "rosterListP";
+document.body.appendChild(rosterListPEl);
+/* 投手陣の入力欄の候補は、その球団の投手だけ */
+function fillRosterListP() {
+    var t = rosterTeam(state.team);
+    rosterListPEl.innerHTML = t ? t.players.filter(function (p) { return p.p === "投"; }).map(function (p) {
+        return '<option value="' + optLabel(p).replace(/"/g, "&quot;") + '">';
+    }).join("") : "";
+}
+var staffEl = document.getElementById("staff");
+function buildStaff() {
+    staffEl.innerHTML = "";
+    STAFF.forEach(function (g) {
+        var h = document.createElement("h4");
+        h.textContent = g.label + "（" + g.n + "人まで）";
+        staffEl.appendChild(h);
+        state.staff[g.key].forEach(function (d, i) {
+            var div = document.createElement("div");
+            div.className = "slot";
+            var label = g.label + (g.n > 1 ? (i + 1) : "");
+            div.innerHTML = '<span>' + label + '</span>' +
+                '<input type="text" class="pn" maxlength="10" list="rosterListP" placeholder="あき" aria-label="' + label + 'の投手">' +
+                '<select class="pc" aria-label="' + label + 'の調子">' + CONDITIONS.map(function (c) { return '<option value="' + c.key + '">' + c.label + '</option>'; }).join("") + '</select>';
+            var nm = div.querySelector(".pn"), cd = div.querySelector(".pc");
+            nm.value = d.name; cd.value = d.cond;
+            nm.addEventListener("input", function () {
+                var p = pickFromRoster(nm.value);
+                if (p) nm.value = p.n;
+                d.name = nm.value;
+                invalidate();
+            });
+            cd.addEventListener("change", function () { d.cond = cd.value; save(); });
+            staffEl.appendChild(div);
+        });
+    });
+}
+function syncMode() {
+    var ed = document.querySelector(".editor");
+    ed.dataset.mode = state.mode;
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false"); });
+    document.getElementById("editorHead").textContent = state.mode === "pit" ? "投手陣を入力" : "オーダーを入力";
+    document.querySelector(".workspace").classList.toggle("wide", state.mode !== "pit" && !!state.showStats);
+}
+document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () { state.mode = b.dataset.mode; syncMode(); invalidate(); });
+});
+document.getElementById("opt-pface").addEventListener("change", function (e) { state.pShowFace = e.target.checked; invalidate(); });
+document.getElementById("opt-ptitle").addEventListener("input", function (e) { state.ptitle = e.target.value; invalidate(); });
+
 function applyStateToForm() {
+    document.getElementById("opt-pface").checked = state.pShowFace;
+    document.getElementById("opt-ptitle").value = state.ptitle;
+    fillRosterListP();
+    buildStaff();
+
     document.getElementById("opt-autostat").checked = state.autoStat;
     teamSel.value = state.team || "";
     fillRosterList();
@@ -1174,6 +1339,7 @@ function applyStateToForm() {
     document.getElementById("opt-title").value = state.title;
     buildRows();
     syncModeClasses();
+    syncMode();
 }
 
 /* ============================================================

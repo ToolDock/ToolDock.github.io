@@ -104,10 +104,13 @@ def main(argv=None):
     latest = max(stores)
 
     # 昨季（いちばん新しいシーズン）の成績。セイバー指標のランキングと同じ計算
-    stat = {}
-    sab = Path("saber/data") / f"{latest}.json"
-    role = {}
-    if sab.exists():
+    # 成績の一行：いちばん新しいシーズン（シーズン中は今季、オフは昨季）。
+    # 今季の出場がまだ少ない選手（開幕直後など）は、その前のシーズンの成績
+    stat, role = {}, {}
+    for year in (latest - 1, latest):
+        sab = Path("saber/data") / f"{year}.json"
+        if not sab.exists():
+            continue
         s = json.loads(sab.read_text(encoding="utf-8"))
         bc = {k: i for i, k in enumerate(s["bcols"])}
         pc = {k: i for i, k in enumerate(s["pcols"])}
