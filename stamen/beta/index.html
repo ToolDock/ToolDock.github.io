@@ -1117,7 +1117,8 @@ function syncModeClasses() {
     rowsEl.classList.toggle("with-stats", !!state.showStats);
     rowsEl.classList.toggle("no-face", !state.showFace);
     /* 成績の欄を出すと画像が横に長くなるので、画像の下に入力を並べる */
-    document.querySelector(".workspace").classList.toggle("wide", state.mode !== "pit" && !!state.showStats);
+    /* 投手陣は2列でも横に長いので、野手の成績つきと同じく、入力を画像の下に並べる */
+    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" || !!state.showStats);
 }
 document.getElementById("opt-face").addEventListener("change", function (e) {
     state.showFace = e.target.checked;
@@ -1436,7 +1437,8 @@ function syncMode() {
     ed.dataset.mode = state.mode;
     document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false"); });
     document.getElementById("editorHead").textContent = state.mode === "pit" ? "投手陣を入力" : "オーダーを入力";
-    document.querySelector(".workspace").classList.toggle("wide", state.mode !== "pit" && !!state.showStats);
+    /* 投手陣は2列でも横に長いので、野手の成績つきと同じく、入力を画像の下に並べる */
+    document.querySelector(".workspace").classList.toggle("wide", state.mode === "pit" || !!state.showStats);
 }
 document.querySelectorAll(".mode button").forEach(function (b) {
     b.addEventListener("click", function () { state.mode = b.dataset.mode; syncMode(); invalidate(); });
