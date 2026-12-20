@@ -1063,6 +1063,7 @@ function buildRows() {
         }
         syncBoxes();
         nm.setAttribute("list", "rosterList");
+        nm.addEventListener("change", function () { nm.dispatchEvent(new Event("input")); });
         nm.addEventListener("input", function () {
             var p = pickFromRoster(nm.value);
             if (p) {
@@ -1363,6 +1364,7 @@ function buildStaff() {
                     syncBoxes(); invalidate();
                 });
             });
+            nm.addEventListener("change", function () { nm.dispatchEvent(new Event("input")); });
             nm.addEventListener("input", function () {
                 var p = pickFromRoster(nm.value);
                 if (p) {
@@ -1410,8 +1412,8 @@ document.getElementById("opt-ptitle").addEventListener("input", function (e) { s
 
 /* 一軍の成績が無い選手（新人・新外国人など）を選んだときに、名前の欄の下に黒い吹き出しを出して、
    守備位置（投手なら先発か中継ぎか）だけを聞く。選ぶと名前の欄の色が決まる */
-var askEl = null;
-function closeAsk() { if (askEl) { askEl.remove(); askEl = null; } }
+var askEl = null, askAt = 0, askInput = null;
+function closeAsk() { if (askEl) { askEl.remove(); askEl = null; askInput = null; } }
 function askRole(input, pitcher, done) {
     closeAsk();
     var opts = pitcher
@@ -1428,6 +1430,11 @@ function askRole(input, pitcher, done) {
     askEl.style.top = (r.bottom + window.scrollY + 10) + "px";
     askEl.style.setProperty("--ax", Math.max(14, r.left + window.scrollX - parseFloat(askEl.style.left) + 22) + "px");
     document.body.appendChild(askEl);
+    askAt = Date.now();
+    askInput = input;
+    /* キーボードや候補の一覧に隠れないよう、入力を閉じてから、吹き出しが見える位置まで動かす */
+    input.blur();
+    setTimeout(function () { if (askEl) askEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 250);
     askEl.addEventListener("click", function (e) {
         var b = e.target.closest("button");
         if (!b) return;
@@ -1435,7 +1442,13 @@ function askRole(input, pitcher, done) {
         closeAsk();
     });
 }
-document.addEventListener("pointerdown", function (e) { if (askEl && !askEl.contains(e.target)) closeAsk(); });
+/* 吹き出しの外を押したら閉じる。ただし開いた直後（0.6秒）と、名前の欄そのものを押したときは閉じない。
+   iPad などでは、候補を選んだ指の操作が、吹き出しを出したあとに届くため */
+document.addEventListener("pointerdown", function (e) {
+    if (!askEl || askEl.contains(e.target) || e.target === askInput) return;
+    if (Date.now() - askAt < 600) return;
+    closeAsk();
+});
 
 function applyStateToForm() {
     document.getElementById("opt-pface").checked = state.pShowFace;
