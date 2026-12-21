@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-20",
+"fetched": "2026-12-21",
 "teams": {
 "阪神": [
 {
@@ -2538,6 +2538,13 @@
 "ikusei": false
 },
 {
+"no": "41",
+"name": "加治屋蓮",
+"disp": "加治屋蓮",
+"group": "投手",
+"ikusei": false
+},
+{
 "no": "45",
 "name": "九谷瑠",
 "disp": "九谷瑠",
@@ -3509,6 +3516,13 @@
 "no": "047",
 "name": "河野優作",
 "disp": "河野優作",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "050",
+"name": "松浦慶斗",
+"disp": "松浦慶斗",
 "group": "投手",
 "ikusei": true
 },
