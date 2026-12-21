@@ -540,8 +540,8 @@ function drawName(ctx, y, name) {
     if (!n) return;
     var step = n === 2 ? PLATE.w * 0.44 : n === 3 ? PLATE.w * 0.27 : 0;
     var allWide = chars.every(function (ch) { return /[^\x00-\xff｡-ﾟ]/.test(ch); });
-    /* 4文字は詰めると窮屈なので、字の間を空ける（3文字の間隔より狭く、欄の端には寄せない） */
-    if (n === 4 && allWide) step = 30 + 10;
+    /* 4文字は、3文字と同じ横幅に4字を等間隔に並べる（両端の字の位置を3文字とそろえる） */
+    if (n === 4 && allWide) step = PLATE.w * 0.27 * 2 / 3;
     if (n <= 4 && allWide) {
         chars.forEach(function (ch, i) { ctx.fillText(ch, cx + (i - (n - 1) / 2) * step, cy); });
         return;
