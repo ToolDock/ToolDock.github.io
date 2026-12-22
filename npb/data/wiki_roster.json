@@ -2734,6 +2734,13 @@
 "ikusei": false
 },
 {
+"no": "15",
+"name": "ロウディ・テレス",
+"disp": "テレーズ",
+"group": "内野手",
+"ikusei": false
+},
+{
 "no": "24",
 "name": "黒川史陽",
 "disp": "黒川史陽",
@@ -2800,6 +2807,13 @@
 "no": "75",
 "name": "陽柏翔",
 "disp": "陽柏翔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "99",
+"name": "ネフタリ・ソト",
+"disp": "ソト",
 "group": "内野手",
 "ikusei": false
 },
