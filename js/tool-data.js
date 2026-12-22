@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-22", id: "blog", kind: "new", text: "ブログ4本目「2027年ベイスターズの布陣をファンが勝手に予想する」（開幕スタメン、投手陣、若手とルーキー、DHの使い方、セ・リーグの順位予想）" },
   { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：「全員外す」ボタンを追加。名前・守備位置・成績を空にして、最初から入力できます" },
   { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：12球団の名簿から選手を選べるように（名前の色・成績も自動で入ります）。パワプロの投手登録画面のような「投手陣」の画像も作れるようになりました" },
   { date: "2026-12-20", id: "genkoyosi", kind: "update", text: "原稿用紙エディタ：スマホでは原稿用紙1枚が画面に収まる「画面に合わせる」で表示。縦書きの数字・英字を立てて表示し、縦書きは1行目から見えるように" },
