@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-23", id: "ode", kind: "fix", text: "微分方程式ツール：式によってまちがった答えが出る不具合があったため、作り直し。式をそのまま入れるだけで型を見分けて途中式つきで解き、初期条件とグラフにも対応" },
   { date: "2026-12-23", id: "timer", kind: "update", text: "タイマー：ストップウォッチに100分の1秒とラップ、作業と休憩を自動で切り替える「ポモドーロ」を追加。音は止めるまで鳴るように" },
   { date: "2026-12-23", id: "seiki", kind: "fix", text: "正規表現テスター：「<」や「&」を含む文章で、一致する場所がずれる不具合を修正。一致した所の一覧と、置き換えの確認を追加" },
   { date: "2026-12-23", id: "makejson", kind: "fix", text: "JSON整形ツール：桁の多い数字が変わってしまう不具合を修正。まちがいの場所を「何行目の何文字目」と日本語で表示、字下げも選べるように" },
