@@ -151,6 +151,10 @@
             color: var(--ink);
         }
 
+        .indent-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+        .indent-row label { margin: 0; }
+        .indent-row select { padding: 8px 10px; border: 1px solid var(--line-input); border-radius: var(--r-ctl); background: #fff; font-size: 1rem; }
+
         .info-value {
             font-size: 1.2rem;
             font-weight: bold;
@@ -204,6 +208,15 @@
   "name": "ToolDock",
   "type": "JSON Formatter"
 }'></textarea>
+
+        <div class="indent-row">
+            <label for="indent">字下げ</label>
+            <select id="indent">
+                <option value="2">スペース2つ</option>
+                <option value="4" selected>スペース4つ</option>
+                <option value="tab">タブ</option>
+            </select>
+        </div>
 
         <div class="button-group">
             <button class="format-btn" onclick="formatJSON()">
@@ -298,44 +311,145 @@
         statusDiv.textContent = "✗ " + message;
     }
 
-    function formatJSON() {
+    /* JSONを読みながら、そのまま並べ直す。
+       JSON.parse → JSON.stringify だと、桁の多い数字（SNSのIDなど）が丸められたり、
+       1.0 が 1 に変わったりするので、数字と文字列は元の書き方のまま残す */
+    function rewriteJSON(text, indent) {
+        let i = 0;
+        const NAMES = { "{": "「}」", "[": "「]」" };
+
+        const fail = (message, at) => {
+            const pos = at === undefined ? i : at;
+            const before = text.slice(0, pos).split("\n");
+            const error = new Error(`${before.length}行目の${before[before.length - 1].length + 1}文字目：${message}`);
+            error.pos = pos;
+            throw error;
+        };
+        const skip = () => { while (i < text.length && /[ \t\r\n]/.test(text[i])) i++; };
+        const nl = depth => indent ? "\n" + indent.repeat(depth) : "";
+
+        function string() {
+            const start = i;
+            i++;
+            while (i < text.length) {
+                const c = text[i];
+                if (c === '"') { i++; return text.slice(start, i); }
+                if (c === "\\") {
+                    if (text[i + 1] === "u") {
+                        if (!/^[0-9a-fA-F]{4}$/.test(text.slice(i + 2, i + 6))) fail("\\u の後ろには、16進数を4桁書きます");
+                        i += 6;
+                    } else if (i + 1 < text.length && '"\\/bfnrt'.includes(text[i + 1])) {
+                        i += 2;
+                    } else fail("「\\」の後ろの文字が正しくありません");
+                } else if (c === "\n") {
+                    fail("文字列が「\"」で閉じられていません", start);
+                } else if (c < " ") {
+                    fail("文字列の中に、そのままでは書けない文字（タブなど）があります");
+                } else i++;
+            }
+            return fail("文字列が「\"」で閉じられていません", start);
+        }
+
+        function value(depth) {
+            skip();
+            const c = text[i];
+            if (c === undefined) fail("値がありません（途中で終わっています）");
+            if (c === '"') return string();
+            if (c === "{" || c === "[") return group(depth, c);
+            const word = /^(true|false|null)(?![A-Za-z0-9_])/.exec(text.slice(i, i + 6));
+            if (word) { i += word[1].length; return word[1]; }
+            const number = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(text.slice(i, i + 400));
+            if (number && number[0] !== "-") {
+                const next = text[i + number[0].length];
+                if (next !== undefined && /[0-9A-Za-z_.]/.test(next)) fail("数値の書き方が正しくありません（先頭の0、小数点など）");
+                i += number[0].length;
+                return number[0];
+            }
+            if (c === "'" || c === "‘" || c === "“" || c === "”") fail("文字列は半角の「\"」で囲みます");
+            if (c === "/" ) fail("JSONにはコメントを書けません");
+            if (c === "}" || c === "]") fail("値がありません（余分な「,」が残っていませんか）");
+            return fail(`「${c}」は、ここには書けません（文字列なら「"」で囲みます）`);
+        }
+
+        function group(depth, open) {
+            const start = i;
+            const close = open === "{" ? "}" : "]";
+            const parts = [];
+            i++;
+            skip();
+            if (text[i] === close) { i++; return open + close; }
+            for (;;) {
+                skip();
+                let item = "";
+                if (open === "{") {
+                    if (text[i] === undefined) fail(`${NAMES[open]}で閉じられていません`, start);
+                    if (text[i] === "}") fail("最後の「,」が余分です");
+                    if (text[i] !== '"') fail("キー（項目の名前）は半角の「\"」で囲みます");
+                    item = string();
+                    skip();
+                    if (text[i] !== ":") fail("キーの後ろに「:」がありません");
+                    i++;
+                    item += indent ? ": " : ":";
+                } else if (text[i] === "]") fail("最後の「,」が余分です");
+                parts.push(item + value(depth + 1));
+                skip();
+                if (text[i] === ",") { i++; continue; }
+                if (text[i] === close) { i++; break; }
+                if (text[i] === undefined) fail(`${NAMES[open]}で閉じられていません`, start);
+                fail(`「,」か${NAMES[open]}が必要です`);
+            }
+            return open + nl(depth + 1) + parts.join("," + nl(depth + 1)) + nl(depth) + close;
+        }
+
+        const out = value(0);
+        skip();
+        if (i < text.length) fail("JSONの後ろに、余分な文字があります");
+        return out;
+    }
+
+    function indentText() {
+        const v = document.getElementById("indent").value;
+        return v === "tab" ? "\t" : " ".repeat(Number(v));
+    }
+
+    function runJSON(indent, message) {
+
+        if (jsonInput.value.trim() === "") {
+            showError("JSONを入力してください");
+            return;
+        }
 
         try {
 
-            const parsed =
-                JSON.parse(jsonInput.value);
+            jsonInput.value = rewriteJSON(jsonInput.value, indent);
 
-            jsonInput.value =
-                JSON.stringify(parsed, null, 4);
-
-            showSuccess("JSONを整形しました");
+            showSuccess(message);
 
             updateStats();
 
         } catch (e) {
 
-            showError(e.message);
+            showParseError(e, true);
         }
     }
 
-    function minifyJSON() {
+    /* エラーの場所を示す。ボタンを押したときは、その文字を選んだ状態にする */
+    function showParseError(e, jump) {
 
-        try {
+        showError(e.message);
 
-            const parsed =
-                JSON.parse(jsonInput.value);
-
-            jsonInput.value =
-                JSON.stringify(parsed);
-
-            showSuccess("JSONを圧縮しました");
-
-            updateStats();
-
-        } catch (e) {
-
-            showError(e.message);
+        if (jump && e.pos !== undefined) {
+            jsonInput.focus();
+            jsonInput.setSelectionRange(e.pos, Math.min(e.pos + 1, jsonInput.value.length));
         }
+    }
+
+    function formatJSON() {
+        runJSON(indentText(), "JSONを整形しました");
+    }
+
+    function minifyJSON() {
+        runJSON("", "JSONを圧縮しました");
     }
 
     async function copyJSON() {
@@ -369,7 +483,7 @@
 
         try {
 
-            JSON.parse(jsonInput.value);
+            if (jsonInput.value.trim() !== "") rewriteJSON(jsonInput.value, "");
 
             if (jsonInput.value.trim() !== "") {
                 showSuccess("有効なJSONです");
@@ -380,7 +494,7 @@
         } catch (e) {
 
             if (jsonInput.value.trim() !== "") {
-                showError(e.message);
+                showParseError(e, false);
             } else {
                 statusDiv.textContent = "";
             }
@@ -397,7 +511,8 @@
 
 <p>
 入力欄にJSONを貼り付けて、目的に応じてボタンを押します。
-文法に誤りがある場合は、エラーの内容がその場で表示されます。
+文法に誤りがある場合は、何行目の何文字目が違うのかが日本語で表示されます。
+「整形する」を押すと、その場所が選ばれた状態になります。
 </p>
 
 <ul>
@@ -442,10 +557,11 @@ JSONは見た目がJavaScriptのオブジェクトに似ていますが、書け
 <tr><th>メッセージ</th><th>よくある原因</th></tr>
 </thead>
 <tbody>
-<tr><td>Unexpected token …</td><td>その位置に想定外の文字があります。カンマの過不足やクォートの種類を確認してください</td></tr>
-<tr><td>Unexpected end of JSON input</td><td>かっこが閉じていません。コピー時に末尾が切れていないか確認してください</td></tr>
-<tr><td>Expected property name …</td><td>キーがクォートで囲まれていない可能性があります</td></tr>
-<tr><td>Unexpected non-whitespace character after JSON</td><td>JSONの後ろに余分な文字が残っています</td></tr>
+<tr><td>「,」か「}」が必要です</td><td>項目と項目の間のカンマが抜けています。直前の行の終わりを確認してください</td></tr>
+<tr><td>最後の「,」が余分です</td><td>最後の項目の後ろにカンマが残っています</td></tr>
+<tr><td>キー（項目の名前）は半角の「"」で囲みます</td><td>キーが囲まれていないか、シングルクォートや全角の引用符になっています</td></tr>
+<tr><td>「}」で閉じられていません</td><td>かっこが閉じていません。コピー時に末尾が切れていないか確認してください</td></tr>
+<tr><td>JSONの後ろに、余分な文字があります</td><td>閉じかっこの後ろに、別の文字が残っています</td></tr>
 </tbody>
 </table>
 </div>
@@ -466,6 +582,10 @@ A. 送信されません。処理はすべてブラウザ上で行われるた�
 
 <p><strong>Q. キーの順番を並べ替えられますか？</strong><br>
 A. このツールでは並べ替えは行わず、元の順序のまま整形します。</p>
+
+<p><strong>Q. 桁の多い数字が変わってしまいませんか？</strong><br>
+A. 変わりません。数字は元の書き方のまま残すので、SNSの投稿IDのような16桁を超える数字や、
+<code>1.0</code> のような書き方もそのままです。</p>
 
 <p><strong>Q. どのくらいの大きさまで扱えますか？</strong><br>
 A. 明確な上限は設けていませんが、数MBを超えると動作が重くなることがあります。</p>

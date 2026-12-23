@@ -210,6 +210,46 @@ style.textContent = `
 document.head.appendChild(style);
 
 /* =========================
+   iPhone・iPad の自動拡大を止める
+
+   Safari などは、文字が16px未満の入力欄を押すと画面を勝手に拡大し、
+   入力を終えても戻さない。入力欄に触れている間だけ拡大の上限を1倍にし、
+   離れたら元に戻す（指で広げる拡大は、ふだんどおり使える）
+========================= */
+
+(() => {
+  const ua = navigator.userAgent;
+  const isIOS = /iP(hone|ad|od)/.test(ua)
+    || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  if (!isIOS) return;
+
+  const LOCK = ", maximum-scale=1";
+  const meta = () => document.querySelector('meta[name="viewport"]');
+  const isField = el => el instanceof Element
+    && el.matches("select, textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=file]):not([type=color])")
+    && parseFloat(getComputedStyle(el).fontSize) < 16;
+
+  function lock(e) {
+    const m = meta();
+    /* 「PC表示」に切り替えているとき（width=1100）は触らない */
+    if (!isField(e.target) || !m || !/device-width/.test(m.content) || m.content.includes(LOCK)) return;
+    m.content += LOCK;
+  }
+
+  function unlock() {
+    const m = meta();
+    if (m && m.content.includes(LOCK)) m.content = m.content.replace(LOCK, "");
+  }
+
+  document.addEventListener("touchstart", lock, { capture: true, passive: true });
+  document.addEventListener("focusin", lock, true);
+  document.addEventListener("focusout", () => setTimeout(() => {
+    if (!isField(document.activeElement)) unlock();
+  }, 300), true);
+})();
+
+/* =========================
    DOM Ready
 ========================= */
 
@@ -356,7 +396,7 @@ function addJsonLd(data){
 ========================= */
 
 {
-  const PARTS_VERSION = 58;
+  const PARTS_VERSION = 59;
 
   const parts = [
     "/js/sidebar.js",

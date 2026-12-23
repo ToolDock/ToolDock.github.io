@@ -348,7 +348,7 @@ padding: var(--pad); }
       </p>
     </div>
 
-    <textarea id="input" placeholder="ここに文章を入力・貼り付けしてください"></textarea>
+    <textarea id="input" aria-label="数える文章" placeholder="ここに文章を入力・貼り付けしてください"></textarea>
 
     <details class="settings" id="settings" open>
         <summary>カウントの設定</summary>
@@ -477,7 +477,7 @@ padding: var(--pad); }
     <h3>X（旧Twitter）の文字数</h3>
 
     <p>
-        Xでは、日本語・中国語・韓国語の文字が2カウント、英数字や記号が1カウントとして扱われ、
+        Xでは、日本語・中国語・韓国語の文字、絵文字、「※」「★」「→」「…」などの記号が2カウント、英数字や半角の記号が1カウントとして扱われ、
         合計280カウントまで投稿できます。日本語だけなら140文字ということになります。
         またURLは、実際の長さにかかわらず一律23カウント（全角換算で11.5文字）として計算されます。
         このツールの「X（Twitter）」の数値は、このルールにあわせた概算です。
@@ -540,9 +540,9 @@ const options = {
 function countConfigured(text) {
     let total = 0;
 
-    for (const ch of text) {
+    for (const ch of splitChars(text)) {
 
-        if (ch === "\n" || ch === "\r") {
+        if (ch === "\n" || ch === "\r" || ch === "\r\n") {
             if (options.newline.checked) total++;
             continue;
         }
@@ -576,9 +576,9 @@ function countWidths(text) {
     let half = 0;
     let full = 0;
 
-    for (const ch of text) {
+    for (const ch of splitChars(text)) {
 
-        if (ch === "\n" || ch === "\r" || ch === "\t") continue;
+        if (/^[\r\n\t]+$/.test(ch)) continue;
 
         if (HALF_WIDTH.test(ch)) {
             half++;
@@ -590,28 +590,59 @@ function countWidths(text) {
     return { half, full };
 }
 
-/* X（旧Twitter）の重み付け。CJK は 2、それ以外は 1、URL は一律 23 */
+/* 見た目の1文字ずつに分ける。👨‍👩‍👧 や 🇯🇵、濁点を後から付けた文字は、
+   中では複数の文字でできているので、対応しているブラウザではまとめて1文字と数える */
+const segmenter = window.Intl && Intl.Segmenter
+    ? new Intl.Segmenter("ja", { granularity: "grapheme" })
+    : null;
+
+function splitChars(text) {
+    /* 改行（CR+LF）は1文字 */
+    if (!segmenter) return Array.from(text);
+
+    const out = [];
+
+    for (const { segment } of segmenter.segment(text)) {
+        /* 半角カナの濁点・半濁点（ｶﾞ）は、これまでどおり別の1文字として数える */
+        if (/[\uFF9E\uFF9F]/.test(segment)) out.push(...segment);
+        else out.push(segment);
+    }
+
+    return out;
+}
+
+/* X（旧Twitter）の重み付け。公式の決まり（twitter-text の version 3）と同じ。
+   英数字やヨーロッパの文字、一部の記号だけが1で、それ以外（かな・漢字・半角カナ・
+   ※★→… などの記号）は2。絵文字は、組み合わせたものも1つで2。URLは一律23 */
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
+
 function countForX(text) {
-    const urlPattern = /https?:\/\/[^\s]+/g;
+    const urlPattern = /https?:\/\/[\x21-\x7E]+/g;
 
-    const urls = text.match(urlPattern) || [];
-
-    const rest = text.replace(urlPattern, "");
+    const normal = text.normalize("NFC");
+    const urls = normal.match(urlPattern) || [];
+    const rest = normal.replace(urlPattern, "");
 
     let weight = urls.length * 23;
 
-    for (const ch of rest) {
-        const code = ch.codePointAt(0);
+    for (const g of splitChars(rest)) {
 
-        const isCJK =
-            (code >= 0x1100 && code <= 0x11FF) ||
-            (code >= 0x2E80 && code <= 0xA4CF) ||
-            (code >= 0xAC00 && code <= 0xD7A3) ||
-            (code >= 0xF900 && code <= 0xFAFF) ||
-            (code >= 0xFF01 && code <= 0xFF60) ||
-            (code >= 0x20000 && code <= 0x3FFFD);
+        if (EMOJI.test(g) && !/^[\u00A9\u00AE]$/.test(g)) {
+            weight += 2;
+            continue;
+        }
 
-        weight += isCJK ? 2 : 1;
+        for (const ch of g) {
+            const code = ch.codePointAt(0);
+
+            const isLight =
+                code <= 0x10FF ||
+                (code >= 0x2000 && code <= 0x200D) ||
+                (code >= 0x2010 && code <= 0x201F) ||
+                (code >= 0x2032 && code <= 0x2037);
+
+            weight += isLight ? 1 : 2;
+        }
     }
 
     return weight;
@@ -701,9 +732,9 @@ function update() {
 
     /* --- 各種の数値 --- */
 
-    const raw = [...text].length;
+    const raw = splitChars(text).length;
 
-    const noSpace = [...text.replace(/\s/g, "")].length;
+    const noSpace = splitChars(text.replace(/\s/g, "")).length;
 
     const { half, full } = countWidths(text);
 
@@ -742,7 +773,7 @@ function update() {
         statHTML(
             "X（旧Twitter）",
             `${xCount.toLocaleString()} / 280`,
-            xCount > 280 ? `${(xCount - 280).toLocaleString()} 超過` : "全角2・半角1・URLは23で計算"
+            xCount > 280 ? `${(xCount - 280).toLocaleString()} 超過` : "かな・漢字・絵文字は2、英数字は1、URLは23"
         ),
         statHTML("読了時間", formatDuration(configured / speed), `${speed}字/分で計算`)
     ].join("");

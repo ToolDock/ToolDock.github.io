@@ -393,7 +393,7 @@ padding: var(--pad); }
     </div>
 
     <div class="add-form">
-        <input type="text" id="todoInput" placeholder="やることを入力（例：レポートを提出する）" autocomplete="off">
+        <input type="text" id="todoInput" aria-label="やること" placeholder="やることを入力（例：レポートを提出する）" autocomplete="off">
 
         <div class="add-detail">
             <label>期限 <input type="date" id="todoDate"></label>
@@ -424,7 +424,7 @@ padding: var(--pad); }
 
         <div class="spacer"></div>
 
-        <select id="sortSelect">
+        <select id="sortSelect" aria-label="並べ替え">
             <option value="due">期限が近い順</option>
             <option value="priority">優先度順</option>
             <option value="created">追加した順</option>

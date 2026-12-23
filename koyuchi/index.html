@@ -861,7 +861,7 @@ function buildMatrix() {
 
     for (let i = 0; i < n; i++) {
         for (let j = 0; j < n; j++) {
-            html += `<input type="text" inputmode="text" id="c-${i}-${j}" value="${i === j ? 1 : 0}">`;
+            html += `<input type="text" inputmode="text" id="c-${i}-${j}" aria-label="${i+1}行${j+1}列" value="${i === j ? 1 : 0}">`;
         }
     }
 

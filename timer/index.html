@@ -87,7 +87,10 @@ p.description {
 }
 
 .mode-buttons button {
-    padding: 10px 24px;
+    flex: 1 1 auto;
+    max-width: 220px;
+    white-space: nowrap;
+    padding: 10px 4px;
     border: 2px solid #cbd5e1;
     border-radius: var(--r-ctl);
     background: white;
@@ -185,6 +188,25 @@ p.description {
     background: #475569;
 }
 
+.time .cs { font-size: 0.55em; }
+
+.bar { height: 8px; margin: 0 0 22px; background: var(--line-soft); }
+.bar span { display: block; height: 100%; width: 0; background: var(--c); }
+.bar.rest span { background: #15803d; }
+
+.phase { min-height: 1.7em; margin: 0; font-weight: bold; }
+
+.laps { margin: 22px auto 0; max-width: 420px; }
+.laps table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.laps th, .laps td { padding: 7px 10px; border-bottom: 1px solid var(--line-soft); text-align: right; }
+.laps th:first-child, .laps td:first-child { text-align: left; }
+.laps tr.fast td { color: #15803d; font-weight: bold; }
+.laps tr.slow td { color: #b91c1c; font-weight: bold; }
+
+.controls button.stop { background: #dc2626; }
+.controls button:disabled { opacity: 0.45; cursor: default; }
+.timer-setting label { display: inline-block; margin: 4px 6px 4px 0; }
+
 .hint {
     margin-top: 16px;
     color: var(--ink);
@@ -237,7 +259,12 @@ footer {
 @media (max-width: 600px) {
     .container { --pad: 20px;
 padding: var(--pad); }
-    .time { font-size: 3.2rem; }
+    .time { font-size: clamp(2.6rem, 17vw, 4rem); margin: 18px 0; }
+    .time.sw { font-size: clamp(2.2rem, 13.5vw, 3.6rem); }
+    .mode-buttons { gap: 4px; }
+    .mode-buttons button { font-size: 0.84rem; }
+    .timer-setting input { width: 56px; padding: 10px 4px; box-sizing: border-box; }
+    .controls button { padding: 12px 20px; }
 }
 </style>
 </head>
@@ -260,14 +287,19 @@ padding: var(--pad); }
   </p>
 </div>
 
-<div class="mode-buttons">
-    <button type="button" id="stopwatchBtn" class="active">ストップウォッチ</button>
-    <button type="button" id="timerBtn">タイマー</button>
+<div class="mode-buttons" role="group" aria-label="使うもの">
+    <button type="button" data-mode="timer" class="active" aria-pressed="true">タイマー</button>
+    <button type="button" data-mode="stopwatch" aria-pressed="false">ストップウォッチ</button>
+    <button type="button" data-mode="pomodoro" aria-pressed="false">ポモドーロ</button>
 </div>
 
-<div class="time" id="display">00:00:00</div>
+<p class="phase" id="phase" aria-live="polite"></p>
 
-<div id="timerPanel" style="display:none">
+<div class="time" id="display">00:03:00</div>
+
+<div class="bar" id="bar"><span></span></div>
+
+<div id="timerPanel">
 
     <div class="presets" id="presets">
         <button type="button" data-seconds="60">1分</button>
@@ -281,22 +313,32 @@ padding: var(--pad); }
     </div>
 
     <div class="timer-setting">
-        <input id="h" type="number" min="0" max="99" value="0">時
-        <input id="m" type="number" min="0" max="59" value="3">分
-        <input id="s" type="number" min="0" max="59" value="0">秒
+        <label><input id="h" type="number" inputmode="numeric" min="0" max="99" value="0"> 時</label>
+        <label><input id="m" type="number" inputmode="numeric" min="0" max="59" value="3"> 分</label>
+        <label><input id="s" type="number" inputmode="numeric" min="0" max="59" value="0"> 秒</label>
+    </div>
+
+</div>
+
+<div id="pomoPanel" style="display:none">
+
+    <div class="timer-setting">
+        <label>作業 <input id="work" type="number" inputmode="numeric" min="1" max="180" value="25"> 分</label>
+        <label>休憩 <input id="rest" type="number" inputmode="numeric" min="1" max="60" value="5"> 分</label>
+        <label>長い休憩 <input id="long" type="number" inputmode="numeric" min="1" max="120" value="15"> 分</label>
     </div>
 
 </div>
 
 <div class="controls">
     <button type="button" id="start">開始</button>
-    <button type="button" class="sub" id="pause">一時停止</button>
+    <button type="button" class="sub" id="lap" hidden>ラップ</button>
     <button type="button" class="sub" id="reset">リセット</button>
 </div>
 
-<p class="hint">
-    一時停止したあと「開始」を押すと、途中から再開します。
-</p>
+<div class="laps" id="laps" hidden></div>
+
+<p class="hint" id="hint"></p>
 
 </div>
 
@@ -309,13 +351,15 @@ padding: var(--pad); }
         「タイマー」タブに切り替えて、時間を選ぶか数値を直接入力し、「開始」を押します。
         1分・3分・5分といったよく使う長さは、ボタンひとつで設定できます。
         時間になると、電子音・スマートフォンの振動・画面の点滅の3つでお知らせします。
+        音は「音を止める」を押すまで、最長30秒鳴り続けます。
     </p>
 
     <h3>ストップウォッチ</h3>
     <p>
         「ストップウォッチ」タブで「開始」を押すと計測が始まります。
-        「一時停止」で止め、もう一度「開始」を押すと続きから計測を再開します。
-        「リセット」で0に戻ります。
+        100分の1秒まで表示します。
+        「一時停止」で止め、「再開」を押すと続きから計測します。「リセット」で0に戻ります。
+        動いている間に「ラップ」を押すと、区切りごとの時間が下に残ります。
     </p>
 
     <h2>音が鳴らないときは</h2>
@@ -365,7 +409,8 @@ padding: var(--pad); }
     </p>
 
     <p>
-        このタイマーでは、プリセットの「25分」で作業時間を、「5分」で休憩時間を計れます。
+        上の「ポモドーロ」タブでは、作業と休憩が自動で切り替わります。
+        作業・休憩・長い休憩の長さは、それぞれ変えられます。
     </p>
 
     <h2>よくある質問</h2>
@@ -375,8 +420,12 @@ padding: var(--pad); }
     ただしブラウザ自体を閉じると止まります。</p>
 
     <p><strong>Q. 一時停止したあと、続きから再開できますか？</strong><br>
-    A. できます。「一時停止」で止めて「開始」を押すと、途中から続きます。
+    A. できます。「一時停止」で止めて「再開」を押すと、途中から続きます。
     最初から測り直したいときは「リセット」を押してください。</p>
+
+    <p><strong>Q. 使っている間に、スマホの画面が消えませんか？</strong><br>
+    A. 動いている間は、画面が消えないようにしています（対応しているブラウザの場合）。
+    ほかのアプリに切り替えると、音が鳴らないことがあります。</p>
 
     <p><strong>Q. 24時間を超える長さも設定できますか？</strong><br>
     A. 「時」の欄に最大99まで入力できます。</p>
@@ -390,252 +439,368 @@ padding: var(--pad); }
 <script>
 /* =========================
    状態
-   elapsed に停止までの経過を積み、
-   動作中は startedAt からの差分を足して現在値を求める
+   elapsed に停止までの経過を積み、動作中は startedAt からの差分を足して現在値を求める。
+   （何秒数えたかではなく時刻から計算するので、タブが裏に回ってもずれない）
 ========================= */
 
-let mode = "stopwatch";
+const $ = id => document.getElementById(id);
+const STORE = "tooldock:timer:v1";
+const ROUNDS = 4;            // 何回作業したら長い休憩にするか
 
+let mode = "timer";          // timer / stopwatch / pomodoro
 let running = false;
-let elapsed = 0;     // 一時停止までに積み上げた経過時間(ms)
-let startedAt = 0;   // 直近に開始した時刻
-let duration = 0;    // タイマーの設定時間(ms)
-let finished = false;
+let elapsed = 0;             // 一時停止までに積み上げた経過時間(ms)
+let startedAt = 0;           // 直近に開始した時刻
+let duration = 0;            // タイマーの長さ(ms)
+let laps = [];               // ラップを押したときの経過時間(ms)
+let phase = 0;               // ポモドーロの何番目か（偶数が作業、奇数が休憩）
 
-let ticker = null;
-let audioCtx = null;
-
-const display = document.getElementById("display");
-const stopwatchBtn = document.getElementById("stopwatchBtn");
-const timerBtn = document.getElementById("timerBtn");
-const timerPanel = document.getElementById("timerPanel");
+const display = $("display");
+const barFill = $("bar").firstElementChild;
+const pageTitle = document.title;
 
 /* =========================
    表示
 ========================= */
 
-function format(ms) {
-    const total = Math.max(0, Math.round(ms / 1000));
+const two = n => String(n).padStart(2, "0");
 
-    const h = String(Math.floor(total / 3600)).padStart(2, "0");
-    const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
-    const s = String(total % 60).padStart(2, "0");
-
-    return `${h}:${m}:${s}`;
+/* 残り時間は切り上げ、経過時間は切り捨て（0.5秒で「1秒」と出ないように） */
+function clock(ms, up) {
+    const total = Math.max(0, up ? Math.ceil(ms / 1000) : Math.floor(ms / 1000));
+    return `${two(Math.floor(total / 3600))}:${two(Math.floor((total % 3600) / 60))}:${two(total % 60)}`;
 }
 
-function currentElapsed() {
-    return elapsed + (running ? Date.now() - startedAt : 0);
+function lapText(ms) {
+    const h = Math.floor(ms / 3600000);
+    return (h ? h + ":" : "") + `${two(Math.floor(ms / 60000) % 60)}:${two(Math.floor(ms / 1000) % 60)}.${two(Math.floor(ms / 10) % 100)}`;
 }
 
-function readInputs() {
-    const h = Number(document.getElementById("h").value) || 0;
-    const m = Number(document.getElementById("m").value) || 0;
-    const s = Number(document.getElementById("s").value) || 0;
+const now = () => elapsed + (running ? Date.now() - startedAt : 0);
+const number = (id, max) => Math.min(max, Math.max(0, Math.floor(Number($(id).value) || 0)));
 
-    return (h * 3600 + m * 60 + s) * 1000;
+function readTimer() {
+    return (number("h", 99) * 3600 + number("m", 999) * 60 + number("s", 9999)) * 1000;
+}
+
+function phaseMinutes() {
+    if (phase % 2 === 0) return Math.max(1, number("work", 180));
+    return phase % (ROUNDS * 2) === ROUNDS * 2 - 1 ? Math.max(1, number("long", 120)) : Math.max(1, number("rest", 60));
+}
+
+function phaseName() {
+    if (phase % 2 === 0) return `作業 ${(phase / 2) % ROUNDS + 1}回目（${ROUNDS}回で長い休憩）`;
+    return phase % (ROUNDS * 2) === ROUNDS * 2 - 1 ? "長い休憩" : "休憩";
+}
+
+function setDuration() {
+    if (mode === "timer") duration = readTimer();
+    if (mode === "pomodoro") duration = phaseMinutes() * 60000;
 }
 
 function paint() {
+    const t = now();
+
     if (mode === "stopwatch") {
-        display.textContent = format(currentElapsed());
-        return;
+        display.innerHTML = `${clock(t)}<span class="cs">.${two(Math.floor(t / 10) % 100)}</span>`;
+    } else {
+        const left = ringing ? 0 : Math.max(0, duration - t);
+        display.textContent = clock(left, true);
+        barFill.style.width = (duration ? (left / duration) * 100 : 0) + "%";
     }
 
-    const remaining = duration - currentElapsed();
+    document.title = running || ringing
+        ? (ringing ? "⏰ 時間です" : (mode === "stopwatch" ? clock(t) : clock(duration - t, true)) + (mode === "pomodoro" ? (phase % 2 ? " 休憩" : " 作業") : ""))
+        : pageTitle;
+}
 
-    display.textContent = format(remaining);
+function paintControls() {
+    const start = $("start");
+    start.textContent = ringing ? "音を止める" : running ? "一時停止" : now() > 0 ? "再開" : "開始";
+    start.classList.toggle("stop", ringing);
+    $("lap").hidden = mode !== "stopwatch";
+    $("lap").disabled = !running;
+    $("phase").textContent = mode === "pomodoro" ? phaseName() : "";
+    $("bar").hidden = mode === "stopwatch";
+    $("bar").classList.toggle("rest", mode === "pomodoro" && phase % 2 === 1);
+    display.classList.toggle("finished", ringing);
+    display.classList.toggle("sw", mode === "stopwatch");
+    $("hint").textContent = {
+        timer: "時間になると音と画面の点滅で知らせます。スペースキーでも開始・一時停止できます。",
+        stopwatch: "「ラップ」を押すと、区切りごとの時間を残します。いちばん速い区間は緑、遅い区間は赤です。",
+        pomodoro: "作業と休憩を自動で切り替えます。切り替わるときに音で知らせます。"
+    }[mode];
+    paint();
+}
+
+function paintLaps() {
+    const box = $("laps");
+    box.hidden = mode !== "stopwatch" || !laps.length;
+    if (box.hidden) return;
+
+    const parts = laps.map((t, i) => t - (i ? laps[i - 1] : 0));
+    const min = Math.min(...parts), max = Math.max(...parts);
+
+    box.innerHTML = "<table><thead><tr><th>ラップ</th><th>区間</th><th>合計</th></tr></thead><tbody>"
+        + parts.map((p, i) => `<tr class="${parts.length < 3 ? "" : p === min ? "fast" : p === max ? "slow" : ""}"><td>${i + 1}</td><td>${lapText(p)}</td><td>${lapText(laps[i])}</td></tr>`).reverse().join("")
+        + "</tbody></table>";
 }
 
 /* =========================
    音・振動・点滅
 ========================= */
 
-function ensureAudio() {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
+let audioCtx = null;
+let ringing = false;
+let ringTimer = null;
 
-    if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-    }
+function ensureAudio() {
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) { /* 音が出せない環境でも、点滅と振動で知らせる */ }
 }
 
-function beep() {
-    ensureAudio();
+function beep(delay) {
+    if (!audioCtx) return;
 
+    const t = audioCtx.currentTime + delay;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
     osc.type = "square";
     osc.frequency.value = 880;
 
-    gain.gain.setValueAtTime(0, audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.4, audioCtx.currentTime + 0.01);
-    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.4, t + 0.01);
+    gain.gain.linearRampToValueAtTime(0, t + 0.12);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
 
-    osc.start();
-    osc.stop(audioCtx.currentTime + 1);
+    osc.start(t);
+    osc.stop(t + 0.2);
 }
 
-function vibrate() {
-    if (navigator.vibrate) {
-        navigator.vibrate([200, 100, 200, 100, 300]);
-    }
+function signal() {
+    ensureAudio();
+    for (let i = 0; i < 4; i++) beep(i * 0.16);
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
 }
 
 function flash() {
     document.body.classList.add("flash");
-
     setTimeout(() => document.body.classList.remove("flash"), 900);
 }
 
-function notifyFinish() {
-    finished = true;
-
-    display.classList.add("finished");
-
+/* 「音を止める」を押すまで鳴らし続ける（長くても30秒） */
+function ring() {
+    let count = 0;
+    ringing = true;
     flash();
-    vibrate();
-
-    for (let i = 0; i < 5; i++) {
-        setTimeout(beep, i * 150);
-    }
+    signal();
+    ringTimer = setInterval(() => {
+        if (++count >= 30) { stopRing(); paintControls(); return; }
+        signal();
+    }, 1000);
 }
+
+function stopRing() {
+    clearInterval(ringTimer);
+    ringing = false;
+    if (navigator.vibrate) navigator.vibrate(0);
+}
+
+/* =========================
+   時間を進める
+
+   ブラウザは、裏に回ったタブの setInterval を1分に1回まで間引くことがあり、
+   音が最大1分遅れてしまう。間引かれない Worker に合図を出してもらう
+========================= */
+
+let worker = null;
+let ticker = null;
+
+try {
+    const code = "let t;onmessage=e=>{clearInterval(t);if(e.data)t=setInterval(()=>postMessage(0),e.data)}";
+    worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+    worker.onmessage = tick;
+} catch (e) { worker = null; }
+
+function startTicker() {
+    const every = mode === "stopwatch" ? 33 : 100;
+    if (worker) worker.postMessage(every);
+    else { clearInterval(ticker); ticker = setInterval(tick, every); }
+}
+
+function stopTicker() {
+    if (worker) worker.postMessage(0);
+    clearInterval(ticker);
+}
+
+function tick() {
+    if (!running) return;
+
+    if (mode !== "stopwatch" && now() >= duration) {
+        if (mode === "timer") {
+            stopTicker();
+            running = false;
+            elapsed = 0;
+            keepAwake(false);
+            ring();
+            paintControls();
+            return;
+        }
+
+        /* ポモドーロ：次の作業・休憩へ続けて進む */
+        startedAt += duration - elapsed;
+        elapsed = 0;
+        phase++;
+        setDuration();
+        flash();
+        signal();
+        paintControls();
+    }
+
+    paint();
+}
+
+/* 動いている間は、スマホの画面が消えないようにする（対応している機種だけ） */
+let wake = null;
+
+async function keepAwake(on) {
+    try {
+        if (on && !wake && navigator.wakeLock) {
+            wake = await navigator.wakeLock.request("screen");
+            wake.addEventListener("release", () => { wake = null; });
+        } else if (!on && wake) {
+            await wake.release();
+        }
+    } catch (e) { /* 使えなくてもタイマーは動く */ }
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && running) keepAwake(true);
+});
 
 /* =========================
    操作
 ========================= */
 
-function tick() {
-    paint();
-
-    if (mode === "timer" && duration - currentElapsed() <= 0) {
-        stopTicker();
-
-        elapsed = duration;
-        running = false;
-
-        display.textContent = "00:00:00";
-
-        notifyFinish();
-    }
-}
-
-function startTicker() {
-    stopTicker();
-    ticker = setInterval(tick, 100);
-}
-
-function stopTicker() {
-    clearInterval(ticker);
-    ticker = null;
-}
-
-function start() {
-    if (running) return;
+function toggle() {
+    if (ringing) { stopRing(); setDuration(); paintControls(); return; }
 
     ensureAudio();
 
-    if (mode === "timer") {
-
-        /* 未開始、または前回が終わっているときは設定値を読み直す */
-        if (elapsed === 0 || elapsed >= duration) {
-            duration = readInputs();
-            elapsed = 0;
-        }
-
-        if (duration <= 0) return;
+    if (running) {
+        elapsed = now();
+        running = false;
+        stopTicker();
+        keepAwake(false);
+    } else {
+        if (elapsed === 0) setDuration();
+        if (mode !== "stopwatch" && duration <= 0) return;
+        startedAt = Date.now();
+        running = true;
+        startTicker();
+        keepAwake(true);
     }
 
-    finished = false;
-    display.classList.remove("finished");
-
-    running = true;
-    startedAt = Date.now();
-
-    startTicker();
-    paint();
-}
-
-function pause() {
-    if (!running) return;
-
-    elapsed += Date.now() - startedAt;
-    running = false;
-
-    stopTicker();
-    paint();
+    paintControls();
 }
 
 function reset() {
+    stopRing();
     stopTicker();
-
+    keepAwake(false);
     running = false;
     elapsed = 0;
-    finished = false;
-
-    display.classList.remove("finished");
-
-    if (mode === "timer") {
-        duration = readInputs();
-        display.textContent = format(duration);
-    } else {
-        display.textContent = "00:00:00";
-    }
+    laps = [];
+    phase = 0;
+    setDuration();
+    paintControls();
+    paintLaps();
 }
 
 function setMode(next) {
     mode = next;
 
-    const isTimer = mode === "timer";
+    document.querySelectorAll(".mode-buttons button").forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on);
+    });
 
-    timerBtn.classList.toggle("active", isTimer);
-    stopwatchBtn.classList.toggle("active", !isTimer);
-    timerPanel.style.display = isTimer ? "block" : "none";
+    $("timerPanel").style.display = mode === "timer" ? "block" : "none";
+    $("pomoPanel").style.display = mode === "pomodoro" ? "block" : "none";
 
     reset();
+    save();
+}
+
+/* 前に使った設定を覚えておく */
+const FIELDS = ["h", "m", "s", "work", "rest", "long"];
+
+function save() {
+    const data = { mode };
+    FIELDS.forEach(id => { data[id] = $(id).value; });
+    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* 保存できなくても使える */ }
+}
+
+function load() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORE) || "null");
+        if (!data) return;
+        FIELDS.forEach(id => { if (data[id] !== undefined) $(id).value = data[id]; });
+        if (["timer", "stopwatch", "pomodoro"].includes(data.mode)) mode = data.mode;
+    } catch (e) { /* 壊れていれば初期値 */ }
 }
 
 /* =========================
    イベント
 ========================= */
 
-stopwatchBtn.addEventListener("click", () => setMode("stopwatch"));
-timerBtn.addEventListener("click", () => setMode("timer"));
+document.querySelector(".mode-buttons").addEventListener("click", e => {
+    const b = e.target.closest("button[data-mode]");
+    if (b && b.dataset.mode !== mode) setMode(b.dataset.mode);
+});
 
-document.getElementById("start").addEventListener("click", start);
-document.getElementById("pause").addEventListener("click", pause);
-document.getElementById("reset").addEventListener("click", reset);
+$("start").addEventListener("click", toggle);
+$("reset").addEventListener("click", reset);
+$("lap").addEventListener("click", () => {
+    if (!running) return;
+    laps.push(now());
+    paintLaps();
+});
 
-document.getElementById("presets").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-seconds]");
+$("presets").addEventListener("click", e => {
+    const b = e.target.closest("button[data-seconds]");
+    if (!b) return;
 
-    if (!button) return;
-
-    const total = Number(button.dataset.seconds);
-
-    document.getElementById("h").value = Math.floor(total / 3600);
-    document.getElementById("m").value = Math.floor((total % 3600) / 60);
-    document.getElementById("s").value = total % 60;
+    const total = Number(b.dataset.seconds);
+    $("h").value = Math.floor(total / 3600);
+    $("m").value = Math.floor((total % 3600) / 60);
+    $("s").value = total % 60;
 
     reset();
+    save();
 });
 
-/* 設定を変えたら、動作していないときは表示に反映する */
-["h", "m", "s"].forEach(id => {
-    document.getElementById(id).addEventListener("input", () => {
-        if (mode === "timer" && !running && elapsed === 0) {
-            duration = readInputs();
-            display.textContent = format(duration);
-        }
-    });
+/* 設定を変えたら、動いていないときは表示に反映する */
+FIELDS.forEach(id => $(id).addEventListener("input", () => {
+    save();
+    if (!running && elapsed === 0 && !ringing) { setDuration(); paint(); }
+}));
+
+/* スペースキーで開始・一時停止（入力欄やボタンを使っているときは除く） */
+document.addEventListener("keydown", e => {
+    if (e.code !== "Space" || e.target.closest("input, textarea, select, button, a")) return;
+    e.preventDefault();
+    toggle();
 });
 
-setMode("stopwatch");
+load();
+setMode(mode);
 </script>
 
 <div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->

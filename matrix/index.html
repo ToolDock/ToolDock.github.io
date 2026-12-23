@@ -518,7 +518,7 @@ function buildMatrix() {
 
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-            html += `<input type="text" id="m-${i}-${j}" value="0" autocomplete="off">`;
+            html += `<input type="text" id="m-${i}-${j}" aria-label="${i+1}行${j+1}列" value="0" autocomplete="off">`;
         }
     }
 

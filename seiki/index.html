@@ -93,7 +93,64 @@
 
         .flags label {
             font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
         }
+
+        .flags input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            flex: none;
+        }
+
+        .samples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .samples button {
+            padding: 6px 12px;
+            border: 1px solid var(--line-input);
+            border-radius: var(--r-ctl);
+            background: #fff;
+            color: var(--ink);
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .samples button:hover { background: var(--surface-2); }
+
+        .result:empty::before {
+            content: "正規表現とテスト文字列を入れると、一致した所に色が付きます。";
+            color: #5c6470;
+        }
+
+        .result mark:nth-of-type(even) { background: #b9e6c9; }
+
+        #matches { margin-top: 14px; overflow-x: auto; }
+
+        #matches table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+
+        #matches th, #matches td {
+            border-bottom: 1px solid var(--line-soft);
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: break-word;
+        }
+
+        #matches th { background: var(--surface-2); white-space: nowrap; }
+
+        #matches td.n { white-space: nowrap; }
+
+        #replaced { margin-top: 12px; padding: 12px; background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        #copyReplaced { margin-top: 10px; padding: 8px 16px; border: 0; border-radius: var(--r-ctl); background: var(--c); color: #fff; font-size: 0.95rem; cursor: pointer; }
 
         .result {
             white-space: pre-wrap;
@@ -168,12 +225,24 @@
 
     <div class="card">
         <label for="regex">正規表現</label>
-        <input type="text" id="regex" placeholder="例: \d+" />
+        <input type="text" id="regex" placeholder="例: \d+" autocomplete="off" autocapitalize="off" spellcheck="false" />
 
         <div class="flags">
             <label><input type="checkbox" id="flag-g" checked /> g（全体検索）</label>
             <label><input type="checkbox" id="flag-i" /> i（大文字小文字無視）</label>
             <label><input type="checkbox" id="flag-m" /> m（複数行）</label>
+            <label><input type="checkbox" id="flag-s" /> s（. を改行にも）</label>
+        </div>
+
+        <div class="samples" id="samples" aria-label="よく使う正規表現">
+            <button type="button" data-re="\d+">数字</button>
+            <button type="button" data-re="[ァ-ヴー]+">カタカナ</button>
+            <button type="button" data-re="[一-龥]+">漢字</button>
+            <button type="button" data-re="\d{3}-\d{4}">郵便番号</button>
+            <button type="button" data-re="(\d{4})-(\d{2})-(\d{2})" data-to="$1年$2月$3日">日付</button>
+            <button type="button" data-re="[^@\s]+@[^@\s]+\.[^@\s]+">メール</button>
+            <button type="button" data-re="https?:\/\/[^\s]+">URL</button>
+            <button type="button" data-re="^.*$" data-m="1">1行ずつ</button>
         </div>
     </div>
 
@@ -190,18 +259,16 @@
         <div class="match-count" id="matchCount"></div>
 
         <div class="result" id="result"></div>
+
+        <div id="matches"></div>
     </div>
 
     <div class="card">
-        <h2>よく使う正規表現</h2>
-
-        <div class="tips">
-            <p><code>\d+</code> ：数字</p>
-            <p><code>[a-zA-Z]+</code> ：英字</p>
-            <p><code>\s</code> ：空白文字</p>
-            <p><code>^abc</code> ：abcで始まる</p>
-            <p><code>xyz$</code> ：xyzで終わる</p>
-            <p><code>.+</code> ：任意の1文字以上</p>
+        <label for="replace">置き換え（使うときだけ）</label>
+        <input type="text" id="replace" placeholder="例: $1年$2月（$1 はかっこの1番目）" autocomplete="off" />
+        <div id="replacedBox" hidden>
+            <div id="replaced"></div>
+            <button type="button" id="copyReplaced">置き換えた文章をコピー</button>
         </div>
     </div>
 
@@ -215,9 +282,18 @@
     const flagI = document.getElementById("flag-i");
     const flagM = document.getElementById("flag-m");
 
+    const flagS = document.getElementById("flag-s");
+    const replaceInput = document.getElementById("replace");
+
     const resultDiv = document.getElementById("result");
     const statusDiv = document.getElementById("status");
     const matchCountDiv = document.getElementById("matchCount");
+    const matchesDiv = document.getElementById("matches");
+    const replacedBox = document.getElementById("replacedBox");
+    const replacedDiv = document.getElementById("replaced");
+
+    const MAX_MARK = 5000;   // 色を付ける件数の上限（それ以上は件数だけ数える）
+    const MAX_LIST = 100;    // 一覧に並べる件数の上限
 
     function escapeHtml(str) {
         return str
@@ -226,60 +302,138 @@
             .replace(/>/g, "&gt;");
     }
 
+    /* 一致した所を探すのは、必ず元の文章に対して行う。
+       （表示用に変換した文章で探すと、「<」が「&lt;」になり、無いはずの l に一致してしまう） */
+    function findMatches(regex, text) {
+        if (!regex.global) {
+            const m = regex.exec(text);
+            return m ? [m] : [];
+        }
+        return [...text.matchAll(regex)];
+    }
+
     function updateRegex() {
 
         const pattern = regexInput.value;
         const text = textInput.value;
 
-        let flags = "";
+        const flags = (flagG.checked ? "g" : "") + (flagI.checked ? "i" : "")
+            + (flagM.checked ? "m" : "") + (flagS.checked ? "s" : "");
 
-        if (flagG.checked) flags += "g";
-        if (flagI.checked) flags += "i";
-        if (flagM.checked) flags += "m";
+        statusDiv.textContent = "";
+        matchCountDiv.textContent = "";
+        matchesDiv.textContent = "";
+        replacedBox.hidden = true;
 
         if (pattern === "") {
-            statusDiv.innerHTML = "";
-            resultDiv.innerHTML = escapeHtml(text);
-            matchCountDiv.textContent = "";
+            resultDiv.textContent = text;
             return;
         }
 
+        let regex;
+
         try {
-
-            const regex = new RegExp(pattern, flags);
-
-            statusDiv.innerHTML =
-                '<p class="success">✓ 正規表現は有効です</p>';
-
-            let count = 0;
-
-            const highlighted = escapeHtml(text).replace(regex, match => {
-                count++;
-                return `<mark>${escapeHtml(match)}</mark>`;
-            });
-
-            resultDiv.innerHTML = highlighted;
-
-            matchCountDiv.textContent =
-                `マッチ数: ${count}`;
-
+            regex = new RegExp(pattern, flags);
         } catch (e) {
-
-            statusDiv.innerHTML =
-                `<p class="error">✗ エラー: ${e.message}</p>`;
-
+            const err = document.createElement("p");
+            err.className = "error";
+            err.textContent = "✗ 正規表現に誤りがあります：" + e.message.replace(/^Invalid regular expression: /, "");
+            statusDiv.appendChild(err);
             resultDiv.textContent = text;
+            return;
+        }
 
-            matchCountDiv.textContent = "";
+        const found = findMatches(regex, text);
+
+        let html = "";
+        let last = 0;
+
+        found.slice(0, MAX_MARK).forEach(m => {
+            html += escapeHtml(text.slice(last, m.index));
+            if (m[0] !== "") html += `<mark>${escapeHtml(m[0])}</mark>`;
+            last = m.index + m[0].length;
+        });
+
+        resultDiv.innerHTML = html + escapeHtml(text.slice(last));
+
+        if (text === "") return;
+
+        matchCountDiv.textContent = found.length
+            ? `一致：${found.length}件` + (found.length > MAX_MARK ? `（色を付けるのは先頭の${MAX_MARK}件まで）` : "")
+            : "一致する所はありません";
+
+        listMatches(found);
+
+        if (replaceInput.value !== "") {
+            replacedDiv.textContent = text.replace(regex, replaceInput.value);
+            replacedBox.hidden = false;
         }
     }
 
-    regexInput.addEventListener("input", updateRegex);
-    textInput.addEventListener("input", updateRegex);
+    /* 一致した所の一覧。かっこ（グループ）で取り出した中身も並べる */
+    function listMatches(found) {
+        if (!found.length) return;
 
-    flagG.addEventListener("change", updateRegex);
-    flagI.addEventListener("change", updateRegex);
-    flagM.addEventListener("change", updateRegex);
+        const groups = found[0].length - 1;
+        const names = found[0].groups ? Object.keys(found[0].groups) : [];
+        const table = document.createElement("table");
+        const head = table.createTHead().insertRow();
+
+        ["番号", "位置", "一致した文字"].concat(Array.from({ length: groups }, (_, i) => "$" + (i + 1))).forEach(t => {
+            const th = document.createElement("th");
+            th.textContent = t;
+            head.appendChild(th);
+        });
+
+        const body = table.createTBody();
+
+        found.slice(0, MAX_LIST).forEach((m, i) => {
+            const tr = body.insertRow();
+            const add = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; };
+            add(i + 1, "n");
+            add((m.index + 1) + "文字目", "n");
+            add(m[0] === "" ? "（長さ0）" : m[0]);
+            for (let g = 1; g <= groups; g++) add(m[g] === undefined ? "—" : m[g]);
+        });
+
+        matchesDiv.appendChild(table);
+
+        const notes = [];
+        if (found.length > MAX_LIST) notes.push(`一覧は先頭の${MAX_LIST}件までです。`);
+        if (names.length) notes.push(`名前つきのかっこ：${names.join("・")}`);
+
+        if (notes.length) {
+            const p = document.createElement("p");
+            p.textContent = notes.join(" ");
+            matchesDiv.appendChild(p);
+        }
+    }
+
+    const SAMPLE_TEXT = "お問い合わせは info@example.com まで。\n〒100-0001 東京都千代田区\n受付日 2026-12-23、2027-01-05\nhttps://example.com/help";
+
+    document.getElementById("samples").addEventListener("click", e => {
+        const b = e.target.closest("button[data-re]");
+        if (!b) return;
+        regexInput.value = b.dataset.re;
+        if (b.dataset.m) flagM.checked = true;
+        if (textInput.value.trim() === "") textInput.value = SAMPLE_TEXT;
+        updateRegex();
+    });
+
+    document.getElementById("copyReplaced").addEventListener("click", async e => {
+        const b = e.currentTarget;
+        const label = b.textContent;
+        try {
+            await navigator.clipboard.writeText(replacedDiv.textContent);
+            b.textContent = "コピーしました";
+        } catch (err) {
+            b.textContent = "コピーできませんでした";
+        }
+        setTimeout(() => { b.textContent = label; }, 1500);
+    });
+
+    [regexInput, textInput, replaceInput].forEach(el => el.addEventListener("input", updateRegex));
+    [flagG, flagI, flagM, flagS].forEach(el => el.addEventListener("change", updateRegex));
 
     updateRegex();
 </script>
@@ -293,6 +447,14 @@
 一致した箇所がその場でハイライトされます。<code>/</code> で囲む必要はなく、パターンだけを入れてください。
 </p>
 
+<p>
+結果の下には、一致した所の一覧（位置と、かっこで取り出した中身）が出ます。
+「置き換え」の欄に文字を入れると、置き換えたあとの文章も確認できます。
+かっこで取り出した中身は、<code>$1</code>、<code>$2</code> と書くと使えます。
+たとえば <code>(\d{4})-(\d{2})-(\d{2})</code> を <code>$1年$2月$3日</code> に置き換えると、
+「2026-12-23」が「2026年12月23日」になります。
+</p>
+
 <h2>フラグについて</h2>
 
 <div class="table-scroll">
@@ -304,6 +466,7 @@
 <tr><td>g</td><td>文字列全体から、一致するものをすべて探す</td><td>最初の1件だけが対象になります</td></tr>
 <tr><td>i</td><td>大文字と小文字を区別しない</td><td><code>abc</code> は <code>ABC</code> に一致しません</td></tr>
 <tr><td>m</td><td><code>^</code> と <code>$</code> を行ごとに扱う</td><td>文字列全体の先頭と末尾だけを指します</td></tr>
+<tr><td>s</td><td><code>.</code> を改行にも一致させる</td><td><code>.</code> は改行の手前で止まります</td></tr>
 </tbody>
 </table>
 </div>
@@ -368,7 +531,7 @@ A. 送信されません。判定はすべてブラウザ上で行われるた�
 実データを貼り付けて試しても外部には出ません。</p>
 
 <p><strong>Q. 置換もできますか？</strong><br>
-A. このツールは一致箇所の確認に特化しており、置換機能はありません。</p>
+A. できます。「置き換え」の欄に文字を入れると、置き換えたあとの文章が下に出て、コピーもできます。</p>
 
 </article>
 
