@@ -31,7 +31,7 @@ BODY = '''<div class="td-banner">
 </div>
 
 <div class="compass-wrap">
-    <p class="dir-big">2027年の恵方：北北西やや北（345°）</p>
+    <p class="dir-big"><span class="nb">2027年の恵方：</span><span class="nb">北北西やや北（345°）</span></p>
     <div class="compass" id="compass" aria-label="恵方コンパス">
         <div class="dial" id="dial"></div>
         <svg class="arrow-svg" id="arrow" viewBox="0 0 100 100" aria-hidden="true">

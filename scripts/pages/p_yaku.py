@@ -52,7 +52,7 @@ BODY = f'''<div class="td-banner">
     <p>生まれ年と性別を入れるだけで、2027年が本厄・前厄・後厄かどうかが分かります。家族全員をまとめて入れられ、次の厄年が何年かも出ます。</p>
 </div>
 
-<h2>2027年（令和9年）の厄年早見表</h2>
+<h2><span class="nb">2027年（令和9年）の</span><span class="nb">厄年早見表</span></h2>
 <p>2027年に厄年をむかえる人の<strong>生まれ年</strong>です（数え年）。<strong>赤い列が本厄</strong>です。</p>
 <h3>男性</h3>
 <div class="table-scroll"><table class="hayami">

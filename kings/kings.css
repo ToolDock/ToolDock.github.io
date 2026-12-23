@@ -43,6 +43,7 @@ ul.years span{ background:var(--ink-strong); color:#fff; border-color:var(--ink-
 .lg li.more, .lg li.none{ display:block; font-size:0.76rem; color:var(--ink-mute); }
 table.kings{ border-collapse:collapse; width:100%; font-size:0.88rem; background:var(--surface); }
 table.kings th, table.kings td{ border-bottom:1px solid var(--line-soft); padding:6px 8px; text-align:left; }
+table.kings tbody th{ white-space:nowrap; }
 table.kings thead th{ background:var(--head-bg); font-size:0.78rem; color:var(--ink-sub); }
 table.kings .tm{ display:block; font-size:0.72rem; color:var(--ink-mute); }
 table.hist th:first-child{ white-space:nowrap; }

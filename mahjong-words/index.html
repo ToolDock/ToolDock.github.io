@@ -103,6 +103,16 @@ table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 
 table.plain th, table.plain td{ border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
 table.plain th{ background:var(--surface-2); }
 #words-table td{ overflow-wrap:anywhere; }
+/* スマホでは、1語ずつのカードにする（3列だと意味の列が4〜5文字の幅になる） */
+@media (max-width:600px){
+    #words-table thead{ display:none; }
+    #words-table, #words-table tbody{ display:block; }
+    #words-table tr{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:end; gap:0 12px; padding:12px 0; border-top:1px solid var(--line); }
+    #words-table td{ border:0; padding:0; background:none; }
+    #words-table td:nth-child(1){ font-size:1.2rem; }
+    #words-table td:nth-child(3){ grid-column:1 / -1; }
+    #words-table tr:target{ background:#fff3c4; }
+}
 td.w{ font-weight:700; white-space:nowrap; }
 .miss li{ margin:10px 0; }
 

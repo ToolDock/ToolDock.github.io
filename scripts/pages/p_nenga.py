@@ -41,7 +41,7 @@ BODY = '''<div class="td-banner">
     <ul class="cards" id="cards" aria-label="年賀状の番号"></ul>
 </div>
 
-<h2 id="check">当せん番号チェック（2027年1月25日の抽せん後）</h2>
+<h2 id="check"><span class="nb">当せん番号チェック</span><span class="nb">（2027年1月25日の</span><span class="nb">抽せん後）</span></h2>
 <p class="status" id="status"></p>
 <div class="f">
     <label for="myNums">手元の年賀状の番号（6桁）</label>
