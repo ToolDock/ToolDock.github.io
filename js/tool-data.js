@@ -37,7 +37,7 @@ window.SUBGROUPS = {
   ],
   "work": [
     ["文章を書く・数える", ["genkoyosi", "counter", "ai-checker"]],
-    ["ファイル変換・QRコード", ["img2pdf", "pdf2img", "qr"]],
+    ["画像・ファイル変換・QRコード", ["mosaic", "img2pdf", "pdf2img", "qr"]],
     ["時間・タスク管理", ["timer", "todolist"]],
     ["開発者向け", ["seiki", "makejson"]]
   ],
@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-23", id: "mosaic", kind: "new", text: "画像モザイク加工を公開。写真やスクリーンショットの隠したい所を、なぞるだけでモザイク・ぼかし・塗りつぶしにできます" },
   { date: "2026-12-23", id: "genkoyosi", kind: "update", text: "原稿用紙エディタ：マスを押して、原稿用紙にそのまま書けるように。横書きの数字・英小文字を1マスに2字入れる決まりにも対応しました" },
   { date: "2026-12-23", id: "mojibake", kind: "update", text: "文字化けツール：11種類の文字化けを一度に作れるように。化け方を自動で見分けて元に戻す機能と、Excelで化けるCSVを直して保存する機能を追加。一部の文章が元に戻らない不具合も修正" },
   { date: "2026-12-23", id: "i_roulette", kind: "update", text: "イカサマルーレット：仕込んだ回も、ふつうの回と同じ止まり方に。回ごとの仕込みと、設定を隠してふつうのルーレットに見せるボタンを追加" },
@@ -535,6 +536,16 @@ window.TOOLS = [
     seoDesc: "JSONを読みやすく整形（フォーマット）したり、余分な空白を削って圧縮（ミニファイ）できる無料ツール。構文エラーがある場合はその箇所を確認できます。データはブラウザ内だけで処理され、送信されません。",
     category: "work",
     url: "/makejson/"
+  },
+
+  {
+    id: "mosaic",
+    title: "画像モザイク加工（なぞって隠す）",
+    desc: "写真やスクリーンショットの隠したい所を、なぞるだけでモザイク・ぼかし・塗りつぶしに。画像はサーバーに送りません。",
+    seoTitle: "画像モザイク加工｜なぞるだけで顔や名前を隠せる（モザイク・ぼかし・塗りつぶし）",
+    seoDesc: "写真やスクリーンショットを、指やマウスでなぞるだけで隠せる無料ツール。モザイク・ぼかし・塗りつぶしの3種類から選べ、太さと強さも調整できます。四角で囲んで隠すこともでき、やり直しも自由。登録不要で、画像はどこにも送信されません。",
+    category: "work",
+    url: "/mosaic/"
   },
 
   {
