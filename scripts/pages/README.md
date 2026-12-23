@@ -22,6 +22,7 @@
 | p_klist.py | （直接は動かさない。p_tokunou.py が中身を読み込んで使う） |
 | p_loto.py | /loto7/ /loto6/ /numbers/ /bingo5/ |
 | p_lz.py | /lz/ |
+| p_mosaic.py | /mosaic/ |
 | p_mylife.py | /mylife/ |
 | p_nenga.py | /nenga-kuji/ |
 | p_nobi.py | /mylife-nobi/ |
