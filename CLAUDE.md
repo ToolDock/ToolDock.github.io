@@ -100,3 +100,10 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
 ## パワプロの査定データ（satei/index.html の DATA）
 
 - 「国際大会〇」「国際大会✕」は野手の特殊能力（持ち主に確認済み、2026-12-10）。投手が持っても査定は上がらないので、査定ツールの投手の選択肢と特殊能力一覧の投手の一覧からは外した
+
+## ツールの共通部分と、計算の確かめ（2026-12 総点検）
+
+- ルーレット3種（/roulette/・/i_roulette/・/h_roulette/）の盤面・音・結果の表示は `js/roulette.js` にまとめてある。どう止まるかは各ページで決める
+- 微分方程式（/ode/）：`ode/cas.js`（式の計算）・`ode/solve.js`（解き方）・`ode/app.js`（画面）。直したら `node scripts/test_ode.js`（ランダムな問題で答えを確かめる）
+- 文字化け（/mojibake/）：`mojibake/core.js`。直したら `node scripts/test_mojibake.js [化け方の名前の一部]`（全部だと1分以上かかるので、分けて動かす）
+- スマホで表の列がつぶれるのは、`.table-scroll` に入れておけば `js/head.js` の widenColumns が直す。見出しの折り返し位置は `<span class="nb">` でまとまりを作る
