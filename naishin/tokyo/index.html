@@ -106,7 +106,7 @@ table.grade tr.total td{ font-weight:800; border-top:1px solid var(--ink); }
 <div class="container">
 
 <div class="td-banner">
-    <h1>東京都 内申点・換算内申計算（2027年度・令和9年度 都立高校入試対応）</h1>
+    <h1><span class="nb">東京都 内申点・換算内申計算</span><span class="nb">（2027年度・令和9年度</span> <span class="nb">都立高校入試対応）</span></h1>
     <p>中3の通知表と当日点の見込みを入れると、換算内申・調査書点・総合得点（1020点満点）が出ます。目標の総合得点に必要な当日点も逆算できます。東京都教育委員会の「令和9年度 入学者選抜実施要綱」によります。</p>
 </div>
 <div class="mezasu"><b>合格の目安を知りたいときは</b><p><a href="https://czemi.benesse.ne.jp/open/nyushi/exam/13/naishin/" target="_blank" rel="noopener">進研ゼミの「内申点・入試当日点」</a>に、東京都の公立高校に合格した先輩の内申点と当日点（自己採点）が高校別に載っています。先輩の数字をこのツールに入れると、合格した人の総合得点の目安になります。目安を下の「目標の総合得点」に入れると、届いているか、あと何点かが分かります。</p></div>
@@ -219,7 +219,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
     var gtb = $("grade").querySelector("tbody");
     MAIN.concat(SUB).forEach(function (s) {
         var tr = document.createElement("tr");
-        tr.innerHTML = "<td>" + LABEL[s] + (SUB.indexOf(s) >= 0 ? "（×2）" : "") + '</td><td><select data-k="g" data-s="' + s + '"></select></td><td class="sum" data-sum="' + s + '"></td>';
+        tr.innerHTML = "<td>" + LABEL[s] + (SUB.indexOf(s) >= 0 ? "（×2）" : "") + '</td><td><select aria-label="' + LABEL[s] + 'の評定" data-k="g" data-s="' + s + '"></select></td><td class="sum" data-sum="' + s + '"></td>';
         var sel = tr.querySelector("select");
         for (var v = 5; v >= 1; v--) { var o = document.createElement("option"); o.value = o.textContent = v; if (v === 3) o.selected = true; sel.appendChild(o); }
         gtb.appendChild(tr);
@@ -231,7 +231,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
     var etb = $("exam").querySelector("tbody");
     ["英", "国", "数", "理", "社"].forEach(function (s) {
         var tr = document.createElement("tr");
-        tr.innerHTML = "<td>" + LABEL[s] + '<span data-kei="' + s + '"></span></td><td><input type="number" min="0" max="100" step="1" value="60" data-k="ex" data-s="' + s + '"></td>';
+        tr.innerHTML = "<td>" + LABEL[s] + '<span data-kei="' + s + '"></span></td><td><input type="number" min="0" max="100" step="1" value="60" aria-label="' + LABEL[s] + 'の当日点" data-k="ex" data-s="' + s + '"></td>';
         etb.appendChild(tr);
     });
 

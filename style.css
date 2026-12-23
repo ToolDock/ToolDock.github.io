@@ -129,6 +129,9 @@ html body .td-banner h1 {
   letter-spacing: .02em;
 }
 
+/* 見出しの中で、途中で折り返したくないまとまり（<span class="nb">） */
+.nb { display: inline-block; }
+
 html body .td-banner > :not(h1) {
   max-width: none;
   margin: 8px 0 0;
@@ -294,6 +297,12 @@ footer {
 
 .tool-article .table-scroll {
   overflow-x: auto;
+  /* 右（左）に続きがあるときだけ、端にうすい影を出す */
+  background:
+    linear-gradient(to right, #fff 40%, transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, #fff 40%, transparent) right / 36px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, .16), transparent) left / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, .16), transparent) right / 12px 100% no-repeat scroll;
 }
 
 /* 記事中のコードブロックは、長い行があってもページを横にはみ出させず、ブロックの中で横スクロールする */

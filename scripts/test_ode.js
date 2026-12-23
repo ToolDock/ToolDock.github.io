@@ -54,11 +54,10 @@ for (const k in KIND) {
     }
     console.log(`${k}：${ok}/${times} 解けた` + (no ? `　解けない例：${[...miss].slice(0, 3).map(z => z[0] + "［" + z[1].slice(0, 24) + "］").join(" ／ ")}` : ""));
 }
-console.log(`全部で${total}問、問題${bad}件`);
-process.exit(bad ? 1 : 0);
-
 /* 大きな指数の項があると、ほかの項のちがいが数値の比べ方に隠れてしまう。型を取りちがえないか */
 [["y' + 100y = e^(100x)", "linear"], ["y' + y = e^(50x)", "linear"], ["y'' + y = e^(300x)", "second_nonhom"]].forEach(([q, type]) => {
     const r = solve(q);
-    if (r.type !== type || !r.ok) { console.log(`NG ${q} → ${r.type} ${r.error || ""}`); process.exitCode = 1; }
+    if (r.type !== type || !r.ok) { console.log(`NG ${q} → ${r.type} ${r.error || ""}`); bad++; }
 });
+console.log(`全部で${total}問、問題${bad}件`);
+process.exit(bad ? 1 : 0);
