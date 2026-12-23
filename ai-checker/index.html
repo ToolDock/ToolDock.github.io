@@ -419,8 +419,8 @@
             <textarea id="input" placeholder="ここに文章を貼り付けてください" spellcheck="false"></textarea>
         </div>
         <div>
-            <div class="pane-head"><span>チェック結果（印を押すと、左の文章のその箇所を選びます）</span></div>
-            <div class="preview" id="preview" aria-live="polite"><p class="empty">左に文章を入れると、ここに印を付けて表示します。</p></div>
+            <div class="pane-head"><span>チェック結果（印を押すと、入れた文章のその箇所を選びます）</span></div>
+            <div class="preview" id="preview" aria-live="polite"><p class="empty">文章を入れると、ここに印を付けて表示します。</p></div>
         </div>
     </div>
 
@@ -447,7 +447,7 @@
 
     <ol>
         <li>AIで書いた下書きを、上の欄に貼り付けます。その場でチェックされ、右に印の付いた文章が出ます。</li>
-        <li>印や下の一覧を押すと、左の文章のその箇所が選ばれます。示された直し方を参考に、その場で書き換えます。</li>
+        <li>印や下の一覧を押すと、入れた文章のその箇所が選ばれます。示された直し方を参考に、その場で書き換えます。</li>
         <li>書き換えるたびにチェックし直すので、指摘が減っていくのを確かめながら仕上げられます。</li>
     </ol>
 
@@ -809,7 +809,7 @@ function render() {
 
     // 印を付けた文章。重なる印は、先に始まる（長い）ほうを付ける
     if (!text.trim()) {
-        preview.innerHTML = '<p class="empty">左に文章を入れると、ここに印を付けて表示します。</p>';
+        preview.innerHTML = '<p class="empty">文章を入れると、ここに印を付けて表示します。</p>';
     } else {
         let html = "", pos = 0;
         result.hits.forEach((h, i) => {

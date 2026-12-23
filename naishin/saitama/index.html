@@ -119,7 +119,7 @@ table.grade .w{ display:block; font-size:.75rem; color:#5c6470; font-weight:700;
 <div class="container">
 
 <div class="td-banner">
-    <h1>埼玉県 調査書点・総合点計算（2027年度・令和9年度 公立高校入試対応）</h1>
+    <h1><span class="nb">埼玉県 調査書点・総合点計算</span><span class="nb">（2027年度・令和9年度</span> <span class="nb">公立高校入試対応）</span></h1>
     <p>中1〜中3の通知表と、当日点・面接の見込みを入れると、志望校の配点どおりに調査書点と総合点が出ます。2027年（令和9年度）からの新しい入試（共通選抜・特色選抜）に対応し、第1次・第2次の両方を計算します。目標の総合点に必要な学力検査の点数も逆算できます。</p>
 </div>
 <div class="mezasu"><b>合格の目安を知りたいときは</b><p><a href="https://czemi.benesse.ne.jp/open/nyushi/exam/11/naishin/" target="_blank" rel="noopener">進研ゼミの「内申点・入試当日点」</a>に、埼玉県の公立高校に合格した先輩の内申点と当日点（自己採点）が高校別に載っています。先輩の数字をこのツールに入れると、合格した人の総合点の目安になります。目安を下の「目標の総合点」に入れると、届いているか、あと何点かが分かります。</p></div>
@@ -294,7 +294,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
     var gtb = $("grade").querySelector("tbody");
     SUBJ.forEach(function (s) {
         var tr = document.createElement("tr");
-        tr.innerHTML = "<td>" + LABEL[s] + "</td>" + [1, 2, 3].map(function (y) { return '<td><select data-k="g' + y + '" data-s="' + s + '"></select></td>'; }).join("");
+        tr.innerHTML = "<td>" + LABEL[s] + "</td>" + [1, 2, 3].map(function (y) { return '<td><select aria-label="中' + y + 'の' + LABEL[s] + 'の評定" data-k="g' + y + '" data-s="' + s + '"></select></td>'; }).join("");
         tr.querySelectorAll("select").forEach(function (sel) {
             for (var v = 5; v >= 1; v--) { var o = document.createElement("option"); o.value = o.textContent = v; if (v === 3) o.selected = true; sel.appendChild(o); }
         });
@@ -307,7 +307,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
     var etb = $("exam").querySelector("tbody");
     EXAM.forEach(function (s) {
         var tr = document.createElement("tr");
-        tr.innerHTML = "<td>" + LABEL[s] + '<span data-kei="' + s + '"></span></td><td><input type="number" min="0" max="100" step="1" value="60" data-k="ex" data-s="' + s + '"></td>';
+        tr.innerHTML = "<td>" + LABEL[s] + '<span data-kei="' + s + '"></span></td><td><input type="number" min="0" max="100" step="1" value="60" aria-label="' + LABEL[s] + 'の当日点" data-k="ex" data-s="' + s + '"></td>';
         etb.appendChild(tr);
     });
 

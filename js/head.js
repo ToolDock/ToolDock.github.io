@@ -378,6 +378,63 @@ function addJsonLd(data){
 }
 
 /* =========================
+   スマホの表
+
+   日本語はどこでも折り返せるので、列の多い表をスマホで見ると、
+   長い文のある列に幅を取られ、ほかの列が1〜3文字ずつの縦書きのようになる。
+   横にスクロールできる箱（.table-scroll）に入っている表だけ、
+   つぶれた列に最低の幅を付ける（足りない分は横スクロールになる）
+========================= */
+
+function widenColumns(table) {
+  const box = table.closest(".table-scroll");
+  if (!box || !/auto|scroll/.test(getComputedStyle(box).overflowX)) return;
+
+  /* 1つの列を広げると、ほかの列が縮むことがあるので、くり返す */
+  for (let pass = 0; pass < 4; pass++) {
+    const need = new Map();
+
+    for (const row of table.rows) {
+      if ([...row.cells].some(cell => cell.colSpan > 1 || cell.rowSpan > 1)) continue;
+
+      for (const cell of row.cells) {
+        const text = cell.textContent.trim();
+        if (text.length < 4) continue;
+
+        const css = getComputedStyle(cell);
+        const size = parseFloat(css.fontSize);
+        const pad = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
+        const width = cell.clientWidth - pad;
+
+        /* 行の数は、文字の幅からおおまかに見積もる（高さは隣のセルに引っぱられるため使わない） */
+        const length = [...text].reduce((n, ch) => n + (ch.charCodeAt(0) < 256 ? 0.55 : 1), 0);
+        const lines = length * size / Math.max(1, width);
+        const want = length > 14 ? 8.5 : length > 7 ? 6.2 : length + 0.3;
+
+        if (width < want * size - 1 && lines > (length > 14 ? 4 : 2)) {
+          const box = css.boxSizing === "border-box" ? pad + 2 : 0;
+          need.set(cell.cellIndex, Math.max(need.get(cell.cellIndex) || 0, Math.ceil(want * size + box)));
+        }
+      }
+    }
+
+    if (!need.size) return;
+
+    for (const row of table.rows) {
+      if ([...row.cells].some(cell => cell.colSpan > 1 || cell.rowSpan > 1)) continue;
+      need.forEach((width, i) => { if (row.cells[i]) row.cells[i].style.minWidth = `${width}px`; });
+      break;
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth > 700) return;
+  document.querySelectorAll(".table-scroll table").forEach(widenColumns);
+});
+
+
+/* =========================
    共通パーツの読み込み
    右レールと広告枠。各HTMLに書かず、ここから1回だけ読み込む
 
