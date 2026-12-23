@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>どっちが安い？単価計算ツール｜1単位あたりの価格で比較 | ToolDock</title>
-<meta name="description" content="内容量と価格を入力すると、1単位あたりの価格を計算して、どれがいちばん安いかを判定する無料ツール。商品はいくつでも追加でき、まとめ買いが本当に得かをその場で確認できます。比べる商品どうしで単位をそろえてご利用ください。">
+<meta name="description" content="量と値段を入れると、100gあたり・100mLあたり・1個あたりの単価を計算して、どれがいちばん安いかを判定する無料ツール。gとkg、mLとLが混ざっていても自動でそろえます。「200g×3袋」のような入り数、税抜の値段、割引・クーポン・送料・ポイントも計算に入れられ、まとめ買いやネット通販が本当に得かをその場で確認できます。">
 <link rel="canonical" href="https://tooldock.github.io/whichcheap/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="どっちが安い？単価計算ツール｜1単位あたりの価格で比較 | ToolDock">
-<meta property="og:description" content="内容量と価格を入力すると、1単位あたりの価格を計算して、どれがいちばん安いかを判定する無料ツール。商品はいくつでも追加でき、まとめ買いが本当に得かをその場で確認できます。比べる商品どうしで単位をそろえてご利用ください。">
+<meta property="og:description" content="量と値段を入れると、100gあたり・100mLあたり・1個あたりの単価を計算して、どれがいちばん安いかを判定する無料ツール。gとkg、mLとLが混ざっていても自動でそろえます。「200g×3袋」のような入り数、税抜の値段、割引・クーポン・送料・ポイントも計算に入れられ、まとめ買いやネット通販が本当に得かをその場で確認できます。">
 <meta property="og:url" content="https://tooldock.github.io/whichcheap/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/whichcheap.png">
 <meta property="og:image:width" content="1200">
@@ -30,103 +30,60 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
   
   <style>
-    body {
-      background: var(--bg);
-      margin: 0;
-      padding: 30px;
-      color: var(--ink);
-    }
+body{ background:var(--bg); margin:0; padding:20px; color:var(--ink); }
+.container{ max-width:900px; margin:auto; background:#fff; --pad:25px; padding:var(--pad); border:1px solid var(--line); box-sizing:border-box; }
+.container *{ box-sizing:border-box; }
 
-    h1 {
-      text-align: center;
-      margin-bottom: 25px;
-    }
+.items{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr)); gap:14px; }
+.item{ border:2px solid var(--line); padding:12px 14px 14px; position:relative; min-width:0; }
+.item.best{ border-color:#15803d; background:#f2fbf5; }
+.item .top{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.item .mark{ flex:none; width:28px; height:28px; line-height:28px; text-align:center; font-weight:700; background:var(--ink); color:#fff; }
+.item.best .mark{ background:#15803d; }
+.item .top input{ flex:1; min-width:0; }
+.item .del{ flex:none; width:36px; height:36px; border:0; background:none; font-size:1.3rem; line-height:1; color:var(--ink); cursor:pointer; }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 25px;
-　　}
+.f{ display:grid; grid-template-columns:2.3em minmax(0,1fr); align-items:center; gap:6px; margin-top:8px; }
+.f > span{ font-weight:700; font-size:.92rem; }
+.in{ display:flex; align-items:center; gap:5px; min-width:0; white-space:nowrap; }
+.in input, .in select, .item .top input{ height:42px; padding:0 9px; font-size:1rem; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); }
+.in input{ width:100%; min-width:0; text-align:right; font-variant-numeric:tabular-nums; }
+.in select{ flex:none; padding:0 4px; }
+.in .n{ flex:0 0 2.9em; width:2.9em; padding:0 6px; }
+.in .price{ font-size:1.15rem; font-weight:700; }
+.more{ margin-top:10px; font-size:.9rem; }
+.more summary{ cursor:pointer; color:var(--accent); }
+.more .f{ grid-template-columns:6.4em minmax(0,1fr); }
+.unit{ margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line-soft); font-size:.92rem; min-height:2.9em; }
+.unit b{ font-size:1.35rem; }
+.unit .d{ display:block; font-size:.85rem; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
+.btns{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+.btns button{ padding:10px 16px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font-size:.95rem; cursor:pointer; }
+.btns .add{ background:var(--c); border-color:var(--c); color:#fff; font-weight:700; }
 
-    th, td {
-      padding: 12px;
-      border-bottom: 1px solid #ddd;
-      text-align: center;
-    }
+#result{ margin-top:20px; padding:16px 18px; background:var(--surface-2); }
+#result .win{ margin:0; font-size:1.3rem; font-weight:700; line-height:1.5; }
+#result .win em{ font-style:normal; color:#15803d; }
+#result ul{ margin:10px 0 0; padding-left:1.2em; }
+#result li{ margin:4px 0; }
+.bars{ margin:14px 0 0; }
+.bar{ display:grid; grid-template-columns:minmax(4em,9em) minmax(0,1fr) auto; align-items:center; gap:10px; margin-top:6px; font-size:.92rem; }
+.bar .nm{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; }
+.bar .b{ height:16px; background:#cbd5e1; }
+.bar .b i{ display:block; height:100%; background:#94a3b8; }
+.bar.best .b i{ background:#15803d; }
+.bar .b{ background:none; }
+.bar .v{ font-variant-numeric:tabular-nums; }
 
-    th {
-      background: #f0f2f5;
-    }
-
-    input {
-      width: 90%;
-      padding: 8px;
-      border: 1px solid #bbb;
-      border-radius: var(--r-ctl);
-      font-size: 15px;
-    }
-
-    button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: var(--r-ctl);
-      font-size: 15px;
-      cursor: pointer;
-      margin-right: 10px;
-      transition: 0.2s;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    .add-btn {
-      background: var(--c);
-      color: white;
-    }
-
-    .calc-btn {
-      background: #27ae60;
-      color: white;
-    }
-
-    .delete-btn {
-      background: #e74c3c;
-      color: white;
-      padding: 6px 10px;
-      font-size: 13px;
-    }
-
-    .best {
-      background: #d4edda !important;
-      font-weight: bold;
-    }
-
-    #result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #eef7ff;
-      font-size: 18px;
-    }
-
-    .cost {
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    /* 狭い画面では、見出しが1文字ずつ縦に折れないよう1行にし、表は横にスクロールさせる */
-    @media (max-width: 600px) {
-      #productTable { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      #productTable th { white-space: nowrap; font-size: 0.85rem; }
-      #productTable input { min-width: 5.5em; }
-    }
-  </style>
+@media (max-width:600px){
+  body{ padding:12px; }
+  .container{ --pad:14px; }
+  .items{ gap:10px; }
+  .item{ padding:10px 12px 12px; }
+  .bar{ grid-template-columns:5em minmax(0,1fr) auto; }
+}
+</style>
 </head>
 
 <body>
@@ -135,198 +92,284 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "どっちが安い？コスパ計算ツール", "item": "https://tooldock.github.io/whichcheap/"}]}</script>
 <!-- /BREADCRUMB -->
 
-  <div class="container">
-    <div class="td-banner">
-      <h1>🛒 どっちが安い？コスパ比較ツール</h1>
-    </div>
-
-    <table id="productTable">
-      <thead>
-        <tr>
-          <th>商品名</th>
-          <th>容量</th>
-          <th>値段(円)</th>
-          <th>1単位あたりの価格</th>
-          <th>削除</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td><input type="text" placeholder="例: 牛乳"></td>
-          <td><input type="number" placeholder="例: 1000"></td>
-          <td><input type="number" placeholder="例: 250"></td>
-          <td class="cost">-</td>
-          <td><button class="delete-btn" onclick="deleteRow(this)">削除</button></td>
-        </tr>
-
-        <tr>
-          <td><input type="text" placeholder="例: 牛乳"></td>
-          <td><input type="number" placeholder="例: 500"></td>
-          <td><input type="number" placeholder="例: 150"></td>
-          <td class="cost">-</td>
-          <td><button class="delete-btn" onclick="deleteRow(this)">削除</button></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <button class="add-btn" onclick="addRow()">＋ 商品追加</button>
-    <button class="calc-btn" onclick="calculate()">コスパ計算</button>
-
-    <div id="result">
-      商品を入力して「コスパ計算」を押してください。<br>
-      商品名を入力しなくても、結果は出ます。
-    </div>
+<div class="container">
+  <div class="td-banner">
+    <h1><span class="nb">🛒 どっちが安い？</span><span class="nb">コスパ比較ツール</span></h1>
+    <p>量と値段を入れると、100gあたり・1個あたりなどの単価をその場で比べます。gとkg、mLとLはそろえなくても大丈夫です。</p>
   </div>
 
-  <h2>コスパ比較ツール</h2>
-  複数の商品から、一番コストパフォーマンスが良いものを計算するツールです。
-  
+  <div class="items" id="items"></div>
 
-  <script>
-    function addRow() {
-      const table = document.querySelector("#productTable tbody");
+  <div class="btns">
+    <button type="button" class="add" id="add">＋ 商品を足す</button>
+    <button type="button" id="clear">全部消す</button>
+    <button type="button" id="sample">例を入れる</button>
+  </div>
 
-      const row = document.createElement("tr");
+  <div id="result" aria-live="polite"></div>
+</div>
 
-      row.innerHTML = `
-        <td><input type="text" placeholder="商品名"></td>
-        <td><input type="number" placeholder="容量"></td>
-        <td><input type="number" placeholder="値段"></td>
-        <td class="cost">-</td>
-        <td><button class="delete-btn" onclick="deleteRow(this)">削除</button></td>
-      `;
+<script>
+"use strict";
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var STORE = "tooldock:whichcheap:v1";
 
-      table.appendChild(row);
+    /* 単位。[表示, 種類, もとの単位に直す倍率] */
+    var UNITS = [["g", "w", 1], ["kg", "w", 1000], ["mL", "v", 1], ["L", "v", 1000], ["個", "c", 1], ["枚", "c", 1], ["本", "c", 1], ["回", "c", 1], ["袋", "c", 1], ["m", "l", 1], ["cm", "l", 0.01]];
+    var KIND = { w: "重さ", v: "かさ", c: "数", l: "長さ" };
+    function unitOf(u) { return UNITS.filter(function (x) { return x[0] === u; })[0] || UNITS[0]; }
+
+    var EMPTY = { name: "", amount: "", unit: "g", count: "", price: "", tax: "0", off: "", minus: "", plus: "", point: "", open: false };
+    function blank(unit) { return Object.assign({}, EMPTY, { unit: unit || "g" }); }
+    var items = [blank(), blank()];
+    try {
+        var s = JSON.parse(localStorage.getItem(STORE) || "null");
+        if (Array.isArray(s) && s.length) items = s.slice(0, 12).map(function (x) { return Object.assign({}, EMPTY, x); });
+        while (items.length < 2) items.push(blank(items[0].unit));
+    } catch (e) { /* 保存できなくても使える */ }
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (e) { /* 保存できなくても使える */ } }
+
+    var num = function (v) {
+        var t = String(v).replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[,，\s円]/g, "");
+        var n = Number(t);
+        return t !== "" && isFinite(n) && n >= 0 ? n : 0;
+    };
+    var letter = function (i) { return String.fromCharCode(65 + i); };
+    var nameOf = function (it, i) { return it.name.trim() || "商品" + letter(i); };
+
+    /* 円。小さい単価は小数まで出す */
+    function yen(v) {
+        var d = v >= 1000 ? 0 : v >= 10 ? 1 : v >= 1 ? 2 : 3;
+        return v.toLocaleString("ja-JP", { minimumFractionDigits: d, maximumFractionDigits: d }) + "円";
+    }
+    var whole = function (v) { return Math.round(v).toLocaleString("ja-JP") + "円"; };
+
+    /* 実際に払う額：税 → 割引% → クーポン → 送料 → ポイント（払った額に対する還元） */
+    function pay(it) {
+        var p = num(it.price) * (1 + Number(it.tax) / 100);
+        p = Math.max(0, p * (1 - Math.min(100, num(it.off)) / 100) - num(it.minus));
+        var back = p * Math.min(100, num(it.point)) / 100;
+        return p + num(it.plus) - back;
     }
 
-    function deleteRow(button) {
-      const row = button.parentElement.parentElement;
-      row.remove();
+    function calc() {
+        return items.map(function (it, i) {
+            var u = unitOf(it.unit), q = num(it.amount) * u[2] * (it.count === "" ? 1 : num(it.count));
+            var ok = q > 0 && num(it.price) > 0;
+            return { i: i, name: nameOf(it, i), kind: u[1], label: u[0], q: q, pay: pay(it), ok: ok, per: ok ? pay(it) / q : null };
+        });
     }
 
-    function calculate() {
-      const rows = document.querySelectorAll("#productTable tbody tr");
-
-      let bestRow = null;
-      let bestCost = Infinity;
-      let bestName = "";
-
-      rows.forEach(row => {
-        row.classList.remove("best");
-
-        const inputs = row.querySelectorAll("input");
-
-        const name = inputs[0].value || "無名商品";
-        const volume = parseFloat(inputs[1].value);
-        const price = parseFloat(inputs[2].value);
-
-        const costCell = row.querySelector(".cost");
-
-        if (volume > 0 && price > 0) {
-          const unitCost = price / volume;
-
-          costCell.textContent = unitCost.toFixed(3) + " 円";
-
-          if (unitCost < bestCost) {
-            bestCost = unitCost;
-            bestRow = row;
-            bestName = name;
-          }
-
-        } else {
-          costCell.textContent = "-";
+    /* 何あたりで見せるか。重さ・かさは、量が多いとき 100、少ないとき 1 */
+    function basis(kind, rows) {
+        if (kind === "c") {
+            var ls = rows.map(function (r) { return r.label; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+            return [1, "1" + (ls.length === 1 ? ls[0] : "つ")];
         }
-      });
-
-      const result = document.getElementById("result");
-
-      if (bestRow) {
-        bestRow.classList.add("best");
-
-        result.innerHTML = `
-          💰 最もコスパが良い商品は
-          <strong>${bestName}</strong>
-          です。<br><br>
-          1単位あたり
-          <strong>${bestCost.toFixed(3)} 円</strong>
-        `;
-
-      } else {
-        result.textContent = "正しい値を入力してください。";
-      }
+        if (kind === "l") return [1, "1m"];
+        var small = Math.max.apply(null, rows.map(function (r) { return r.q; })) < 50;
+        return small ? [1, kind === "w" ? "1g" : "1mL"] : [100, kind === "w" ? "100g" : "100mL"];
     }
-  </script>
-  
+
+    function amountText(q, kind, rows) {
+        if (kind === "w") return q >= 1000 ? +(q / 1000).toFixed(3) + "kg" : +q.toFixed(2) + "g";
+        if (kind === "v") return q >= 1000 ? +(q / 1000).toFixed(3) + "L" : +q.toFixed(2) + "mL";
+        if (kind === "l") return +q.toFixed(2) + "m";
+        var l = basis("c", rows)[1].slice(1);
+        return +q.toFixed(2) + (l === "つ" ? "個" : l);
+    }
+
+    var el = function (tag, cls, text) { var d = document.createElement(tag); if (cls) d.className = cls; if (text !== undefined) d.textContent = text; return d; };
+
+    /* 商品のカード */
+    function draw() {
+        var box = $("items"); box.textContent = "";
+        items.forEach(function (it, i) {
+            var c = el("div", "item"), who = "商品" + letter(i);
+            c.innerHTML =
+                '<div class="top"><span class="mark">' + letter(i) + '</span>' +
+                '<input type="text" data-f="name" maxlength="30" placeholder="商品名（なくてもOK）" aria-label="' + who + 'の名前">' +
+                (items.length > 2 ? '<button type="button" class="del" aria-label="' + who + 'を消す">×</button>' : "") + '</div>' +
+                '<div class="f"><span>量</span><div class="in"><input data-f="amount" inputmode="decimal" autocomplete="off" aria-label="' + who + 'の量"><select data-f="unit" aria-label="' + who + 'の単位">' +
+                UNITS.map(function (u) { return "<option>" + u[0] + "</option>"; }).join("") + '</select>×<input class="n" data-f="count" inputmode="decimal" autocomplete="off" placeholder="1" aria-label="' + who + 'の入り数"></div></div>' +
+                '<div class="f"><span>値段</span><div class="in"><input class="price" data-f="price" inputmode="decimal" autocomplete="off" aria-label="' + who + 'の値段（円）">円</div></div>' +
+                '<details class="more"' + (it.open ? " open" : "") + '><summary>税・割引・送料・ポイント</summary>' +
+                '<div class="f"><span>税</span><div class="in"><select data-f="tax" aria-label="' + who + 'の税"><option value="0">税込の値段</option><option value="8">税抜（8%を足す）</option><option value="10">税抜（10%を足す）</option></select></div></div>' +
+                '<div class="f"><span>割引</span><div class="in"><input data-f="off" inputmode="decimal" autocomplete="off" aria-label="' + who + 'の割引（%）">%引き</div></div>' +
+                '<div class="f"><span>クーポン</span><div class="in"><input data-f="minus" inputmode="decimal" autocomplete="off" aria-label="' + who + 'のクーポン（円）">円引き</div></div>' +
+                '<div class="f"><span>送料</span><div class="in"><input data-f="plus" inputmode="decimal" autocomplete="off" aria-label="' + who + 'の送料（円）">円</div></div>' +
+                '<div class="f"><span>ポイント</span><div class="in"><input data-f="point" inputmode="decimal" autocomplete="off" aria-label="' + who + 'のポイント還元（%）">%還元</div></div>' +
+                '</details><p class="unit"></p>';
+            c.querySelectorAll("[data-f]").forEach(function (e) {
+                e.value = it[e.dataset.f];
+                e.addEventListener("input", function () {
+                    var before = it.unit;
+                    it[e.dataset.f] = e.value;
+                    /* まだ量を入れていない商品の単位は、いっしょに変える */
+                    if (e.dataset.f === "unit") items.forEach(function (o, k) {
+                        if (o !== it && o.unit === before && o.amount === "") { o.unit = e.value; box.children[k].querySelector('[data-f="unit"]').value = e.value; }
+                    });
+                    save(); show();
+                });
+            });
+            c.querySelector("details").addEventListener("toggle", function (ev) { it.open = ev.target.open; save(); });
+            var del = c.querySelector(".del");
+            if (del) del.addEventListener("click", function () { items.splice(i, 1); save(); draw(); });
+            box.appendChild(c);
+        });
+        show();
+    }
+
+    /* 単価と結果 */
+    function show() {
+        var rows = calc(), ok = rows.filter(function (r) { return r.ok; });
+        var kinds = ok.map(function (r) { return r.kind; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+        var mixed = kinds.length > 1;
+        var best = ok.length > 1 && !mixed ? Math.min.apply(null, ok.map(function (r) { return r.per; })) : null;
+        var same = function (r) { return best !== null && Math.abs(r.per - best) <= best * 1e-9; };
+
+        rows.forEach(function (r, i) {
+            var c = $("items").children[i], p = c.querySelector(".unit");
+            c.classList.toggle("best", r.ok && same(r));
+            p.textContent = "";
+            if (!r.ok) { p.textContent = "量と値段を入れると、単価が出ます。"; return; }
+            var bs = basis(r.kind, ok.filter(function (o) { return o.kind === r.kind; }));
+            p.append(bs[1] + "あたり ", el("b", "", yen(r.per * bs[0])));
+            var it = items[i], extra = [];
+            if (it.count !== "" && num(it.count) !== 1) extra.push("全部で" + amountText(r.q, r.kind, [r]));
+            if (Math.abs(r.pay - num(it.price)) > 0.001) extra.push("実質 " + whole(r.pay));
+            p.append(el("span", "d", extra.join("・")));
+        });
+
+        var out = $("result"); out.textContent = "";
+        if (mixed) { out.append(el("p", "win", "単位の種類がちがうので比べられません"), el("p", "", kinds.map(function (k) { return KIND[k]; }).join("と") + "が混ざっています。同じ種類の単位（gとkg、mLとLなど）にしてください。")); return; }
+        if (ok.length < 2) { out.append(el("p", "", "2つ以上の商品に量と値段を入れると、どれがいちばん安いかを表示します。")); return; }
+
+        var sorted = ok.slice().sort(function (a, b) { return a.per - b.per; }), w = sorted[0], bs = basis(w.kind, ok);
+        var winners = sorted.filter(same), rest = sorted.filter(function (r) { return !same(r); });
+        var p = el("p", "win");
+        if (!rest.length) p.textContent = "どれも同じ単価です";
+        else {
+            p.append("いちばん安いのは ", el("em", "", winners.map(function (r) { return r.name; }).join("・")));
+        }
+        out.append(p);
+
+        var max = sorted[sorted.length - 1].per, bars = el("div", "bars");
+        sorted.forEach(function (r) {
+            var b = el("div", "bar" + (same(r) ? " best" : "")), line = el("span", "b"), fill = el("i");
+            fill.style.width = r.per / max * 100 + "%"; line.append(fill);
+            b.append(el("span", "nm", r.name), line, el("span", "v", yen(r.per * bs[0]) + " / " + bs[1]));
+            bars.append(b);
+        });
+        out.append(bars);
+
+        if (rest.length) {
+            var ul = el("ul");
+            rest.forEach(function (r) {
+                var diff = (r.per / w.per - 1) * 100, even = w.per * r.q;
+                ul.append(el("li", "", r.name + "は、単価が" + (diff < 10 ? diff.toFixed(1) : Math.round(diff)) + "%高い（" + amountText(r.q, r.kind, ok) + "分で" + whole(r.pay - even) + "の差）"));
+            });
+            out.append(ul);
+        }
+    }
+
+    $("add").addEventListener("click", function () {
+        if (items.length >= 12) return;
+        items.push(blank(items[items.length - 1].unit)); save(); draw();
+        var c = $("items").lastElementChild; c.querySelector('[data-f="amount"]').focus();
+    });
+    $("clear").addEventListener("click", function () { items = [blank(items[0].unit), blank(items[0].unit)]; save(); draw(); });
+    $("sample").addEventListener("click", function () {
+        items = [Object.assign(blank("mL"), { name: "本体ボトル", amount: "400", price: "498" }), Object.assign(blank("mL"), { name: "詰め替え", amount: "340", price: "328" }), Object.assign(blank("L"), { name: "特大の詰め替え", amount: "1.2", price: "1180", off: "10", open: false })];
+        save(); draw();
+    });
+    draw();
+})();
+</script>
+
 <article class="tool-article">
 
 <h2>使い方</h2>
 
-<p>
-比べたい商品の<strong>容量</strong>と<strong>値段</strong>を入れると、
-1単位あたりの価格が自動で計算されます。商品名は空のままでもかまいません。
-行が足りない場合は追加でき、不要な行は削除できます。
-</p>
-
-<h2>単位をそろえてください</h2>
+<ol>
+<li>商品ごとに<strong>量</strong>と<strong>値段</strong>を入れます。商品名はなくてもかまいません</li>
+<li>入れたそばから単価が出て、2つ以上そろうと、いちばん安い商品が緑色になります</li>
+<li>3つ以上を比べるときは「＋ 商品を足す」を押します（12個まで）</li>
+</ol>
 
 <p>
-このツールは入力された数値をそのまま割り算するため、
-<strong>比べる商品どうしで単位をそろえる必要があります</strong>。
-一方をgで、もう一方をkgで入れると、結果は意味を持ちません。
+gとkg、mLとLは、混ざっていてもこのツールが直して比べます。
+入れた内容は、このブラウザに残ります（外部には送りません）。
 </p>
+
+<h2>量の入れ方</h2>
 
 <div class="table-scroll">
 <table>
 <thead>
-<tr><th>もとの表示</th><th>入力する値</th></tr>
+<tr><th>もとの表示</th><th>量</th><th>単位</th><th>×</th></tr>
 </thead>
 <tbody>
-<tr><td>1.5kg</td><td>1500（gにそろえる場合）</td></tr>
-<tr><td>2L</td><td>2000（mLにそろえる場合）</td></tr>
-<tr><td>12個入り</td><td>12</td></tr>
-<tr><td>200g × 3袋</td><td>600</td></tr>
-<tr><td>トイレットペーパー 50m × 12ロール</td><td>600</td></tr>
+<tr><td>1.5kg</td><td>1.5</td><td>kg</td><td>（空欄）</td></tr>
+<tr><td>200g × 3袋</td><td>200</td><td>g</td><td>3</td></tr>
+<tr><td>500mL × 24本</td><td>500</td><td>mL</td><td>24</td></tr>
+<tr><td>12個入り</td><td>12</td><td>個</td><td>（空欄）</td></tr>
+<tr><td>トイレットペーパー 50m × 12ロール</td><td>50</td><td>m</td><td>12</td></tr>
+<tr><td>ティッシュ 200組 × 5箱</td><td>200</td><td>枚</td><td>5</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2>こんなときに使えます</h2>
-
-<ul>
-<li><strong>詰め替え用と本体の比較</strong>— 容量が中途半端で暗算しにくい組み合わせ</li>
-<li><strong>まとめ買いと単品の比較</strong>— 「箱買いは本当に得か」の確認</li>
-<li><strong>特売と通常価格の比較</strong>— 割引後の単価が他店より安いかどうか</li>
-<li><strong>サイズ違いの比較</strong>— 大・中・小のどれが一番効率がよいか</li>
-<li><strong>ネット通販と実店舗</strong>— 送料を値段に含めて入力すると実質の単価が出ます</li>
-</ul>
-
-<h2>単価が安ければ得、とは限りません</h2>
+<h2>税抜の値段・割引・送料・ポイントも入れられます</h2>
 
 <p>
-1単位あたりの価格は判断材料の一つにすぎません。次の点もあわせて考えてください。
+「税・割引・送料・ポイント」を開くと、実際に払う額に直してから比べられます。
 </p>
 
 <ul>
-<li><strong>使い切れるか</strong>— 食品や化粧品は、余らせて捨てれば単価は無意味になります</li>
+<li><strong>税抜の値段</strong>— 8%（食品など）か10%を足します</li>
+<li><strong>割引・クーポン</strong>— 「10%引き」「100円引き」を値段から引きます。両方あるときは、%の割引のあとで円を引きます</li>
+<li><strong>送料</strong>— ネット通販と店を比べるときに足します</li>
+<li><strong>ポイント</strong>— 還元される分を引きます。商品の値段（割引のあと）に対する割合で計算し、送料にはつかないものとします</li>
+</ul>
+
+<h2>単価の計算のしかた</h2>
+
+<p>
+単価は<strong>値段 ÷ 量</strong>です。
+</p>
+
+<ul>
+<li>400mLで498円なら、498 ÷ 400 ＝ 1mLあたり1.245円 → <strong>100mLあたり124.5円</strong></li>
+<li>340mLで328円なら、328 ÷ 340 ＝ 1mLあたり約0.965円 → <strong>100mLあたり約96.5円</strong></li>
+</ul>
+
+<p>
+値段だけを見ると170円の差ですが、量をそろえると単価は約29%違います。
+電卓で比べるときは、「値段 ÷ 量」が<strong>小さいほうが安い</strong>と覚えておけば間違えません。
+</p>
+
+<h2>単価が安ければ得、とは限りません</h2>
+
+<ul>
+<li><strong>使い切れるか</strong>— 食品や化粧品は、余らせて捨てれば、単価が安くても損になります</li>
 <li><strong>保管場所があるか</strong>— かさばるものは置き場所の負担があります</li>
-<li><strong>品質が同じか</strong>— 濃縮タイプと通常タイプなど、単位あたりの中身が違うことがあります</li>
+<li><strong>品質が同じか</strong>— 濃縮タイプの洗剤などは、1回に使う量が違います。「何回分か」がわかるなら、単位を「回」にして比べるのが確実です</li>
 <li><strong>賞味期限</strong>— 期限内に使い切れる量かどうか</li>
 </ul>
 
 <h2>よくある質問</h2>
 
-<p><strong>Q. 「1単位あたりの価格」とは何ですか？</strong><br>
-A. 値段を容量で割った値です。gで入力すれば1gあたりの価格、
-mLで入力すれば1mLあたりの価格、個数で入力すれば1個あたりの価格になります。</p>
+<p><strong>Q. まとめ買いは本当に安いですか？</strong><br>
+A. 安いことが多いですが、特売の少量パックのほうが安いこともあります。
+店の棚にある単価の表示は「100gあたり」と「1個あたり」のように単位が違うことがあるので、このツールで同じ単位にそろえて比べてください。</p>
 
 <p><strong>Q. 税込・税抜はどちらを入れるべきですか？</strong><br>
-A. どちらでもかまいませんが、比べる商品どうしで統一してください。
-店舗によって表示が異なる場合は、税込にそろえるのが確実です。</p>
+A. 税込の値段があればそれを入れます。税抜しか書いていない商品は、「税・割引・送料・ポイント」で8%か10%を選ぶと、税込に直して比べます。</p>
 
-<p><strong>Q. 入力した内容は保存されますか？</strong><br>
-A. 保存されません。ページを閉じると消えます。
-入力内容が外部に送信されることもありません。</p>
+<p><strong>Q. 重さと個数は比べられますか？</strong><br>
+A. 比べられません。「1個50g」のように1個の重さがわかるときは、量に50、単位にg、×に個数を入れると、重さどうしで比べられます。</p>
 
 </article>
 
@@ -334,13 +377,13 @@ A. 保存されません。ページを閉じると消えます。
 <section class="related-tools-section">
 <h2>同じカテゴリのツール</h2>
 <div class="related-tools-grid">
-<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>項目を入れて回すだけ。当たった項目を外しながらの順番決めや、当たりやすさの調整もできるルーレット。</p></a>
 <a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
 <a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
 <a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
 <a href="/hatsuyume/" class="related-tool-card"><h3>初夢占い2027</h3><p>初夢で見た夢を選ぶと、夢の意味と2027年の運勢を占います。一富士二鷹三茄子から、歯が抜ける夢まで約45種。</p></a>
 <a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
-<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文章を入れるだけで、11種類の文字化けをまとめて作れるツール。化けた文章やCSVファイルを元に戻すこともできます。</p></a>
 <a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
 <a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
 <a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>

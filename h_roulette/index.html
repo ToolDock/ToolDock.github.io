@@ -98,7 +98,7 @@ h1{
 .wrapper::before {
   content: "";
   position: absolute;
-  inset: 4.76%;
+  inset: 5%;
   border-radius: 50%;
   box-shadow: 4px 6px 12px rgba(15, 23, 42, 0.25);
   z-index: 0;
@@ -142,49 +142,11 @@ input:focus {
   border-color: var(--accent);
 }
 
-#itemInput {
-  width: 280px;
-  max-width: 80vw;
-}
-
-button {
-  padding: 10px 22px;
-  margin: 5px;
-  border: none;
-  border-radius: var(--r-ctl);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-button:active { transform: translateY(1px); }
-
-button[onclick^="updateItems"] {
-  background: #fff;
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-}
-
-button[onclick^="updateItems"]:hover {
-  border-color: #b9c1cb;
-  background: #fafbfc;
-}
-
-button[onclick^="spin"] {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #fff;
-}
-
-button[onclick^="spin"]:hover {
-}
-
-.desc{
-  margin-top:25px;
-  color: var(--ink-soft);
-  line-height:1.8;
-}
+.play{ margin:18px auto 0; }
+.go{ min-width:200px; padding:14px 40px; border:0; border-radius:var(--r-ctl); background:linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 80%, #000)); color:#fff; font:inherit; font-size:1.15rem; font-weight:700; cursor:pointer; }
+.go:disabled{ opacity:.55; cursor:default; }
+.go:active{ transform:translateY(1px); }
+#itemInput{ width:100%; max-width:400px; margin:14px auto 0; display:block; box-sizing:border-box; }
 </style>
 
 </head>
@@ -206,13 +168,12 @@ button[onclick^="spin"]:hover {
 
 <div class="wrapper">
   <div class="pointer"></div>
-  <canvas id="wheel" width="420" height="420"></canvas>
+  <canvas id="wheel" width="400" height="400"></canvas>
 </div>
 
-<div style="margin-top:15px;">
-  <input id="itemInput" value="A,B,C,D,E">
-  <button onclick="updateItems()">更新</button>
-  <button onclick="spin()">回す</button>
+<div class="play" id="play">
+  <button type="button" class="go" id="go">回す</button>
+  <input id="itemInput" value="A,B,C,D,E" aria-label="ルーレットの項目（カンマか読点で区切る）" autocomplete="off">
 </div>
 
 <article class="tool-article">
@@ -299,526 +260,73 @@ A. 毎回独立した抽選なので、続けて同じ枠が出ることはあ�
 
 </article>
 
+<script src="/js/roulette.js"></script>
 <script>
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var w = TDWheel({ canvas: $("wheel"), result: $("result"), tick: function () { return 800 + Math.random() * 300; }, share: { icon: "🔥", name: "ヒリつくルーレット", after: $("play") } });
+  var TAU = w.TAU;
 
-const canvas =
-  document.getElementById("wheel");
+  function update() { w.set(TDWheel.split($("itemInput").value)); }
 
-const ctx =
-  canvas.getContext("2d");
+  /* 動きは1秒60こまで計算する（画面の書きかえが1秒120回の端末でも、同じ速さになるように） */
+  function plan() {
+    var angle = w.angle, arc = TAU / w.items.length, n = 0, cooldown = 0, over = false;
+    var speed = 0.48 + Math.random() * 0.08, drag = Math.random() < 0.8, RAMP = 45;
 
-const resultEl =
-  document.getElementById("result");
+    function step() {
+      n++;
+      var late = n > 900;                                   /* 15秒をすぎたら、演出を止めて落ち着かせる */
+      if (!late && n > 40 && Math.random() < 0.015) speed += 0.14;      /* 急加速 */
+      if (!late && n > 90 && Math.random() < 0.01) speed *= 0.55;       /* 急減速 */
+      speed *= drag && Math.abs(speed) < 0.09 ? 0.9978 : 0.992;         /* ふつうの減速（粘る回もある） */
 
-let items = [];
-let colors = [];
-
-let angle = 0;
-let spinning = false;
-
-// ======================
-// 音
-// ======================
-
-const audioCtx =
-  new (window.AudioContext || window.webkitAudioContext)();
-
-function playTick(){
-
-  const osc =
-    audioCtx.createOscillator();
-
-  const gain =
-    audioCtx.createGain();
-
-  osc.type = "square";
-
-  osc.frequency.value =
-    800 + Math.random()*300;
-
-  gain.gain.value = 0.03;
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start();
-
-  osc.stop(audioCtx.currentTime + 0.012);
-}
-
-function playWin(){
-
-  const osc =
-    audioCtx.createOscillator();
-
-  const gain =
-    audioCtx.createGain();
-
-  osc.type = "triangle";
-
-  osc.frequency.setValueAtTime(
-    700,
-    audioCtx.currentTime
-  );
-
-  osc.frequency.exponentialRampToValueAtTime(
-    1400,
-    audioCtx.currentTime + 0.4
-  );
-
-  gain.gain.setValueAtTime(
-    0.08,
-    audioCtx.currentTime
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    audioCtx.currentTime + 0.5
-  );
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start();
-
-  osc.stop(audioCtx.currentTime + 0.5);
-}
-
-// ======================
-// 色
-// ======================
-
-// 定番のWebルーレットと同じく、青・サーモン・黄緑・ベージュ・薄紫の5色を
-// 順番に割り当てる（黒い字が読める、明るすぎず暗すぎない色）。
-// 項目数がパレット数で割り切れないと、円環の継ぎ目（最後と最初）
-// で同じ色が隣り合うことがあるため、その場合だけ最後の色をずらす。
-// 当たりを示す矢印の向き（canvasの角度。右＝0）。当たりの判定などはこの向きで行う
-const POINTER_ANGLE = 0;
-
-const PALETTE = ["#4A68DC","#EA8A7A","#AEF7A1","#F1DFB9","#D5A7DD"];
-
-function genColors(n){
-
-  if (!n) return [];
-
-  const result =
-    Array.from(
-      {length:n},
-      (_,i)=>PALETTE[i % PALETTE.length]
-    );
-
-  if (n > 1 && result[n-1] === result[0]) {
-
-    for (let k=1;k<PALETTE.length;k++) {
-
-      const alt = PALETTE[(n-1+k) % PALETTE.length];
-
-      if (alt !== result[n-2] && alt !== result[0]) {
-        result[n-1] = alt;
-        break;
+      /* 境目のそばで、跳ね返る */
+      var p = ((-angle % arc) + arc) % arc, near = p < 0.08 || p > arc - 0.08;
+      if (Math.abs(speed) < 0.07 && near && cooldown <= 0 && Math.random() < 0.22) {
+        speed = speed * -0.78 + (Math.random() - 0.5) * 0.02;
+        cooldown = 14;
       }
+      cooldown--;
+      if (Math.abs(speed) < 0.012 && Math.random() < 0.004) speed *= 0.08;   /* 急停止 */
+
+      angle += speed * (n >= RAMP ? 1 : n * n / (RAMP * RAMP));             /* 回り始めだけ、ゆっくり */
+      if (Math.abs(speed) < 0.001) over = true;
     }
+    var done = 0;
+    return function (t) {
+      /* 別のタブを見ていたときなど、大きく遅れた分は一度に進めない */
+      var due = Math.floor(t * 60);
+      if (due - done > 30) done = due - 30;
+      while (done < due && !over) { step(); done++; }
+      return { angle: angle, done: over };
+    };
   }
 
-  return result;
-}
-
-// ======================
-// 描画
-// ======================
-
-/* 盤面の文字は Noto Sans JP。Webフォントはキャンバスで使うだけでは
-   読み込まれないことがあるので、まだなら読み込んでから描き直す */
-const WHEEL_FONT = "500 20px 'Noto Sans JP','Hiragino Sans',sans-serif";
-const wheelFontTried = new Set();
-
-function ensureWheelFont() {
-  if (!document.fonts) return;
-  const text = items.join("");
-  // 同じ文字列では一度しか試さない（読み込めなかったときに描き直しが続かないように）
-  if (wheelFontTried.has(text) || document.fonts.check(WHEEL_FONT, text)) return;
-  wheelFontTried.add(text);
-  document.fonts.load(WHEEL_FONT, text).then(() => draw()).catch(() => {});
-}
-
-function draw() {
-
-  const n = items.length;
-
-  if (!n) return;
-
-  ensureWheelFont();
-
-  const arc = (2*Math.PI)/n;
-
-  ctx.clearRect(0,0,420,420);
-
-  // 盤面の下に落ちる影は、盤面の後ろの .wrapper::before（CSS）で付ける
-
-  for (let i=0;i<n;i++) {
-
-    const start = angle + i*arc;
-
-    ctx.beginPath();
-    ctx.moveTo(210,210);
-    ctx.arc(210,210,190,start,start+arc);
-    ctx.closePath();
-
-    // 区画は平らな単色。境目とふちは細い灰色の線
-    ctx.fillStyle = colors[i];
-    ctx.fill();
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = "rgba(0,0,0,0.3)";
-    ctx.stroke();
-
-    ctx.save();
-
-    ctx.translate(210,210);
-
-    ctx.rotate(start + arc/2);
-
-    ctx.textAlign="right";
-
-    ctx.font=WHEEL_FONT;
-
-    // 字は黒（縁取り・影なし）
-    ctx.fillStyle = "#1c1d1f";
-    ctx.fillText(items[i],172,7);
-
-    ctx.restore();
-  }
-
-  // 中心の軸。小さな灰色の丸
-  ctx.beginPath();
-  ctx.arc(210,210,12,0,Math.PI*2);
-  ctx.fillStyle = "#7d7d7d";
-  ctx.fill();
-}
-
-// ======================
-// 判定
-// ======================
-
-function getResultIndex(){
-
-  const n = items.length;
-
-  const arc =
-    (2*Math.PI)/n;
-
-  let normalized =
-    (2*Math.PI - angle - POINTER_ANGLE)
-    % (2*Math.PI);
-
-  if(normalized < 0){
-    normalized += 2*Math.PI;
-  }
-
-  return Math.floor(
-    normalized / arc
-  ) % n;
-}
-
-// ======================
-// 結果表示
-// ======================
-
-function hexToRgba(hex, alpha) {
-
-  const r = parseInt(hex.slice(1,3),16);
-  const g = parseInt(hex.slice(3,5),16);
-  const b = parseInt(hex.slice(5,7),16);
-
-  return `rgba(${r},${g},${b},${alpha})`;
-}
-
-// 当たった項目の色を結果バッジに映し、盤面と結果が連動している
-// ように見せる。表示のたびにアニメーションをやり直すため、
-// 一度クラスを外してから強制リフローを挟んで付け直す。
-function showResult(index) {
-
-  const accent = colors[index];
-
-  resultEl.style.setProperty("--accent", accent);
-  resultEl.style.boxShadow =
-    `0 10px 26px ${hexToRgba(accent,0.35)}, 0 2px 8px rgba(15,23,42,0.08)`;
-
-  resultEl.querySelector(".result-badge__text").textContent =
-    items[index];
-
-  resultEl.classList.remove("show");
-
-  void resultEl.offsetWidth;
-
-  resultEl.classList.add("show");
-  updateShare(index);
-}
-
-// ======================
-// 結果の共有
-// ======================
-
-// 結果が出たら、回すボタンの下に「結果をコピー・X・LINE」を出す。
-// 共有の部品（/js/share.js）は head.js があとから読み込むので、使うときに確かめる
-let shareBox = null;
-
-function resultText(index) {
-  const MAX = 15;
-  const list = items.length > MAX
-    ? items.slice(0, MAX).join("・") + `ほか${items.length - MAX}件`
-    : items.join("・");
-  return `🔥 ヒリつくルーレットの結果は「${items[index]}」でした！\n候補：${list}`;
-}
-
-function updateShare(index) {
-  if (!window.TDShare) return;
-  if (!shareBox) {
-    const anchor = document.getElementById("itemInput").parentElement;
-    shareBox = TDShare.attach(anchor, () => lastText);
-  }
-  // 回したときの候補で文章を作っておく（あとで候補を書き換えても、共有するのはこの結果）
-  lastText = resultText(index);
-  shareBox.update();
-}
-
-let lastText = "";
-
-
-// ======================
-// 更新
-// ======================
-
-function updateItems(){
-
-  items =
-    document
-      .getElementById("itemInput")
-      .value
-      .split(",")
-      .map(v=>v.trim())
-      .filter(Boolean);
-
-  colors =
-    genColors(items.length);
-
-  draw();
-}
-
-// ======================
-// スピン
-// ======================
-
-function spin(){
-
-  if(spinning || !items.length){
-    return;
-  }
-
-  audioCtx.resume();
-
-  spinning = true;
-
-  resultEl.classList.remove("show");
-
-  let speed =
-    0.48 + Math.random()*0.08;
-
-  let frame = 0;
-
-  let lastTick = -1;
-
-  let reverseCooldown = 0;
-
-  const startTime =
-    performance.now();
-
-  // 動き出しをゆっくりにする。speedそのものは変えず（急加速・急減速・
-  // 跳ね返りなどの演出はspeedの大きさで判定しているため）、盤面に
-  // 反映する回転量だけを最初の45フレームだけ2乗カーブでならす
-  const RAMP_FRAMES = 45;
-
-  function rampFactor(f){
-    if (f >= RAMP_FRAMES) return 1;
-    const p = f / RAMP_FRAMES;
-    return p * p;
-  }
-
-  const draggingMode =
-    Math.random() < 0.8;
-
-  function step(){
-
-    frame++;
-
-    const elapsed =
-      performance.now() - startTime;
-
-    // ======================
-    // 15秒超えで
-    // 加減速演出停止
-    // ======================
-
-    const overtime =
-      elapsed > 15000;
-
-    // ======================
-    // 急加速
-    // ======================
-
-    if(
-      !overtime &&
-      frame > 40 &&
-      Math.random() < 0.015
-    ){
-
-      speed += 0.14;
-    }
-
-    // ======================
-    // 急減速
-    // ======================
-
-    if(
-      !overtime &&
-      frame > 90 &&
-      Math.random() < 0.01
-    ){
-
-      speed *= 0.55;
-    }
-
-    // ======================
-    // 基本減速
-    // ======================
-
-    if(
-      draggingMode &&
-      Math.abs(speed) < 0.09
-    ){
-
-      speed *= 0.9978;
-
-    } else {
-
-      speed *= 0.992;
-    }
-
-    // ======================
-    // 境界判定
-    // ======================
-
-    const arc =
-      (2*Math.PI)/items.length;
-
-    const normalized =
-      (2*Math.PI - angle - POINTER_ANGLE)
-      % arc;
-
-    const nearEdge =
-      normalized < 0.08 ||
-      normalized > arc - 0.08;
-
-    // ======================
-    // 跳ね返り
-    // ======================
-
-    if(
-      Math.abs(speed) < 0.07 &&
-      nearEdge &&
-      reverseCooldown <= 0 &&
-      Math.random() < 0.22
-    ){
-
-      speed *= -0.78;
-
-      speed +=
-        (Math.random()-0.5)
-        * 0.02;
-
-      reverseCooldown = 14;
-    }
-
-    reverseCooldown--;
-
-    // ======================
-    // 急停止
-    // ======================
-
-    if(
-      Math.abs(speed) < 0.012 &&
-      Math.random() < 0.004
-    ){
-
-      speed *= 0.08;
-    }
-
-    // ======================
-    // 回転
-    // ======================
-
-    angle += speed * rampFactor(frame);
-
-    // ======================
-    // カチカチ音
-    // ======================
-
-    const current =
-      getResultIndex();
-
-    if(current !== lastTick){
-
-      playTick();
-
-      lastTick = current;
-    }
-
-    draw();
-
-    // ======================
-    // 停止
-    // ======================
-
-    if(
-      Math.abs(speed) < 0.001
-    ){
-
-      spinning = false;
-
-      const result =
-        getResultIndex();
-
-      showResult(result);
-
-      playWin();
-
-      return;
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  step();
-}
-
-// ======================
-// 初期化
-// ======================
-
-updateItems();
-
+  $("itemInput").addEventListener("input", function () { if (!w.spinning) update(); });
+  $("go").addEventListener("click", function () {
+    if (w.spinning) return;
+    if (w.items.map(function (v) { return v.name; }).join() !== TDWheel.split($("itemInput").value).join()) update();
+    if (!w.items.length) return;
+    $("go").disabled = true;
+    w.spin(plan(), function () { $("go").disabled = false; });
+  });
+  update();
+})();
 </script>
 
 <div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
 <section class="related-tools-section">
 <h2>同じカテゴリのツール</h2>
 <div class="related-tools-grid">
-<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>項目を入れて回すだけ。当たった項目を外しながらの順番決めや、当たりやすさの調整もできるルーレット。</p></a>
 <a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
 <a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
 <a href="/hatsuyume/" class="related-tool-card"><h3>初夢占い2027</h3><p>初夢で見た夢を選ぶと、夢の意味と2027年の運勢を占います。一富士二鷹三茄子から、歯が抜ける夢まで約45種。</p></a>
 <a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
-<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文字化けを再現するツール。化けた文章を元に戻すこともできます。</p></a>
-<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/mojibake/" class="related-tool-card"><h3>文字化け生成・復元ツール</h3><p>文章を入れるだけで、11種類の文字化けをまとめて作れるツール。化けた文章やCSVファイルを元に戻すこともできます。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を、100gあたり・1個あたりの単価で比べるツール。gとkgが混ざっていても、割引やポイントがあっても比べられます。</p></a>
 <a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
 <a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
 <a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
