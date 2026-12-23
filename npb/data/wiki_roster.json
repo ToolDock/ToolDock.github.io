@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-22",
+"fetched": "2026-12-23",
 "teams": {
 "阪神": [
 {
@@ -1284,6 +1284,13 @@
 "no": "90",
 "name": "松山晋也",
 "disp": "松山晋也",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "93",
+"name": "カイル・マラー",
+"disp": "マラー",
 "group": "投手",
 "ikusei": false
 },
@@ -3156,6 +3163,13 @@
 "ikusei": false
 },
 {
+"no": "55",
+"name": "織田翔希",
+"disp": "織田翔希",
+"group": "投手",
+"ikusei": false
+},
+{
 "no": "57",
 "name": "宮原駿介",
 "disp": "宮原駿介",
@@ -3215,13 +3229,6 @@
 "no": "92",
 "name": "ライデル・マルティネス",
 "disp": "マルティネス",
-"group": "投手",
-"ikusei": false
-},
-{
-"no": "97",
-"name": "井上温大",
-"disp": "井上温大",
 "group": "投手",
 "ikusei": false
 },
@@ -5978,6 +5985,13 @@
 "ikusei": false
 },
 {
+"no": "8",
+"name": "山口航輝",
+"disp": "山口航輝",
+"group": "外野手",
+"ikusei": false
+},
+{
 "no": "23",
 "name": "石川慎吾",
 "disp": "石川慎吾",
@@ -6002,13 +6016,6 @@
 "no": "50",
 "name": "黒田義信",
 "disp": "黒田義信",
-"group": "外野手",
-"ikusei": false
-},
-{
-"no": "51",
-"name": "山口航輝",
-"disp": "山口航輝",
 "group": "外野手",
 "ikusei": false
 },
