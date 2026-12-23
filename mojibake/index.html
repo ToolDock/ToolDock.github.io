@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="文字化け変換・復元ツール｜あえて文字化けさせる・元に戻す（UTF-8/SJIS/Latin1） | ToolDock">
-<meta property="og:description" content="文字化けした文章を元に戻せる、または正常な文章をわざと文字化けさせられる無料ツール。SJIS風（縺薙ｓ縺ｫ縺｡縺ｯ）とLatin1風（ã“ã‚“ã«ã¡ã¯）の2方式に対応し、化け方から見分ける方法も掲載。すべてブラウザ内で処理され送信されません。">
+<meta property="og:description" content="文章を入れるだけで、縺薙ｓ縺ｫ…、ã“ã‚“…など11種類の文字化けをまとめて作れる無料ツール。一部だけ化けさせるホラー風の文字も。化けた文章を貼れば、化け方を自動で見分けて元に戻します。Excelで文字化けするCSVを、化けない形に直して保存することもできます。すべてブラウザの中で処理し、送信しません。">
 <meta property="og:url" content="https://tooldock.github.io/mojibake/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/mojibake.png">
 <meta property="og:image:width" content="1200">
@@ -30,117 +30,53 @@
   <script src="/js/analytics.js"></script>
 
   <!-- 文字コード変換ライブラリ（自前で配信。CDNに依存しない） -->
-  <script src="/js/vendor/encoding-japanese.min.js"></script>
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
 
   <style>
+body{ margin:0; padding:20px; background:var(--bg); color:var(--ink); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; }
+.container{ max-width:900px; margin:auto; background:#fff; --pad:24px; padding:var(--pad); border:1px solid var(--line); box-sizing:border-box; }
+.container *{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: #222;
-      font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
-    }
+.tabs{ display:grid; grid-template-columns:repeat(3,1fr); border-bottom:3px solid var(--c); margin-bottom:16px; }
+.tabs button{ padding:12px 4px; border:0; background:var(--surface-2); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+.tabs button[aria-selected="true"]{ background:var(--c); color:#fff; }
 
-    .container {
-      max-width: 1000px;
-      margin: auto;
-    }
+label.lab{ display:block; font-weight:700; margin:0 0 6px; }
+.container textarea{ display:block; width:100%; min-height:96px; padding:11px 12px; border:2px solid var(--line-input); border-radius:var(--r-ctl); font:inherit; font-size:1.05rem; line-height:1.6; resize:vertical; background:#fff; color:var(--ink); }
+.container textarea:focus{ outline:none; border-color:var(--c); }
+.b{ padding:8px 14px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-size:.92rem; cursor:pointer; white-space:nowrap; }
+.b:hover{ background:var(--surface-2); }
+.b.main{ background:var(--c); border-color:var(--c); color:#fff; font-weight:700; }
+.row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:10px; font-size:.95rem; }
+.row input[type="range"]{ flex:1; min-width:120px; max-width:260px; accent-color:var(--c); }
 
-    h1 {
-      text-align: center;
-      margin-bottom: 10px;
-    }
+.out{ border-top:1px solid var(--line-soft); padding:14px 0; }
+.out .h{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.out .n{ font-weight:700; }
+.out .n small{ display:block; font-weight:400; font-size:.82rem; line-height:1.6; }
+.out .t{ margin:8px 0 0; padding:10px 12px; background:var(--surface-2); font-size:1.08rem; line-height:1.7; overflow-wrap:anywhere; white-space:pre-wrap; max-height:260px; overflow:auto; }
+.out.tall .t{ padding:40px 12px; overflow:hidden auto; }
+.out.first .t{ background:#f0faf3; border:2px solid #15803d; }
+.t mark{ background:#fde68a; color:inherit; cursor:pointer; }
+.t .lost{ color:#b91c1c; }
+.msg{ margin:14px 0 0; padding:12px 14px; background:var(--surface-2); line-height:1.8; }
+.msg.warn{ background:#fff7e6; }
 
-    .desc {
-      text-align: center;
-      color: var(--ink);
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
+.drop{ display:block; padding:26px 14px; border:2px dashed var(--line-input); text-align:center; cursor:pointer; line-height:1.8; }
+.drop.on{ background:var(--surface-2); }
+.drop input{ position:absolute; width:1px; height:1px; opacity:0; }
+.peek{ margin:12px 0 0; padding:10px 12px; background:var(--surface-2); max-height:260px; overflow:auto; font-size:.92rem; line-height:1.7; white-space:pre; }
+.container select{ height:40px; padding:0 8px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; }
 
-    .card {
-      background: white;
-      padding: 24px;
-      margin-bottom: 24px;
-      border: 1px solid var(--line);
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    .label {
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    textarea,
-    select {
-
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      border-radius: var(--r-ctl);
-      border: 1px solid #ccc;
-      font-size: 1rem;
-      margin-bottom: 18px;
-
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    button {
-
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: var(--r-ctl);
-      background: var(--c);
-      color: white;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-bottom: 14px;
-
-    }
-
-    button:hover {
-      background: color-mix(in srgb, var(--c) 82%, #000);
-    }
-
-    .copy-btn {
-      background: #16a34a;
-    }
-
-    .copy-btn:hover {
-      background: #15803d;
-    }
-
-    .mode-info {
-
-      background: #eef4ff;
-      padding: 14px;
-      line-height: 1.8;
-      color: var(--ink);
-      margin-bottom: 20px;
-      font-size: 0.95rem;
-
-    }
-
-    footer {
-      text-align: center;
-      color: var(--ink);
-      margin-top: 40px;
-      font-size: 0.9rem;
-    }
-
-  </style>
+@media (max-width:600px){
+  body{ padding:12px; }
+  .container{ --pad:14px; }
+  .tabs button{ font-size:.86rem; padding:11px 2px; }
+}
+</style>
 </head>
   
 <body>
@@ -149,438 +85,199 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "文字化け生成・復元ツール", "item": "https://tooldock.github.io/mojibake/"}]}</script>
 <!-- /BREADCRUMB -->
 
-  <div class="container">
+<div class="container">
 
-    <div class="td-banner">
-      <h1>
-        文字化け生成＆復元ツール
-      </h1>
+<div class="td-banner">
+  <h1>文字化け生成＆復元ツール</h1>
+  <p>文章を入れるだけで、11種類の文字化けをまとめて作れます。化けた文章やCSVファイルを、元に戻すこともできます。</p>
+</div>
 
-      <p class="desc">
-        UTF-8 / Shift_JIS / Latin1 の誤解釈を利用して、<br>
-        実際の文字化けを再現・復元します。
-      </p>
-    </div>
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="make" aria-selected="true"><span class="nb">文字化け</span><span class="nb">させる</span></button>
+  <button type="button" role="tab" data-tab="fix" aria-selected="false"><span class="nb">元に</span><span class="nb">戻す</span></button>
+  <button type="button" role="tab" data-tab="file" aria-selected="false"><span class="nb">CSVを</span><span class="nb">直す</span></button>
+</div>
 
-    <!-- モード説明 -->
-    <div class="card">
+<div id="make">
+  <label class="lab" for="normalText">文字化けさせたい文章</label>
+  <textarea id="normalText" placeholder="こんにちは、文字化けです" maxlength="5000"></textarea>
+  <div class="row"><label for="rate">化け具合</label><input type="range" id="rate" min="10" max="100" value="45"><button type="button" class="b" id="again">もう一度化かす</button></div>
+  <div id="styles" style="margin-top:14px"></div>
+</div>
 
-      <h2>モード説明</h2>
+<div id="fix" hidden>
+  <label class="lab" for="brokenText">化けた文章</label>
+  <textarea id="brokenText" placeholder="縺薙ｓ縺ｫ縺｡縺ｯ" maxlength="20000"></textarea>
+  <div class="row"><button type="button" class="b" id="fixSample">例を入れる</button><button type="button" class="b" id="fixClear">消す</button></div>
+  <div id="answers" aria-live="polite" style="margin-top:14px"></div>
+</div>
 
-      <div class="mode-info">
-
-        <strong>SJIS風</strong><br>
-        「縺薙ｓ縺ｫ縺｡縺ｯ」のような、
-        日本語環境特有の派手な文字化け。<br>
-        見た目は面白いですが、
-        一部文字が欠損する場合があります。
-        <br><br>
-
-        <strong>Latin1風</strong><br>
-        「ã“ã‚“ã«ã¡ã¯」のような、
-        Webサイトで多い文字化け。<br>
-        復元精度が高い方式です。
-
-      </div>
-
-    </div>
-
-    <!-- 生成 -->
-    <div class="card">
-
-      <h2>文字化け生成</h2>
-
-      <div class="label">
-        モード
-      </div>
-
-      <select id="generateMode">
-
-        <option value="sjis">
-          SJIS風（派手・復元弱）
-        </option>
-
-        <option value="latin1">
-          Latin1風（Web系・復元強）
-        </option>
-
-      </select>
-
-      <div class="label">
-        正常な文章
-      </div>
-
-      <textarea
-        id="normalText"
-        placeholder="こんにちは"
-      ></textarea>
-
-      <button id="generateBtn">
-        文字化け生成
-      </button>
-
-      <div class="label">
-        文字化け結果
-      </div>
-
-      <textarea
-        id="mojibakeResult"
-        readonly
-      ></textarea>
-
-      <button
-        class="copy-btn"
-        id="copyMojibake"
-      >
-        コピー
-      </button>
-
-    </div>
-
-    <!-- 復元 -->
-    <div class="card">
-
-      <h2>文字化け復元</h2>
-
-      <div class="label">
-        モード
-      </div>
-
-      <select id="restoreMode">
-
-        <option value="sjis">
-          SJIS風
-        </option>
-
-        <option value="latin1">
-          Latin1風
-        </option>
-
-      </select>
-
-      <div class="label">
-        文字化け文章
-      </div>
-
-      <textarea
-        id="brokenText"
-        placeholder="縺薙ｓ縺ｫ縺｡縺ｯ"
-      ></textarea>
-
-      <button id="restoreBtn">
-        復元する
-      </button>
-
-      <div class="label">
-        復元結果
-      </div>
-
-      <textarea
-        id="restoreResult"
-        readonly
-      ></textarea>
-
-      <button
-        class="copy-btn"
-        id="copyRestore"
-      >
-        コピー
-      </button>
-
-    </div>
-
+<div id="file" hidden>
+  <label class="drop" id="drop"><input type="file" id="pick" accept=".csv,.txt,.tsv,.html,.htm,.xml,.json,.md,.log,.srt,.ini,text/*"><b>化けて開いてしまうファイルを選ぶ</b><br>（CSV・テキストなど。ここにドラッグしても入ります）<br><small>ファイルはこの端末の中だけで読み、どこにも送りません</small></label>
+  <div id="fileOut" hidden>
+    <div class="row"><b id="fileName"></b></div>
+    <div class="row"><label>文字コード <select id="code"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option><option value="euc-jp">EUC-JP</option><option value="iso-2022-jp">JIS（ISO-2022-JP）</option><option value="utf-16le">UTF-16LE</option><option value="utf-16be">UTF-16BE</option></select></label><span id="codeNote"></span></div>
+    <div class="peek" id="peek"></div>
+    <div class="row"><button type="button" class="b main" id="toExcel">Excelで化けない形で保存（UTF-8・BOMつき）</button><button type="button" class="b" id="toSjis">Shift_JISで保存</button><button type="button" class="b" id="toUtf8">UTF-8（BOMなし）で保存</button></div>
+    <p class="msg" id="fileMsg" hidden></p>
   </div>
-
-  <script>
-
-    // =========================
-    // 文字化け生成
-    // =========================
-
-    document
-      .getElementById("generateBtn")
-      .addEventListener("click", () => {
-
-      const text =
-        document.getElementById(
-          "normalText"
-        ).value;
-
-      const mode =
-        document.getElementById(
-          "generateMode"
-        ).value;
-
-      try {
-
-        let result = "";
-
-        // =====================
-        // SJIS風
-        // =====================
-
-        if (mode === "sjis") {
-
-          const utf8Bytes =
-            new TextEncoder()
-              .encode(text);
-
-          result =
-            Encoding.convert(
-              utf8Bytes,
-              {
-                to: "UNICODE",
-                from: "SJIS",
-                type: "string"
-              }
-            );
-
-        }
-
-        // =====================
-        // Latin1風
-        // =====================
-
-        else if (mode === "latin1") {
-
-          const utf8Bytes =
-            new TextEncoder()
-              .encode(text);
-
-          for (const b of utf8Bytes) {
-
-            result +=
-              String.fromCharCode(b);
-
-          }
-
-        }
-
-        document
-          .getElementById(
-            "mojibakeResult"
-          ).value = result;
-
-      }
-
-      catch (e) {
-
-        alert("生成失敗");
-
-        console.error(e);
-
-      }
-
-    });
-
-    // =========================
-    // 復元
-    // =========================
-
-    document
-      .getElementById("restoreBtn")
-      .addEventListener("click", () => {
-
-      const broken =
-        document.getElementById(
-          "brokenText"
-        ).value;
-
-      const mode =
-        document.getElementById(
-          "restoreMode"
-        ).value;
-
-      try {
-
-        let restored = "";
-
-        // =====================
-        // SJIS風復元
-        // =====================
-
-        if (mode === "sjis") {
-
-          const sjisBytes =
-            Encoding.convert(
-              broken,
-              {
-                to: "SJIS",
-                from: "UNICODE",
-                type: "array"
-              }
-            );
-
-          restored =
-            new TextDecoder("utf-8")
-              .decode(
-                new Uint8Array(
-                  sjisBytes
-                )
-              );
-
-        }
-
-        // =====================
-        // Latin1風復元
-        // =====================
-
-        else if (mode === "latin1") {
-
-          const bytes = [];
-
-          for (
-            let i = 0;
-            i < broken.length;
-            i++
-          ) {
-
-            bytes.push(
-              broken.charCodeAt(i)
-            );
-
-          }
-
-          restored =
-            new TextDecoder()
-              .decode(
-                new Uint8Array(bytes)
-              );
-
-        }
-
-        document
-          .getElementById(
-            "restoreResult"
-          ).value = restored;
-
-      }
-
-      catch (e) {
-
-        alert("復元失敗");
-
-        console.error(e);
-
-      }
-
-    });
-
-    // =========================
-    // コピー
-    // =========================
-
-    async function copyText(id) {
-
-      try {
-
-        const text =
-          document.getElementById(id)
-            .value;
-
-        await navigator
-          .clipboard
-          .writeText(text);
-
-        alert("コピーしました");
-
-      }
-
-      catch {
-
-        alert("コピー失敗");
-
-      }
-
-    }
-
-    document
-      .getElementById(
-        "copyMojibake"
-      )
-      .addEventListener("click", () => {
-
-      copyText("mojibakeResult");
-
-    });
-
-    document
-      .getElementById(
-        "copyRestore"
-      )
-      .addEventListener("click", () => {
-
-      copyText("restoreResult");
-
-    });
-
-    // =========================
-    // localStorage
-    // =========================
-
-    const normalText =
-      document.getElementById(
-        "normalText"
-      );
-
-    const brokenText =
-      document.getElementById(
-        "brokenText"
-      );
-
-    window.addEventListener("load", () => {
-
-      normalText.value =
-        localStorage.getItem(
-          "normalText"
-        ) || "";
-
-      brokenText.value =
-        localStorage.getItem(
-          "brokenText"
-        ) || "";
-
-    });
-
-    normalText.addEventListener(
-      "input",
-      () => {
-
-      localStorage.setItem(
-        "normalText",
-        normalText.value
-      );
-
-    });
-
-    brokenText.addEventListener(
-      "input",
-      () => {
-
-      localStorage.setItem(
-        "brokenText",
-        brokenText.value
-      );
-
-    });
-
-  </script>
-
-<div class="retro-counter">
-
-    🌐 あなたは
-    <span id="total-counter">...</span>
-    人目のお客様です。
-
-    <br>
-
-    📄 このページは
-    <span id="page-counter">...</span>
-    回閲覧されました。
+</div>
 
 </div>
 
+<script src="/js/save-file.js"></script>
+<script src="/mojibake/core.js"></script>
+<script>
+"use strict";
+(function () {
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text !== undefined) d.textContent = text; return d; };
+    const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { /* 保存できなくても使える */ } return ""; };
+
+    /* コピーのボタン。押したあと、少しのあいだ「コピーしました」に変わる */
+    function copyButton(get) {
+        const b = el("button", "b", "コピー"); b.type = "button";
+        b.addEventListener("click", async () => {
+            let ok = true;
+            try { await navigator.clipboard.writeText(get()); }
+            catch (e) { const t = document.createElement("textarea"); t.value = get(); document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (x) { ok = false; } t.remove(); }
+            b.textContent = ok ? "コピーしました" : "コピーできません"; setTimeout(() => { b.textContent = "コピー"; }, 1500);
+        });
+        return b;
+    }
+
+    /* タブ。#fix・#file で直接開ける */
+    const TABS = ["make", "fix", "file"];
+    function open(tab) {
+        TABS.forEach(t => { $(t).hidden = t !== tab; document.querySelector(`[data-tab="${t}"]`).setAttribute("aria-selected", t === tab); });
+    }
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { open(b.dataset.tab); try { history.replaceState(null, "", b.dataset.tab === "make" ? location.pathname : "#" + b.dataset.tab); } catch (e) { /* そのままでよい */ } }));
+
+    /* ---- 文字化けさせる ---- */
+    const cards = MOJI.STYLES.map(s => {
+        const d = el("div", "out" + (s.id === "zalgo" ? " tall" : "")), h = el("div", "h"), n = el("div", "n", s.name), t = el("div", "t");
+        n.append(el("small", "", s.how)); h.append(n, copyButton(() => t.textContent)); d.append(h, t); $("styles").append(d);
+        return { s, t };
+    });
+    function make(only) {
+        const text = $("normalText").value || $("normalText").placeholder, rate = $("rate").value / 100;
+        cards.forEach(({ s, t }) => { if (only && !s.part) return; t.textContent = s.make(text, rate, Math.random); });
+    }
+    $("normalText").addEventListener("input", () => { keep("normalText", $("normalText").value); make(); });
+    $("rate").addEventListener("input", () => make(true));
+    $("again").addEventListener("click", () => make(true));
+
+    /* ---- 元に戻す ---- */
+    let timer = 0;
+    function fix() {
+        const text = $("brokenText").value.trim(), box = $("answers"); box.textContent = "";
+        if (!text) return;
+        const r = MOJI.restore(text);
+        if (r.hopeless) { box.append(el("p", "msg warn", "「�」に変わった文字は、元の情報が消えているので、この文章からは戻せません。元のファイルが残っていれば、「CSVを直す」で読み直すと戻せることがあります。")); return; }
+        if (!r.list.length) {
+            box.append(el("p", "msg", r.base > 1 ? "化けていない文章のようです。" : "当てはまる化け方が見つかりませんでした。化けた文章をもう少し長く入れると、見つかることがあります。"));
+            return;
+        }
+        r.list.forEach((c, i) => {
+            const d = el("div", "out" + (i ? "" : " first")), h = el("div", "h"), n = el("div", "n", i ? "ほかの候補" : "元の文章"), t = el("div", "t");
+            n.append(el("small", "", c.label));
+            c.chars.forEach(o => {
+                if (o.lost) { t.append(el("span", "lost", "□")); return; }
+                if (o.guess && !o.sure && o.others.length > 1) {
+                    const m = el("mark", "", o.ch); let k = o.others.indexOf(o.ch);
+                    m.title = "押すと、ほかの候補に変わります"; m.tabIndex = 0;
+                    const next = () => { k = (k + 1) % o.others.length; m.textContent = o.others[k]; };
+                    m.addEventListener("click", next); m.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+                    t.append(m); return;
+                }
+                t.append(o.ch);
+            });
+            h.append(n, copyButton(() => t.textContent)); d.append(h, t);
+            if (c.guessed || c.lost) d.append(el("p", "msg", (c.guessed ? "黄色の文字は、化けたときに情報が欠けていたので推測したものです。押すと、ほかの候補に変わります。" : "") + (c.lost ? "□は、推測できなかった文字です。" : "")));
+            box.append(d);
+        });
+    }
+    $("brokenText").addEventListener("input", () => { keep("brokenText", $("brokenText").value); clearTimeout(timer); timer = setTimeout(fix, 150); });
+    $("fixSample").addEventListener("click", () => { $("brokenText").value = "縺贋ｸ冶ｩｱ縺ｫ縺ｪ縺｣縺ｦ縺翫ｊ縺ｾ縺吶�りｫ区ｱよ嶌繧偵♀騾√ｊ縺励∪縺吶��"; fix(); });
+    $("fixClear").addEventListener("click", () => { $("brokenText").value = ""; keep("brokenText", ""); fix(); });
+
+    /* ---- ファイル ---- */
+    let bytes = null, name = "", body = "";
+    function read(file) {
+        if (!file) return;
+        if (file.size > 60e6) { alert("60MBまでのファイルに対応しています。"); return; }
+        const fr = new FileReader();
+        fr.onload = () => {
+            bytes = new Uint8Array(fr.result); name = file.name;
+            const d = MOJI.detect(bytes);
+            $("code").value = d.name; $("fileName").textContent = name;
+            $("codeNote").textContent = d.ascii ? "（半角の英数字だけのファイルです）" : "と判定しました" + (d.bom ? "（BOMつき）" : d.name === "utf-8" ? "（BOMなし。Excelで直接開くと化ける形です）" : "") ;
+            $("fileOut").hidden = false; $("fileMsg").hidden = true; peek();
+        };
+        fr.readAsArrayBuffer(file);
+    }
+    function peek() {
+        body = new TextDecoder($("code").value).decode(bytes);
+        $("peek").textContent = body.slice(0, 4000).split("\n").slice(0, 20).join("\n") + (body.length > 4000 ? "\n…" : "");
+    }
+    $("code").addEventListener("change", () => { $("codeNote").textContent = "として読んでいます"; peek(); });
+    $("pick").addEventListener("change", () => { read($("pick").files[0]); $("pick").value = ""; });
+    ["dragover", "dragleave", "drop"].forEach(k => $("drop").addEventListener(k, e => { e.preventDefault(); $("drop").classList.toggle("on", k === "dragover"); if (k === "drop") read(e.dataTransfer.files[0]); }));
+    function saveAs(parts, tail, note) {
+        const dot = name.lastIndexOf("."), out = dot > 0 ? name.slice(0, dot) + tail + name.slice(dot) : name + tail;
+        TDSave.save([{ blob: new Blob(parts, { type: /\.csv$/i.test(name) ? "text/csv" : "text/plain" }), name: out }]);
+        $("fileMsg").hidden = false; $("fileMsg").textContent = "「" + out + "」として保存しました。" + note;
+    }
+    $("toExcel").addEventListener("click", () => saveAs([new Uint8Array([0xEF, 0xBB, 0xBF]), body], "_utf8bom", "ダブルクリックでExcelに開いても、化けずに読めます。"));
+    $("toUtf8").addEventListener("click", () => saveAs([body], "_utf8", "プログラムやWebで使うときに向いた形です。"));
+    $("toSjis").addEventListener("click", () => {
+        const out = new Uint8Array(body.length * 2 + 8); let n = 0, bad = new Set();
+        for (const ch of body) { const b = MOJI.encode(ch, "shift_jis"); if (b) { out[n++] = b[0]; if (b.length > 1) out[n++] = b[1]; } else { out[n++] = 0x3F; bad.add(ch); } }
+        saveAs([out.subarray(0, n)], "_sjis", bad.size ? "Shift_JISにない文字（" + [...bad].slice(0, 8).join(" ") + "）は「?」になっています。" : "古いソフトや、Shift_JISだけを受け付けるシステム向けです。");
+    });
+
+    /* ---- はじめ ---- */
+    $("normalText").value = keep("normalText"); $("brokenText").value = keep("brokenText");
+    make(); fix();
+    const want = location.hash.slice(1); if (TABS.includes(want)) open(want);
+    addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) open(t); });
+})();
+</script>
+
 <article class="tool-article">
+
+<h2>文字化けの作り方</h2>
+
+<ol>
+<li>「文字化けさせる」の欄に、化けさせたい文章を入れます</li>
+<li>11種類の化け方が、まとめて下に並びます</li>
+<li>気に入ったものの「コピー」を押して、SNS・動画のテロップ・ゲームの演出などに貼り付けます</li>
+</ol>
+
+<p>
+「一部だけ化ける」は、ところどころが読める化け方です。「化け具合」のつまみで割合を変えられ、「もう一度化かす」を押すたびに違う化け方になります。
+全部が化けた文章より不気味に見えるので、ホラーの演出に向いています。
+</p>
+
+<h2>文字化けの種類と見分け方</h2>
+
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>化け方</th><th>「こんにちは」の例</th><th>どんなときに見るか</th><th>元に戻せるか</th></tr>
+</thead>
+<tbody>
+<tr><td>定番</td><td>縺薙ｓ縺ｫ縺｡縺ｯ</td><td>UTF-8のCSVをExcelで開いたとき、UTF-8のファイルを古いソフトで開いたとき</td><td>だいたい戻せる（「�」の所は推測）</td></tr>
+<tr><td>海外サイト風</td><td>ã“ã‚“ã«ã¡ã¯</td><td>UTF-8の文章を欧米の文字コードで開いたとき。海外のサイトやデータベースに多い</td><td>ほぼ戻せる</td></tr>
+<tr><td>記号まじり</td><td>‚±‚ñ‚É‚¿‚Í</td><td>Shift_JISの文章を欧米の文字コードで開いたとき。昔の海外製ソフトなど</td><td>だいたい戻せる</td></tr>
+<tr><td>半角カナ風</td><td>､ｳ､ﾋ､ﾁ､ﾏ</td><td>EUC-JPの文章をShift_JISで開いたとき。2000年ごろまでのホームページなど</td><td>一部が欠けることがある</td></tr>
+<tr><td>中国語風</td><td>銇撱倱銇仭銇�</td><td>UTF-8の文章を中国語の文字コードで開いたとき</td><td>だいたい戻せる</td></tr>
+<tr><td>漢字だらけ</td><td>偙傫偵偪偼</td><td>Shift_JISの文章を中国語の文字コードで開いたとき</td><td>戻せる</td></tr>
+<tr><td>昔のメール風</td><td>$B$3$s$K$A$O(B</td><td>JISコードのメールから、切り替えの記号が消えたとき</td><td>戻せる</td></tr>
+<tr><td>ひし形の?だらけ</td><td>����ɂ���</td><td>Shift_JISの文章をUTF-8で開いたとき</td><td>戻せない（元のファイルから読み直す）</td></tr>
+</tbody>
+</table>
+</div>
 
 <h2>文字化けはなぜ起きるのか</h2>
 
@@ -592,118 +289,56 @@
 
 <p>
 たとえば「こ」をUTF-8で保存すると <code>E3 81 93</code> という3つの数値になります。
-これをUTF-8の表で読めば「こ」に戻りますが、
-Shift_JISの表で読むと別の文字3つとして解釈され、
-「縺薙…」のような意味の通らない並びになります。
-<strong>データが壊れているわけではなく、読み方を間違えているだけ</strong>です。
-だからこそ、正しい表で読み直せば元に戻せます。
+これをUTF-8の表で読めば「こ」に戻りますが、Shift_JISの表で読むと <code>E3 81</code> で「縺」、<code>93</code> は次の文字とくっついて別の漢字になります。
+<strong>データが壊れているわけではなく、読み方を間違えているだけ</strong>なので、正しい表で読み直せば元に戻せます。
 </p>
-
-<h2>2つのモードの違い</h2>
-
-<div class="table-scroll">
-<table>
-<thead>
-<tr><th>モード</th><th>例</th><th>どんなときに見るか</th><th>復元</th></tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>SJIS風</strong></td>
-<td>縺薙ｓ縺ｫ縺｡縺ｯ</td>
-<td>UTF-8の文章をShift_JISとして開いたとき。CSVをExcelで開いた場合や、古い日本語環境でよく見ます</td>
-<td>一部が欠ける場合があります</td>
-</tr>
-<tr>
-<td><strong>Latin1風</strong></td>
-<td>ã“ã‚“ã«ã¡ã¯</td>
-<td>UTF-8の文章をLatin1（ISO-8859-1）として開いたとき。Webサイトやメールで最も多いパターンです</td>
-<td>ほぼ完全に戻せます</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p class="note">
-SJIS風で一部の文字が欠けるのは、
-UTF-8のバイトの並びの中に<strong>Shift_JISとして存在しない組み合わせ</strong>が現れるためです。
-そこで情報が失われるので、復元しても「?」などに変わることがあります。
-確実に戻したい文章は、Latin1風をお使いください。
-</p>
-
-<h2>実際に文字化けした文章を直したいときは</h2>
 
 <p>
-受け取ったメールやファイルの中身が化けている場合、
-「文字化け復元」に化けた文字列を貼り付けてください。
-見た目から次のように見当をつけると、当たりやすくなります。
+ただし、間違えた表に載っていない組み合わせがあると、その部分は「�」や「?」に置き換わり、元の数値が消えます。
+このツールの「元に戻す」は、前後の数値と「消えるのはどんな組み合わせか」から、入りうる文字をしぼって推測します（黄色で表示します）。
 </p>
-
-<div class="table-scroll">
-<table>
-<thead>
-<tr><th>化け方の見た目</th><th>選ぶモード</th></tr>
-</thead>
-<tbody>
-<tr><td>「縺」「繧」「莉」など、見慣れない漢字とカタカナが混ざる</td><td>SJIS風</td></tr>
-<tr><td>「ã」「â」「Ã」など、アクセント付きのラテン文字が並ぶ</td><td>Latin1風</td></tr>
-<tr><td>「ﾊｸｻ」のような半角カナと「､」が並ぶ</td><td>EUC-JPの文章をShift_JISで開いたときの化け方です。このツールでは戻せないので、開くときに文字コードをEUC-JPに指定し直してください</td></tr>
-<tr><td>「�」（黒いひし形に疑問符）が並ぶ</td><td>すでに情報が失われており、復元できません</td></tr>
-</tbody>
-</table>
-</div>
 
 <h2>場面別：文字化けの直し方</h2>
 
 <h3>ExcelでCSVを開いたら文字化けした</h3>
-<p>UTF-8で保存されたCSVを、Excelでダブルクリックして開くと「縺」「繧」のように化けることがあります。ファイルは壊れていないので、読み込み方を変えれば直ります。</p>
+<p>いちばん早いのは、このページの「CSVを直す」にCSVを入れて、「Excelで化けない形で保存」を押す方法です。保存されたファイルは、ダブルクリックで開いても化けません。</p>
+<p>Excelだけで直すこともできます。</p>
 <ol>
 <li>Excelで空のブックを開き、「データ」タブの「テキストまたはCSVから」を選ぶ</li>
 <li>化けたCSVファイルを選ぶ</li>
 <li>「元のファイル」（文字コード）を「65001: Unicode (UTF-8)」にして、「読み込み」を押す</li>
 </ol>
-<p>CSVを作る側なら、「BOM付きUTF-8」で保存しておくと、ダブルクリックで開いても化けにくくなります。</p>
+<p>化けた状態で開いたまま<strong>上書き保存すると、元に戻せなくなる</strong>ことがあります。化けていたら、保存せずに閉じてください。</p>
 
 <h3>メールが文字化けした</h3>
-<p>送った側と受け取った側のメールソフトで、文字コードの扱いが食い違うと起きます。まずはメールソフトの「表示」メニューなどにある「文字コード（エンコード）」を、UTF-8・Shift_JIS・ISO-2022-JP の順に切り替えてみてください。それでも読めないときは、化けた文章をこのページの「文字化け復元」に貼り付けると、内容を確認できることがあります。</p>
+<p>送った側と受け取った側のメールソフトで、文字コードの扱いが食い違うと起きます。メールソフトの「表示」メニューなどにある「文字コード（エンコード）」を、UTF-8・Shift_JIS・ISO-2022-JP の順に切り替えてみてください。それでも読めないときは、化けた文章を「元に戻す」に貼り付けます。<code>=?UTF-8?B?…?=</code> のような件名や、<code>=E3=81=93</code> のような本文も読めます。</p>
 
 <h3>Webページやテキストファイルが文字化けした</h3>
-<p>ブラウザやメモ帳が、文字コードを読み違えています。メモ帳なら「ファイル」→「開く」の画面で文字コードを選び直せます。表示されている化けた文字列だけを直したいときは、このページの「文字化け復元」を使ってください。</p>
-
-<h2>こんなときに使えます</h2>
-
-<ul>
-<li><strong>化けたメールやファイルを読む</strong>— 元の文章に戻して内容を確認する</li>
-<li><strong>不具合の再現</strong>— 開発中に、文字化けした状態のデータを用意する</li>
-<li><strong>表示確認</strong>— 化けた文字がレイアウトを崩さないかを試す</li>
-<li><strong>遊びで使う</strong>— 見た目のインパクトを利用して、隠し文のように使う</li>
-</ul>
+<p>ブラウザやメモ帳が、文字コードを読み違えています。メモ帳なら「ファイル」→「開く」の画面で文字コードを選び直せます。ファイルごと直したいときは「CSVを直す」、表示されている文字列だけを読みたいときは「元に戻す」を使ってください。</p>
 
 <h2>文字化けを防ぐには</h2>
 
 <ul>
 <li><strong>UTF-8で統一する</strong>— 現在のWebとアプリの標準です。迷ったらUTF-8にします</li>
-<li><strong>CSVをExcelで開くときは注意</strong>— UTF-8のCSVを直接開くと化けることがあります。読み込み時に文字コードを指定するか、BOM付きUTF-8で保存します</li>
+<li><strong>Excelで開くCSVは「BOM付きUTF-8」で保存する</strong>— ファイルの先頭に目印が付き、Excelが正しく読めます</li>
 <li><strong>HTMLでは文字コードを宣言する</strong>— <code>&lt;meta charset="UTF-8"&gt;</code> を先頭付近に書きます</li>
 <li><strong>ファイル名にも注意</strong>— 環境をまたぐ場合、日本語のファイル名は化けやすくなります</li>
 </ul>
 
 <h2>よくある質問</h2>
 
-<p><strong>Q. 復元したら「?」や「〓」になってしまいました。</strong><br>
-A. 化ける過程で情報が失われた場合、元には戻せません。
-SJIS風は、変換の途中でShift_JISに存在しない組み合わせが出ると、そこが失われます。
-Latin1風のほうが復元できる可能性が高いので、そちらもお試しください。</p>
+<p><strong>Q. 作った文字化けは、相手の画面でも同じように見えますか？</strong><br>
+A. ほとんどは同じに見えます。文字化けは「たまたま別の文字に読まれたもの」なので、ふつうの文字としてコピーできます。
+「ホラー風」だけは、アプリによって記号の重なり方が変わります。</p>
 
-<p><strong>Q. 入力した文章は送信されますか？</strong><br>
-A. 送信されません。変換はすべてブラウザ上で行われます。</p>
+<p><strong>Q. 文字化けさせた文章は、元に戻せますか？</strong><br>
+A. 「ひし形の?だらけ」以外は、「元に戻す」に貼ればだいたい読めます。知られたくない内容を隠す目的には使わないでください。</p>
 
-<p><strong>Q. どのモードで化けたのか分かりません。</strong><br>
-A. 上の表で見た目から見当をつけたうえで、両方試してみてください。
-正しいモードを選べば、意味の通る日本語に戻ります。</p>
+<p><strong>Q. 復元しても「□」が残ります。</strong><br>
+A. 化けたときに情報が消えていて、推測もできなかった文字です。元のファイルが残っていれば、「CSVを直す」で読み直してください。</p>
 
-<p><strong>Q. 化けた文字数と元の文字数が合いません。</strong><br>
-A. 文字化けは1文字が複数文字に化けたり、逆にまとまったりするため、文字数は一致しません。
-これは異常ではありません。</p>
+<p><strong>Q. 入力した文章やファイルは送信されますか？</strong><br>
+A. 送信されません。変換はすべてブラウザの中で行います。</p>
 
 </article>
 
@@ -711,13 +346,13 @@ A. 文字化けは1文字が複数文字に化けたり、逆にまとまった�
 <section class="related-tools-section">
 <h2>同じカテゴリのツール</h2>
 <div class="related-tools-grid">
-<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>選択肢を入れて回すだけ。抽選・順番決め・罰ゲームをランダムに決められます。</p></a>
+<a href="/roulette/" class="related-tool-card"><h3>ルーレットツール</h3><p>項目を入れて回すだけ。当たった項目を外しながらの順番決めや、当たりやすさの調整もできるルーレット。</p></a>
 <a href="/i_roulette/" class="related-tool-card"><h3>イカサマルーレット</h3><p>当たりをあらかじめ指定できるルーレット。ドッキリや台本のある進行に使えます。</p></a>
 <a href="/h_roulette/" class="related-tool-card"><h3>ギリギリまで結果が分からないヒリつくルーレット</h3><p>急加速・逆回転・跳ね返りで、止まる直前まで結果が読めないルーレット。罰ゲームや余興の盛り上げに。</p></a>
 <a href="/seiza/" class="related-tool-card"><h3>星座占い｜12星座の運勢チェック</h3><p>簡潔で前向きな星座占い。毎日4時更新です。</p></a>
 <a href="/hatsuyume/" class="related-tool-card"><h3>初夢占い2027</h3><p>初夢で見た夢を選ぶと、夢の意味と2027年の運勢を占います。一富士二鷹三茄子から、歯が抜ける夢まで約45種。</p></a>
 <a href="/omikuji/" class="related-tool-card"><h3>おみくじ</h3><p>大凶から大吉、0.1%の超大吉まで引ける無料おみくじ。結果は紙の画像で保存・共有できます。</p></a>
-<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を単価で比べて、どちらが安いかを判定するツール。</p></a>
+<a href="/whichcheap/" class="related-tool-card"><h3>どっちが安い？コスパ計算ツール</h3><p>容量の違う商品を、100gあたり・1個あたりの単価で比べるツール。gとkgが混ざっていても、割引やポイントがあっても比べられます。</p></a>
 <a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
 <a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
 <a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>

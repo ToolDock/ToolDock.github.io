@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="原稿用紙エディタ（Web原稿用紙）｜縦書き・横書きで入力して印刷・PDF/画像で保存、400字詰め | ToolDock">
-<meta property="og:description" content="作文や読書感想文を、原稿用紙の書式のまま書ける無料ツール。入力した文章をその場で原稿用紙に起こして表示し、印刷やPDF・画像での保存ができます（学校のオンライン提出にも）。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応。字下げや行頭の句読点は自動で処理され、原稿用紙で何枚になるかがその場で分かります。白紙の原稿用紙の印刷、題名・氏名欄と下書きの自動保存つき。">
+<meta property="og:description" content="原稿用紙のマスに、そのまま文章を書ける無料エディタ。縦書きと横書き、400字詰め（20×20）と200字詰め（20×10）に対応し、印刷やPDF・画像での保存ができます（学校のオンライン提出にも）。字下げや行頭の句読点、横書きの数字を1マスに2字入れる決まりも自動。原稿用紙で何枚になるかがその場で分かり、下書きは自動で保存されます。白紙の原稿用紙の印刷も。">
 <meta property="og:url" content="https://tooldock.github.io/genkoyosi/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/genkoyosi.png">
 <meta property="og:image:width" content="1200">
@@ -271,6 +271,51 @@ textarea{
     margin-bottom:16px;
 }
 
+/* 「原稿用紙に直接」：入力欄を透明にして、いま書いているマスに重ねる。
+   文字の変換候補も、そのマスのそばに出る */
+textarea.on-paper{
+    position:absolute;
+
+    width:2em;
+    height:1.6em;
+    margin:0;
+    padding:0;
+
+    opacity:0;
+    border:0;
+    resize:none;
+    overflow:hidden;
+
+    pointer-events:none;
+    z-index:5;
+}
+
+.paper-hint{ margin:0 0 6px; font-size:14px; }
+
+.direct .page .cell{ cursor:text; }
+.cell.sel{ background:#bcd7ff; }
+.cell.comp{ box-shadow:inset 0 -2px 0 #2563eb; }
+.page.tate .cell.comp{ box-shadow:inset -2px 0 0 #2563eb; }
+
+/* 書く場所を示す線 */
+.caret{
+    position:absolute;
+
+    z-index:12;
+
+    background:#2563eb;
+
+    pointer-events:none;
+}
+.direct.focus .caret{ animation:caret 1.06s steps(1) infinite; }
+.direct:not(.focus) .caret{ opacity:.45; }
+@keyframes caret{ 50%{ opacity:0; } }
+
+/* 1マスに2字 */
+.cell.two{ font-size:calc(var(--cell) * 0.5); letter-spacing:-.02em; }
+.page.tate .cell.two.num{ text-combine-upright:all; font-size:calc(var(--cell) * 0.62); }
+.page.tate .cell.two.kuten{ font-size:calc(var(--cell) * 0.46); }
+
 /* =========================
    集計
 ========================= */
@@ -457,7 +502,7 @@ textarea{
     position:absolute;
 
     left:0;
-    bottom:calc(var(--cell) * -1.05);
+    bottom:min(calc(var(--cell) * -1.05), -21px);
 
     font-size:13px;
     color:#8a6b4a;
@@ -511,6 +556,8 @@ textarea{
     textarea,
     .stats,
     .limit-note,
+    .paper-hint,
+    .caret,
     .tool-article,
     .breadcrumb,
     #related-tools,
@@ -571,8 +618,8 @@ textarea{
   <h1>原稿用紙エディタ（Web原稿用紙）</h1>
 
   <p class="lead">
-  入力した文章を、そのまま原稿用紙の書式に起こして表示します。
-  縦書き・横書き、400字詰め・200字詰めを切り替えられ、そのまま印刷もできます。
+  原稿用紙のマスに、そのまま文章を書けます。
+  縦書き・横書き、400字詰め・200字詰めを切り替えられ、印刷やPDF・画像での保存もできます。
   字下げと行頭の句読点は自動で処理されます。
   </p>
 </div>
@@ -588,6 +635,14 @@ textarea{
 
       <input type="radio" name="dir" id="dir-yoko" value="yoko">
       <label for="dir-yoko">横書き</label>
+    </span>
+
+    <span class="seg" role="group" aria-label="入力のしかた">
+      <input type="radio" name="mode" id="mode-paper" value="paper">
+      <label for="mode-paper">マスに直接入力</label>
+
+      <input type="radio" name="mode" id="mode-box" value="box" checked>
+      <label for="mode-box">入力欄に書く</label>
     </span>
   </div>
 
@@ -605,6 +660,17 @@ textarea{
       <option value="40" selected>マス中</option>
       <option value="30">マス小</option>
     </select>
+
+    <select id="goal" aria-label="目標の枚数">
+      <option value="0">目標の枚数なし</option>
+      <option value="1">目標 1枚</option>
+      <option value="2">目標 2枚</option>
+      <option value="3">目標 3枚</option>
+      <option value="4">目標 4枚</option>
+      <option value="5">目標 5枚</option>
+      <option value="8">目標 8枚</option>
+      <option value="10">目標 10枚</option>
+    </select>
   </div>
 
   <div class="panel-row">
@@ -619,31 +685,26 @@ textarea{
       <input type="checkbox" id="zenkaku">
       英数字・記号を全角にする
     </label>
+
+    <label class="check">
+      <input type="checkbox" id="pair" checked>
+      <span id="pairText">数字・英小文字は1マスに2字</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="kuten">
+      「。」と「」」を1マスに入れる
+    </label>
   </div>
 
   <div class="panel-row">
-    <span class="panel-label">目標</span>
-
-    <select id="goal" aria-label="目標の枚数">
-      <option value="0">指定なし</option>
-      <option value="1">1枚</option>
-      <option value="2">2枚</option>
-      <option value="3">3枚</option>
-      <option value="4">4枚</option>
-      <option value="5">5枚</option>
-      <option value="8">8枚</option>
-      <option value="10">10枚</option>
-    </select>
-
+    <span class="panel-label">印刷・保存</span>
     <button type="button" id="print" class="primary">印刷する</button>
-    <button type="button" id="clear">入力を消す</button>
-  </div>
-
-  <div class="panel-row">
-    <span class="panel-label">保存</span>
-    <button type="button" id="savePng">画像で保存（PNG）</button>
     <button type="button" id="savePdf">PDFで保存</button>
+    <button type="button" id="savePng">画像で保存（PNG）</button>
+    <button type="button" id="copyText">本文をコピー</button>
     <button type="button" id="printBlank">白紙の原稿用紙を印刷</button>
+    <button type="button" id="clear">入力を消す</button>
   </div>
   <p class="save-note" id="saveNote" hidden></p>
 
@@ -686,6 +747,8 @@ textarea{
 
 <p class="limit-note" id="limit-note" hidden></p>
 
+<p class="paper-hint" id="paperHint" hidden>マスを押すと、そこから書けます。矢印キーでも動かせます。</p>
+
 <div id="preview"></div>
 
 <article class="tool-article">
@@ -693,14 +756,19 @@ textarea{
 <h2>このツールについて</h2>
 
 <p>
-書いたテキストを、そのまま原稿用紙の書式に起こして表示するツールです。
-上の入力欄に文章を入れると、下に原稿用紙として表示されます。
+画面の原稿用紙に、そのまま文章を書けるツールです。
+「マスに直接入力」では、マスを押した所から書けます。変換中の文字もマスの上に出て、矢印キーでの移動、範囲を選んでの削除・コピー、元に戻す（Ctrl+Z）も使えます。
+</p>
+
+<p>
+書いてある文章を貼り付けるときや、スマホで長く書くときは「入力欄に書く」が便利です。入力欄の文章が、下の原稿用紙に並びます。どちらで書いても同じ文章です。
 </p>
 
 <ul>
 <li><strong>縦書き・横書き</strong>を切り替えられます。読書感想文や作文は縦書きが基本です</li>
 <li><strong>400字詰め（20字×20行）</strong>と<strong>200字詰め（20字×10行）</strong>に対応しています</li>
 <li>字下げ・改行・行頭の句読点の処理は<strong>自動</strong>で行われます</li>
+<li>数字や英小文字を、決まりどおり<strong>1マスに2字</strong>ずつ入れます（外すこともできます）</li>
 <li><strong>題名と氏名</strong>を、決まりどおりの位置に入れられます</li>
 <li>ブラウザの印刷機能で、<strong>マス目ごとそのまま印刷</strong>できます</li>
 <li>入力内容はお使いのブラウザに<strong>自動保存</strong>され、次に開いたときに復元されます</li>
@@ -743,6 +811,10 @@ textarea{
 </div>
 
 <p class="note">
+小学校などで「。」と「」」を1マスに入れると習った場合は、「書式」の「「。」と「」」を1マスに入れる」にチェックを入れてください。
+</p>
+
+<p>
 このツールでは、行の最初に来てしまう「、」「。」「）」「」」などを、自動で前の行の最後のマスの外に出しています。
 また「「」で始まる行は会話文とみなし、字下げをしません。
 </p>
@@ -771,7 +843,7 @@ textarea{
 <p>
 縦書きでは数字を漢数字で書くのが基本です。
 「2026年」ではなく「二〇二六年」と書きます。
-英数字がどうしても必要な場合は、縦書きでは横に倒して表示されます。
+算用数字で書くときは、「10月」「25日」のような2桁の数字を1マスに横に並べ、3桁以上は1マスに1字ずつ縦に並べます。このツールは自動でその形にします。
 </p>
 
 <h2>印刷して使うには</h2>
@@ -849,6 +921,13 @@ textarea{
 
 <h2>よくある質問</h2>
 
+<p><strong>Q. マス目に直接書けますか？</strong><br>
+A. 書けます。上の「マスに直接入力」を選び、書きたいマスを押してください。途中のマスを押せば、そこに文字を足せます。</p>
+
+<p><strong>Q. 横書きで、数字が1マスに2つ入るのはなぜですか？</strong><br>
+A. 横書きの原稿用紙では、数字と英小文字を1マスに2字ずつ入れるのが決まりだからです。「2026年」は「20」「26」「年」の3マスになります。
+1マスに1字ずつにしたいときは、「数字・英小文字は1マスに2字」のチェックを外してください。</p>
+
 <p><strong>Q. 縦書きで表示できますか？</strong><br>
 A. できます。上の「書き方」で「縦書き」を選んでください。初期状態も縦書きです。
 行は右から左へ進み、句読点・かぎかっこ・長音符は縦書き用の字形で表示されます。</p>
@@ -890,6 +969,14 @@ A. <a href="/counter/">文字数カウント</a>をお使いください。
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "原稿用紙のマス目に直接入力できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。「マスに直接入力」を選び、書きたいマスを押すと、そこから文字を打てます。途中のマスを押して文字を足したり、範囲を選んで消したりもできます。"
+      }
+    },
     {
       "@type": "Question",
       "name": "原稿用紙を縦書きで表示できますか？",
@@ -981,6 +1068,8 @@ const el = {
   paper: document.getElementById("paper"),
   size: document.getElementById("size"),
   indent: document.getElementById("indent"),
+  pair: document.getElementById("pair"),
+  kuten: document.getElementById("kuten"),
   zenkaku: document.getElementById("zenkaku"),
   goal: document.getElementById("goal"),
 
@@ -1028,51 +1117,91 @@ function escapeHtml(str) {
    前の行にぶら下げた文字は、その行の最後のマスの hanging に入る。
 ========================= */
 
-function layoutParagraph(chars, lines) {
+function layoutParagraph(cells, lines, para) {
 
   let line = [];
+  let from = para.from;
 
-  const flush = () => {
+  const flush = (to) => {
+    /* from〜to：この行に入っている、元の文章の範囲 */
+    line.from = from; line.to = to; line.para = para;
     lines.push(line);
     line = [];
+    from = to;
   };
 
-  for (const ch of chars) {
+  let made = 0;
+
+  for (const cell of cells) {
+
+    const end = cell.src + cell.len;
 
     /* 行頭禁則。前の行の最後のマスの外に出す。
        はみ出しは2文字までとし、それ以上は用紙からあふれるため行頭に置く */
-    if (line.length === 0 && HEAD_NG.includes(ch)) {
+    if (line.length === 0 && made > 0 && HEAD_NG.includes(cell.ch[0])) {
 
       const prev = lines[lines.length - 1];
+      const last = prev[prev.length - 1];
 
-      if (prev && prev.length > 0) {
-        const last = prev[prev.length - 1];
-
-        if ((last.hanging || "").length < 2) {
-          last.hanging = (last.hanging || "") + ch;
-          continue;
-        }
+      if ((last.hanging || "").length + cell.ch.length <= 2) {
+        last.hanging = (last.hanging || "") + cell.ch;
+        prev.to = from = end;
+        continue;
       }
     }
 
     /* 行末禁則。開きかっこが行の最後のマスに来る場合、
        そのマスは空けたまま次の行へ送る */
-    if (line.length === CHARS_PER_LINE - 1 && TAIL_NG.includes(ch)) {
+    if (line.length === CHARS_PER_LINE - 1 && TAIL_NG.includes(cell.ch)) {
       line.push({ empty: true });
-      flush();
+      flush(cell.src);
+      made++;
     }
 
-    line.push({ ch });
+    line.push(cell);
 
-    if (line.length >= CHARS_PER_LINE) flush();
+    if (line.length >= CHARS_PER_LINE) { flush(end); made++; }
   }
 
   if (line.length > 0) {
-    flush();
-  } else if (chars.length === 0) {
+    flush(para.to);
+  } else if (made === 0) {
     /* 空行（段落の区切り）はそのまま1行分空ける */
-    lines.push([]);
+    flush(para.to);
   }
+
+  lines[lines.length - 1].end = true;
+}
+
+/* 1文字ずつマスにする。決まりで1マスに2字入れるものは、ここでまとめる
+   横書き：数字と英小文字は2字ずつ ／ 縦書き：2桁の数字だけを1マスに */
+function toCells(text, start) {
+
+  const out = [];
+  const tate = isTate();
+
+  for (let i = 0; i < text.length;) {
+
+    const ch = String.fromCodePoint(text.codePointAt(i));
+    const rest = text.slice(i);
+    let take = ch, kind = "";
+
+    if (el.pair.checked) {
+      const num = /^[0-9０-９]+/.exec(rest), abc = /^[a-zａ-ｚ]{2}/.exec(rest);
+      if (tate) {
+        if (num && num[0].length === 2 && !/[0-9０-９.．,，]/.test(text[i - 1] || "") && !/^[.．,，][0-9０-９]/.test(rest.slice(2))) { take = num[0]; kind = "num"; }
+      } else if (num && num[0].length >= 2) { take = num[0].slice(0, 2); kind = "num"; }
+      else if (abc) { take = abc[0]; kind = "abc"; }
+    }
+    if (!kind && el.kuten.checked && /^[。．][」』）)]/.test(rest)) { take = rest.slice(0, 2); kind = "kuten"; }
+
+    /* 1マスに2字のときは、半角の幅にそろえる */
+    const shown = kind === "num" || kind === "abc" ? take.replace(/[０-９ａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)) : take;
+    out.push({ ch: shown, src: start + i, len: take.length, kind });
+    i += take.length;
+  }
+
+  return out;
 }
 
 /* 題名は上を3マス空ける */
@@ -1126,20 +1255,18 @@ function buildLines() {
     lines.push(makeAuthorLine(author));
   }
 
+  let pos = 0;
+
   for (const paragraph of text.split("\n")) {
 
-    let body = paragraph;
+    const cells = toCells(paragraph, pos);
 
     /* 字下げ。会話文（「で始まる行）は下げないのが決まり */
-    if (el.indent.checked &&
-        body.length > 0 &&
-        !body.startsWith("　") &&
-        !body.startsWith("「")) {
+    const down = el.indent.checked && !paragraph.startsWith("　") && !paragraph.startsWith("「");
+    if (down && paragraph.length > 0) cells.unshift({ ch: "　", src: pos, len: 0 });
 
-      body = "　" + body;
-    }
-
-    layoutParagraph([...body], lines);
+    layoutParagraph(cells, lines, { from: pos, to: pos + paragraph.length, down });
+    pos += paragraph.length + 1;
   }
 
   return lines;
@@ -1149,21 +1276,23 @@ function buildLines() {
    描画
 ========================= */
 
-function renderPages(lines, linesPerPage) {
+let drawn = [];
+
+function renderPages(lines, linesPerPage, least = 1) {
 
   const tate = isTate();
 
   const cols = tate ? linesPerPage : CHARS_PER_LINE;
   const rows = tate ? CHARS_PER_LINE : linesPerPage;
 
-  const total = Math.max(1, Math.ceil(lines.length / linesPerPage));
+  const total = Math.max(1, least, Math.ceil(lines.length / linesPerPage));
   const shown = Math.min(total, MAX_PAGES);
 
-  let html = "";
+  const pages = [];
 
   for (let p = 0; p < shown; p++) {
 
-    html += `<div class="page${tate ? " tate" : ""}" style="--cols:${cols};--rows:${rows}">`;
+    let html = `<div class="page${tate ? " tate" : ""}" style="--cols:${cols};--rows:${rows}">`;
 
     for (let li = 0; li < linesPerPage; li++) {
 
@@ -1183,16 +1312,27 @@ function renderPages(lines, linesPerPage) {
               `<span class="hanging" style="--i:${i}">${escapeHtml(c)}</span>`).join("")
           : "";
 
-        const up = tate && /^[A-Za-z0-9]$/.test(cell.ch) ? " up" : "";
-        html += `<div class="cell${up}">${escapeHtml(cell.ch)}${hanging}</div>`;
+        const cls = cell.kind ? ` two ${cell.kind}` : tate && /^[A-Za-z0-9]$/.test(cell.ch) ? " up" : "";
+        html += `<div class="cell${cls}">${escapeHtml(cell.ch)}${hanging}</div>`;
       }
     }
 
     html += `<span class="page-no">${p + 1} / ${total}</span>`;
     html += `</div>`;
+    pages.push(html);
   }
 
-  el.preview.innerHTML = html;
+  if (el.preview.children.length !== drawn.length) { el.preview.textContent = ""; drawn = []; }
+
+  pages.forEach((html, p) => {
+    if (drawn[p] === html) return;
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    const old = el.preview.children[p];
+    if (old) old.replaceWith(box.firstChild); else el.preview.appendChild(box.firstChild);
+  });
+  while (el.preview.children.length > pages.length) el.preview.lastChild.remove();
+  drawn = pages;
 
   if (total > shown) {
     el.limitNote.hidden = false;
@@ -1252,6 +1392,9 @@ function save() {
       v: 2,   /* 2：「画面に合わせる」を足した版。前の版で保存した大きさは、スマホでは使わない */
       indent: el.indent.checked,
       zenkaku: el.zenkaku.checked,
+      pair: el.pair.checked,
+      kuten: el.kuten.checked,
+      mode: direct ? "paper" : "box",
       goal: el.goal.value
     }));
   } catch (e) {
@@ -1274,7 +1417,16 @@ function restore() {
     saved = null;
   }
 
-  if (!saved) return;
+  if (!saved) {
+    /* はじめての人：マウスとキーボードで使う画面では、マスに直接書く形から始める */
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) document.getElementById("mode-paper").checked = true;
+    return;
+  }
+
+  if (saved.mode === "paper") document.getElementById("mode-paper").checked = true;
+  /* 前からの文章の並びが急に変わらないよう、前の版で保存したものは1マス1字のままにする */
+  el.pair.checked = saved.pair === undefined ? !saved.text : !!saved.pair;
+  if (typeof saved.kuten === "boolean") el.kuten.checked = saved.kuten;
 
   if (typeof saved.text === "string") el.editor.value = saved.text;
   if (typeof saved.title === "string") el.title.value = saved.title;
@@ -1310,8 +1462,13 @@ function render() {
 
   const linesPerPage = Number(el.paper.value);
 
-  const lines = buildLines();
-  const pageCount = renderPages(lines, linesPerPage);
+  const lines = laid = buildLines();
+  const caret = direct ? caretAt(el.editor.selectionEnd) : null;
+  const pageCount = Math.max(1, Math.ceil(lines.length / linesPerPage));
+
+  renderPages(lines, linesPerPage, caret ? Math.floor(caret.li / linesPerPage) + 1 : 1);
+  document.getElementById("pairText").textContent = isTate() ? "2桁の数字は1マスに入れる" : "数字・英小文字は1マスに2字";
+  drawCaret();
 
   /* 縦書きは右から書き始めるので、はみ出すときは右端（1行目）が見える位置にする */
   if (toStart && isTate() && el.preview.scrollWidth > el.preview.clientWidth) {
@@ -1335,8 +1492,183 @@ function scheduleRender() {
   requestAnimationFrame(() => {
     queued = false;
     render();
+    if (direct && document.activeElement === el.editor) drawCaret(true);
   });
 }
+
+/* =========================
+   マスに直接入力
+
+   文章はいつも入力欄（#editor）が持っている。直接入力のときは、入力欄を透明にして
+   書いているマスに重ね、カーソルと選んだ範囲をマスの上に描く。
+   こうすると、変換・コピー・貼り付け・元に戻すなどは、ふつうの入力欄と同じに働く
+========================= */
+
+let direct = false;
+let laid = [];
+let composing = -1;       /* 変換中の文字の始まり。変換中でなければ -1 */
+
+function setMode() {
+  const on = document.getElementById("mode-paper").checked;
+  if (on !== direct) {
+    direct = on;
+    el.editor.classList.toggle("on-paper", on);
+    el.preview.classList.toggle("direct", on);
+    document.getElementById("paperHint").hidden = !on;
+    if (!on) el.editor.removeAttribute("style");
+  }
+}
+
+/* 文章の k 文字目の前は、何行目・何マス目か */
+function caretAt(k) {
+  for (let li = 0; li < laid.length; li++) {
+    const line = laid[li];
+    if (!line.para || k < line.from || k > line.to || (k === line.to && !line.end)) continue;
+    for (let ci = 0; ci < line.length; ci++) {
+      const c = line[ci];
+      if (c.src !== undefined && c.len && k < c.src + c.len) return { li, ci, part: (k - c.src) / c.len };
+    }
+    /* 段落の終わり。行がいっぱいなら次の行の頭 */
+    if (line.length >= CHARS_PER_LINE) return line[line.length - 1].hanging ? { li, ci: CHARS_PER_LINE - 1, part: 1.9 } : laid[li + 1] ? { li, ci: CHARS_PER_LINE - 1, part: 1 } : { li: li + 1, ci: 0, part: 0 };
+    return { li, ci: line.length || (line.para.down ? 1 : 0), part: 0 };
+  }
+  return { li: laid.length, ci: 0, part: 0 };
+}
+
+/* 何行目・何マス目は、文章の何文字目か。half：マスの後ろ半分を押したか */
+function offsetAt(li, ci, half) {
+  if (li >= laid.length) return el.editor.value.length;
+  const line = laid[li];
+  if (!line.para) return -1;                          /* 題名・氏名の行 */
+  const c = line[ci];
+  if (c && c.src !== undefined) return Math.min(line.to, c.src + (half ? c.len : 0));
+  for (let k = Math.min(ci, line.length - 1); k >= 0; k--) if (line[k].src !== undefined && line[k].len) return line.end ? line.to : line[k].src + line[k].len;
+  return line.from;
+}
+
+const cellEl = (li, ci) => {
+  const n = Number(el.paper.value), page = el.preview.children[Math.floor(li / n)];
+  return page ? page.children[(li % n) * CHARS_PER_LINE + ci] : null;
+};
+
+let marked = [];
+
+function drawCaret(follow) {
+  el.preview.querySelectorAll(".caret").forEach(c => c.remove());
+  marked.forEach(c => c.classList.remove("sel", "comp")); marked = [];
+  if (!direct) return;
+
+  const a = el.editor.selectionStart, b = el.editor.selectionEnd;
+  const paintRange = (from, to, cls) => laid.forEach((line, li) => {
+    if (!line.para || line.to < from || line.from > to) return;
+    line.forEach((c, ci) => { if (c.len && c.src < to && c.src + c.len > from) { const e = cellEl(li, ci); if (e) { e.classList.add(cls); marked.push(e); } } });
+  });
+  if (a !== b) paintRange(a, b, "sel");
+  if (composing >= 0 && b > composing) paintRange(composing, b, "comp");
+
+  const at = caretAt(el.editor.selectionDirection === "backward" ? a : b), cell = cellEl(at.li, at.ci);
+  if (!cell) return;
+
+  const page = cell.parentNode, size = cell.offsetWidth, tate = isTate();
+  const bar = document.createElement("span");
+  bar.className = "caret";
+  const x = cell.offsetLeft, y = cell.offsetTop, w = Math.max(2, Math.round(size * 0.06));
+  bar.style.cssText = tate
+    ? `left:${x + size * 0.1}px;top:${y + size * at.part - w / 2}px;width:${size * 0.8}px;height:${w}px`
+    : `left:${x + size * at.part - w / 2}px;top:${y + size * 0.1}px;width:${w}px;height:${size * 0.8}px`;
+  page.appendChild(bar);
+
+  /* 透明な入力欄を、書いているマスに重ねる（変換候補がそばに出るように） */
+  const r = cell.getBoundingClientRect(), base = (el.editor.offsetParent || document.body).getBoundingClientRect();
+  el.editor.style.left = Math.max(0, r.left - base.left) + "px";
+  el.editor.style.top = r.top - base.top + "px";
+
+  if (follow) {
+    /* 画面の外に出たら、見える所まで送る（下の広告の分も空けておく） */
+    const m = 110;
+    if (r.top < 60) scrollBy(0, r.top - 60);
+    else if (r.bottom > innerHeight - m) scrollBy(0, r.bottom - innerHeight + m);
+    const box = el.preview.getBoundingClientRect();
+    if (r.left < box.left) el.preview.scrollLeft -= box.left - r.left + size;
+    else if (r.right > box.right) el.preview.scrollLeft += r.right - box.right + size;
+  }
+}
+
+/* 押した所から書く。マスの前半分なら前、後ろ半分ならその次 */
+function pointed(e) {
+  const cell = e.target.closest ? e.target.closest(".cell") : null;
+  if (!cell || !el.preview.contains(cell)) return null;
+  const page = cell.parentNode, p = [...el.preview.children].indexOf(page), i = [...page.children].indexOf(cell);
+  const r = cell.getBoundingClientRect();
+  const half = isTate() ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2;
+  return { li: p * Number(el.paper.value) + Math.floor(i / CHARS_PER_LINE), ci: i % CHARS_PER_LINE, half };
+}
+
+let dragFrom = -1;
+
+el.preview.addEventListener("mousedown", e => {
+  if (!direct || e.button) return;
+  const at = pointed(e);
+  if (!at) return;
+  const k = offsetAt(at.li, at.ci, at.half);
+  if (k < 0) { e.preventDefault(); (at.li === 0 ? el.title : el.author).focus(); return; }
+  e.preventDefault();                                /* 入力欄から選択が外れないように */
+  el.editor.focus({ preventScroll: true });
+  dragFrom = e.shiftKey ? (el.editor.selectionDirection === "backward" ? el.editor.selectionEnd : el.editor.selectionStart) : k;
+  select(dragFrom, k);
+});
+addEventListener("mousemove", e => {
+  if (dragFrom < 0 || !(e.buttons & 1)) { dragFrom = -1; return; }
+  const at = pointed(e); if (!at) return;
+  const k = offsetAt(at.li, at.ci, at.half); if (k >= 0) select(dragFrom, k);
+});
+addEventListener("mouseup", () => { dragFrom = -1; });
+/* 入力欄に書くときも、マスを押したら、入力欄のその場所に移る */
+el.preview.addEventListener("click", e => {
+  if (direct) return;
+  const at = pointed(e); if (!at) return;
+  const k = offsetAt(at.li, at.ci, at.half);
+  if (k >= 0 && getSelection().isCollapsed) { el.editor.focus(); el.editor.setSelectionRange(k, k); }
+});
+
+function select(from, to) {
+  el.editor.setSelectionRange(Math.min(from, to), Math.max(from, to), to < from ? "backward" : "forward");
+  drawCaret();
+}
+
+/* 矢印キー：縦書きでは、下が次の字、左が次の行 */
+el.editor.addEventListener("keydown", e => {
+  if (!direct || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tate = isTate();
+  const dir = { ArrowDown: tate ? "next" : "down", ArrowUp: tate ? "prev" : "up", ArrowLeft: tate ? "down" : "prev", ArrowRight: tate ? "up" : "next", Home: "home", End: "end" }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  const back = el.editor.selectionDirection === "backward", a = el.editor.selectionStart, b = el.editor.selectionEnd;
+  const anchor = back ? b : a, head = back ? a : b, len = el.editor.value.length;
+  const at = caretAt(head);
+  let k = head;
+  if (dir === "next") k = !e.shiftKey && a !== b ? b : Math.min(len, head + ([...el.editor.value.slice(head, head + 2)][0] || " ").length);
+  else if (dir === "prev") k = !e.shiftKey && a !== b ? a : Math.max(0, head - (/[\uDC00-\uDFFF]/.test(el.editor.value[head - 1] || "") ? 2 : 1));
+  else if (dir === "home") k = laid[at.li] ? laid[at.li].from : head;
+  else if (dir === "end") k = laid[at.li] ? laid[at.li].to : head;
+  else {
+    const li = at.li + (dir === "down" ? 1 : -1);
+    if (li < 0 || (laid[li] && !laid[li].para)) k = 0;
+    else k = offsetAt(li, at.ci, false);
+  }
+  select(e.shiftKey ? anchor : k, k);
+  drawCaret(true);
+});
+
+el.editor.addEventListener("compositionstart", () => { composing = Math.min(el.editor.selectionStart, el.editor.selectionEnd); });
+el.editor.addEventListener("compositionend", () => { composing = -1; scheduleRender(); });
+el.editor.addEventListener("focus", () => { el.preview.classList.add("focus"); drawCaret(); });
+el.editor.addEventListener("blur", () => { el.preview.classList.remove("focus"); });
+document.addEventListener("selectionchange", () => { if (direct && document.activeElement === el.editor && dragFrom < 0) requestAnimationFrame(() => drawCaret()); });
+for (const node of document.querySelectorAll('input[name="mode"]')) node.addEventListener("change", () => {
+  setMode(); render(); scheduleSave();
+  el.editor.focus({ preventScroll: true });
+});
 
 let saveTimer = null;
 
@@ -1354,7 +1686,7 @@ function onChange(e) {
 
 for (const node of [
   el.editor, el.title, el.author,
-  el.paper, el.size, el.indent, el.zenkaku, el.goal,
+  el.paper, el.size, el.indent, el.zenkaku, el.pair, el.kuten, el.goal,
   document.getElementById("dir-tate"),
   document.getElementById("dir-yoko")
 ]) {
@@ -1402,7 +1734,11 @@ function drawPage(lines, p, linesPerPage, total, blank) {
         if (!cell || cell.empty || !cell.ch) continue;
         const x = tate ? pad + (cols - 1 - li) * C : pad + ci * C;
         const y = tate ? pad + ci * C : pad + li * C;
-        put(cell.ch, x + C / 2, y + C / 2, C * 0.62);
+        if (cell.kind) {
+          const [c1, c2] = [...cell.ch];
+          if (cell.kind === "kuten" && tate) { put(c1, x + C / 2, y + C * 0.28, C * 0.46); put(c2, x + C / 2, y + C * 0.72, C * 0.46); }
+          else { g.save(); g.font = `${C * (cell.kind === "kuten" ? 0.5 : 0.56)}px ${FONT}`; g.fillText(cell.ch, x + C / 2, y + C / 2, C * 0.94); g.restore(); }
+        } else put(cell.ch, x + C / 2, y + C / 2, C * 0.62);
         [...(cell.hanging || "")].forEach((h, i) => {
           if (tate) put(h, x + C / 2, y + C * (1.25 + 0.5 * i), C * 0.5);
           else put(h, x + C * (1.25 + 0.5 * i), y + C / 2, C * 0.5);
@@ -1464,6 +1800,7 @@ document.getElementById("savePdf").addEventListener("click", async () => {
 let blankPrinting = false;
 document.getElementById("printBlank").addEventListener("click", () => {
   blankPrinting = true;
+  el.preview.querySelectorAll(".caret").forEach(c => c.remove());
   renderPages([], Number(el.paper.value));
   window.print();
 });
@@ -1482,7 +1819,15 @@ twoStepButton(el.clear, () => {
   el.editor.focus();
 }, "もう一度押すと、文章・題名・氏名を消します");
 
+/* 文字の間の改行などはそのまま、本文だけをコピーする */
+document.getElementById("copyText").addEventListener("click", async () => {
+  const t = [el.title.value, el.author.value, el.editor.value].filter(v => v.trim() !== "").join("\n");
+  try { await navigator.clipboard.writeText(t); note("コピーしました。"); } catch (e) { note("コピーできませんでした。"); }
+  setTimeout(() => note(""), 2500);
+});
+
 restore();
+setMode();
 if (!sizeChosen && window.innerWidth < 700) el.size.value = "fit";
 render();
 

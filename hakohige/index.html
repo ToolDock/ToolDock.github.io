@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="箱ひげ図 作成ツール｜五数要約・四分位数を入力してPNG画像で保存 | ToolDock">
-<meta property="og:description" content="最大値・第三四分位数・中央値・第一四分位数・最小値・平均値から、きれいな箱ひげ図を作成できる無料ツールです。PNG画像として保存可能。">
+<meta property="og:description" content="データを貼り付けるだけで、最小値・四分位数・中央値・最大値を計算して箱ひげ図を作れる無料ツール。複数のデータを並べて比較でき、平均値・外れ値・データの点の表示、縦向き・白黒にも対応。Excelの列をそのまま貼れます。四分位数を求める過程も表示。五数要約の値から描くこともでき、PNG画像で保存できます。">
 <meta property="og:url" content="https://tooldock.github.io/hakohige/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/hakohige.png">
 <meta property="og:image:width" content="1200">
@@ -34,128 +34,66 @@
       content="箱ひげ図,ボックスプロット,四分位数,統計,グラフ,中央値,平均値,数学,データ分析">
 
 <style>
-  body{
-    font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
-    margin: 20px;
-    line-height: 1.7;
-    background: var(--bg);
-    color: #222;
-  }
+body{ font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; margin:0; padding:20px; background:var(--bg); color:var(--ink); }
+.container{ max-width:950px; margin:auto; background:#fff; --pad:24px; padding:var(--pad); border:1px solid var(--line); box-sizing:border-box; }
+.container *{ box-sizing:border-box; }
 
-  h1{
-    text-align: center;
-    margin-bottom: 10px;
-  }
+.tabs{ display:grid; grid-template-columns:1fr 1fr; margin:0 0 16px; border-bottom:3px solid var(--c); }
+.tabs button{ padding:11px 6px; border:0; background:var(--surface-2); color:var(--ink); font-size:1rem; font-weight:700; cursor:pointer; }
+.tabs button[aria-selected="true"]{ background:var(--c); color:#fff; }
 
-  .description{
-    max-width: 900px;
-    margin: 0 auto 25px;
-    text-align: center;
-    color: var(--ink);
-  }
+.groups{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr)); gap:12px; }
+.g{ border:1px solid var(--line-input); padding:10px 12px 12px; min-width:0; }
+.g .top{ display:flex; gap:8px; align-items:center; }
+.g input, .g textarea, .opt input[type="text"], .opt input[type="number"], .opt select{ border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font-size:1rem; padding:8px 9px; min-width:0; }
+.g .name{ flex:1; font-weight:700; }
+.g .del{ flex:none; width:34px; height:34px; border:0; background:none; font-size:1.3rem; line-height:1; color:var(--ink); cursor:pointer; }
+.g textarea{ display:block; width:100%; height:84px; margin-top:8px; resize:vertical; line-height:1.6; font-variant-numeric:tabular-nums; }
+.g .msg{ margin:6px 0 0; font-size:.85rem; }
+.g .msg.bad{ color:#b91c1c; font-weight:700; }
+.five{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px; }
+.five label{ font-size:.82rem; font-weight:700; }
+.five input{ display:block; width:100%; margin-top:2px; }
 
-  .container{
-    max-width: 950px;
-    margin: auto;
-    background: white;
-    padding: 24px;
-    border: 1px solid var(--line);
-  }
+.btns{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+.btns button{ padding:10px 16px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font-size:.95rem; cursor:pointer; }
+.btns .main{ background:var(--c); border-color:var(--c); color:#fff; font-weight:700; }
 
-  .grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-    margin-bottom: 20px;
-  }
+.opt{ margin:16px 0 0; padding:12px 14px; background:var(--surface-2); }
+.opt .r{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+.opt .r + .r{ margin-top:10px; }
+.opt label{ display:inline-flex; align-items:center; gap:6px; font-size:.95rem; max-width:100%; }
+.opt input[type="checkbox"]{ width:18px; height:18px; margin:0; accent-color:var(--c); }
+.opt .t{ width:11em; }
+.opt .n{ width:5.5em; }
+.opt select{ max-width:100%; }
 
-  .input-group{
-    display: flex;
-    flex-direction: column;
-  }
+#figure{ margin:18px 0 0; }
+#chart{ display:block; width:100%; border:1px solid var(--line); background:#fff; }
 
-  label{
-    font-weight: bold;
-    margin-bottom: 6px;
-  }
+.stat{ margin:18px 0 0; overflow-x:auto; }
+.stat table{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.stat th, .stat td{ padding:8px 10px; border-bottom:1px solid var(--line-soft); text-align:right; white-space:nowrap; }
+.stat th:first-child{ text-align:left; position:sticky; left:0; background:#fff; }
+.stat thead th{ background:var(--surface-2); }
+.stat thead th:first-child{ background:var(--surface-2); }
 
-  input{
-    padding: 10px;
-    border-radius: var(--r-ctl);
-    border: 1px solid #ccc;
-    font-size: 16px;
-  }
+.how{ margin:16px 0 0; }
+.how summary{ cursor:pointer; font-weight:700; color:var(--accent); }
+.how h3{ margin:14px 0 4px; font-size:1rem; }
+.how p{ margin:4px 0; line-height:2; overflow-wrap:anywhere; }
+.how .lo, .how .hi, .how .md{ padding:2px 6px; }
+.how .lo{ background:#dbeafe; }
+.how .hi{ background:#fde8d8; }
+.how .md{ background:#dc2626; color:#fff; font-weight:700; }
 
-  .checkbox-row{
-    margin: 10px 0 20px;
-  }
-
-  button{
-    padding: 12px 18px;
-    border: none;
-    border-radius: var(--r-ctl);
-    cursor: pointer;
-    font-size: 16px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    transition: 0.2s;
-  }
-
-  button:hover{
-  }
-
-  .draw-btn{
-    background: var(--c);
-    color: white;
-  }
-
-  .download-btn{
-    background: #16a34a;
-    color: white;
-  }
-
-  .reset-btn{
-    background: #666;
-    color: white;
-  }
-
-  .canvas-wrapper{
-    margin-top: 20px;
-    overflow-x: auto;
-    background: white;
-    padding: 16px;
-    border: 1px solid #ddd;
-  }
-
-  canvas{
-    width: 100%;
-    max-width: 100%;
-    background: white;
-  }
-
-  .error{
-    color: #dc2626;
-    font-weight: bold;
-    margin-top: 10px;
-  }
-
-  .info{
-    margin-top: 35px;
-    background: #eef4ff;
-    border-left: 5px solid #2563eb;
-    padding: 16px;
-  }
-
-  @media (max-width: 600px){
-
-    body{
-      margin: 12px;
-    }
-
-    .container{
-      padding: 18px;
-    }
-  }
+@media (max-width:600px){
+  body{ padding:12px; }
+  .container{ --pad:14px; }
+  .tabs button{ font-size:.92rem; }
+  .opt .t{ width:9.5em; }
+  #methodBox{ flex-direction:column; align-items:flex-start; gap:4px; width:100%; }
+}
 </style>
 <script src="/js/watermark.js" defer></script>
 </head>
@@ -166,92 +104,80 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "数学", "item": "https://tooldock.github.io/category/?cat=math"}, {"@type": "ListItem", "position": 3, "name": "きれいな箱ひげ図を描写するツール", "item": "https://tooldock.github.io/hakohige/"}]}</script>
 <!-- /BREADCRUMB -->
 
-<div class="td-banner">
-  <h1>箱ひげ図 作成ツール</h1>
-
-  <p class="description">
-  最大値・第三四分位数・中央値・第一四分位数・最小値から、
-  きれいな箱ひげ図（ボックスプロット）を自動生成できます。
-  平均値も任意で表示可能です。
-  </p>
-</div>
-
 <div class="container">
 
-  <div class="grid">
+<div class="td-banner">
+  <h1>箱ひげ図 作成ツール</h1>
+  <p>データを貼り付けるだけで、四分位数を計算して箱ひげ図を描きます。複数のデータを並べた比較や、外れ値・平均値の表示もできます。</p>
+</div>
 
-    <div class="input-group">
-      <label for="max">最大値</label>
-      <input type="number" id="max" value="100">
-    </div>
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabData" aria-selected="true">データから作る</button>
+  <button type="button" role="tab" id="tabFive" aria-selected="false">5つの値から作る</button>
+</div>
 
-    <div class="input-group">
-      <label for="q3">第三四分位数(Q3)</label>
-      <input type="number" id="q3" value="75">
-    </div>
+<div class="groups" id="groups"></div>
+<div class="btns">
+  <button type="button" id="add">＋ データを足す</button>
+  <button type="button" id="clear">全部消す</button>
+</div>
 
-    <div class="input-group">
-      <label for="median">中央値</label>
-      <input type="number" id="median" value="50">
-    </div>
-
-    <div class="input-group">
-      <label for="q1">第一四分位数(Q1)</label>
-      <input type="number" id="q1" value="25">
-    </div>
-
-    <div class="input-group">
-      <label for="min">最小値</label>
-      <input type="number" id="min" value="0">
-    </div>
-
-    <div class="input-group">
-      <label for="mean">平均値（任意）</label>
-      <input type="number" id="mean" placeholder="例: 52">
-    </div>
-
+<div class="opt">
+  <div class="r">
+    <label id="methodBox">四分位数の求め方
+      <select id="method">
+        <option value="school">高校の教科書（中央値を除く）</option>
+        <option value="hinge">中央値を含める</option>
+        <option value="inc">Excel の QUARTILE.INC</option>
+        <option value="exc">Excel の QUARTILE.EXC</option>
+      </select></label>
   </div>
-
-  <div class="checkbox-row">
-    <label>
-      <input type="checkbox" id="showMean" checked>
-      平均値を表示する
-    </label>
+  <div class="r">
+    <label><input type="checkbox" id="mean"> 平均値（×）</label>
+    <label class="dataOnly"><input type="checkbox" id="outlier"> 外れ値を分ける</label>
+    <label class="dataOnly"><input type="checkbox" id="dots"> データの点を重ねる</label>
+    <label><input type="checkbox" id="labels" checked> 数値を書く</label>
+    <label><input type="checkbox" id="vertical"> 縦向き</label>
+    <label><input type="checkbox" id="mono"> 白黒</label>
   </div>
-
-  <button class="draw-btn" onclick="drawBoxPlot()">
-    箱ひげ図を描画
-  </button>
-
-  <button class="download-btn" onclick="downloadImage()">
-    PNG画像として保存
-  </button>
-
-  <button class="reset-btn" onclick="resetInputs()">
-    リセット
-  </button>
-
-  <div id="error" class="error"></div>
-
-  <div class="canvas-wrapper">
-    <canvas id="chart" width="1200" height="500"></canvas>
+  <div class="r">
+    <label>題名 <input type="text" class="t" id="title" maxlength="40" placeholder="なくてもOK"></label>
+    <label>目もりの名前 <input type="text" class="t" id="unit" maxlength="20" placeholder="例：点数（点）"></label>
+    <label>目もり <input type="number" class="n" id="lo" placeholder="自動" aria-label="目もりの最小値">〜<input type="number" class="n" id="hi" placeholder="自動" aria-label="目もりの最大値"></label>
   </div>
+</div>
 
-  <div class="info">
-    <strong>入力条件：</strong><br>
-    最小値 ≤ 第一四分位数 ≤ 中央値 ≤ 第三四分位数 ≤ 最大値
-  </div>
+<div id="figure"><canvas id="chart" role="img" aria-label="箱ひげ図"></canvas></div>
+<div class="btns"><button type="button" class="main" id="save">画像を保存</button></div>
+
+<div class="stat" id="stat"></div>
+<details class="how" id="how"><summary>四分位数を求める過程を見る</summary><div id="howBody"></div></details>
 
 </div>
 
+<script src="/js/save-file.js"></script>
+<script src="/hakohige/app.js"></script>
+
 <article class="tool-article">
+
+<h2>使い方</h2>
+
+<ol>
+<li>「データから作る」に、数字をカンマ・空白・改行で区切って入れます。Excelやスプレッドシートの列をコピーして貼り付けても大丈夫です</li>
+<li>比べたいデータがあれば「＋ データを足す」で増やします。表をまとめて貼り付けると、列ごとに分かれます</li>
+<li>平均値・外れ値・縦向き・白黒などを選び、「画像を保存」を押します</li>
+</ol>
+
+<p>
+すでに最小値・Q1・中央値・Q3・最大値が分かっているときは、「5つの値から作る」を使います。
+</p>
 
 <h2>箱ひげ図とは</h2>
 
 <p>
 箱ひげ図（ボックスプロット）は、データの散らばり方を1つの図で表す統計グラフです。
 <strong>五数要約</strong>と呼ばれる5つの値だけで、分布の全体像が分かります。
-高校数学「データの分析」で扱われるほか、統計学のレポートや研究でも広く使われます。
+中学・高校の数学「データの分析」で扱われるほか、統計学のレポートや研究でも広く使われます。
 </p>
 
 <h2>5つの値の意味</h2>
@@ -259,21 +185,20 @@
 <div class="table-scroll">
 <table>
 <thead>
-<tr><th>値</th><th>意味</th><th>図のどこか</th></tr>
+<tr><th>値</th><th>意味</th><th>図のどこか（横向き）</th></tr>
 </thead>
 <tbody>
-<tr><td>最大値</td><td>もっとも大きい値</td><td>上のひげの先端</td></tr>
-<tr><td>第三四分位数（Q3）</td><td>大きい順に並べて上から25%の位置</td><td>箱の上辺</td></tr>
+<tr><td>最小値</td><td>もっとも小さい値</td><td>左のひげの先端</td></tr>
+<tr><td>第一四分位数（Q1）</td><td>小さいほうから25%の位置</td><td>箱の左の辺</td></tr>
 <tr><td>中央値（Q2）</td><td>ちょうど真ん中の値</td><td>箱の中の線</td></tr>
-<tr><td>第一四分位数（Q1）</td><td>小さい順に並べて下から25%の位置</td><td>箱の下辺</td></tr>
-<tr><td>最小値</td><td>もっとも小さい値</td><td>下のひげの先端</td></tr>
-<tr><td>平均値（任意）</td><td>すべての値の合計を個数で割った値</td><td>別の印で表示（チェックを入れた場合）</td></tr>
+<tr><td>第三四分位数（Q3）</td><td>小さいほうから75%の位置</td><td>箱の右の辺</td></tr>
+<tr><td>最大値</td><td>もっとも大きい値</td><td>右のひげの先端</td></tr>
 </tbody>
 </table>
 </div>
 
 <p>
-<strong>箱の中にデータの半分（50%）</strong>が入ります。
+<strong>箱の中に、データの約半分（50%）</strong>が入ります。
 箱が短ければ真ん中付近に集中しており、長ければ広く散らばっている、と読めます。
 </p>
 
@@ -285,15 +210,9 @@
 
 <ol>
 <li>中央値（Q2）を求める。データが偶数個なら、真ん中2つの平均をとります</li>
-<li>中央値より<strong>小さい側</strong>のデータの中央値がQ1</li>
-<li>中央値より<strong>大きい側</strong>のデータの中央値がQ3</li>
+<li>中央値より<strong>前半分</strong>のデータの中央値がQ1</li>
+<li>中央値より<strong>後ろ半分</strong>のデータの中央値がQ3</li>
 </ol>
-
-<p class="note">
-データが奇数個のとき、中央値そのものをQ1・Q3の計算に含めるかどうかは流儀が分かれます。
-日本の高校数学では<strong>含めない</strong>のが一般的です。
-教科書や課題の指定に合わせてください。
-</p>
 
 <h3>例で確認する</h3>
 
@@ -303,10 +222,32 @@
 
 <ul>
 <li>中央値（Q2）は真ん中の <strong>7</strong></li>
-<li>小さい側は <code>2, 4, 5</code> なので Q1 は <strong>4</strong></li>
-<li>大きい側は <code>8, 11, 15</code> なので Q3 は <strong>11</strong></li>
+<li>前半分は <code>2, 4, 5</code> なので Q1 は <strong>4</strong></li>
+<li>後ろ半分は <code>8, 11, 15</code> なので Q3 は <strong>11</strong></li>
 <li>最小値は <strong>2</strong>、最大値は <strong>15</strong></li>
 </ul>
+
+<h3>求め方によって値が変わる</h3>
+
+<p>
+四分位数には、いくつかの求め方があります。同じ7個のデータでも、次のように変わります。
+</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>求め方</th><th>Q1</th><th>Q3</th><th>使われる場面</th></tr></thead>
+<tbody>
+<tr><td>中央値を除いて半分に分ける</td><td>4</td><td>11</td><td>日本の中学・高校の教科書</td></tr>
+<tr><td>中央値を両方に含めて分ける</td><td>4.5</td><td>9.5</td><td>一部の統計の教科書</td></tr>
+<tr><td>QUARTILE.INC</td><td>4.5</td><td>9.5</td><td>Excelの QUARTILE 関数と同じ</td></tr>
+<tr><td>QUARTILE.EXC</td><td>4</td><td>11</td><td>この関数を使う指定があるとき</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+学校の課題では、教科書の方法（中央値を除く）を選んでください。レポートでは、どの方法で求めたかを書いておくと確実です。
+</p>
 
 <h2>箱ひげ図の読み方</h2>
 
@@ -318,9 +259,9 @@
 <tbody>
 <tr><td>箱が短い</td><td>データが中央付近に集中している</td></tr>
 <tr><td>箱が長い</td><td>ばらつきが大きい</td></tr>
-<tr><td>中央値が箱の下寄り</td><td>小さい値に偏っている（右に裾を引く分布）</td></tr>
-<tr><td>中央値が箱の上寄り</td><td>大きい値に偏っている（左に裾を引く分布）</td></tr>
-<tr><td>片方のひげだけ長い</td><td>その方向に極端な値がある</td></tr>
+<tr><td>中央値が箱の左（下）寄り</td><td>小さい値に集まっていて、大きいほうに裾が長い</td></tr>
+<tr><td>中央値が箱の右（上）寄り</td><td>大きい値に集まっていて、小さいほうに裾が長い</td></tr>
+<tr><td>片方のひげだけ長い</td><td>その方向に、離れた値がある</td></tr>
 <tr><td>平均値と中央値が離れている</td><td>極端な値に平均が引っぱられている</td></tr>
 </tbody>
 </table>
@@ -329,12 +270,8 @@
 <h2>四分位範囲（IQR）と外れ値</h2>
 
 <p>
-Q3 から Q1 を引いた値を<strong>四分位範囲（IQR）</strong>といい、
-箱の長さがそのままIQRになります。ばらつきの大きさを表す指標です。
-</p>
-
-<p>
-統計では、次の範囲から外れた値を<strong>外れ値</strong>として扱うことがあります。
+Q3 から Q1 を引いた値を<strong>四分位範囲（IQR）</strong>といい、箱の長さがそのままIQRになります。
+統計では、次の範囲から外れた値を<strong>外れ値</strong>として扱うことがよくあります。
 </p>
 
 <pre>
@@ -342,34 +279,29 @@ Q3 から Q1 を引いた値を<strong>四分位範囲（IQR）</strong>とい�
 上限 = Q3 + 1.5 × IQR
 </pre>
 
-<p class="note">
-このツールは入力された5つの値をそのまま描くため、外れ値の判定は行いません。
-外れ値を分けて示したい場合は、外れ値を除いた最大値・最小値を入力してください。
+<p>
+「外れ値を分ける」にチェックを入れると、この範囲の外の値を丸で描き、ひげは範囲の中でいちばん端の値までにします。
+高校の数学では、ふつう外れ値を分けずに、ひげを最小値・最大値まで伸ばします。
 </p>
 
 <h2>よくある質問</h2>
 
 <p><strong>Q. 生データから四分位数を計算してくれますか？</strong><br>
-A. このツールは五数要約を入力して図を描くものです。
-四分位数は上の「四分位数の求め方」を参考に求めてください。</p>
-
-<p><strong>Q. 平均値は必ず入力しますか？</strong><br>
-A. 任意です。「平均値を表示する」にチェックを入れたときだけ図に描かれます。
-中央値と平均値のずれを見せたいときに有効です。</p>
-
-<p><strong>Q. 画像として保存できますか？</strong><br>
-A. 「画像を保存」でPNGとして保存できます。レポートやスライドにそのまま貼り付けられます。</p>
-
-<p><strong>Q. 値の大小が逆でも描けますか？</strong><br>
-A. 最小値 ≦ Q1 ≦ 中央値 ≦ Q3 ≦ 最大値 の順になるように入力してください。
-順序が崩れていると、図が正しく描かれません。</p>
+A. できます。「データから作る」に数字を並べて入れると、五数要約（最小値・Q1・中央値・Q3・最大値）と平均値を計算して図にします。Excelの列をそのまま貼り付けることもできます。</p>
 
 <p><strong>Q. 複数のデータを並べて比較できますか？</strong><br>
-A. このツールは1つずつの作成に対応しています。
-比較したい場合は、それぞれ作成して並べてお使いください。</p>
+A. できます。「＋ データを足す」で8つまで増やせ、同じ目もりの上に並びます。</p>
+
+<p><strong>Q. Excelで求めた四分位数と値が違うのはなぜですか？</strong><br>
+A. 四分位数の求め方がいくつかあるためです。日本の高校では中央値を除いて前半・後半に分けますが、ExcelのQUARTILE.INC関数は、データの間を比例で補う別の方法です。「四分位数の求め方」で切り替えられます。</p>
+
+<p><strong>Q. 外れ値も表示できますか？</strong><br>
+A. 「外れ値を分ける」にチェックを入れると、箱の端から四分位範囲の1.5倍より離れた値を丸で描き、ひげはその手前の値までになります。</p>
+
+<p><strong>Q. 作成した箱ひげ図を画像として保存できますか？</strong><br>
+A. 「画像を保存」でPNGとして保存できます。白黒の図にも切り替えられるので、レポートやプリントにそのまま貼り付けられます。</p>
 
 </article>
-
 
 <script type="application/ld+json">
 {
@@ -381,31 +313,7 @@ A. このツールは1つずつの作成に対応しています。
       "name": "生データから四分位数を計算してくれますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "このツールは五数要約を入力して図を描くものです。四分位数はページ内の「四分位数の求め方」を参考に求めてください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "箱ひげ図に平均値は必ず入力しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "任意です。「平均値を表示する」にチェックを入れたときだけ図に描かれます。中央値と平均値のずれを見せたいときに有効です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "作成した箱ひげ図を画像として保存できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "「画像を保存」でPNGとして保存できます。レポートやスライドにそのまま貼り付けられます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "値の大小が逆でも描けますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "最小値 ≦ 第一四分位数 ≦ 中央値 ≦ 第三四分位数 ≦ 最大値 の順になるように入力してください。順序が崩れていると、図が正しく描かれません。"
+        "text": "できます。「データから作る」に数字を並べて入れると、五数要約（最小値・Q1・中央値・Q3・最大値）と平均値を計算して図にします。Excelの列をそのまま貼り付けることもできます。"
       }
     },
     {
@@ -413,7 +321,31 @@ A. このツールは1つずつの作成に対応しています。
       "name": "複数のデータを並べて比較できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "このツールは1つずつの作成に対応しています。比較したい場合は、それぞれ作成して並べてお使いください。"
+        "text": "できます。「＋ データを足す」で8つまで増やせ、同じ目もりの上に並びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Excelで求めた四分位数と値が違うのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "四分位数の求め方がいくつかあるためです。日本の高校では中央値を除いて前半・後半に分けますが、ExcelのQUARTILE.INC関数は、データの間を比例で補う別の方法です。「四分位数の求め方」で切り替えられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "外れ値も表示できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「外れ値を分ける」にチェックを入れると、箱の端から四分位範囲の1.5倍より離れた値を丸で描き、ひげはその手前の値までになります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "作成した箱ひげ図を画像として保存できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「画像を保存」でPNGとして保存できます。白黒の図にも切り替えられるので、レポートやプリントにそのまま貼り付けられます。"
       }
     }
   ]
@@ -438,226 +370,6 @@ A. このツールは1つずつの作成に対応しています。
 </section>
 <!-- /RELATED --></div>
 <script src="/js/related.js"></script>
-
-<script>
-const canvas = document.getElementById("chart");
-const ctx = canvas.getContext("2d");
-
-function getValues() {
-
-  const meanValue = document.getElementById("mean").value;
-
-  return {
-    max: Number(document.getElementById("max").value),
-    q3: Number(document.getElementById("q3").value),
-    median: Number(document.getElementById("median").value),
-    q1: Number(document.getElementById("q1").value),
-    min: Number(document.getElementById("min").value),
-
-    mean:
-      meanValue === ""
-      ? null
-      : Number(meanValue),
-
-    showMean: document.getElementById("showMean").checked
-  };
-}
-
-function validate(v) {
-
-  return (
-    v.min <= v.q1 &&
-    v.q1 <= v.median &&
-    v.median <= v.q3 &&
-    v.q3 <= v.max
-  );
-}
-
-function drawBoxPlot() {
-
-  const error = document.getElementById("error");
-  error.textContent = "";
-
-  const v = getValues();
-
-  if (!validate(v)) {
-
-    error.textContent =
-      "入力値の大小関係が正しくありません。";
-
-    return;
-  }
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "white";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  const left = 100;
-  const right = 1100;
-  const centerY = 250;
-
-  const range = v.max - v.min || 1;
-
-  function scale(x) {
-    return left + ((x - v.min) / range) * (right - left);
-  }
-
-  const xMin = scale(v.min);
-  const xQ1 = scale(v.q1);
-  const xMedian = scale(v.median);
-  const xQ3 = scale(v.q3);
-  const xMax = scale(v.max);
-
-  // 軸
-  ctx.strokeStyle = "#222";
-  ctx.lineWidth = 3;
-
-  ctx.beginPath();
-  ctx.moveTo(left, centerY);
-  ctx.lineTo(right, centerY);
-  ctx.stroke();
-
-  // ひげ
-  ctx.beginPath();
-  ctx.moveTo(xMin, centerY);
-  ctx.lineTo(xQ1, centerY);
-
-  ctx.moveTo(xQ3, centerY);
-  ctx.lineTo(xMax, centerY);
-  ctx.stroke();
-
-  // 箱
-  ctx.fillStyle = "#93c5fd";
-  ctx.strokeStyle = "#2563eb";
-  ctx.lineWidth = 4;
-
-  ctx.fillRect(
-    xQ1,
-    centerY - 60,
-    xQ3 - xQ1,
-    120
-  );
-
-  ctx.strokeRect(
-    xQ1,
-    centerY - 60,
-    xQ3 - xQ1,
-    120
-  );
-
-  // 中央値
-  ctx.strokeStyle = "#dc2626";
-  ctx.lineWidth = 5;
-
-  ctx.beginPath();
-  ctx.moveTo(xMedian, centerY - 60);
-  ctx.lineTo(xMedian, centerY + 60);
-  ctx.stroke();
-
-  // 最小値・最大値の縦線
-  ctx.strokeStyle = "#222";
-  ctx.lineWidth = 4;
-
-  [xMin, xMax].forEach(x => {
-
-    ctx.beginPath();
-    ctx.moveTo(x, centerY - 35);
-    ctx.lineTo(x, centerY + 35);
-    ctx.stroke();
-
-  });
-
-  // 平均値（＋表示）
-  if (
-    v.showMean &&
-    v.mean !== null &&
-    !isNaN(v.mean)
-  ) {
-
-    const xMean = scale(v.mean);
-
-    ctx.strokeStyle = "#16a34a";
-    ctx.lineWidth = 5;
-
-    const size = 16;
-
-    // 横線
-    ctx.beginPath();
-    ctx.moveTo(xMean - size, centerY);
-    ctx.lineTo(xMean + size, centerY);
-    ctx.stroke();
-
-    // 縦線
-    ctx.beginPath();
-    ctx.moveTo(xMean, centerY - size);
-    ctx.lineTo(xMean, centerY + size);
-    ctx.stroke();
-
-    // ラベル
-    ctx.fillStyle = "#16a34a";
-    ctx.font = "24px sans-serif";
-
-    ctx.fillText(
-      "平均",
-      xMean - 22,
-      centerY - 80
-    );
-  }
-
-  // 数値ラベル
-  ctx.fillStyle = "#111";
-  ctx.font = "24px sans-serif";
-
-  const labels = [
-    [xMin, v.min],
-    [xQ1, v.q1],
-    [xMedian, v.median],
-    [xQ3, v.q3],
-    [xMax, v.max]
-  ];
-
-  labels.forEach(([x, value]) => {
-
-    ctx.fillText(
-      value,
-      x - 15,
-      centerY + 100
-    );
-
-  });
-
-  // タイトル
-  ctx.font = "bold 34px sans-serif";
-  ctx.fillText("箱ひげ図", 40, 60);
-}
-
-function downloadImage() {
-
-  const link = document.createElement("a");
-
-  link.download = "boxplot.png";
-  link.href = (window.TDMark ? TDMark.extend(canvas) : canvas).toDataURL("image/png");
-
-  link.click();
-}
-
-function resetInputs() {
-
-  document.getElementById("max").value = 100;
-  document.getElementById("q3").value = 75;
-  document.getElementById("median").value = 50;
-  document.getElementById("q1").value = 25;
-  document.getElementById("min").value = 0;
-  document.getElementById("mean").value = "";
-
-  document.getElementById("showMean").checked = true;
-
-  drawBoxPlot();
-}
-
-drawBoxPlot();
-</script>
 
 </body>
 </html>
