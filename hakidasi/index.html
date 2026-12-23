@@ -424,7 +424,7 @@ function generateMatrix() {
 
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-            html += `<input type="text" inputmode="text" id="cell-${i}-${j}" value="0">`;
+            html += `<input type="text" inputmode="text" id="cell-${i}-${j}" aria-label="${i+1}行${j+1}列" value="0">`;
         }
     }
 

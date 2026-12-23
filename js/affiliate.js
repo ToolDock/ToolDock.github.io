@@ -121,7 +121,7 @@
 
       .td-shop-list {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
         gap: 12px;
         margin: 0;
         padding: 0;

@@ -543,12 +543,12 @@ function buildInputs() {
         for (let j = 0; j < vars; j++) {
             if (j > 0) html += `<span class="plus">+</span>`;
 
-            html += `<input type="text" id="a-${i}-${j}" value="0" autocomplete="off">`;
+            html += `<input type="text" id="a-${i}-${j}" aria-label="式${i+1}の${j+1}番目の係数" value="0" autocomplete="off">`;
             html += varHTML(j);
         }
 
         html += `<span class="equals">=</span>`;
-        html += `<input type="text" id="b-${i}" value="0" autocomplete="off">`;
+        html += `<input type="text" id="b-${i}" aria-label="式${i+1}の右辺" value="0" autocomplete="off">`;
         html += `</div>`;
     }
 

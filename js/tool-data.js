@@ -83,6 +83,10 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-23", id: "timer", kind: "update", text: "タイマー：ストップウォッチに100分の1秒とラップ、作業と休憩を自動で切り替える「ポモドーロ」を追加。音は止めるまで鳴るように" },
+  { date: "2026-12-23", id: "seiki", kind: "fix", text: "正規表現テスター：「<」や「&」を含む文章で、一致する場所がずれる不具合を修正。一致した所の一覧と、置き換えの確認を追加" },
+  { date: "2026-12-23", id: "makejson", kind: "fix", text: "JSON整形ツール：桁の多い数字が変わってしまう不具合を修正。まちがいの場所を「何行目の何文字目」と日本語で表示、字下げも選べるように" },
+  { date: "2026-12-23", id: "counter", kind: "fix", text: "文字数カウント：X（旧Twitter）の文字数で、絵文字や「※」「→」などの記号を正しく2文字ぶんで数えるように修正" },
   { date: "2026-12-22", id: "blog", kind: "new", text: "ブログ4本目「2027年ベイスターズの布陣をファンが勝手に予想する」（開幕スタメン、投手陣、若手とルーキー、DHの使い方、セ・リーグの順位予想）" },
   { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：「全員外す」ボタンを追加。名前・守備位置・成績を空にして、最初から入力できます" },
   { date: "2026-12-20", id: "order", kind: "update", text: "スタメン画像ジェネレーター：12球団の名簿から選手を選べるように（名前の色・成績も自動で入ります）。パワプロの投手登録画面のような「投手陣」の画像も作れるようになりました" },
