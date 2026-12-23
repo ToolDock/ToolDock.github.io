@@ -563,7 +563,7 @@ main{
 <li><strong>学校レベル3以上</strong>— ホームの昼の学校で子供からもらう（小）</li>
 <li><strong>温泉レベル最大</strong>— 温泉のサウナに入る（小）</li>
 <li><strong>牧場・植樹・ラボが最大レベル</strong>— 最大まで上げると入手（小）</li>
-<li><strong>牧場レベル最大</strong>— 虹の仮面と交換（大）</li>
+<li><strong>牧場レベル最大</strong>— 虹の仮面と交換（大）。<a href="/mylife-nobi/#bokujo">牧場のレベルの上げ方（募金額と日数）</a></li>
 </ul>
 
 <h2>一度きりのもの</h2>
@@ -662,6 +662,7 @@ A. 入口の<a href="/mylife/">マイライフ 攻略まとめ</a>から、す�
    size … 小 / 大
    how  … 入手方法
    note … 条件や補足。無いものは空にする
+   farm … true なら、牧場のレベルの上げ方へのリンクを付ける
 ========================================================= */
 
 const rows = [
@@ -669,7 +670,7 @@ const rows = [
   { size: "小", how: "同じ喫茶店に33回通う",                            note: "" },
   { size: "小", how: "ホームの昼の学校で子供からもらう",                 note: "学校レベル3以上" },
   { size: "小", how: "温泉のサウナに入る",                              note: "温泉レベル最大" },
-  { size: "小", how: "牧場・植樹・ラボを最大レベルまで上げる",           note: "" },
+  { size: "小", how: "牧場・植樹・ラボを最大レベルまで上げる",           note: "", farm: true },
   { size: "小", how: "オークションで初めて落札する",                     note: "初回のみ" },
   { size: "小", how: "優勝旅行に初めて行く",                            note: "初回のみ" },
   { size: "小", how: "各職人に初めて改良してもらう",                     note: "職人ごとに初回" },
@@ -678,7 +679,7 @@ const rows = [
   { size: "小", how: "チームメイトにプレゼントした本で特殊能力が変化する", note: "" },
 
   { size: "大", how: "夜の商店街の「怪しい露店」で（小）3個と交換する",    note: "イベント種の交換レート。他の種類は下の表を参照" },
-  { size: "大", how: "施設の「牧場」がレベル最大のとき虹の仮面と交換する", note: "牧場レベル最大" },
+  { size: "大", how: "施設の「牧場」がレベル最大のとき虹の仮面と交換する", note: "牧場レベル最大", farm: true },
   { size: "大", how: "チームメイトにプレゼントした本で特殊能力が変化する", note: "プレゼントの必要回数が多いもの" }
 ];
 
@@ -731,6 +732,7 @@ function render(){
           <span class="badge ${r.size === "小" ? "s" : "l"}">${r.size}</span>
           <span class="how">${escapeHtml(r.how)}</span>
           ${r.note ? `<span class="note">${escapeHtml(r.note)}</span>` : ""}
+          ${r.farm ? `<a class="note" href="/mylife-nobi/#bokujo">牧場の上げ方</a>` : ""}
         </span>
       </label>
     `);
