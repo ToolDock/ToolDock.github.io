@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-23",
+"fetched": "2026-12-24",
 "teams": {
 "阪神": [
 {
@@ -388,6 +388,13 @@
 "ikusei": false
 },
 {
+"no": "24",
+"name": "マット・ウォルナー",
+"disp": "ウォルナー",
+"group": "外野手",
+"ikusei": false
+},
+{
 "no": "32",
 "name": "濱田太貴",
 "disp": "濱田太貴",
@@ -496,6 +503,27 @@
 "no": "128",
 "name": "荒木誠也",
 "disp": "荒木誠也",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "136",
+"name": "エリック・パルジーニョ",
+"disp": "パルジーニョ",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "138",
+"name": "ジョニー・ヒメネス",
+"disp": "ヒメネス",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "139",
+"name": "ネルフリ・パヤノ",
+"disp": "パヤノ",
 "group": "投手",
 "ikusei": true
 },
@@ -3086,6 +3114,13 @@
 "ikusei": false
 },
 {
+"no": "26",
+"name": "井上温大",
+"disp": "井上温大",
+"group": "投手",
+"ikusei": false
+},
+{
 "no": "30",
 "name": "田和廉",
 "disp": "田和廉",
@@ -3534,6 +3569,13 @@
 "ikusei": true
 },
 {
+"no": "056",
+"name": "北浦竜次",
+"disp": "北浦竜次",
+"group": "投手",
+"ikusei": true
+},
+{
 "no": "063",
 "name": "花田侑樹",
 "disp": "花田侑樹",
@@ -3639,9 +3681,23 @@
 "ikusei": true
 },
 {
+"no": "068",
+"name": "宇都宮葵星",
+"disp": "宇都宮葵星",
+"group": "内野手",
+"ikusei": true
+},
+{
 "no": "001",
 "name": "松田陸斗",
 "disp": "松田陸斗",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "007",
+"name": "萩尾匡也",
+"disp": "萩尾匡也",
 "group": "外野手",
 "ikusei": true
 },
@@ -3660,6 +3716,13 @@
 "ikusei": true
 },
 {
+"no": "051",
+"name": "浅野翔吾",
+"disp": "浅野翔吾",
+"group": "外野手",
+"ikusei": true
+},
+{
 "no": "055",
 "name": "嶋武仁",
 "disp": "嶋武仁",
@@ -3670,6 +3733,20 @@
 "no": "059",
 "name": "鈴木大和",
 "disp": "鈴木大和",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "094",
+"name": "知念大成",
+"disp": "知念大成",
+"group": "外野手",
+"ikusei": true
+},
+{
+"no": "096",
+"name": "三塚琉生",
+"disp": "三塚琉生",
 "group": "外野手",
 "ikusei": true
 }
@@ -5642,6 +5719,13 @@
 "ikusei": false
 },
 {
+"no": "20",
+"name": "クリス・パダック",
+"disp": "パダック",
+"group": "投手",
+"ikusei": false
+},
+{
 "no": "21",
 "name": "石川柊太",
 "disp": "石川柊太",
@@ -5845,16 +5929,16 @@
 "ikusei": false
 },
 {
-"no": "27",
-"name": "田村龍弘",
-"disp": "田村龍弘",
+"no": "22",
+"name": "佐藤都志也",
+"disp": "佐藤都志也",
 "group": "捕手",
 "ikusei": false
 },
 {
-"no": "32",
-"name": "佐藤都志也",
-"disp": "佐藤都志也",
+"no": "27",
+"name": "田村龍弘",
+"disp": "田村龍弘",
 "group": "捕手",
 "ikusei": false
 },
@@ -5890,6 +5974,13 @@
 "no": "00",
 "name": "池田来翔",
 "disp": "池田来翔",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "3",
+"name": "小園海斗",
+"disp": "小園海斗",
 "group": "内野手",
 "ikusei": false
 },
@@ -6051,6 +6142,13 @@
 "no": "124",
 "name": "中村亮太",
 "disp": "中村亮太",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "125",
+"name": "小園健太",
+"disp": "小園健太",
 "group": "投手",
 "ikusei": true
 },
