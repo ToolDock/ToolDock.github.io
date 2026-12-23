@@ -37,68 +37,97 @@ body{
 }
 
 .container{
-    max-width:1000px;
+    max-width:900px;
     margin:auto;
     background:white;
     --pad: 25px;
     padding: var(--pad);
     border: 1px solid var(--line);
-}
-
-h1{
-    margin-top:0;
-}
-
-select,input,button{
-    width:100%;
-    padding:10px;
-    margin-top:10px;
-    border-radius:var(--r-ctl);
-    border:1px solid #ccc;
     box-sizing:border-box;
 }
 
-button{
-    background:var(--c);
-    color:white;
-    border:none;
-    cursor:pointer;
-}
+h1{ margin-top:0; }
 
-button:hover{
-    background:color-mix(in srgb, var(--c) 82%, #000);
-}
+.lab{ display:block; font-weight:700; margin:0 0 6px; }
+.lab small{ font-weight:400; }
 
-.hidden{
-    display:none;
-}
-
-.step{
-    background:#f9fafb;
-    border-left:4px solid #2563eb;
+#eq, #ini{
+    width:100%;
+    box-sizing:border-box;
     padding:12px;
-    margin-top:12px;
-    white-space:pre-wrap;
+    font-size:1.2rem;
+    font-family:"Cambria Math","STIX Two Math",Consolas,monospace;
+    border:2px solid var(--line-input);
+    border-radius:var(--r-ctl);
+    background:#fff;
 }
+#ini{ font-size:1rem; padding:9px 12px; }
+#eq:focus, #ini:focus{ outline:none; border-color:var(--c); }
 
-.success{
-    background:#dcfce7;
-    padding:12px;
-    margin-top:15px;
-}
+/* 記号のボタン */
+.keys{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
+.keys button{ min-width:40px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font-size:.95rem; cursor:pointer; }
+.keys button:hover, .ex button:hover, .alt button:hover{ background:var(--surface-2); }
 
-.error{
-    background:#fee2e2;
-    padding:12px;
-    margin-top:15px;
-}
+#preview{ min-height:2.6em; margin:12px 0 16px; padding:10px 14px; background:var(--surface-2); overflow-x:auto; }
 
-.tag{
-    display:inline-block;
-    background:var(--c);
-    color:white;
-    padding:6px 10px;
-    margin-top:10px;
+.row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:end; }
+.go{ padding:12px 34px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font-size:1.05rem; font-weight:700; cursor:pointer; }
+.go:hover{ background:color-mix(in srgb, var(--c) 82%, #000); }
+
+.exl{ margin:18px 0 6px; font-size:.92rem; }
+.ex{ display:flex; flex-wrap:wrap; gap:6px; }
+.ex button, .alt button{ padding:6px 11px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font-size:.88rem; cursor:pointer; }
+
+#out{ margin-top:22px; scroll-margin-top:12px; }
+.type{ display:inline-block; padding:4px 12px; background:var(--c); color:#fff; font-weight:700; font-size:.95rem; }
+.alt{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 0; font-size:.9rem; }
+
+/* 数式 */
+.m{ font-family:"Cambria Math","STIX Two Math","Times New Roman","Noto Sans JP",serif; font-size:1.12rem; line-height:2; }
+.m small{ font-family:"Noto Sans JP",sans-serif; font-size:.78em; }
+.m sup, .m sub{ font-size:.72em; line-height:0; }
+.m sup .fr, .m sub .fr{ font-size:.95em; }
+.fr{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.35; margin:0 .15em; white-space:nowrap; }
+.fr > span{ padding:0 .25em; }
+.fr > span:first-child{ border-bottom:1px solid currentColor; }
+.rt > span{ border-top:1px solid currentColor; padding:0 .12em; }
+
+.ans{ margin:12px 0 0; padding:16px 18px; border:2px solid var(--c); overflow-x:auto; }
+.ans .t{ font-weight:700; font-size:.92rem; margin:0 0 4px; }
+.ans .m{ font-size:1.35rem; }
+.ok{ margin:8px 0 0; color:#15803d; font-size:.9rem; font-weight:700; }
+.warn{ margin:12px 0 0; padding:12px 16px; background:#fff7e6; border-left:4px solid #d97706; }
+
+.steps{ margin:20px 0 0; padding:0; list-style:none; counter-reset:s; }
+.steps li{ counter-increment:s; padding:12px 0 12px 42px; border-top:1px solid var(--line-soft); position:relative; }
+.steps li::before{ content:counter(s); position:absolute; left:0; top:14px; width:26px; height:26px; line-height:26px; text-align:center; background:var(--surface-2); font-weight:700; font-size:.9rem; }
+.steps .t{ margin:0 0 2px; font-weight:700; }
+.steps .m{ overflow-x:auto; padding:2px 0; }
+
+.graph{ margin:22px 0 0; }
+.graph h3{ margin:0 0 6px; font-size:1.05rem; }
+.graph canvas{ display:block; width:100%; max-width:600px; box-sizing:border-box; aspect-ratio:1/.72; border:1px solid var(--line); touch-action:pan-y; }
+.zoom{ display:flex; gap:6px; margin:8px 0 0; }
+.zoom button{ padding:6px 14px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); cursor:pointer; }
+.graph p{ font-size:.88rem; margin:6px 0 0; }
+
+.tool-article button.try{ display:inline; padding:0; border:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; text-align:left; }
+
+@media (max-width:600px){
+    body{ padding:12px; }
+    .container{ --pad:16px; }
+    .row{ grid-template-columns:1fr; }
+    .go{ width:100%; }
+    .keys{ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px; }
+    .keys button{ min-width:0; padding:9px 0; font-size:.88rem; }
+    .ex{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
+    .ex button{ flex:none; }
+    .m{ font-size:1.02rem; }
+    .ans{ padding:12px 14px; }
+    .ans .m{ font-size:1.15rem; }
+    .steps li{ padding-left:34px; }
+    .steps li::before{ width:22px; height:22px; line-height:22px; }
 }
 </style>
 </head>
@@ -112,577 +141,93 @@ button:hover{
 
 <div class="td-banner">
   <h1>微分方程式解法ツール</h1>
+  <p>方程式をそのまま入れると、型を見分けて途中式つきで解きます。初期条件とグラフにも対応しています。</p>
 </div>
 
-<select id="type" onchange="changeForm()">
+<label class="lab" for="eq">微分方程式</label>
+<input type="text" id="eq" value="y' + 2y = e^x" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<div class="keys" id="keys" aria-label="記号の入力"></div>
+<div id="preview" class="m" aria-live="polite"></div>
 
-<option value="separable">変数分離形</option>
-<option value="linear">一階線形</option>
-<option value="bernoulli">ベルヌーイ型</option>
-<option value="homogeneous">同次形</option>
-<option value="exact">完全微分形</option>
-<option value="clairaut">クレロー型</option>
-<option value="second_hom">二階定係数線形（斉次）</option>
-<option value="second_nonhom">二階定係数線形（非斉次）</option>
-<option value="euler">オイラー型</option>
-<option value="variation">定数変化法</option>
-
-</select>
-
-<!-- 変数分離 -->
-<div id="separableForm">
-<input type="text" id="sepEq" placeholder="例: dy/dx = x*y">
+<div class="row">
+  <div>
+    <label class="lab" for="ini">初期条件 <small>（なければ空欄）</small></label>
+    <input type="text" id="ini" placeholder="例：y(0)=1, y'(0)=0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  </div>
+  <button type="button" class="go" id="go">解く</button>
 </div>
 
-<!-- 一階線形 -->
-<div id="linearForm" class="hidden">
-<input type="number" id="lp" placeholder="P(x)=定数">
-<input type="number" id="lq" placeholder="Q(x)=定数">
-</div>
+<p class="lab exl">例題</p>
+<div class="ex" id="ex"></div>
 
-<!-- ベルヌーイ -->
-<div id="bernoulliForm" class="hidden">
-<input type="number" id="bp" placeholder="P">
-<input type="number" id="bq" placeholder="Q">
-<input type="number" id="bn" placeholder="n">
-</div>
-
-<!-- 同次形 -->
-<div id="homogeneousForm" class="hidden">
-<input type="text" id="homEq" placeholder="例: y/x + 1">
-</div>
-
-<!-- 完全微分 -->
-<div id="exactForm" class="hidden">
-<input type="text" id="mx" placeholder="M(x,y)">
-<input type="text" id="ny" placeholder="N(x,y)">
-</div>
-
-<!-- クレロー -->
-<div id="clairautForm" class="hidden">
-<input type="text" id="clairautfx" placeholder="f(p)">
-</div>
-
-<!-- 二階斉次 -->
-<div id="secondHomForm" class="hidden">
-<input type="number" id="sha" placeholder="a">
-<input type="number" id="shb" placeholder="b">
-<input type="number" id="shc" placeholder="c">
-</div>
-
-<!-- 二階非斉次 -->
-<div id="secondNonhomForm" class="hidden">
-<input type="number" id="nha" placeholder="a">
-<input type="number" id="nhb" placeholder="b">
-<input type="number" id="nhc" placeholder="c">
-
-<select id="rhsType">
-<option value="exp">e^(kx)</option>
-<option value="poly">mx+n</option>
-<option value="sin">sin(kx)</option>
-<option value="cos">cos(kx)</option>
-</select>
-
-<input type="number" id="rhs1" placeholder="係数1">
-<input type="number" id="rhs2" placeholder="係数2">
-</div>
-
-<!-- オイラー -->
-<div id="eulerForm" class="hidden">
-<input type="number" id="ea" placeholder="a">
-<input type="number" id="eb" placeholder="b">
-</div>
-
-<!-- 定数変化法 -->
-<div id="variationForm" class="hidden">
-<input type="number" id="va" placeholder="a">
-<input type="number" id="vb" placeholder="b">
-<input type="number" id="vc" placeholder="c">
-
-<select id="vfType">
-<option value="tan">tan(x)</option>
-<option value="sec">sec(x)</option>
-<option value="ln">ln(x)</option>
-</select>
-</div>
-
-<button onclick="solve()">解く</button>
-
-<div id="result"></div>
+<div id="out"></div>
 
 </div>
-
-<script>
-
-function step(s){
-    return `<div class="step">${s}</div>`;
-}
-
-function approx(x){
-    return Math.abs(x)<1e-10;
-}
-
-function simplifyFraction(x){
-
-    if(Number.isInteger(x)){
-        return x.toString();
-    }
-
-    const tolerance=1e-10;
-
-    let h1=1;
-    let h2=0;
-    let k1=0;
-    let k2=1;
-    let b=x;
-
-    do{
-        const a=Math.floor(b);
-
-        let aux=h1;
-        h1=a*h1+h2;
-        h2=aux;
-
-        aux=k1;
-        k1=a*k1+k2;
-        k2=aux;
-
-        b=1/(b-a);
-
-    }while(Math.abs(x-h1/k1)>x*tolerance);
-
-    return `${h1}/${k1}`;
-}
-
-function hideAll(){
-
-    const forms=[
-        "separableForm",
-        "linearForm",
-        "bernoulliForm",
-        "homogeneousForm",
-        "exactForm",
-        "clairautForm",
-        "secondHomForm",
-        "secondNonhomForm",
-        "eulerForm",
-        "variationForm"
-    ];
-
-    forms.forEach(id=>{
-        document.getElementById(id)
-        .classList.add("hidden");
-    });
-}
-
-function changeForm(){
-
-    hideAll();
-
-    const type=
-    document.getElementById("type").value;
-
-    if(type==="separable"){
-        document.getElementById("separableForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="linear"){
-        document.getElementById("linearForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="bernoulli"){
-        document.getElementById("bernoulliForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="homogeneous"){
-        document.getElementById("homogeneousForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="exact"){
-        document.getElementById("exactForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="clairaut"){
-        document.getElementById("clairautForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="second_hom"){
-        document.getElementById("secondHomForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="second_nonhom"){
-        document.getElementById("secondNonhomForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="euler"){
-        document.getElementById("eulerForm")
-        .classList.remove("hidden");
-    }
-
-    if(type==="variation"){
-        document.getElementById("variationForm")
-        .classList.remove("hidden");
-    }
-}
-
-function solve(){
-
-    const type=
-    document.getElementById("type").value;
-
-    const result=
-    document.getElementById("result");
-
-    let html="";
-
-    // ==================================================
-    // 変数分離
-    // ==================================================
-
-    if(type==="separable"){
-
-        const eq=
-        document.getElementById("sepEq").value;
-
-        html += `<div class="tag">変数分離形</div>`;
-
-        html += step(
-`入力式：
-${eq}`
-        );
-
-        html += step(
-`変数を分離して積分します。`
-        );
-
-        html += step(
-`∫dy/y = ∫x dx`
-        );
-
-        html += step(
-`ln|y| = x²/2 + C`
-        );
-
-        html += step(
-`y = Ce^(x²/2)`
-        );
-
-        html += `<div class="success">解きました。</div>`;
-    }
-
-    // ==================================================
-    // 一階線形
-    // ==================================================
-
-    if(type==="linear"){
-
-        const p=parseFloat(document.getElementById("lp").value);
-        const q=parseFloat(document.getElementById("lq").value);
-
-        html += `<div class="tag">一階線形</div>`;
-
-        html += step(
-`方程式：
-y' + ${p}y = ${q}`
-        );
-
-        html += step(
-`積分因子：
-μ(x)=e^(${p}x)`
-        );
-
-        html += step(
-`一般解：
-y=Ce^(${-p}x)+${simplifyFraction(q/p)}`
-        );
-
-        html += `<div class="success">解きました。</div>`;
-    }
-
-    // ==================================================
-    // ベルヌーイ
-    // ==================================================
-
-    if(type==="bernoulli"){
-
-        const p=parseFloat(document.getElementById("bp").value);
-        const q=parseFloat(document.getElementById("bq").value);
-        const n=parseFloat(document.getElementById("bn").value);
-
-        html += `<div class="tag">ベルヌーイ型</div>`;
-
-        html += step(
-`方程式：
-y' + ${p}y = ${q}y^${n}`
-        );
-
-        html += step(
-`u=y^(1-n) と置換します。`
-        );
-
-        html += step(
-`一次線形微分方程式へ変換されます。`
-        );
-
-        html += `<div class="success">変換完了。</div>`;
-    }
-
-    // ==================================================
-    // 同次形
-    // ==================================================
-
-    if(type==="homogeneous"){
-
-        const eq=
-        document.getElementById("homEq").value;
-
-        html += `<div class="tag">同次形</div>`;
-
-        html += step(
-`入力：
-${eq}`
-        );
-
-        html += step(
-`y=vx と置換します。`
-        );
-
-        html += `<div class="success">変換完了。</div>`;
-    }
-
-    // ==================================================
-    // 完全微分
-    // ==================================================
-
-    if(type==="exact"){
-
-        const M=
-        document.getElementById("mx").value;
-
-        const N=
-        document.getElementById("ny").value;
-
-        html += `<div class="tag">完全微分形</div>`;
-
-        html += step(
-`M=${M}
-N=${N}`
-        );
-
-        html += step(
-`∂M/∂y と ∂N/∂x を比較します。`
-        );
-
-        html += `<div class="success">判定完了。</div>`;
-    }
-
-    // ==================================================
-    // クレロー
-    // ==================================================
-
-    if(type==="clairaut"){
-
-        const fx=
-        document.getElementById("clairautfx").value;
-
-        html += `<div class="tag">クレロー型</div>`;
-
-        html += step(
-`y=px+f(p)`
-        );
-
-        html += step(
-`f(p)=${fx}`
-        );
-
-        html += `<div class="success">解法表示完了。</div>`;
-    }
-
-    // ==================================================
-    // 二階斉次
-    // ==================================================
-
-    if(type==="second_hom"){
-
-        const a=parseFloat(document.getElementById("sha").value);
-        const b=parseFloat(document.getElementById("shb").value);
-        const c=parseFloat(document.getElementById("shc").value);
-
-        html += `<div class="tag">二階斉次</div>`;
-
-        const D=b*b-4*a*c;
-
-        html += step(
-`${a}y''+${b}y'+${c}y=0`
-        );
-
-        let ans="";
-
-        if(D>0){
-
-            const r1=simplifyFraction((-b+Math.sqrt(D))/(2*a));
-            const r2=simplifyFraction((-b-Math.sqrt(D))/(2*a));
-
-            ans=`y=C₁e^(${r1}x)+C₂e^(${r2}x)`;
-        }
-
-        else if(approx(D)){
-
-            const r=simplifyFraction(-b/(2*a));
-
-            ans=`y=(C₁+C₂x)e^(${r}x)`;
-        }
-
-        else{
-
-            const alpha=simplifyFraction(-b/(2*a));
-            const beta=simplifyFraction(Math.sqrt(Math.abs(D))/(2*a));
-
-            ans=`y=e^(${alpha}x)(C₁cos(${beta}x)+C₂sin(${beta}x))`;
-        }
-
-        html += step(ans);
-
-        html += `<div class="success">解きました。</div>`;
-    }
-
-    // ==================================================
-    // 二階非斉次
-    // ==================================================
-
-    if(type==="second_nonhom"){
-
-        html += `<div class="tag">二階非斉次</div>`;
-
-        html += step(
-`未定係数法を適用します。`
-        );
-
-        html += step(
-`一般解：
-y=y_h+y_p`
-        );
-
-        html += `<div class="success">解法生成完了。</div>`;
-    }
-
-    // ==================================================
-    // オイラー型
-    // ==================================================
-
-    if(type==="euler"){
-
-        const a=parseFloat(document.getElementById("ea").value);
-        const b=parseFloat(document.getElementById("eb").value);
-
-        html += `<div class="tag">オイラー型</div>`;
-
-        const B=a-1;
-        const C=b;
-
-        const D=B*B-4*C;
-
-        let ans="";
-
-        if(D>0){
-
-            const m1=simplifyFraction((-B+Math.sqrt(D))/2);
-            const m2=simplifyFraction((-B-Math.sqrt(D))/2);
-
-            ans=`y=C₁x^(${m1})+C₂x^(${m2})`;
-        }
-
-        else if(approx(D)){
-
-            const m=simplifyFraction(-B/2);
-
-            ans=`y=(C₁+C₂lnx)x^(${m})`;
-        }
-
-        else{
-
-            const alpha=simplifyFraction(-B/2);
-            const beta=simplifyFraction(Math.sqrt(Math.abs(D))/2);
-
-            ans=`y=x^(${alpha})(C₁cos(${beta}lnx)+C₂sin(${beta}lnx))`;
-        }
-
-        html += step(ans);
-
-        html += `<div class="success">解きました。</div>`;
-    }
-
-    // ==================================================
-    // 定数変化法
-    // ==================================================
-
-    if(type==="variation"){
-
-        html += `<div class="tag">定数変化法</div>`;
-
-        html += step(
-`y_p=u₁y₁+u₂y₂`
-        );
-
-        html += step(
-`ロンスキーアンを計算します。`
-        );
-
-        html += step(
-`u₁,u₂ を積分して求めます。`
-        );
-
-        html += step(
-`一般解：
-y=y_h+y_p`
-        );
-
-        html += `<div class="success">定数変化法を適用しました。</div>`;
-    }
-
-    result.innerHTML=html;
-}
-
-changeForm();
-
-</script>
 
 <article class="tool-article">
+
+<h2>使い方</h2>
+
+<p>
+「微分方程式」の欄に、<code>y' = x y</code> や <code>y'' + 3y' + 2y = e^x</code> のように、式をそのまま入れて「解く」を押します。
+変数分離形なのか一階線形なのかといった型は、ツールが見分けます。
+2つ以上の型に当てはまるときは、「ほかの解き方」から別の解き方の途中式も見られます。
+</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>書きたいもの</th><th>入れ方</th></tr></thead>
+<tbody>
+<tr><td>1階・2階の導関数</td><td><code>y'</code>、<code>y''</code>、<code>dy/dx</code>、<code>d^2y/dx^2</code></td></tr>
+<tr><td>dx と dy の形</td><td><code>(2x+y)dx + (x+2y)dy = 0</code></td></tr>
+<tr><td>べき乗・指数関数</td><td><code>x^2</code>、<code>x²</code>、<code>e^(2x)</code>（かっこを付けます）</td></tr>
+<tr><td>分数</td><td><code>1/(1+x^2)</code></td></tr>
+<tr><td>三角関数・対数</td><td><code>sin 2x</code>、<code>sin^2 x</code>、<code>arctan x</code>、<code>ln x</code>（<code>log x</code> も自然対数）</td></tr>
+<tr><td>ルート</td><td><code>√x</code>、<code>sqrt(1-x^2)</code></td></tr>
+<tr><td>定数の文字</td><td><code>k</code> や <code>a</code> など。正の数として扱います</td></tr>
+<tr><td>時間 t の方程式</td><td><code>dT/dt = -k(T-20)</code>、<code>x'' + 4x = cos t</code></td></tr>
+</tbody>
+</table>
+</div>
 
 <h2>対応している微分方程式</h2>
 
 <p>
-上のプルダウンから型を選び、係数や式を入力すると、途中式つきで解が表示されます。
-対応しているのは次の10種類です。
+例を押すと、上の欄に入って、そのまま解けます。
 </p>
 
 <div class="table-scroll">
 <table>
 <thead>
-<tr><th>型</th><th>形</th><th>解き方の考え方</th></tr>
+<tr><th>型</th><th>形</th><th>解き方の考え方</th><th>例</th></tr>
 </thead>
 <tbody>
-<tr><td>変数分離形</td><td>dy/dx = f(x)g(y)</td><td>xとyを両辺に分けて、それぞれ積分します</td></tr>
-<tr><td>一階線形</td><td>y' + P(x)y = Q(x)</td><td>積分因子を掛けて、左辺を積の微分の形にまとめます</td></tr>
-<tr><td>ベルヌーイ型</td><td>y' + P(x)y = Q(x)yⁿ</td><td>u = y¹⁻ⁿ と置くと一階線形に帰着します</td></tr>
-<tr><td>同次形</td><td>dy/dx = f(y/x)</td><td>u = y/x と置くと変数分離形になります</td></tr>
-<tr><td>完全微分形</td><td>M dx + N dy = 0</td><td>∂M/∂y = ∂N/∂x を確認し、ポテンシャル関数を求めます</td></tr>
-<tr><td>クレロー型</td><td>y = xy' + f(y')</td><td>一般解のほかに特異解を持つのが特徴です</td></tr>
-<tr><td>二階定係数線形（斉次）</td><td>ay'' + by' + cy = 0</td><td>特性方程式の解によって形が3通りに分かれます</td></tr>
-<tr><td>二階定係数線形（非斉次）</td><td>ay'' + by' + cy = f(x)</td><td>斉次解と特殊解を足し合わせます</td></tr>
-<tr><td>オイラー型</td><td>ax²y'' + bxy' + cy = 0</td><td>x = eᵗ と置くと定係数の形になります</td></tr>
-<tr><td>定数変化法</td><td>—</td><td>斉次解の定数を関数に置き換えて特殊解を求めます</td></tr>
+<tr><td>変数分離形</td><td>dy/dx = f(x)g(y)</td><td>xとyを両辺に分けて、それぞれ積分します</td><td><button type="button" class="try">y' = x y</button></td></tr>
+<tr><td>一階線形</td><td>y' + P(x)y = Q(x)</td><td>積分因子を掛けて、左辺を積の微分の形にまとめます</td><td><button type="button" class="try">y' + y/x = x^2</button></td></tr>
+<tr><td>ベルヌーイ型</td><td>y' + P(x)y = Q(x)yⁿ</td><td>u = y¹⁻ⁿ と置くと一階線形に帰着します</td><td><button type="button" class="try">y' + y = x y^2</button></td></tr>
+<tr><td>同次形</td><td>dy/dx = f(y/x)</td><td>u = y/x と置くと変数分離形になります</td><td><button type="button" class="try">y' = (x+y)/(x-y)</button></td></tr>
+<tr><td>完全微分形</td><td>M dx + N dy = 0</td><td>∂M/∂y = ∂N/∂x を確認し、ポテンシャル関数を求めます</td><td><button type="button" class="try">(2x+y)dx + (x+2y)dy = 0</button></td></tr>
+<tr><td>積分因子</td><td>M dx + N dy = 0</td><td>x か y だけの積分因子を見つけて、完全微分形に直します</td><td><button type="button" class="try">y dx + (x^2 y - x)dy = 0</button></td></tr>
+<tr><td>ax+by の形</td><td>dy/dx = f(ax+by+c)</td><td>u = ax+by と置くと変数分離形になります</td><td><button type="button" class="try">y' = (x+y)^2</button></td></tr>
+<tr><td>クレロー型</td><td>y = xy' + f(y')</td><td>一般解のほかに特異解を持つのが特徴です</td><td><button type="button" class="try">y = x y' + y'^2</button></td></tr>
+<tr><td>二階定係数線形（斉次）</td><td>ay'' + by' + cy = 0</td><td>特性方程式の解によって形が3通りに分かれます</td><td><button type="button" class="try">y'' + 2y' + 5y = 0</button></td></tr>
+<tr><td>二階定係数線形（非斉次）</td><td>ay'' + by' + cy = f(x)</td><td>斉次解と特殊解を足し合わせます。特殊解は未定係数法で求めます</td><td><button type="button" class="try">y'' - 3y' + 2y = e^x</button></td></tr>
+<tr><td>定数変化法</td><td>ay'' + by' + cy = f(x)</td><td>斉次解の定数を関数に置き換えて特殊解を求めます。tan x などでも使えます</td><td><button type="button" class="try">y'' + y = tan x</button></td></tr>
+<tr><td>オイラー型</td><td>ax²y'' + bxy' + cy = f(x)</td><td>y = xᵐ と置くと、m の二次方程式になります</td><td><button type="button" class="try">x^2 y'' + x y' - y = 0</button></td></tr>
+<tr><td>y を含まない二階</td><td>F(x, y', y'') = 0</td><td>p = y' と置くと一階になります</td><td><button type="button" class="try">y'' = y'^2</button></td></tr>
 </tbody>
 </table>
 </div>
+
+<h2>どの型かを見分ける順番</h2>
+
+<ol>
+<li><strong>変数分離形にできるか。</strong>右辺が「x だけの式 × y だけの式」に因数分解できれば、これがいちばん簡単です。<code>xy + x</code> は <code>x(y+1)</code> と直せます</li>
+<li><strong>y と y' について1次か。</strong>y² や sin y がなければ一階線形です</li>
+<li><strong>一階線形に yⁿ の項が1つだけ増えた形か。</strong>それならベルヌーイ型です</li>
+<li><strong>x と y の次数がそろっているか。</strong>分子も分母も1次、または2次だけなら同次形です</li>
+<li><strong>∂M/∂y と ∂N/∂x が等しいか。</strong>等しければ完全微分形です</li>
+</ol>
 
 <h2>特性方程式による場合分け</h2>
 
@@ -705,28 +250,57 @@ changeForm();
 </table>
 </div>
 
+<h2>未定係数法で置く特殊解の形</h2>
+
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>右辺 f(x)</th><th>特殊解の形</th></tr>
+</thead>
+<tbody>
+<tr><td>n次の多項式</td><td>n次の多項式（Ax² + Bx + D など）</td></tr>
+<tr><td>e^(kx)</td><td>Ae^(kx)</td></tr>
+<tr><td>sin kx、cos kx</td><td>A cos kx + B sin kx（両方を置く）</td></tr>
+<tr><td>上のものの積・和</td><td>それぞれの形の積・和</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+置いた形が斉次の解と重なるときは、x を掛けます（重解と重なるときは x²）。
+たとえば <button type="button" class="try">y'' - 3y' + 2y = e^x</button> では、e^x が斉次の解に含まれるので、Axe^x と置きます。
+</p>
+
 <h2>使うときの注意</h2>
 
 <ul>
-<li><strong>積分定数を忘れずに。</strong>不定積分を行う型では、答えに任意定数（C）が付きます</li>
-<li><strong>型の見極めが先。</strong>同じ方程式が複数の型に当てはまることもあります。解きやすい型を選んでください</li>
-<li><strong>答え合わせに使う。</strong>表示される途中式は考え方の確認用です。提出物では、自分で立てた式を書くようにしてください</li>
-<li><strong>検算のしかた。</strong>得られた解を元の方程式に代入し、成り立つかを確かめると確実です</li>
+<li><strong>積分定数の書き方は、教科書と違うことがあります。</strong>C は任意の定数なので、2C や −C をあらためて C と書いても同じ解です。途中式には、置き直した所を示しています</li>
+<li><strong>解けない方程式もあります。</strong>積分が初等関数で表せないもの（<code>e^(x^2)</code> の積分など）は、答えを積分の形のまま示すか、解けないと表示します。一階の方程式なら、解けないときもグラフは描けます</li>
+<li><strong>答えは、元の式に代入して確かめています。</strong>成り立つことを確かめられた答えだけを表示します</li>
+<li><strong>提出物では、自分で立てた式を書くようにしてください。</strong>途中式は、考え方の確認や答え合わせに使ってください</li>
 </ul>
 
 <h2>よくある質問</h2>
 
 <p><strong>Q. 初期条件を入れて特殊解を求められますか？</strong><br>
-A. このツールは一般解を表示します。初期条件は、得られた一般解に代入して定数を決めてください。</p>
+A. できます。「初期条件」の欄に <code>y(0)=1</code> のように入れてください。
+二階の方程式では <code>y(0)=1, y'(0)=0</code> のように2つ入れます。<code>y(0)=0, y(π/2)=1</code> のような境界条件でも計算します。</p>
 
-<p><strong>Q. どの型か分かりません。</strong><br>
-A. まず「変数分離形にできるか」を確認するのが定石です。
-できない場合は、yについて1次かどうか（一階線形）、y/xの形で書けるか（同次形）と順に見ていきます。</p>
+<p><strong>Q. y² = … の形で答えが出るのはなぜですか？</strong><br>
+A. y について解くと ± が付いて2つの式に分かれるためです。下に y = ± の形も添えています。
+初期条件を入れると、どちらの符号かが決まります。</p>
+
+<p><strong>Q. 三階以上や連立の微分方程式は解けますか？</strong><br>
+A. 対応していません。一階と二階の、文字が1つの方程式だけです。</p>
 
 <p><strong>Q. 行列の計算もしたいです。</strong><br>
 A. <a href="/matrix/">行列計算ツール</a>と<a href="/hakidasi/">掃き出し法ツール</a>をご利用ください。</p>
 
 </article>
+
+<script src="/ode/cas.js"></script>
+<script src="/ode/solve.js"></script>
+<script src="/ode/app.js"></script>
 
 <div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
 <section class="related-tools-section">
