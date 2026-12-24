@@ -190,7 +190,7 @@
         text-align: center;
       }
 
-      /* 300×250 を、広い画面では2つ横に、狭い画面では1つ */
+      /* 300×250 を広い画面では2つ横に狭い画面では1つ */
       .td-ad-end .td-ad-pair {
         display: flex;
         flex-wrap: wrap;
@@ -209,7 +209,7 @@
         text-align: left;
       }
 
-      /* 白い枠の外に出したときは、記事途中の枠と同じく中央にそろえる */
+      /* 白い枠の外に出したときは記事途中の枠と同じく中央にそろえる */
       .td-ad-share.td-ad-share-out {
         margin: 24px 0;
         text-align: center;
@@ -312,8 +312,8 @@
         bottom: 122px;
       }
 
-      /* 右レールが出ている画面では、レールの下に潜り込ませない。
-         レールの無いページ（トップなど）では、画面の右端まで伸ばす */
+      /* 右レールが出ている画面ではレールの下に潜り込ませない。
+         レールの無いページ（トップなど）では画面の右端まで伸ばす */
       @media (min-width: 1200px) {
         body:has(.td-rail) .td-ad-sticky {
           right: 300px;

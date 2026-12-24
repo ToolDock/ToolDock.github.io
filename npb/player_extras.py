@@ -91,7 +91,7 @@ def devs_section(name, kind, dv):
              f'<p>{esc(text)}</p>'
              f"<div class='tbl-wrap'><table class='stats dev'><thead><tr><th>年度</th><th class='tm'>球団</th>{head}</tr></thead>"
              f"<tbody>{''.join(body)}</tbody></table></div>"
-             f'<p class="note">・偏差値は、同じ年・同じリーグで{unit}に到達した選手の中で計算しています（50が平均、70以上は青字）。'
+             f'<p class="note">・偏差値は同じ年・同じリーグで{unit}に到達した選手の中で計算しています（50が平均、70以上は青字）。'
              + ('小さいほど良い成績（防御率・WHIP）は、高いほど良いにそろえています。' if kind == "p" else "") + '<br>'
              f'・下の小さい数字は、その年の成績とリーグ内の順位です。'
              f'<a href="/hensachi/?{"kind=pit&amp;" if kind == "p" else ""}name={esc(q)}">偏差値ランキングで見る</a></p>')

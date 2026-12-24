@@ -805,7 +805,7 @@ def page(title, desc, canonical, h1_html, body, extra_head="", h1_text=None, ban
 <div class="container">
 {body}
 <footer class="disclaimer">
-成績はNPB（日本野球機構）公式サイトの個人成績をもとに、当サイトが独自に集計・計算したものです。
+成績はNPB（日本野球機構）公式サイトの個人成績をもとに当サイトが独自に集計・計算したものです。
 選手の照合はNPBの在籍者名簿（在籍した年・球団・改名の履歴）で行っています。
 </footer>
 </div>

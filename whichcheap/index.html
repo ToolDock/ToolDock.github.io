@@ -233,7 +233,7 @@ body{ background:var(--bg); margin:0; padding:20px; color:var(--ink); }
             var c = $("items").children[i], p = c.querySelector(".unit");
             c.classList.toggle("best", r.ok && same(r));
             p.textContent = "";
-            if (!r.ok) { p.textContent = "量と値段を入れると、単価が出ます。"; return; }
+            if (!r.ok) { p.textContent = "量と値段を入れると単価が出ます。"; return; }
             var bs = basis(r.kind, ok.filter(function (o) { return o.kind === r.kind; }));
             p.append(bs[1] + "あたり ", el("b", "", yen(r.per * bs[0])));
             var it = items[i], extra = [];
@@ -268,7 +268,7 @@ body{ background:var(--bg); margin:0; padding:20px; color:var(--ink); }
             var ul = el("ul");
             rest.forEach(function (r) {
                 var diff = (r.per / w.per - 1) * 100, even = w.per * r.q;
-                ul.append(el("li", "", r.name + "は、単価が" + (diff < 10 ? diff.toFixed(1) : Math.round(diff)) + "%高い（" + amountText(r.q, r.kind, ok) + "分で" + whole(r.pay - even) + "の差）"));
+                ul.append(el("li", "", r.name + "は単価が" + (diff < 10 ? diff.toFixed(1) : Math.round(diff)) + "%高い（" + amountText(r.q, r.kind, ok) + "分で" + whole(r.pay - even) + "の差）"));
             });
             out.append(ul);
         }

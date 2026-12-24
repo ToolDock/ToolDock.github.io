@@ -172,7 +172,7 @@ td.num{ text-align:right; white-space:nowrap; }
         let age = now.getFullYear() - bd.getFullYear(); if (now < new Date(now.getFullYear(), bd.getMonth(), bd.getDate())) age--;
         const days = Math.max(0, (end - now) / 86400000), yrs = days / 365.2425;
         if (end <= now) { $("head").textContent = `${life}歳はもう過ぎています。年齢を大きくしてください`; $("cards").innerHTML = ""; $("events").innerHTML = ""; return; }
-        $("head").textContent = `${life}歳まで、あと${fmt(days)}日（約${yrs.toFixed(1)}年）`;
+        $("head").textContent = `${life}歳まであと${fmt(days)}日（約${yrs.toFixed(1)}年）`;
         const lived = (now - bd) / (end - bd);
         $("bar").style.width = (lived * 100).toFixed(1) + "%";
         $("barNote").textContent = `いま${age}歳。人生の${(lived * 100).toFixed(1)}%が過ぎました。`;

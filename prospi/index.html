@@ -2162,7 +2162,7 @@ function edDraw() {
 
 function edOpen() {
     const L = cur();
-    if (!L) { alert("先に画像を入れて、一覧で選んでください。"); return; }
+    if (!L) { alert("先に画像を入れて一覧で選んでください。"); return; }
     const box = $("cutBox");
     ed.home = box.parentNode; ed.next = box.nextSibling;
     $("editor").appendChild(box);
@@ -2347,7 +2347,7 @@ FIELDS.forEach((id) => {
 $("fShape").addEventListener("change", applyShape);
 document.querySelectorAll('input[name="kind"]').forEach((r) => r.addEventListener("change", () => { syncKind(); save(); draw(); }));
 
-twoStepButton($("btnReset"), () => { load(DEFAULTS); save(); draw(); }, "もう一度押すと、文字の入力を初期値に戻します");
+twoStepButton($("btnReset"), () => { load(DEFAULTS); save(); draw(); }, "もう一度押すと文字の入力を初期値に戻します");
 
 /* ======================================================
    保存

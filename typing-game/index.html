@@ -916,7 +916,7 @@ function renderAna() {
   const pa = a.pat;
   if (pa.alt[0] >= 10 && pa.finger[0] >= 5) {
     const d = pa.finger[1] / pa.finger[0] - pa.alt[1] / pa.alt[0];
-    h += `<div class="note">同じ指で別のキーを続けるときは、左右交互より平均 <strong>${f0(d)}ms</strong> ${d >= 0 ? "遅くなっています" : "速く打てています"}。</div>`;
+    h += `<div class="note">同じ指で別のキーを続けるときは左右交互より平均 <strong>${f0(d)}ms</strong> ${d >= 0 ? "遅くなっています" : "速く打てています"}。</div>`;
   }
   h += `</div></div>`;
 
@@ -929,7 +929,7 @@ function renderAna() {
     return opts.length && used[0].length > Math.min(...opts.map(x => x.length));
   });
   h += `<h3>ローマ字のクセ<span>何通りかの打ち方がある文字で、どれを使ったか</span></h3>`;
-  if (!hb.length) h += `<div class="empty">日本語の問題を打つと、ここに出ます</div>`;
+  if (!hb.length) h += `<div class="empty">日本語の問題を打つとここに出ます</div>`;
   else {
     hb.sort((x, y) => Object.values(y[1]).reduce((s, v) => s + v, 0) - Object.values(x[1]).reduce((s, v) => s + v, 0));
     h += `<div class="tbl-scroll"><table class="t"><thead><tr><th>文字</th><th>使った打ち方</th><th>最短</th></tr></thead><tbody>`;
@@ -1008,7 +1008,7 @@ function histSvg(runs) {
 function bindClear() {
   const b = $("clearBtn"); if (!b) return;
   b.onclick = () => {
-    if (!twoStepArm(b, "もう一度押すと、記録・分析・ローマ字のクセをすべて消します")) return;
+    if (!twoStepArm(b, "もう一度押すと記録・分析・ローマ字のクセをすべて消します")) return;
     S.hist = []; S.agg = emptyAgg(); S.pref = {}; save();
     renderHist(); renderAna();
   };
@@ -1026,7 +1026,7 @@ function renderRankBox() {
   if (!R.ranked) {
     name.disabled = btn.disabled = true;
     msg.className = "rank-msg";
-    msg.textContent = S.opt.weak ? "苦手なキーの出題がオンの回は、ランキングの対象外です。" : "ランキングにつながっていなかったため、この回は登録できません。";
+    msg.textContent = S.opt.weak ? "苦手なキーの出題がオンの回はランキングの対象外です。" : "ランキングにつながっていなかったためこの回は登録できません。";
     return;
   }
   name.disabled = btn.disabled = R.sent;
@@ -1068,7 +1068,7 @@ function loadRanking() {
       let h = `<div class="tbl-scroll"><table class="t"><thead><tr><th class="r">順位</th><th>名前</th><th class="r">スコア</th><th>段位</th><th class="r">速さ</th><th class="r">正確率</th><th>登録日</th></tr></thead><tbody>`;
       h += j.list.map(r => `<tr${r.me ? ' class="me"' : ""}><td class="r">${r.r}</td><td>${esc(r.n)}</td><td class="r">${f0(r.s)}</td><td>${rankOf(r.s)}</td><td class="r">${f0(r.k)}</td><td class="r">${r.a}%</td><td class="tnum">${esc(r.d)}</td></tr>`).join("");
       h += `</tbody></table></div>`;
-      h += `<div class="note">${j.total}人が登録しています。上位${j.list.length}人を表示。${j.me ? `あなたは <strong>${j.me.r}位</strong>（${f0(j.me.s)}）です。` : "ランキング対象の回を打ち終えると、結果の下から登録できます。"}</div>`;
+      h += `<div class="note">${j.total}人が登録しています。上位${j.list.length}人を表示。${j.me ? `あなたは <strong>${j.me.r}位</strong>（${f0(j.me.s)}）です。` : "ランキング対象の回を打ち終えると結果の下から登録できます。"}</div>`;
       $("rankList").innerHTML = h;
     })
     .catch(() => { if (my === rankReq) $("rankList").innerHTML = `<div class="empty" style="padding:12px 0">読み込めませんでした</div>`; });

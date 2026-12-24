@@ -383,7 +383,7 @@ $("reset").onclick = () => {
 let shareBox = null;
 function shareText() {
   const ls = lines().slice(0, 3).map(([it, n]) => it[1] + (n > 1 ? "×" + n : "")).join("、");
-  return ls ? `💰 宝くじ${yen(budget)}が当たったら…${ls}を買って、残り${yen(left())}！${verdict()}` : `💰 宝くじ${yen(budget)}が当たったら何に使う？`;
+  return ls ? `💰 宝くじ${yen(budget)}が当たったら…${ls}を買って残り${yen(left())}！${verdict()}` : `💰 宝くじ${yen(budget)}が当たったら何に使う？`;
 }
 function share() {
   if (!window.TDShare) return;

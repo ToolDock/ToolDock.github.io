@@ -503,11 +503,11 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     { id: "bat3", name: "素振り1000回", desc: "1回で集まるファンが2倍", cost: 15000, need: s => s.clicks >= 500, click: 2 },
     { id: "bat4", name: "特注のマイバット", desc: "1回で集まるファンが2倍", cost: 5e6, need: s => s.clicks >= 2000, click: 2 },
     { id: "bat5", name: "伝説の一本足", desc: "1回で集まるファンが2倍", cost: 5e9, need: s => s.clicks >= 5000, click: 2 },
-    { id: "swing1", name: "スイング解析", desc: "1回のスイングに、毎秒のファンの1%が加わる", cost: 50000, need: () => fpsBase() >= 50, pct: 0.01 },
-    { id: "swing2", name: "4番打者の心得", desc: "1回のスイングに、毎秒のファンの1%がさらに加わる", cost: 5e6, need: () => fpsBase() >= 2000, pct: 0.01 },
-    { id: "swing3", name: "スター選手の看板", desc: "1回のスイングに、毎秒のファンの2%がさらに加わる", cost: 5e8, need: () => fpsBase() >= 1e5, pct: 0.02 },
-    { id: "swing4", name: "国民的スラッガー", desc: "1回のスイングに、毎秒のファンの3%がさらに加わる", cost: 5e11, need: () => fpsBase() >= 1e7, pct: 0.03 },
-    { id: "swing5", name: "宇宙一の打者", desc: "1回のスイングに、毎秒のファンの5%がさらに加わる", cost: 5e14, need: () => fpsBase() >= 1e9, pct: 0.05 },
+    { id: "swing1", name: "スイング解析", desc: "1回のスイングに毎秒のファンの1%が加わる", cost: 50000, need: () => fpsBase() >= 50, pct: 0.01 },
+    { id: "swing2", name: "4番打者の心得", desc: "1回のスイングに毎秒のファンの1%がさらに加わる", cost: 5e6, need: () => fpsBase() >= 2000, pct: 0.01 },
+    { id: "swing3", name: "スター選手の看板", desc: "1回のスイングに毎秒のファンの2%がさらに加わる", cost: 5e8, need: () => fpsBase() >= 1e5, pct: 0.02 },
+    { id: "swing4", name: "国民的スラッガー", desc: "1回のスイングに毎秒のファンの3%がさらに加わる", cost: 5e11, need: () => fpsBase() >= 1e7, pct: 0.03 },
+    { id: "swing5", name: "宇宙一の打者", desc: "1回のスイングに毎秒のファンの5%がさらに加わる", cost: 5e14, need: () => fpsBase() >= 1e9, pct: 0.05 },
     { id: "hr1", name: "ホームランテラス", desc: "ホームランの出る確率 +3%", cost: 2e5, need: s => s.hr >= 5, hr: 0.03 },
     { id: "hr2", name: "ラッキーゾーン", desc: "ホームランの出る確率 +3%", cost: 2e8, need: s => s.hr >= 50, hr: 0.03 },
     { id: "hrx", name: "場外弾の賞金", desc: "ホームランのファンが10倍 → 20倍", cost: 2e10, need: s => s.hr >= 200, hrx: 20 },
@@ -544,7 +544,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     { id: "fs", name: "ファンサの達人", desc: lv => "ファンサービスの出る間隔 -15%（いま -" + lv * 15 + "%）", max: 3, cost: lv => 3 * Math.pow(2, lv) },
     { id: "game", name: "名将", desc: lv => "試合の勝率 +3%（いま +" + lv * 3 + "%）", max: 5, cost: lv => 2 * (lv + 1) },
     { id: "offline", name: "常勝軍団の貯金", desc: lv => ["留守中のペース 50%→75%、上限 8→16時間", "留守中のペース 75%→100%、上限 16→24時間", "最大"][lv], max: 2, cost: lv => [3, 8][lv] },
-    { id: "start", name: "名門の伝統", desc: () => "新しいシーズンを、少年野球教室・応援団・売店を10ずつ持って始める", max: 1, cost: () => 3 },
+    { id: "start", name: "名門の伝統", desc: () => "新しいシーズンを少年野球教室・応援団・売店を10ずつ持って始める", max: 1, cost: () => 3 },
     { id: "keep", name: "伝統の継承", desc: lv => lv >= 3 ? "優勝しても施設の 50% を持ち越す（最大）" : "優勝しても施設の " + KEEP[lv + 1] * 100 + "% を持ち越す（いま " + KEEP[lv] * 100 + "%）", max: 3, cost: lv => [10, 25, 50][lv] },
   ];
 
@@ -727,7 +727,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
   HA("x_night", "深夜の素振り", "夜中の0時〜4時にバットを振った", s => (s.sec.night || 0) >= 1);
   HA("x_bday", "野球の日", "8月9日に来場した", s => (s.sec.baseballDay || 0) >= 1);
   HA("x_newyear", "初素振り", "1月1日に来場した", s => (s.sec.newYear || 0) >= 1);
-  HA("x_anniv", "球団創立記念日", "球団をつくった日に、1年後も来場した", s => (s.sec.anniv || 0) >= 1);
+  HA("x_anniv", "球団創立記念日", "球団をつくった日に1年後も来場した", s => (s.sec.anniv || 0) >= 1);
   HA("x_fast", "高速スイング", "1秒に12回バットを振った", s => (s.sec.fast || 0) >= 1);
   HA("x_hrfest", "ホームラン祭り", "10秒以内に5本のホームラン", s => (s.sec.hrFest || 0) >= 1);
   HA("x_bench", "ベンチを温める", "30分間タップせずに見守った", s => (s.sec.bench || 0) >= 1);
@@ -905,7 +905,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     $("townSum").textContent = owned.length ? "合わせて " + totalOwned() + " 施設" : "";
     if (key === townKey) return; townKey = key;
     const box = $("town"); box.textContent = ""; Object.keys(townCv).forEach(k => delete townCv[k]);
-    if (!owned.length) { box.innerHTML = '<div class="empty">「施設」のタブで施設を建てると、ここに並んでいきます。強化すると見た目も豪華になります。</div>'; return; }
+    if (!owned.length) { box.innerHTML = '<div class="empty">「施設」のタブで施設を建てるとここに並んでいきます。強化すると見た目も豪華になります。</div>'; return; }
     owned.forEach(b => {
       const row = document.createElement("div"); row.className = "kc-row";
       const l = document.createElement("span"); l.className = "lbl"; row.appendChild(l);
@@ -1087,7 +1087,7 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     const add = pennantsFor(S.allTime) - S.flags; if (add < 1 || retirePending) return;
     const keep = KEEP[pk("keep")];
     const wb = winBonus();
-    if (!twoStepArm($("win"), "もう一度押すと、優勝してシーズンを終えます（ファン・強化・施設は最初から）", 6000)) { toast("ペナント +" + add + "本、殿堂ポイント +" + hallGain(add, wb) + "pt。ファン・強化は最初から、施設は" + (keep ? Math.round(keep * 100) + "%を残して" : "") + "最初からになります"); return; }
+    if (!twoStepArm($("win"), "もう一度押すと、優勝してシーズンを終えます（ファン・強化・施設は最初から）", 6000)) { toast("ペナント +" + add + "本、殿堂ポイント +" + hallGain(add, wb) + "pt。ファン・強化は最初から施設は" + (keep ? Math.round(keep * 100) + "%を残して" : "") + "最初からになります"); return; }
     if (!S.rookies.length) { finishWin(-1); return; }
     retirePending = true; w8();
     const used = S.retired.map(r => r.no);
@@ -1194,13 +1194,13 @@ A. 出てきません。登場する球場・施設・対戦相手はすべて�
     $("upgrades").innerHTML = list.length ? list.map(u => {
       const ok = S.fans >= u.cost, icon = u.icon ? ICON_URL[u.icon] : u.hr || u.hrx ? ICON_URL.star : u.fs || u.fsLong ? ICON_URL.flag : u.win || u.winx ? ICON_URL.trophy : u.milk ? ICON_URL.cap : ICON_URL.bat;
       return `<button type="button" class="kc-item${ok ? " ok" : ""}" data-u="${u.id}"${ok ? "" : " disabled"}><img alt="" src="${icon}"><span><span class="nm">${u.name}</span><span class="ds">${u.desc}</span></span><span class="cost">${fmt(u.cost)}人</span></button>`;
-    }).join("") : '<div class="kc-empty">いま買える強化はありません。バットを振ったり施設を建てたりすると、新しい強化が現れます。</div>';
+    }).join("") : '<div class="kc-empty">いま買える強化はありません。バットを振ったり施設を建てたりすると新しい強化が現れます。</div>';
     $("perks").innerHTML = PERKS.map(p => {
       const lv = pk(p.id), maxed = lv >= p.max, c = maxed ? 0 : p.cost(lv), ok = !maxed && S.lp >= c;
       return `<button type="button" class="kc-item${ok ? " ok" : ""}${maxed ? " maxed" : ""}" data-p="${p.id}"${ok ? "" : " disabled"}><img alt="" src="${ICON_URL.trophy}"><span><span class="nm">${p.name}　Lv${lv}/${p.max}</span><span class="ds">${p.desc(lv)}</span></span><span class="cost">${maxed ? "最大" : c + "pt"}</span></button>`;
     }).join("");
     $("retired").innerHTML = S.retired.length ? S.retired.map(r => "背番号" + r.no + "　" + esc(r.name) + "（" + ROOKIE[r.k][0] + "・シーズン" + r.season + "）").join("<br>")
-      : "優勝のとき、そのシーズンに指名した新人から1人を選んで永久欠番にできます。能力が半分の強さでずっと残ります。";
+      : "優勝のときそのシーズンに指名した新人から1人を選んで永久欠番にできます。能力が半分の強さでずっと残ります。";
     $("achHead").textContent = "実績 " + S.ach.length + " / " + ACH.length + "（生産 +" + Math.round((achMult() - 1) * 1000) / 10 + "%）";
     $("ach").innerHTML = ACH.map(a => { const on = S.ach.indexOf(a.id) >= 0;
       if (a.hidden) return `<div class="${on ? "hidden-on" : "off"}"><b>${on ? esc(a.name) : "隠し実績"}</b>${on ? esc(a.desc) : "条件はひみつ"}</div>`;

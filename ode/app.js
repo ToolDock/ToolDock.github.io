@@ -83,7 +83,7 @@
             a.appendChild(el("p", "t", r.partial ? "答え（積分の形）" : "一般解"));
             a.appendChild(math(r.answer));
             out.appendChild(a);
-            if (r.ok) out.appendChild(el("p", "ok", "✓ 元の方程式に代入して、成り立つことを確かめました"));
+            if (r.ok) out.appendChild(el("p", "ok", "✓ 元の方程式に代入して成り立つことを確かめました"));
             if (r.note) out.appendChild(el("p", "", r.note));
         }
         if (r.initial) {
@@ -204,7 +204,7 @@
             const f = (x, y) => C.ev(r.R, { ...env0, x, y });
             const level = flat(f).filter(y => Math.abs(y) < 500);
             return { f, ic: at0, level, view: range(at0 ? at0[0] : 0, [...level, ...(at0 ? [at0[1]] : [])]),
-                text: `短い線は、その点を通る解の傾きです。色の付いた曲線は解の例${at0 ? "、太い赤の曲線は初期条件を満たす解" : ""}です。${k}` };
+                text: `短い線はその点を通る解の傾きです。色の付いた曲線は解の例${at0 ? "、太い赤の曲線は初期条件を満たす解" : ""}です。${k}` };
         }
         if (r.order === 2 && r.y) {
             const at = Y => x => C.ev(Y, { ...env0, x });

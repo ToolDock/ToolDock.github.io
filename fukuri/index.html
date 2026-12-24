@@ -851,7 +851,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
         var noFee = sim(p, { fee: 0 }).end.v, C = [];
         if (p.fee > 0) C.push("信託報酬など" + pct(p.fee, 2) + "で減る額：<b class=\"warn\">" + man(noFee - E.v) + "</b>");
         C.push("信託報酬などが " + [0.1, 0.5, 1.0, 1.5].map(function (f) { return pct(f, 1) + "なら −" + man(noFee - sim(p, { fee: f }).end.v); }).join("、"));
-        C.push(p.years + "年後の" + man(E.v) + "は、物価が年" + pct(p.infl, 1) + "上がると<b>今のお金で約" + man(E.v / Math.pow(1 + p.infl / 100, p.years)) + "分</b>");
+        C.push(p.years + "年後の" + man(E.v) + "は物価が年" + pct(p.infl, 1) + "上がると<b>今のお金で約" + man(E.v / Math.pow(1 + p.infl / 100, p.years)) + "分</b>");
         $("costOut").innerHTML = ul(C);
 
         /* 逆算 */
@@ -905,7 +905,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
         $("vMid").textContent = man(q(ends, 0.5)); $("yMid").textContent = "上位5％なら " + man(q(ends, 0.95));
         $("vLow").textContent = man(q(ends, 0.05)); $("yLow").textContent = "元本を下回る確率 " + pct(below * 100);
         var L = [];
-        L.push("1,000通りのうち、真ん中は <b>" + man(q(ends, 0.5)) + "</b>（利回りどおりの " + man(S.end.v) + " より" + (q(ends, 0.5) < S.end.v ? "少し下" : "上") + "）。下位30％〜上位30％の幅は " + man(q(ends, 0.3)) + "〜" + man(q(ends, 0.7)) + "。");
+        L.push("1,000通りのうち真ん中は <b>" + man(q(ends, 0.5)) + "</b>（利回りどおりの " + man(S.end.v) + " より" + (q(ends, 0.5) < S.end.v ? "少し下" : "上") + "）。下位30％〜上位30％の幅は " + man(q(ends, 0.3)) + "〜" + man(q(ends, 0.7)) + "。");
         if (p.target) L.push("目標の" + man(p.target) + "に届く確率は <b>" + pct(ends.filter(function (x) { return x >= p.target; }).length / RUNS * 100) + "</b>。");
         if (p.crash.length) L.push("下の「暴落を起こしてみる」の暴落も入っています。");
         $("mcSay").innerHTML = L.join("") + "<span class=\"note\" style=\"display:block;margin-top:4px\">リスク " + pct(p.risk, 1) + "で計算。もう一度作ると少しずつ変わります。</span>";
@@ -1147,7 +1147,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
             h += '<div class="table-scroll" style="margin-top:10px"><table class="yt"><thead><tr><th>' + ly + '年後</th><th>繰り上げ返済</th><th>投資</th></tr></thead><tbody>' +
                 "<tr><td>真ん中（中央値）</td><td>" + man(R.a50) + "</td><td>" + man(R.b50) + "</td></tr><tr><td>悪かった場合（下位10％）</td><td>" + man(R.a10) + "</td><td>" + man(R.b10) + "</td></tr></tbody></table></div>";
             h += "<p class=\"say\">金利が変わると（投資が勝つ確率）：" + (lr * 100 > 4 ? [1, 3, 5, 10, 15] : [0.5, 1, 1.5, 2, 3]).map(function (x) { return x + "％ " + pct(run(x / 100).win * 100); }).join("、") + "</p>";
-            h += "<p class=\"note\">返済が終わったあとは、返済に使っていたお金も投資に回す計算です。住宅ローン控除・団体信用生命保険・手元のお金の余裕は入れていません。金利の高い借金（カードローンなど）は、投資より先に返すのが基本です。</p>";
+            h += "<p class=\"note\">返済が終わったあとは返済に使っていたお金も投資に回す計算です。住宅ローン控除・団体信用生命保険・手元のお金の余裕は入れていません。金利の高い借金（カードローンなど）は投資より先に返すのが基本です。</p>";
             $("kuOut").innerHTML = h;
         });
     }
@@ -1178,7 +1178,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
         L.push("社会保険料控除で減る税金：<b>" + man(saving) + "</b>（所得税" + pct(taxRate * 100) + "・住民税" + (taxRate > 0 ? "10％" : "0％") + "の場合）→ 実質の負担 <b>" + man(net) + "</b>");
         L.push("増える老齢基礎年金：<span class=\"ans\">年 " + yen(perYear) + "</span>（月 " + yen(perYear / 12) + "）を一生");
         L.push("<b>" + Math.ceil(back * 10) / 10 + "歳</b>まで受け取れば元が取れます（受け取り始めて約" + (Math.round((back - start) * 10) / 10) + "年）");
-        L.push(life + "歳まで生きると、受け取る合計は " + man(recv) + "（実質の負担の約" + (Math.round(recv / net * 10) / 10) + "倍）");
+        L.push(life + "歳まで生きると受け取る合計は " + man(recv) + "（実質の負担の約" + (Math.round(recv / net * 10) / 10) + "倍）");
         /* 投資と比べる：実質の負担と同じ額を今から投資し、受け取り開始から同じ額を取り崩して、生きる前提の年齢まで持つか */
         later("tn", function () {
             var ret = num("kuRet", 6), risk = num("kuRisk", 16), M1 = Math.max(0, Math.round((start - age) * 12)), M2 = Math.round((life - start) * 12), N = M1 + M2;
@@ -1225,9 +1225,9 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
             "</tbody></table></div>";
         var best = A <= B ? "今払う" : "特例を使って就職後に追納";
         var L = [];
-        L.push("負担がいちばん少ないのは <b>" + best + "</b>（差 " + man(Math.abs(A - B)) + "）。" + (parent && pr > sr ? "親の税率が高いほど、親が払って控除を受けるほうが有利です。" : "追納が遅れるほど加算額で負担が増えます。"));
-        L.push("特例を使ってその間お金を運用できれば、" + later + "年後の追納までに約" + man(keep) + "増える計算です（利回り" + pct(ret, 1) + "）。手元のお金に余裕がない学生には、特例はとても助かる制度です。");
-        L.push("「特例を使って追納しない」と、" + M + "か月分の年金（年" + yen(pension) + "）がずっと減ります。払わずにほうっておく「未納」は、障害基礎年金を受け取れなくなることがあるので、払えないなら必ず特例を申請してください。");
+        L.push("負担がいちばん少ないのは <b>" + best + "</b>（差 " + man(Math.abs(A - B)) + "）。" + (parent && pr > sr ? "親の税率が高いほど親が払って控除を受けるほうが有利です。" : "追納が遅れるほど加算額で負担が増えます。"));
+        L.push("特例を使ってその間お金を運用できれば、" + later + "年後の追納までに約" + man(keep) + "増える計算です（利回り" + pct(ret, 1) + "）。手元のお金に余裕がない学生には特例はとても助かる制度です。");
+        L.push("「特例を使って追納しない」と、" + M + "か月分の年金（年" + yen(pension) + "）がずっと減ります。払わずにほうっておく「未納」は障害基礎年金を受け取れなくなることがあるので、払えないなら必ず特例を申請してください。");
         $("stOut").innerHTML = h + ul(L);
     }
 
@@ -1250,12 +1250,12 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
         var bottom = path[T1], keep = path[T2].val, sold = bottom.val + pm * (T2 - T1), L = [];
         L.push("<b>" + ev.name + "</b>：高値から約" + ym(T1) + "で −" + pct(ev.d * 100) + "、そこから約" + ym(ev.up) + "で前の高値に戻る値動き（毎月" + yen(pm) + "を積立）");
         if (pm > 0) {
-            L.push("① <b>安値で買えた口数</b>：回復までの" + ym(T2) + "に積み立てた" + man(spent) + "で、高値のまま買った場合の<b>約" + (Math.round(units / spent * 100) / 100) + "倍</b>（平均の買値は高値の約" + pct(spent / units * 100) + "）");
+            L.push("① <b>安値で買えた口数</b>：回復までの" + ym(T2) + "に積み立てた" + man(spent) + "で高値のまま買った場合の<b>約" + (Math.round(units / spent * 100) / 100) + "倍</b>（平均の買値は高値の約" + pct(spent / units * 100) + "）");
             L.push("② <b>戻ったときの含み益</b>（暴落中に買った分）：<span class=\"ans\">＋" + man(units - spent) + "</span>（" + man(spent) + " → " + man(units) + "）");
         }
         if (worst < 0) L.push("いちばん苦しかったとき（暴落から" + ym(worstT) + "後）の含み損：<span class=\"warn\">" + man(worst) + "</span>（投じた" + man(path[worstT].inv) + "に対して −" + pct(Math.abs(worst / path[worstT].inv * 100)) + "）");
-        if (even !== null && pm > 0 && T2 - even >= 1) L.push("株価が戻る<b>約" + ym(T2 - even) + "前</b>（暴落から" + ym(even) + "後）に、損益はプラスに戻っていました");
-        L.push("③ <b>底で慌てて全部売った場合</b>：<span class=\"warn\">" + man(bottom.val - bottom.inv) + "</span>の損失が確定。そのあと積立分を現金でためても、株価が戻った時点で" + man(sold) + "。売らずに続けた場合（" + man(keep) + "）より<b class=\"warn\">" + man(keep - sold) + "</b>少なくなります");
+        if (even !== null && pm > 0 && T2 - even >= 1) L.push("株価が戻る<b>約" + ym(T2 - even) + "前</b>（暴落から" + ym(even) + "後）に損益はプラスに戻っていました");
+        L.push("③ <b>底で慌てて全部売った場合</b>：<span class=\"warn\">" + man(bottom.val - bottom.inv) + "</span>の損失が確定。そのあと積立分を現金でためても株価が戻った時点で" + man(sold) + "。売らずに続けた場合（" + man(keep) + "）より<b class=\"warn\">" + man(keep - sold) + "</b>少なくなります");
         $("evOut").innerHTML = ul(L);
         var step = T2 > 120 ? 12 : (T2 > 36 ? 3 : 1), pts = path.filter(function (x) { return x.t % step === 0 || x.t === T2; });
         draw("evChart", pts.map(function (x) { return x.t + "か月"; }), [
@@ -1268,7 +1268,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
     /* ================= 72の法則（記事の中） ================= */
     function compute72() {
         var r = Math.max(0.1, num("r72", 5)), ex = Math.log(2) / Math.log(1 + r / 100);
-        var h = "<p>年" + pct(r, 1) + "なら、72 ÷ " + r + " ＝ <b>約" + (Math.round(72 / r * 10) / 10) + "年</b>で2倍（正確には" + (Math.round(ex * 10) / 10) + "年）。4倍は約" + (Math.round(ex * 20) / 10) + "年、10倍は約" + (Math.round(Math.log(10) / Math.log(1 + r / 100) * 10) / 10) + "年です。</p>";
+        var h = "<p>年" + pct(r, 1) + "なら72 ÷ " + r + " ＝ <b>約" + (Math.round(72 / r * 10) / 10) + "年</b>で2倍（正確には" + (Math.round(ex * 10) / 10) + "年）。4倍は約" + (Math.round(ex * 20) / 10) + "年、10倍は約" + (Math.round(Math.log(10) / Math.log(1 + r / 100) * 10) / 10) + "年です。</p>";
         h += '<div class="table-scroll"><table><thead><tr><th>利回り</th><th>72の法則</th><th>正確な年数</th><th>30年で何倍</th></tr></thead><tbody>';
         [1, 2, 3, 4, 5, 6, 7, 8, 10, 12].forEach(function (x) { h += "<tr><td>" + x + "％</td><td class=\"n\">" + (Math.round(72 / x * 10) / 10) + "年</td><td class=\"n\">" + (Math.round(Math.log(2) / Math.log(1 + x / 100) * 10) / 10) + "年</td><td class=\"n\">" + (Math.round(Math.pow(1 + x / 100, 30) * 10) / 10) + "倍</td></tr>"; });
         $("r72Out").innerHTML = h + "</tbody></table></div>";
@@ -1356,7 +1356,7 @@ A. 入力はこのブラウザに自動で保存されます。「この条件�
     {
       "@type": "Question",
       "name": "積立の複利計算の式は？",
-      "acceptedAnswer": { "@type": "Answer", "text": "毎月の積立額 ×｛（1＋月利）^月数 − 1｝÷ 月利 です。月利は年利÷12です。元本（初期投資額）がある場合は、元本 ×（1＋月利）^月数 を足します。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "毎月の積立額 ×｛（1＋月利）^月数 − 1｝÷ 月利 です。月利は年利÷12です。元本（初期投資額）がある場合は元本 ×（1＋月利）^月数 を足します。" }
     },
     {
       "@type": "Question",

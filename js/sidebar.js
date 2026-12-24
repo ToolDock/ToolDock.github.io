@@ -198,7 +198,7 @@
       @media ${WIDE} {
         /* 本文の幅（style.css の max-width:900px）は、右レールの余白の外側で数える（content-box）。
            ページ側で * { box-sizing:border-box } にしていると、余白300pxが900pxの中に食い込み、
-           本文が600pxに縮んでいた。あわせて、レールより左の場所の真ん中に寄せる
+           本文が600pxに縮んでいた。あわせてレールより左の場所の真ん中に寄せる
            （ページ側の margin:0 で左に寄ったままになり、右側が大きく空いていた。2026-11-05） */
         body {
           box-sizing: content-box !important;

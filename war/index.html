@@ -472,12 +472,12 @@ A. 保存も送信もされません。計算はすべてブラウザの中で�
     {
       "@type": "Question",
       "name": "WARがマイナスになりました。",
-      "acceptedAnswer": { "@type": "Answer", "text": "控えレベルの選手を出したほうが、チームの得失点が良かったという計算です。出場が少ない選手は、たまたまマイナスになることもよくあります。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "控えレベルの選手を出したほうがチームの得失点が良かったという計算です。出場が少ない選手は、たまたまマイナスになることもよくあります。" }
     },
     {
       "@type": "Question",
       "name": "MLBの選手も計算できますか？",
-      "acceptedAnswer": { "@type": "Answer", "text": "計算自体はできますが、リーグ平均がNPBの値になっているため、正確ではありません。リーグ平均の値をMLBの値に書き換えれば、目安として使えます。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "計算自体はできますが、リーグ平均がNPBの値になっているため正確ではありません。リーグ平均の値をMLBの値に書き換えれば、目安として使えます。" }
     }
   ]
 }
@@ -674,7 +674,7 @@ function renderBatter(){
     warn.forEach(function(w){ html += '<p class="warn">' + w + '</p>'; });
     html += '<div class="war-head"><span class="k">WAR</span><span class="num">' + f1(war) + '</span>'
          +  (g ? '<span class="grade">' + g + '</span>' : '') + '</div>'
-         +  '<p class="war-sub">控えレベルの選手と比べて、チームの勝ちを約' + f1(war) + '個増やした計算です（RAR ' + sgn(rar) + '点 ÷ RPW ' + f2(L.rpw) + '）。</p>';
+         +  '<p class="war-sub">控えレベルの選手と比べてチームの勝ちを約' + f1(war) + '個増やした計算です（RAR ' + sgn(rar) + '点 ÷ RPW ' + f2(L.rpw) + '）。</p>';
 
     html += '<div class="parts">' + partsHtml([
         ["打撃（wRAA）", wraa], ["走塁", run], ["守備", fld],
@@ -707,7 +707,7 @@ function renderBatter(){
          + statItem("BB%", pct(bb / pa))
          + statItem("BB/K", so ? f2(bb / so) : "―")
          + '</div>';
-    if (!posg) html += '<p class="note">「その位置での試合数」が空欄のため、守備位置補正は0で計算しています。</p>';
+    if (!posg) html += '<p class="note">「その位置での試合数」が空欄のため守備位置補正は0で計算しています。</p>';
     result.innerHTML = html;
 }
 
@@ -737,7 +737,7 @@ function renderPitcher(){
     var g = grade(war, total >= (ipsp > iprp ? 120 : 50));
     var html = '<div class="war-head"><span class="k">WAR</span><span class="num">' + f1(war) + '</span>'
              + (g ? '<span class="grade">' + g + '</span>' : '') + '</div>'
-             + '<p class="war-sub">控えレベルの投手と比べて、チームの勝ちを約' + f1(war) + '個増やした計算です（RAR ' + sgn(rar) + '点 ÷ RPW ' + f2(L.rpw) + '）。</p>';
+             + '<p class="war-sub">控えレベルの投手と比べてチームの勝ちを約' + f1(war) + '個増やした計算です（RAR ' + sgn(rar) + '点 ÷ RPW ' + f2(L.rpw) + '）。</p>';
 
     var parts = [];
     if (ipsp > 0) parts.push(["先発での貢献", sprar]);

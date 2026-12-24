@@ -215,7 +215,7 @@ window.TDWheel = function (opt) {
             const share = window.TDSave.canShare([file]), kind = file.kind === "gif" ? "GIF" : "動画";
             videoBtn.className = "send"; videoBtn.disabled = false;
             videoBtn.textContent = share ? "LINEなどに送る・保存する" : `${kind}を保存する`;
-            videoNote.textContent = file.kind === "gif" ? "このブラウザでは動画を作れないため、GIFアニメにしました。" : share ? "" : "保存した動画を、LINEなどに貼って送れます。";
+            videoNote.textContent = file.kind === "gif" ? "このブラウザでは動画を作れないためGIFアニメにしました。" : share ? "" : "保存した動画をLINEなどに貼って送れます。";
             videoBtn.onclick = () => window.TDSave.save([file]);
         } catch (e) {
             if (id !== job) return;

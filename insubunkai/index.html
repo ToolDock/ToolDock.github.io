@@ -542,7 +542,7 @@ function run() {
         if (b === 0) {
             output.innerHTML = html + `
                 <div class="verdict">
-                    定数だけの式なので、因数分解する部分がありません。
+                    定数だけの式なので因数分解する部分がありません。
                 </div>`;
             return;
         }
@@ -558,7 +558,7 @@ function run() {
                         : `${g0 === -1 ? "−" : g0}${linearHTML(b / g0, c / g0)}`
                 }</div>
             </div>
-            <div class="check">1次式なので、共通因数をくくり出すところまでになります。</div>
+            <div class="check">1次式なので共通因数をくくり出すところまでになります。</div>
         `;
 
         output.innerHTML = html;
@@ -686,7 +686,7 @@ function run() {
     `;
 
     if (sameFactor) {
-        html += `<div class="check">${p === 1 && q > 0 ? "" : ""}同じ因数が2つ並ぶため、完全平方の形になりました。</div>`;
+        html += `<div class="check">${p === 1 && q > 0 ? "" : ""}同じ因数が2つ並ぶため完全平方の形になりました。</div>`;
     }
 
     output.innerHTML = html;

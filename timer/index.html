@@ -527,7 +527,7 @@ function paintControls() {
     display.classList.toggle("sw", mode === "stopwatch");
     $("hint").textContent = {
         timer: "時間になると音と画面の点滅で知らせます。スペースキーでも開始・一時停止できます。",
-        stopwatch: "「ラップ」を押すと、区切りごとの時間を残します。いちばん速い区間は緑、遅い区間は赤です。",
+        stopwatch: "「ラップ」を押すと区切りごとの時間を残します。いちばん速い区間は緑、遅い区間は赤です。",
         pomodoro: "作業と休憩を自動で切り替えます。切り替わるときに音で知らせます。"
     }[mode];
     paint();

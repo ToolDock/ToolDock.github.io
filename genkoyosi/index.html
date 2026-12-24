@@ -1371,7 +1371,7 @@ function updateStats(lines, pageCount, linesPerPage) {
 
   el.goalText.textContent = chars >= goalChars
     ? `目標の${goalPages}枚（${goalChars}字）に到達しました。`
-    : `目標 ${goalPages}枚（${goalChars}字）まで、あと ${goalChars - chars} 字（達成率 ${rate}％）`;
+    : `目標 ${goalPages}枚（${goalChars}字）まであと ${goalChars - chars} 字（達成率 ${rate}％）`;
 
   el.goalBar.style.width = rate + "%";
 }
@@ -1817,7 +1817,7 @@ twoStepButton(el.clear, () => {
   onChange();
 
   el.editor.focus();
-}, "もう一度押すと、文章・題名・氏名を消します");
+}, "もう一度押すと文章・題名・氏名を消します");
 
 /* 文字の間の改行などはそのまま、本文だけをコピーする */
 document.getElementById("copyText").addEventListener("click", async () => {

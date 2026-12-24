@@ -199,7 +199,7 @@ style.textContent = `
     color:#1c1d1f;
   }
 
-  /* スマホでは、ツールの本体が早く見えるように、パンくずを詰める（PC・iPadは変えない） */
+  /* スマホでは、ツールの本体が早く見えるようにパンくずを詰める（PC・iPadは変えない） */
   @media (max-width: 600px){
     .breadcrumb{ font-size:12.5px; padding:8px 14px; margin-bottom:4px; line-height:1.5; }
     .bc-sep{ margin:0 4px; }

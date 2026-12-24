@@ -101,8 +101,8 @@ const JUMBO_RESULTS = {
         });
         const sum = $("chkSum");
         if (!tickets.length) sum.textContent = "";
-        else if (!anyResult) sum.textContent = "登録した券：" + count + "枚。抽せんのあと、このページを開くと当たりが出ます。";
-        else sum.textContent = "登録した券 " + count + "枚のうち、当たり " + hits + "枚・合計 " + yen(total) + "。";
+        else if (!anyResult) sum.textContent = "登録した券：" + count + "枚。抽せんのあとこのページを開くと当たりが出ます。";
+        else sum.textContent = "登録した券 " + count + "枚のうち当たり " + hits + "枚・合計 " + yen(total) + "。";
     }
 
     function add() {
@@ -131,9 +131,9 @@ const JUMBO_RESULTS = {
     const jst = new Date(Date.now() + 9 * 3600e3);
     const today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
     const days = Math.round((Date.UTC(2026, 11, 31) - today) / 86400e3);
-    const until = days > 0 ? "抽せんまで、あと" + days + "日。" : days === 0 ? "今日が抽せん日です。" : "";
+    const until = days > 0 ? "抽せんまであと" + days + "日。" : days === 0 ? "今日が抽せん日です。" : "";
     $("chkStatus").textContent = ready
-        ? "2026年12月31日（木）の抽せんの当せん番号で確かめます。念のため、宝くじ公式サイトの発表とも見比べてください。"
-        : until + "当せん番号は、12月31日（木）の抽せんのあと、その日のうちにここへ載せます。手元の券の組と番号を今のうちに入れておけば、抽せんのあとにこのページを開くだけで当たりが分かります。";
+        ? "2026年12月31日（木）の抽せんの当せん番号で確かめます。念のため宝くじ公式サイトの発表とも見比べてください。"
+        : until + "当せん番号は12月31日（木）の抽せんのあとその日のうちにここへ載せます。手元の券の組と番号を今のうちに入れておけば、抽せんのあとにこのページを開くだけで当たりが分かります。";
     render();
 })();

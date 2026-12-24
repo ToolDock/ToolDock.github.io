@@ -304,7 +304,7 @@ td.num{ text-align:right; white-space:nowrap; }
         $("cAns").textContent = `${fmt(n)}回で${what}確率`;
         $("cPct").textContent = v >= 1 - 1e-12 ? "100%" : v <= 0 ? "0%" : pc(v);
         $("cBar").style.width = Math.max(0, Math.min(100, v * 100)) + "%";
-        const people = v >= 1 - 1e-12 ? "天井に届くので必ずそろいます。" : v <= 0 ? "この条件ではまだそろいません。" : v >= .995 ? "ほとんどの人がそろいます。" : v < .005 ? "そろうのは200人に1人もいません。" : `100人いたら、約${Math.round(v * 100)}人が${k === 1 ? "当たり" : "そろい"}、約${100 - Math.round(v * 100)}人は${k === 1 ? "外れます" : "そろいません"}。`;
+        const people = v >= 1 - 1e-12 ? "天井に届くので必ずそろいます。" : v <= 0 ? "この条件ではまだそろいません。" : v >= .995 ? "ほとんどの人がそろいます。" : v < .005 ? "そろうのは200人に1人もいません。" : `100人いたら約${Math.round(v * 100)}人が${k === 1 ? "当たり" : "そろい"}、約${100 - Math.round(v * 100)}人は${k === 1 ? "外れます" : "そろいません"}。`;
         $("cSub").textContent = people + (cost ? `かかるのは${fmt(n * cost)}です。` : "");
         const price = (x) => cost ? `<small>${fmt(Math.round(x * cost))}</small>` : "";
         const ks = [.5, .9, .99].map((t) => need(m, t));
@@ -312,7 +312,7 @@ td.num{ text-align:right; white-space:nowrap; }
         $("cMean").innerHTML = isFinite(m.mean) ? fmt(Math.round(m.mean)) + "回" + price(m.mean) : "-";
         $("cNeed").textContent = k === 1 ? "何回引けば当たる？" : `何回引けば${k}枚そろう？`;
         const own = 1 - Math.pow(1 - p, c);
-        $("cNote").textContent = c ? `天井${fmt(c)}回までに自力で当たるのは${pc(own)}` + (k > 1 ? `。${k}枚なら、最悪でも${fmt(m.max)}回でそろいます。` : `、天井まで行くのは${pc(1 - own)}です。`) : "天井なしで計算しています。";
+        $("cNote").textContent = c ? `天井${fmt(c)}回までに自力で当たるのは${pc(own)}` + (k > 1 ? `。${k}枚なら最悪でも${fmt(m.max)}回でそろいます。` : `、天井まで行くのは${pc(1 - own)}です。`) : "天井なしで計算しています。";
         const can = cost && have ? Math.floor(have / cost) : 0;
         $("haveBox").hidden = !can || $("calcBox").hidden;
         if (can) $("useHave").textContent = `持っている石で${fmt(can)}回引けます → 計算`;
@@ -426,7 +426,7 @@ td.num{ text-align:right; white-space:nowrap; }
         /* 運の良さ：天井なしで考えたとき同じ回数で自分以上に当たる人の割合 */
         let luck = "";
         if (pulls && p > 0) {
-            if (hits === 0) { const q = Math.pow(1 - p, pulls); luck = q < 0.2 ? `<span class="luck bad">${fmt(pulls)}回で0枚…下位${pc(q)}の不運</span>（同じ回数を引いた人の${pc(1 - q)}は1枚以上当たっています）` : `<span class="luck">${fmt(pulls)}回で0枚。まだ当たっていない人は${pc(q)}いるので、よくあることです</span>`; }
+            if (hits === 0) { const q = Math.pow(1 - p, pulls); luck = q < 0.2 ? `<span class="luck bad">${fmt(pulls)}回で0枚…下位${pc(q)}の不運</span>（同じ回数を引いた人の${pc(1 - q)}は1枚以上当たっています）` : `<span class="luck">${fmt(pulls)}回で0枚。まだ当たっていない人は${pc(q)}いるのでよくあることです</span>`; }
             else { const q = atLeast(pulls, p, hits); luck = q <= 0.5 ? `<span class="luck good">${fmt(pulls)}回で${hits}枚：上位${pc(q)}の運</span>` : `<span class="luck">${fmt(pulls)}回で${hits}枚：だいたい平均くらい（平均${(pulls * p).toFixed(1)}枚）</span>`; }
         }
         $("sLuck").innerHTML = luck;

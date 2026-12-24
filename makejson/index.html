@@ -336,7 +336,7 @@
                 if (c === '"') { i++; return text.slice(start, i); }
                 if (c === "\\") {
                     if (text[i + 1] === "u") {
-                        if (!/^[0-9a-fA-F]{4}$/.test(text.slice(i + 2, i + 6))) fail("\\u の後ろには、16進数を4桁書きます");
+                        if (!/^[0-9a-fA-F]{4}$/.test(text.slice(i + 2, i + 6))) fail("\\u の後ろには16進数を4桁書きます");
                         i += 6;
                     } else if (i + 1 < text.length && '"\\/bfnrt'.includes(text[i + 1])) {
                         i += 2;
@@ -344,7 +344,7 @@
                 } else if (c === "\n") {
                     fail("文字列が「\"」で閉じられていません", start);
                 } else if (c < " ") {
-                    fail("文字列の中に、そのままでは書けない文字（タブなど）があります");
+                    fail("文字列の中にそのままでは書けない文字（タブなど）があります");
                 } else i++;
             }
             return fail("文字列が「\"」で閉じられていません", start);
@@ -368,7 +368,7 @@
             if (c === "'" || c === "‘" || c === "“" || c === "”") fail("文字列は半角の「\"」で囲みます");
             if (c === "/" ) fail("JSONにはコメントを書けません");
             if (c === "}" || c === "]") fail("値がありません（余分な「,」が残っていませんか）");
-            return fail(`「${c}」は、ここには書けません（文字列なら「"」で囲みます）`);
+            return fail(`「${c}」はここには書けません（文字列なら「"」で囲みます）`);
         }
 
         function group(depth, open) {
@@ -403,7 +403,7 @@
 
         const out = value(0);
         skip();
-        if (i < text.length) fail("JSONの後ろに、余分な文字があります");
+        if (i < text.length) fail("JSONの後ろに余分な文字があります");
         return out;
     }
 
