@@ -52,6 +52,62 @@ def faq_html(faq):
 def faq_ld(faq):
     return json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",a)}} for q,a in faq]}, ensure_ascii=False)
 
+def top_block(gid, how, k0=10):
+    """ページのいちばん上に置く、確率の表と「○口買うと当たる確率」の計算。how は等級ごとの当たりの条件"""
+    g = G[gid]; nm = g["name"]; rows = []
+    for (t, p, n), h in zip(g["tiers"], how):
+        rows.append(f'<tr data-n="{n}"><th scope="row">{t}<small>{h}</small></th><td>{man(p)}</td><td>{odds(n, g["total"])}</td><td class="pb">{pct(1 - (1 - n / g["total"]) ** k0)}</td></tr>')
+    n = sum(x[2] for x in g["tiers"])
+    rows.append(f'<tr class="any" data-n="{n}"><th scope="row">どれか</th><td>-</td><td>{odds(n, g["total"])}</td><td class="pb">{pct(1 - (1 - n / g["total"]) ** k0)}</td></tr>')
+    chips = "".join(f'<button type="button" data-k="{k}">{c(k)}口</button>' for k in [1, 10, 50, 100, 1000])
+    return f"""<div class="odds" id="odds">
+    <h2>{nm}の当せん確率（1口{g["price"]}円）</h2>
+    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="{k0}" inputmode="numeric">口 <span id="oddsYen">＝ {c(k0*g["price"])}円</span></div>
+    <div class="ok-chips">{chips}</div>
+    <table class="odds-t" data-total="{g["total"]}" data-price="{g["price"]}">
+    <thead><tr><th>等級</th><th>当せん金</th><th>1口の確率</th><th><span id="oddsH">{c(k0)}口</span>なら</th></tr></thead>
+    <tbody>
+    """ + "\n    ".join(rows) + f"""
+    </tbody></table>
+    <p class="ok-note"><span id="oddsWeek"></span><br>当せん金は理論値で、実際は回ごとに変わります。</p>
+    <p class="nen-link"><a href="#sim"><strong>{nm}シミュレーターで抽せんしてみる ↓</strong></a></p>
+</div>"""
+
+TOP_CSS = """
+    /* 上の確率の表（p_loto.py の top_block） */
+    .odds h2{ margin:0 0 10px; padding:0; border:0; font-size:1.15rem; }
+    .ok-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-weight:700; } .ok-row input{ width:110px; padding:7px 9px; font:inherit; font-size:16px; text-align:right; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+    .ok-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; } .ok-chips button{ padding:5px 11px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.88rem; cursor:pointer; }
+    .odds-t{ width:100%; border-collapse:collapse; font-size:.95rem; } .odds-t th, .odds-t td{ border:1px solid var(--line); padding:7px 6px; text-align:right; white-space:nowrap; } .odds-t thead th{ text-align:center; font-size:.82rem; line-height:1.4; white-space:normal; background:#f4f4f2; } .odds-t tbody th{ text-align:left; white-space:nowrap; } .odds-t small{ display:block; font-weight:400; font-size:.74rem; color:#5c6470; }
+    .odds-t .pb{ font-weight:800; color:var(--c); } .odds-t .any th, .odds-t .any td{ background:#fbf6ef; }
+    .ok-note{ margin:8px 0 14px; font-size:.88rem; color:#5c6470; }
+    #sim{ scroll-margin-top:12px; margin:26px 0 12px; padding:18px 0 0; border:0; border-top:2px solid var(--line); font-size:1.15rem; }
+    @media (max-width:420px){ .odds-t{ font-size:.82rem; } .odds-t th, .odds-t td{ padding:7px 4px; } .odds-t small{ font-size:.68rem; } }
+    @media (max-width:374px){ .odds-t th, .odds-t td, .odds-t tbody th{ white-space:normal; } }
+"""
+TOP_JS = """<script>
+/* 上の表：買う口数を変えると、等級ごとの当たる確率を計算し直す */
+(function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), total = Number(tb.dataset.total), price = Number(tb.dataset.price);
+    var f = function (n) { return n.toLocaleString("ja-JP"); };
+    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.000001 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(6) + "%"; }
+    function yen(n) { var o = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4; return (o ? f(o) + "億" : "") + (m ? f(m) + "万" : "") + (r || !n ? f(r) : "") + "円"; }
+    function hit(n, k) { return -Math.expm1(k * Math.log1p(-n / total)); }
+    function go() {
+        var k = Math.min(1e7, Math.max(1, Math.floor(Number($("oddsK").value)) || 1));
+        $("oddsH").textContent = f(k) + "口"; $("oddsYen").textContent = "＝ " + yen(k * price);
+        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(Number(r.dataset.n), k)); });
+        var w = WEEKLY, y = total / (k * w * 52);
+        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、1等が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
+    }
+    $("oddsK").addEventListener("input", go);
+    document.querySelectorAll(".ok-chips button").forEach(function (b) { b.addEventListener("click", function () { $("oddsK").value = b.dataset.k; go(); }); });
+    go();
+})();
+</script>
+"""
+
 PAGES = []
 
 g = G["loto7"]
@@ -101,12 +157,20 @@ PAGES.append(dict(id="loto7", only=["loto7"],
 
 g = G["loto6"]
 PAGES.append(dict(id="loto6", only=["loto6","miniloto"],
- title="ロト6シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値",
- desc=f"ロト6を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は609万6,454分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口200円で約{round(ev(g))}円）、キャリーオーバーをまとめました。ミニロトも試せます。",
- h1="ロト6シミュレーター", lead="ロト6（1〜43から6個）を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。ミニロトも選べます。",
- body=f'''
-    <h2>使い方</h2>
-    <p>宝くじの欄で「ロト6」か「ミニロト」を選び、買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。最大1,000万口まで試せます。</p>
+ title="ロト6の確率・期待値とシミュレーター｜1等〜5等の当せん確率、何口買えば当たる？",
+ top=top_block("loto6", ["6個一致", "5個＋ボーナス", "5個一致", "4個一致", "3個一致"]), weekly=2,
+ desc=f"ロト6の当せん確率は、1等が609万6,454分の1、5等が39分の1、何か当たるのは37分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口200円で約{round(ev(g))}円）、確率の計算方法、好きな口数で抽せんできるシミュレーターも。",
+ h1="ロト6の確率・シミュレーター", lead="ロト6の1等から5等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます（ミニロトも）。",
+ body=f"""
+    <h2>ロト6の確率の計算方法</h2>
+    <p>43個の数字から6個を選ぶ組み合わせは、<strong>609万6,454通り</strong>あります。1等はそのうちの1通りだけなので、確率は609万6,454分の1です。</p>
+    <p>ほかの等級は、「当たる組み合わせの数」を609万6,454通りで割って求めます。</p>
+    <div class="table-scroll"><table>
+    <thead><tr><th>等級</th><th>当たる条件</th><th>当たる組み合わせの数</th><th>確率</th></tr></thead>
+    <tbody>
+    """ + "\n    ".join(f'<tr><td>{t}</td><td>{h}</td><td class="num">{w}</td><td class="num">{odds(n, g["total"])}</td></tr>' for (t, _, n), h, w in zip(g["tiers"], ["本数字6個が一致", "本数字5個とボーナス数字が一致", "本数字5個が一致", "本数字4個が一致", "本数字3個が一致"], ["1通り", "6通り", "6 × 36 ＝ 216通り", "15 × 666 ＝ 9,990通り", "20 × 7,770 ＝ 15万5,400通り"])) + f"""
+    </tbody></table></div>
+    <p>たとえば5等は、当たり数字6個から3個を選ぶ20通りと、はずれの37個から3個を選ぶ7,770通りをかけた、15万5,400通りです。1等から5等までを合わせると16万5,613通りで、<strong>約37分の1（2.7%）</strong>で何かが当たります。</p>
 
     <h2 id="rule">ロト6のルールと抽せん日</h2>
     <ul>
@@ -115,6 +179,9 @@ PAGES.append(dict(id="loto6", only=["loto6","miniloto"],
         <li>1等は本数字6個がすべて一致。2等は5個とボーナス数字、3等は5個が一致、と続きます（5等まで）。</li>
         <li>ミニロトは1〜31から5個を選び、1口200円、抽せんは毎週火曜日です。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>宝くじの欄で「ロト6」か「ミニロト」を選び、買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。最大1,000万口まで試せます。</p>
 
     <h2>当せん金と確率</h2>
     {tier_table(["loto6","miniloto"])}
@@ -138,8 +205,10 @@ PAGES.append(dict(id="loto6", only=["loto6","miniloto"],
         1等が出なかった回などは、その分が次の回の1等に繰り越されます（キャリーオーバー）。
         キャリーオーバーがあると、ロト6の1等は<strong>最高6億円</strong>まで増えます。当たる確率は変わりません。
     </p>
-''',
- faq=[("ロト6の1等が当たる確率は？","609万6,454分の1です。1〜43から選んだ6個が、本数字6個とすべて一致したときに当たります。"),
+""",
+ faq=[("ロト6で何か当たる確率は？","1等から5等までのどれかが当たる確率は、1口で約37分の1（2.7%）です。そのほとんどは5等（1,000円）です。"),
+      ("ロト6を100口買うと、当たる確率は？",f"100口（2万円）買うと、どれかが当たる確率は約{pct(anyhit(g,100,5))}です。4等（6,800円）以上なら約{pct(anyhit(g,100,4))}、1等なら約0.0016%です。"),
+      ("ロト6の1等が当たる確率は？","609万6,454分の1です。1〜43から選んだ6個が、本数字6個とすべて一致したときに当たります。"),
       ("ロト6の抽せん日はいつですか？","毎週月曜日と木曜日です。"),
       ("ロト6の1等の最高額はいくらですか？","キャリーオーバーがあるとき、最高6億円です。理論値は2億円です。"),
       ("ミニロトの1等の確率は？","16万9,911分の1です。1〜31から5個を選び、1口200円、抽せんは毎週火曜日です。")],
@@ -247,10 +316,16 @@ for P in PAGES:
     sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://tooldock.github.io/{pid}/">')
     sub(r'const CURRENT_TOOL = "valentine-jumbo";', f'const CURRENT_TOOL = "{pid}";')
     sub(r"<h1>.*?</h1>", f"<h1>{P['h1']}</h1>")
-    s = re.sub(r'<meta name="keywords" content="[^"]*">', '<meta name="keywords" content="' + P["h1"].replace("シミュレーター","") + ',シミュレーター,シュミレーター,当選確率,1等,何口買えば当たる,期待値,当せん金,抽せん日">', s, count=1)
+    s = re.sub(r'<meta name="keywords" content="[^"]*">', '<meta name="keywords" content="' + G[P["only"][0]]["name"].split("（")[0] + ',確率,シミュレーター,シュミレーター,当選確率,1等,何口買えば当たる,期待値,当せん金,抽せん日">', s, count=1)
     sub(r'(<div class="td-banner">\s*<h1>.*?</h1>\s*)<p class="description">.*?</p>', None, re.S) if False else None
     s = re.sub(r'(<div class="td-banner">\s*<h1>.*?</h1>\s*)<p class="description">.*?</p>', lambda m: m.group(1) + f'<p class="description">\n          {P["lead"]}\n      </p>', s, count=1, flags=re.S)
     sub(r'<p class="nen-link"><a href="#schedule">.*?</p>', f'<p class="nen-link"><a href="#rule"><strong>{P["h1"].replace("シミュレーター","")}のルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>', re.S)
+    if P.get("top"):
+        """確率の表を上に置き、シミュレーターはその下に"""
+        nm = G[P["only"][0]]["name"]
+        s = re.sub(r'<p class="nen-link"><a href="#rule">.*?</p>', lambda m: P["top"] + f'\n    <h2 id="sim">{nm}シミュレーター</h2>', s, count=1, flags=re.S)
+        s = s.replace("</style>", TOP_CSS + "</style>", 1)
+        s = s.replace("</body>", TOP_JS.replace("WEEKLY", str(P["weekly"])) + "</body>", 1)
     sub(r'<p class="nen-link"><a href="/takarakuji/">.*?</p>', '<p class="nen-link"><a href="/takarakuji/"><strong>ジャンボ宝くじやほかのくじは、宝くじシミュレーターへ</strong></a></p>', re.S)
     # 本文の入れ替え
     a = s.index('<div class="container">', s.index('<div class="result" id="result"'))
