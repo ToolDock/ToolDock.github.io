@@ -304,7 +304,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         else if (need <= 0) ans.textContent = "0点でも届きます";
         else if (need > 500 + 1e-9) { ans.textContent = "満点でも届きません"; ans.classList.add("ng"); }
         else ans.textContent = "5教科の素点で合計 約" + Math.ceil(need - 1e-9) + "点（1教科平均 約" + Math.ceil(need / 5 - 1e-9) + "点）" + (Object.keys(mul).length ? "※1.5倍の教科で取るほど少なくて済みます" : "");
-        $("weight").textContent = "この学校では、評定1つ（どの学年でも）で総得点が" + K + "点（当日点で約" + r1(K / per) + "点分）動きます。";
+        $("weight").textContent = "この学校では評定1つ（どの学年でも）で総得点が" + K + "点（当日点で約" + r1(K / per) + "点分）動きます。";
         tdVerdict($("verdict"), { score: total, goal: target.value, dec: 1, exam: { per: per, left: 500 - raw, n: 5 },
             naishin: [{ label: "評定（中1〜中3のどれでも）", per: K, left: left }] });
 

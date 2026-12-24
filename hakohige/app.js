@@ -343,7 +343,7 @@
             if (odd) p.append(chips([a[k]], "md"), " ");
             if (n > 1) p.append(chips(a.slice(n - k), "hi"));
             box.append(p);
-            box.append(el("p", "", odd ? `${n}個（奇数）なので、中央値は${k + 1}番目の ${fmt(b.med)}` : `${n}個（偶数）なので、中央値は${k}番目と${k + 1}番目の平均で (${fmt(a[k - 1])} + ${fmt(a[k])}) ÷ 2 = ${fmt(b.med)}`));
+            box.append(el("p", "", odd ? `${n}個（奇数）なので中央値は${k + 1}番目の ${fmt(b.med)}` : `${n}個（偶数）なので、中央値は${k}番目と${k + 1}番目の平均で (${fmt(a[k - 1])} + ${fmt(a[k])}) ÷ 2 = ${fmt(b.med)}`));
             if (n < 2) return;
             if (m === "school" || m === "hinge") {
                 const w = m === "school" ? k : Math.ceil(n / 2), side = (s, label) => {

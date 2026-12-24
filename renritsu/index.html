@@ -694,7 +694,7 @@ function solve() {
                 <div class="verdict none">
                     <strong>解なし（不能）</strong><br>
                     ${tags[r]} が「0 = ${rowsData[r].rhs.toHTML()}」となり、成り立たない式が出ました。
-                    条件が矛盾しているため、この連立方程式を満たす値は存在しません。
+                    条件が矛盾しているためこの連立方程式を満たす値は存在しません。
                 </div>
             `;
 
@@ -714,7 +714,7 @@ function solve() {
             <div class="verdict many">
                 <strong>解が無数にある（不定）</strong><br>
                 式が足りず、${freeVars.join("・")} の値が1つに定まりません。
-                ${freeVars.join("・")} を自由に決めると、それに応じて残りの値が決まります。
+                ${freeVars.join("・")} を自由に決めるとそれに応じて残りの値が決まります。
             </div>
         `;
 

@@ -672,8 +672,8 @@ function run() {
     $("anyHit").textContent = pct(1 - none);
 
     const notes = [];
-    if (lot.type === "jumbo") notes.push("下1桁の等級は、10枚ごとに1枚必ず当たります。");
-    notes.push("「1つ以上当たる確率」は、" + comma(n) + word + "買ったときに、その等級が1つ以上当たる確率です。");
+    if (lot.type === "jumbo") notes.push("下1桁の等級は10枚ごとに1枚必ず当たります。");
+    notes.push("「1つ以上当たる確率」は、" + comma(n) + word + "買ったときにその等級が1つ以上当たる確率です。");
     $("tierNote").textContent = notes.join("");
 
     runMany(lot, tiers, n, renban, cost);
@@ -772,7 +772,7 @@ function runMany(lot, tiers, n, renban, cost) {
         dist.appendChild(li);
     }
 
-    $("manyNote").textContent = `「収支の真ん中」は、${comma(RUNS)}回を収支の順に並べたときの、ちょうど真ん中の回の収支です。`
+    $("manyNote").textContent = `「収支の真ん中」は、${comma(RUNS)}回を収支の順に並べたときのちょうど真ん中の回の収支です。`
         + `理論上の回収率は${rateText(theoryRate(lot))}です。`;
 }
 

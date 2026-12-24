@@ -487,7 +487,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         $("qRun").textContent = rec.run;
         const hasBest = typeof rec.bestRank === "number";
         $("hRank").textContent = hasBest ? RANKS[rec.bestRank][1] : "なし";
-        $("hNext").textContent = hasBest ? (rec.hist && rec.hist[0] ? `前回：${rec.hist[0].rank}（${SESSION_N}問中${rec.hist[0].ok}問正解）` : "") : "段位認定モード（60問）を受けると、段位がつきます。";
+        $("hNext").textContent = hasBest ? (rec.hist && rec.hist[0] ? `前回：${rec.hist[0].rank}（${SESSION_N}問中${rec.hist[0].ok}問正解）` : "") : "段位認定モード（60問）を受けると段位がつきます。";
         $("sAll").textContent = rec.all; $("sRate").textContent = rec.all ? Math.round(100 * rec.ok / rec.all) + "%" : "-";
         $("sRun").textContent = rec.run; $("sBest").textContent = rec.best;
         $("sLv").innerHTML = LEVELS.map((lv) => {
@@ -567,9 +567,9 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         });
         const n = hand.length;
         if (mode === "quiz") {
-            $("prompt").textContent = answered ? "別の牌を押すと、その切り方とも比べられます。" : "問題：次の手牌から、何を切りますか？（右はしがいま引いた牌）";
+            $("prompt").textContent = answered ? "別の牌を押すとその切り方とも比べられます。" : "問題：次の手牌から何を切りますか？（右はしがいま引いた牌）";
         } else {
-            $("prompt").textContent = n === 14 ? "牌を押すと、その牌を切ったときの結果を出します。" : `手牌 ${n} / 14枚`;
+            $("prompt").textContent = n === 14 ? "牌を押すとその牌を切ったときの結果を出します。" : `手牌 ${n} / 14枚`;
         }
         if (n >= 13) {
             const c = countsOf(hand);
@@ -612,7 +612,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         const mark = mode === "quiz" ? { good: "◎ 正解！", ok: "△ 惜しい", bad: "✕ 不正解" }[grade] + "　" : "";
         if (grade === "bad") { v.className = "verdict bad"; v.textContent = `${mark}${tileName(picked)}を切ると、聴牌から遠ざかります（あと${before}枚 → ${mine.shanten}枚）`; }
         else if (grade === "good") { v.className = "verdict good"; v.textContent = `${mark}${tileName(picked)}切りは最善です（受け入れ ${mine.total}枚）`; }
-        else { v.className = "verdict ok"; v.textContent = `${mark}${tileName(picked)}切りは、聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
+        else { v.className = "verdict ok"; v.textContent = `${mark}${tileName(picked)}切りは聴牌までの枚数はそのまま。受け入れは最善より${best.total - mine.total}枚少ない`; }
         if (mode === "quiz" && firstPick === null) {
             firstPick = picked;
             const key = qid + ":" + $("level").value;
@@ -688,12 +688,12 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
 
         const yk = yakuhai.filter((i) => c[i] >= 2);
         if (yk.length) { out.push(`<b>役牌</b>：${yk.map((i) => tileName(i) + (c[i] >= 3 ? "（刻子）" : "（対子）")).join("・")}。${yk.some((i) => c[i] === 2) ? "ポンすれば役が付くので、鳴いても大丈夫です。" : "すでに刻子なので、ほかを鳴いても役が残ります。"}`); canNaki = true; }
-        if (yao === 0) { out.push("<b>タンヤオ</b>：1・9・字牌がありません。喰いタンありなら、鳴いても役が残ります。"); canNaki = true; }
+        if (yao === 0) { out.push("<b>タンヤオ</b>：1・9・字牌がありません。喰いタンありなら鳴いても役が残ります。"); canNaki = true; }
         else if (yao <= 2) out.push(`<b>タンヤオ</b>：1・9・字牌があと${yao}枚。これを切っていけば狙えます。`);
         if (maxSuit + honors >= 10 && honors > 0 && maxSuit < 14) { out.push(`<b>混一色（ホンイツ）</b>：${SUIT[ms]}子と字牌で${maxSuit + honors}枚。ほかの色を切れば狙えます（鳴いても役が残ります）。`); if (maxSuit + honors >= 12) canNaki = true; }
-        if (maxSuit >= 11) { out.push(`<b>清一色（チンイツ）</b>：${SUIT[ms]}子が${maxSuit}枚。ほかを切っていけば、高い手になります。`); canNaki = true; }
-        if (pairs >= 5) out.push(`<b>七対子（チートイツ）</b>：対子が${pairs}組。鳴かずに、あと${Math.max(0, 7 - pairs)}組そろえる手です。`);
-        if (pairs + trips >= 4 && pairs >= 3) { out.push(`<b>対々和（トイトイ）</b>：対子・刻子が多い手です。ポンで刻子を集めれば、鳴いても役が残ります。`); canNaki = true; }
+        if (maxSuit >= 11) { out.push(`<b>清一色（チンイツ）</b>：${SUIT[ms]}子が${maxSuit}枚。ほかを切っていけば高い手になります。`); canNaki = true; }
+        if (pairs >= 5) out.push(`<b>七対子（チートイツ）</b>：対子が${pairs}組。鳴かずにあと${Math.max(0, 7 - pairs)}組そろえる手です。`);
+        if (pairs + trips >= 4 && pairs >= 3) { out.push(`<b>対々和（トイトイ）</b>：対子・刻子が多い手です。ポンで刻子を集めれば鳴いても役が残ります。`); canNaki = true; }
         for (let s = 0; s < 3; s++) {
             const seen = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((k) => c[s * 9 + k]).length;
             if (seen >= 7) out.push(`<b>一気通貫（イッツー）</b>：${SUIT[s]}子の1〜9のうち${seen}種類があります。`);
@@ -701,7 +701,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         for (let k = 0; k <= 6; k++) {
             let have = 0;
             for (let s = 0; s < 3; s++) for (let d = 0; d < 3; d++) if (c[s * 9 + k + d]) have++;
-            if (have >= 7) out.push(`<b>三色同順</b>：${k + 1}${k + 2}${k + 3}の形が、3色で${have} / 9枚あります。`);
+            if (have >= 7) out.push(`<b>三色同順</b>：${k + 1}${k + 2}${k + 3}の形が3色で${have} / 9枚あります。`);
         }
         out.push(canNaki ? "<b>鳴き</b>：上の役を狙うなら、ポン・チーしても和了れます（その役が完成するように鳴きましょう）。"
             : "<b>鳴き</b>：鳴いても残る役が見当たりません。鳴かずに聴牌してリーチ（門前なら役がなくても和了れます）を目指しましょう。");
@@ -753,7 +753,7 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
     });
     $("answer").addEventListener("click", () => { if (chosen >= 0) judge(chosen); });
     $("next").addEventListener("click", nextQ);
-    $("resetScore").addEventListener("click", () => { if (!twoStepArm($("resetScore"), "もう一度押すと、段位と戦績を消します")) return; const lv = rec.lv, md = rec.mode; rec = blank(); rec.lv = lv; rec.mode = md; saveRec(); showRec(); location.reload(); });
+    $("resetScore").addEventListener("click", () => { if (!twoStepArm($("resetScore"), "もう一度押すと段位と戦績を消します")) return; const lv = rec.lv, md = rec.mode; rec = blank(); rec.lv = lv; rec.mode = md; saveRec(); showRec(); location.reload(); });
     /* ホーム：モード（と、トレーニングなら難易度）を選んで開始 */
     const curMode = () => homeMode;
     function syncMode() {
@@ -764,8 +764,8 @@ A. 保存していません。ブラウザの中だけで計算し、どこに�
         $("histHead").hidden = m !== "d" || !hist; $("histTable").hidden = m !== "d" || !hist;
         $("start").textContent = m === "d" ? "段位認定を始める（60問）→" : "トレーニングを始める →";
         $("modeNote").textContent = m === "d"
-            ? "難易度がランダムの60問。難しい問題ほど重く数えて、正解数から段位が決まります。むずかしい問題でも58問以上正解できる実力なら十段。"
-            : "選んだ難易度の問題が、終わりなく出てきます。段位は変わりません。";
+            ? "難易度がランダムの60問。難しい問題ほど重く数えて正解数から段位が決まります。むずかしい問題でも58問以上正解できる実力なら十段。"
+            : "選んだ難易度の問題が終わりなく出てきます。段位は変わりません。";
     }
     document.querySelectorAll('input[name="lv"]').forEach((r) => {
         r.checked = r.value === (LEVELS.includes(rec.lv) ? rec.lv : "2");

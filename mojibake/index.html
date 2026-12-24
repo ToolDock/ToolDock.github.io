@@ -173,9 +173,9 @@ label.lab{ display:block; font-weight:700; margin:0 0 6px; }
         const text = $("brokenText").value.trim(), box = $("answers"); box.textContent = "";
         if (!text) return;
         const r = MOJI.restore(text);
-        if (r.hopeless) { box.append(el("p", "msg warn", "「�」に変わった文字は、元の情報が消えているので、この文章からは戻せません。元のファイルが残っていれば、「CSVを直す」で読み直すと戻せることがあります。")); return; }
+        if (r.hopeless) { box.append(el("p", "msg warn", "「�」に変わった文字は元の情報が消えているので、この文章からは戻せません。元のファイルが残っていれば、「CSVを直す」で読み直すと戻せることがあります。")); return; }
         if (!r.list.length) {
-            box.append(el("p", "msg", r.base > 1 ? "化けていない文章のようです。" : "当てはまる化け方が見つかりませんでした。化けた文章をもう少し長く入れると、見つかることがあります。"));
+            box.append(el("p", "msg", r.base > 1 ? "化けていない文章のようです。" : "当てはまる化け方が見つかりませんでした。化けた文章をもう少し長く入れると見つかることがあります。"));
             return;
         }
         r.list.forEach((c, i) => {
@@ -185,7 +185,7 @@ label.lab{ display:block; font-weight:700; margin:0 0 6px; }
                 if (o.lost) { t.append(el("span", "lost", "□")); return; }
                 if (o.guess && !o.sure && o.others.length > 1) {
                     const m = el("mark", "", o.ch); let k = o.others.indexOf(o.ch);
-                    m.title = "押すと、ほかの候補に変わります"; m.tabIndex = 0;
+                    m.title = "押すとほかの候補に変わります"; m.tabIndex = 0;
                     const next = () => { k = (k + 1) % o.others.length; m.textContent = o.others[k]; };
                     m.addEventListener("click", next); m.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
                     t.append(m); return;
@@ -193,7 +193,7 @@ label.lab{ display:block; font-weight:700; margin:0 0 6px; }
                 t.append(o.ch);
             });
             h.append(n, copyButton(() => t.textContent)); d.append(h, t);
-            if (c.guessed || c.lost) d.append(el("p", "msg", (c.guessed ? "黄色の文字は、化けたときに情報が欠けていたので推測したものです。押すと、ほかの候補に変わります。" : "") + (c.lost ? "□は、推測できなかった文字です。" : "")));
+            if (c.guessed || c.lost) d.append(el("p", "msg", (c.guessed ? "黄色の文字は化けたときに情報が欠けていたので推測したものです。押すとほかの候補に変わります。" : "") + (c.lost ? "□は推測できなかった文字です。" : "")));
             box.append(d);
         });
     }
@@ -228,7 +228,7 @@ label.lab{ display:block; font-weight:700; margin:0 0 6px; }
         TDSave.save([{ blob: new Blob(parts, { type: /\.csv$/i.test(name) ? "text/csv" : "text/plain" }), name: out }]);
         $("fileMsg").hidden = false; $("fileMsg").textContent = "「" + out + "」として保存しました。" + note;
     }
-    $("toExcel").addEventListener("click", () => saveAs([new Uint8Array([0xEF, 0xBB, 0xBF]), body], "_utf8bom", "ダブルクリックでExcelに開いても、化けずに読めます。"));
+    $("toExcel").addEventListener("click", () => saveAs([new Uint8Array([0xEF, 0xBB, 0xBF]), body], "_utf8bom", "ダブルクリックでExcelに開いても化けずに読めます。"));
     $("toUtf8").addEventListener("click", () => saveAs([body], "_utf8", "プログラムやWebで使うときに向いた形です。"));
     $("toSjis").addEventListener("click", () => {
         const out = new Uint8Array(body.length * 2 + 8); let n = 0, bad = new Set();

@@ -1248,13 +1248,13 @@ twoStepButton(document.getElementById("btnClear"), function () {
     }
     applyStateToForm();
     invalidate();
-}, "もう一度押すと、全員外します");
+}, "もう一度押すと全員外します");
 /* 初期値に戻す（2回押し。js/two-step.js） */
 twoStepButton(document.getElementById("btnReset"), function () {
     state = defaultState();
     applyStateToForm();
     invalidate();
-}, "もう一度押すと、初期値に戻します");
+}, "もう一度押すと初期値に戻します");
 
 function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 保存できなくても使える */ }
@@ -1837,8 +1837,8 @@ document.getElementById("btnX").addEventListener("click", function () {
     setBusy(true, busyMessage());
     getFile().then(function (file) {
         downloadFile(file);
-        setBusy(false, "画像を保存しました（" + file.name + "）。開いたXの投稿画面に、保存した画像を添付して投稿してください。"
-            + (win ? "" : " 投稿画面が開かなかったときは、ポップアップを許可してください。"));
+        setBusy(false, "画像を保存しました（" + file.name + "）。開いたXの投稿画面に保存した画像を添付して投稿してください。"
+            + (win ? "" : " 投稿画面が開かなかったときはポップアップを許可してください。"));
     }).catch(function (e) { setBusy(false, e.message || "保存できませんでした"); });
 });
 

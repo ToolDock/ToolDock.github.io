@@ -72,7 +72,7 @@
         const sides = s.split("=");
         if (sides.length !== 2) stop(sides.length < 2 ? "「=」を入れてください（例：y' + 2y = 0）" : "「=」は1つだけにしてください");
 
-        const ok = n => n === "C" ? stop("C は積分定数に使うので、ほかの文字に変えてください")
+        const ok = n => n === "C" ? stop("C は積分定数に使うのでほかの文字に変えてください")
             : new RegExp(`^${dep}'{1,2}$`).test(n) ? true
             : /'/.test(n) ? stop(n[0] === dep ? "三階以上の微分方程式には対応していません" : `「${n}」は使えません。微分する文字は1つにしてください`) : true;
         const L = C.parse(sides[0], ok), R = C.parse(sides[1], ok);
@@ -117,7 +117,7 @@
             const m = /^([a-zA-Z])('*)\((.+)\)=(.+)$/.exec(p);
             if (!m || m[1] !== eq.dep) stop(`初期条件は「${eq.dep}(0)=1, ${eq.dep}'(0)=0」のように入れてください`);
             const at = C.parse(m[3]), val = C.parse(m[4]);
-            if (has(at, eq.ind) || has(val, eq.ind) || has(val, eq.dep)) stop("初期条件には、数を入れてください");
+            if (has(at, eq.ind) || has(val, eq.ind) || has(val, eq.dep)) stop("初期条件には数を入れてください");
             out.push({ order: m[2].length, at, val });
         });
         return out;
@@ -140,7 +140,7 @@
     /* 積分して、できなければ止める */
     function mustInt(a, v, what) {
         const r = integrate(a, v);
-        if (!r) stop(`${what || "途中の積分"}が、このツールで扱える関数の範囲では求められませんでした`);
+        if (!r) stop(`${what || "途中の積分"}がこのツールで扱える関数の範囲では求められませんでした`);
         return tidy(r);
     }
 
@@ -462,7 +462,7 @@
         const F = integrate(f, "x");
         if (!G || !F) {
             steps.push({ t: "両辺を積分する", h: [`${int(inv, shown)} = ${int(f, ind)} + <i>C</i>`] });
-            stop(`${!G ? "左辺" : "右辺"}の積分が、このツールで扱える関数の範囲では求められませんでした`);
+            stop(`${!G ? "左辺" : "右辺"}の積分がこのツールで扱える関数の範囲では求められませんでした`);
         }
         const Gt = tidy(G), Ft = tidy(F);
         steps.push({ t: "両辺を積分する", h: [`${int(inv, shown)} = ${int(f, ind)}`, `${h(Gt)} = ${plusC(Ft)}`] });
@@ -499,7 +499,7 @@
             const J = integrate(mq, "x");
             if (!J) {
                 steps.push({ t: "両辺を積分する", h: [`${h(mul(m, y))} = ${int(mq, ind)} + <i>C</i>`] });
-                const e = new Stop("最後の積分が、このツールで扱える関数の範囲では求められませんでした。答えは積分の形のままです");
+                const e = new Stop("最後の積分がこのツールで扱える関数の範囲では求められませんでした。答えは積分の形のままです");
                 e.partial = { steps, html: `${dep} = ${isN(pow(m, N(-1)), 1) ? "" : h(pow(m, N(-1)), 1)}(${int(mq, ind)} + <i>C</i>)` };
                 throw e;
             }
@@ -574,7 +574,7 @@
             const steps = [];
             const My = tidy(diff(M, "y")), Nx = tidy(diff(Nn, "x"));
             if (mu) {
-                steps.push({ t: "積分因子を見つける", h: [`(${h(info.M0)}) d${ind} + (${h(info.N0)}) d${dep} = 0　は、そのままでは完全微分形ではない`, `<i>μ</i> = ${h(mu)}　を両辺に掛けると、完全微分形になる`] });
+                steps.push({ t: "積分因子を見つける", h: [`(${h(info.M0)}) d${ind} + (${h(info.N0)}) d${dep} = 0　はそのままでは完全微分形ではない`, `<i>μ</i> = ${h(mu)}　を両辺に掛けると完全微分形になる`] });
             }
             steps.push({ t: "完全微分形かを確かめる", h: [`<i>M</i> = ${h(M)}，　<i>N</i> = ${h(Nn)}　（<i>M</i> d${ind} + <i>N</i> d${dep} = 0）`,
                 `<span class="fr"><span>∂<i>M</i></span><span>∂${dep}</span></span> = ${h(My)}，　<span class="fr"><span>∂<i>N</i></span><span>∂${ind}</span></span> = ${h(Nx)}　→ 等しいので完全微分形`] });
@@ -718,7 +718,7 @@
     function roots2(a, b, c, letter) {
         const D = tidy(expand(sub(pow(b, N(2)), mul(N(4), a, c))));
         const s = D.t === "n" ? D.v.sign : D.t === "+" ? null : C.coefOf(D).sign;
-        if (s === null) stop("係数に文字が入っていて、判別式の正負が決まりません。数を入れてください");
+        if (s === null) stop("係数に文字が入っていて判別式の正負が決まりません。数を入れてください");
         const lines = [`判別式　<i>D</i> = ${h(b, 1).replace(/^([^(].*)$/, m => /^\d+$/.test(m) || /^<i>.<\/i>$/.test(m) ? m : m)}<sup>2</sup> − 4·${h(a, 1)}·${h(c, 1)} = ${h(D)}${s > 0 ? "　＞ 0" : s < 0 ? "　＜ 0" : ""}`];
         const two = mul(N(2), a);
         if (s === 0) {
@@ -800,7 +800,7 @@
                 if (!isN(k, 1)) lines.push(`両辺を割って　${h(add(mul(pow(x, N(2)), y2), mul(r1, x, y1), mul(r2, y)))} = ${h(tidy(expand(div(f, k))))}`);
                 lines.push(`${dep} = ${ind}<sup><i>m</i></sup>　と置く（${ind} ＞ 0 とする）`);
                 lines.push(`<i>m</i>(<i>m</i> − 1) ${isN(r1, 0) ? "" : plusTerm(r1, "<i>m</i>")} ${isN(r2, 0) ? "" : (C.coefOf(r2).sign < 0 ? "− " + h(neg(r2)) : "+ " + h(r2))} = 0　→　${C.html(add(pow(S("m"), N(2)), mul(B, S("m")), r2), { ...opt, main: "m" })} = 0`);
-                steps.push({ t: "y = xᵐ と置いて、m の方程式にする", h: lines });
+                steps.push({ t: "y = xᵐ と置いてm の方程式にする", h: lines });
                 const r = roots2(ONE, B, r2, M);
                 steps.push({ t: "m を求める", h: r.lines });
                 const lx = fn("ln", x);
@@ -1022,7 +1022,7 @@
             try {
                 const r = SOLVE[id === "factor" ? "exact" : id](R, info);
                 const out = absorb({ type: id, types, R, ...r });
-                if (!verifyFirst(out, R)) { error = error || new Stop("答えを確かめられなかったので、表示をやめました"); continue; }
+                if (!verifyFirst(out, R)) { error = error || new Stop("答えを確かめられなかったので表示をやめました"); continue; }
                 return out;
             } catch (e) {
                 if (!(e instanceof Stop) && !/0で割る|大きすぎ/.test(e.message)) throw e;
@@ -1155,13 +1155,13 @@
                 if (Math.abs(ev(Y, at) - target) < 1e-7) out.y = Y;
             }
             if (!out.y && sol.rel) out.rel = [sol.rel[0], put(sol.rel[1])];
-            if (!out.y && !out.rel) stop("この初期条件に合う解を、式の形で書けませんでした");
+            if (!out.y && !out.rel) stop("この初期条件に合う解を式の形で書けませんでした");
             steps.push({ t: "初期条件を満たす解", h: [out.y ? `${dep} = ${h(out.y)}` : `${h(out.rel[0])} = ${h(out.rel[1])}`] });
             void R;
             return out;
         }
         /* 二階：C1, C2 の連立方程式（どちらについても1次） */
-        if (list.length !== 2) stop("二階の方程式には、初期条件を2つ入れてください（例：y(0)=1, y'(0)=0）");
+        if (list.length !== 2) stop("二階の方程式には初期条件を2つ入れてください（例：y(0)=1, y'(0)=0）");
         const eqs = list.map(c => {
             if (c.order > 1) stop("初期条件に使えるのは y と y′ までです");
             const e = c.order ? diff(sol.y, "x") : sol.y;
@@ -1172,7 +1172,7 @@
         });
         const [a, b] = eqs;
         const D = tidyValue(expand(sub(mul(a.p, b.q), mul(a.q, b.p))));
-        if (isZero(D) || !isFinite(ev(D, CONST))) stop("この条件では、C₁ と C₂ が1つに決まりません");
+        if (isZero(D) || !isFinite(ev(D, CONST))) stop("この条件ではC₁ と C₂ が1つに決まりません");
         const c1 = tidyValue(div(expand(sub(mul(a.r, b.q), mul(a.q, b.r))), D));
         const c2 = tidyValue(div(expand(sub(mul(a.p, b.r), mul(a.r, b.p))), D));
         steps.push({ t: "初期条件を代入する", h: eqs.map(z => z.shown) });
@@ -1210,7 +1210,7 @@
                     /* 一般解・特異解を代入して確かめる */
                     const test = Y => [0.4, 1.1, 1.9, -0.6, -1.7].map(t => { const env = { ...CONST, x: t, C: 0.8 }; return ev(F, { ...env, y: ev(Y, env), "y'": ev(diff(Y, "x"), env) }); }).filter(isFinite);
                     const g = test(sol.y);
-                    if (g.length < 3 || g.some(v => Math.abs(v) > 1e-7)) stop("答えを確かめられなかったので、表示をやめました");
+                    if (g.length < 3 || g.some(v => Math.abs(v) > 1e-7)) stop("答えを確かめられなかったので表示をやめました");
                     if (sol.singular) {
                         const s1 = test(sol.singular.y);
                         if (!s1.length || s1.some(v => Math.abs(v) > 1e-7)) sol.singular = null;
@@ -1225,7 +1225,7 @@
                 } else if (isN(c, 0) || isZero(c)) {
                     sol = reduceWith(subs(subs(subs(F, "y", ZERO), "y'", y), "y''", y1));
                 } else stop("y や y′ の積や2乗を含む二階の方程式には対応していません");
-                if (!verifySecond(F, sol.y)) stop("答えを確かめられなかったので、表示をやめました");
+                if (!verifySecond(F, sol.y)) stop("答えを確かめられなかったので表示をやめました");
                 result.types = sol.type === "second_nonhom" || (sol.type === "variation" && lin && [a, b, c].every(q => q.t === "n") && undeterminedOK(a, b, c, tidy(neg(subs(subs(subs(F, "y''", ZERO), "y'", ZERO), "y", ZERO)))))
                     ? ["second_nonhom", "variation"] : [sol.type];
             }
@@ -1238,7 +1238,7 @@
                     result.initial = applyInitial(sol, ic, order, sol.R);
                     result.ic = ic;
                 } catch (e) { if (!(e instanceof Stop) && !/0で割る/.test(e.message)) throw e; result.initialError = e.message; }
-            } else if (ic.length) result.initialError = "クレロー型では、初期条件からの計算に対応していません";
+            } else if (ic.length) result.initialError = "クレロー型では初期条件からの計算に対応していません";
         } catch (e) {
             if (!(e instanceof Stop) && !/0で割る|大きすぎ/.test(e.message)) throw e;
             result.error = /0で割る/.test(e.message) ? "この形の方程式には対応していません" : e.message;

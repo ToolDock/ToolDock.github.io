@@ -603,7 +603,7 @@ function splitChars(text) {
     const out = [];
 
     for (const { segment } of segmenter.segment(text)) {
-        /* 半角カナの濁点・半濁点（ｶﾞ）は、これまでどおり別の1文字として数える */
+        /* 半角カナの濁点・半濁点（ｶﾞ）はこれまでどおり別の1文字として数える */
         if (/[\uFF9E\uFF9F]/.test(segment)) out.push(...segment);
         else out.push(segment);
     }
@@ -613,7 +613,7 @@ function splitChars(text) {
 
 /* X（旧Twitter）の重み付け。公式の決まり（twitter-text の version 3）と同じ。
    英数字やヨーロッパの文字、一部の記号だけが1で、それ以外（かな・漢字・半角カナ・
-   ※★→… などの記号）は2。絵文字は、組み合わせたものも1つで2。URLは一律23 */
+   ※★→… などの記号）は2。絵文字は組み合わせたものも1つで2。URLは一律23 */
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
 
 function countForX(text) {

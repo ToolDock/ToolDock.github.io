@@ -34,7 +34,7 @@
     style.textContent = `
       /* ページ側が裸の header{} や a{} を書いていることがあり、
          そのままだと余白・寄せ・色をそこから拾ってしまう。
-         見た目に関わるものは、ここで全部言い切っておく。
+         見た目に関わるものはここで全部言い切っておく。
          この一括指定は下の個別指定より前に置くこと（同じ強さなので後勝ち） */
       .td-header,
       .td-header * {
@@ -139,7 +139,7 @@
         text-underline-offset: 3px;
       }
 
-      /* いま見ているカテゴリを、その分野の色で塗って示す */
+      /* いま見ているカテゴリをその分野の色で塗って示す */
       .td-header-nav a[aria-current="page"] {
         background: var(--c, #1c1d1f);
         color: #ffffff;
@@ -152,7 +152,7 @@
         .td-header-nav a { padding: 3px 5px; font-size: 12px; }
       }
 
-      /* 幅の狭いスマホでも、カテゴリが1行に収まるように */
+      /* 幅の狭いスマホでもカテゴリが1行に収まるように */
       @media (max-width: 380px) {
         .td-header-nav a { padding: 3px 3px; }
       }

@@ -383,7 +383,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
         big.className = "big" + (back < 0 ? " minus" : "");
         big.innerHTML = back >= 0 ? "年末調整で戻る所得税の目安 <strong></strong>" : "年末調整で追加で引かれる所得税の目安 <strong></strong>";
         big.querySelector("strong").textContent = yen(Math.abs(back));
-        $("sub").innerHTML = "そのうち、2026年の改正（178万円の壁など）による減税分：<b></b>" +
+        $("sub").innerHTML = "そのうち2026年の改正（178万円の壁など）による減税分：<b></b>" +
             (guessed ? "<br>※「引かれた所得税」が空欄なので、改正前の決まりで1年分引かれていたとして計算しています。" : "");
         $("sub").querySelector("b").textContent = yen(Math.max(0, cut));
 
@@ -430,7 +430,7 @@ A. このブラウザの中だけに保存されます。サーバーには送�
     {
       "@type": "Question",
       "name": "年末調整の還付金はいつ戻りますか？",
-      "acceptedAnswer": { "@type": "Answer", "text": "多くの勤め先では、12月の給与（または翌年1月の給与）に上乗せして戻ります。勤め先によって時期が違います。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "多くの勤め先では12月の給与（または翌年1月の給与）に上乗せして戻ります。勤め先によって時期が違います。" }
     },
     {
       "@type": "Question",

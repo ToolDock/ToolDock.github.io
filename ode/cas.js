@@ -1315,7 +1315,7 @@
         const r = list.map(a => [rank(a, main), a]);
         r.sort((p, q) => { for (let i = 0; i < 3; i++) if (p[0][i] !== q[0][i]) return p[0][i] < q[0][i] ? -1 : 1; return 0; });
         const out = r.map(z => z[1]);
-        /* 先頭がマイナスになるときは、プラスの項があれば前に出す */
+        /* 先頭がマイナスになるときはプラスの項があれば前に出す */
         if (coefOf(out[0]).sign < 0) {
             const i = out.findIndex(a => coefOf(a).sign > 0);
             if (i > 0) out.unshift(...out.splice(i, 1));
@@ -1354,7 +1354,7 @@
             if (q.t === "+") {
                 let list = order(q.a, main);
                 if (opt.eq) {
-                    /* 方程式は、y″・y′・y の順に書く（導関数のない側はそのまま） */
+                    /* 方程式はy″・y′・y の順に書く（導関数のない側はそのまま） */
                     const d = z => symbols(z).has("y''") ? 0 : symbols(z).has("y'") ? 1 : symbols(z).has("y") ? 2 : 3;
                     if (list.some(z => d(z) < 2)) list = list.map((z, i) => [d(z), i, z]).sort((m, n) => m[0] - n[0] || m[1] - n[1]).map(z => z[2]);
                 }
@@ -1415,7 +1415,7 @@
         return go(a, opt.wrap || 0);
     }
 
-    /* 確かめ用の、1行の文字列 */
+    /* 確かめ用の1行の文字列 */
     function text(a) {
         if (a.t === "n") return a.v.toString();
         if (a.t === "s") return a.s;

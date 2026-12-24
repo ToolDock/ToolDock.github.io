@@ -182,13 +182,13 @@ td.num{ text-align:right; white-space:nowrap; }
         try {
             if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
                 const r = await DeviceOrientationEvent.requestPermission();
-                if (r !== "granted") { $("cnote").textContent = "向きの許可が出なかったので、コンパスは使えません。地図の向き（北が上）で見てください。"; return; }
+                if (r !== "granted") { $("cnote").textContent = "向きの許可が出なかったのでコンパスは使えません。地図の向き（北が上）で見てください。"; return; }
             }
         } catch (e) {}
         window.addEventListener("deviceorientationabsolute", onOri);
         window.addEventListener("deviceorientation", onOri);
         $("heading").textContent = "スマホを水平に持ってゆっくり回してください";
-        setTimeout(() => { if (!got) $("cnote").textContent = "この端末では方位センサーが使えないようです。赤い矢印は、北を上にした地図での恵方の向きです。"; }, 2500);
+        setTimeout(() => { if (!got) $("cnote").textContent = "この端末では方位センサーが使えないようです。赤い矢印は北を上にした地図での恵方の向きです。"; }, 2500);
         if (window.TDShare && !window.__eh) { window.__eh = 1; TDShare.attach($("cnote"), () => "2027年の恵方は「北北西やや北」！スマホで向きがわかる恵方コンパス\n#恵方巻 #節分"); }
     });
 })();

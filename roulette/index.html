@@ -415,12 +415,12 @@ A. 「音を出す」のチェックを外すと消えます。</p>
     var l = get(LISTS, []); if (!Array.isArray(l)) l = [];
     var name = $("listName").value.trim() || all[0].name + "ほか" + all.length + "個";
     l = l.filter(function (x) { return x.name !== name; }); l.push({ name: name, text: $("itemInput").value.trim() });
-    put(LISTS, l.slice(-20)); drawLists(); $("msg").textContent = "「" + name + "」を、このブラウザに保存しました。";
+    put(LISTS, l.slice(-20)); drawLists(); $("msg").textContent = "「" + name + "」をこのブラウザに保存しました。";
   });
   $("link").addEventListener("click", function () {
     var url = location.origin + location.pathname + "?i=" + encodeURIComponent($("itemInput").value.trim().split("\n").map(function (v) { return v.trim(); }).filter(Boolean).join("\n"));
-    if (url.length > 1900) { $("msg").textContent = "項目が多すぎて、URLにできませんでした。"; return; }
-    window.TDShare.copy(url).then(function () { $("msg").textContent = "コピーしました。開いた人にも、同じ項目のルーレットが出ます。"; }, function () { $("msg").textContent = url; });
+    if (url.length > 1900) { $("msg").textContent = "項目が多すぎてURLにできませんでした。"; return; }
+    window.TDShare.copy(url).then(function () { $("msg").textContent = "コピーしました。開いた人にも同じ項目のルーレットが出ます。"; }, function () { $("msg").textContent = url; });
   });
 
   /* はじめ */

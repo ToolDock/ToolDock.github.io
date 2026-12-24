@@ -253,7 +253,7 @@ A. あります。単位の欄には小数も入れられます。</p>
         var g = (T * (C0 + Cd + R) - (P0 + Pd)) / R;
         if (g > top + 1e-9) { need.textContent = "全部" + L[0] + "でも届きません（平均 " + f2(g) + " が必要）"; need.classList.add("ng"); return; }
         if (g <= lowest + 1e-9) { need.textContent = "どんな成績でも届きます"; return; }
-        need.textContent = "残りの" + R + "単位で、平均 " + f2(g) + " 以上";
+        need.textContent = "残りの" + R + "単位で平均 " + f2(g) + " 以上";
         var lines = [];
         [2, 1, 0].forEach(function (hi) {
             for (var lo = hi + 1; lo <= 3; lo++) {

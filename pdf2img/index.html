@@ -208,7 +208,7 @@ A. <a href="/img2pdf/">画像をPDFに変換（JPEG・PNG・HEIC）</a>を使っ
             });
             task.onPassword = (cb, reason) => {
                 const pw = prompt(reason === 2 ? "パスワードが違います。もう一度入れてください" : "このPDFにはパスワードがかかっています。パスワードを入れてください");
-                if (pw === null) { task.destroy(); status("パスワードが入らなかったので、開けませんでした。", true); }
+                if (pw === null) { task.destroy(); status("パスワードが入らなかったので開けませんでした。", true); }
                 else cb(pw);
             };
             doc = await task.promise;

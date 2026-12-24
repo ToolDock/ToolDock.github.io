@@ -756,7 +756,7 @@ function applyAddSub(a, b, op, steps) {
         op,
         a, b, out,
         detail: lastPow === null
-            ? "どちらも厳密値なので、桁の制限はありません。"
+            ? "どちらも厳密値なので桁の制限はありません。"
             : `末位がもっとも粗いのは <strong>${placeName(lastPow)}</strong>。結果もその位までとします。`
     });
 
@@ -782,7 +782,7 @@ function applyMulDiv(a, b, op, steps) {
         op,
         a, b, out,
         detail: sig === null
-            ? "どちらも厳密値なので、桁の制限はありません。"
+            ? "どちらも厳密値なので桁の制限はありません。"
             : `有効数字がもっとも少ないのは <strong>${sig}桁</strong>。結果も${sig}桁にそろえます。`
     });
 
@@ -841,8 +841,8 @@ function runCalc() {
     if (literals.some(v => v.ambiguous)) {
         html += `
             <div class="warn">
-                小数点のない整数で末尾に0がある数値は、有効数字の桁数があいまいです。
-                ここでは0も有効として数えていますが、意図と違う場合は
+                小数点のない整数で末尾に0がある数値は有効数字の桁数があいまいです。
+                ここでは0も有効として数えていますが意図と違う場合は
                 <span class="mono">1.2e3</span> のような指数表記で入力してください。
             </div>
         `;
@@ -885,7 +885,7 @@ function runCalc() {
 
     if (value.exact || value.lastPow === null) {
         mainValue = valueText(value);
-        sub = value.exact ? "厳密値のみの計算なので、桁の制限はありません" : "有効数字を定めていません";
+        sub = value.exact ? "厳密値のみの計算なので桁の制限はありません" : "有効数字を定めていません";
     } else {
         const p = present(value.rat, value.lastPow);
 
@@ -976,7 +976,7 @@ function runCheck() {
     if (info.ambiguous) {
         html += `
             <div class="warn">
-                小数点のない整数で末尾が0のため、有効数字の桁数があいまいです。
+                小数点のない整数で末尾が0のため有効数字の桁数があいまいです。
                 ここでは ${info.sig}桁として扱っていますが、
                 ${info.sig}桁なら <span class="mono">${toScientific(r.scaled, r.pow)}</span> のように
                 指数表記で書くと誤解がありません。
