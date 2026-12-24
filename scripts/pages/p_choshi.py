@@ -10,6 +10,8 @@ CSS = BASE_CSS + '''
 .answer .h{ font-weight:800; font-size:1.05rem; }
 .wave{ margin:10px 0 16px; } .wave svg{ display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; }
 .wave figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); }
+.shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
 .ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
 .c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
 '''
@@ -51,7 +53,7 @@ BODY = f'''<div class="td-banner">
 <p>基本は、{ch(3)} → {ch(4)} → {ch(5)} → {ch(4)} → {ch(3)} → {ch(2)} → {ch(1)} → {ch(2)} → {ch(3)} の順に、1段階ずつ変わります。</p>
 
 <h2>「調子バイオリズム」と「ランダム」の違い</h2>
-<p>調子の変わり方は、設定で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
+<p>調子の変わり方は、「マイライフ設定」の「ルール1」にある<strong>「調子システム」</strong>で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
 <div class="table-scroll"><table class="plain">
 <thead><tr><th>設定</th><th>成績が良いとき</th><th>成績が悪いとき</th></tr></thead>
 <tbody>
@@ -59,8 +61,15 @@ BODY = f'''<div class="td-banner">
 <tr><td><strong>ランダム</strong></td><td>変わらない</td><td>変わらない</td></tr>
 </tbody></table></div>
 <p>活躍できているなら「調子バイオリズム」が得です。逆に、始めたばかりで打てない・抑えられないうちは、不調が長引くことがあります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/settei.jpg" width="960" height="540" alt="「マイライフ設定 → ルール1 → 調子システム」で選ぶ" loading="lazy"><figcaption>「マイライフ設定 → ルール1 → 調子システム」で選ぶ</figcaption></figure>
+
+<h3>調子バイオリズムの画面の見方</h3>
+<p>「マイデータ」の「調子バイオリズム」を開くと、今の調子があと何日続くか、次の調子が何日続くか、今の調子のあいだの成績の評価が分かります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/biorhythm.jpg" width="960" height="518" alt="評価が＋3なので、次の好調が10日から13日に延びている" loading="lazy"><figcaption>評価が＋3なので、次の好調が10日から13日に延びている</figcaption></figure>
+<p>この写真の選手は「夏男」を持っているので、「特殊能力効果により絶不調となりません」とも出ています。</p>
 
 <h2>調子のキャンディ3種と使いどき</h2>
+<figure class="shot"><img src="/mylife-choshi/img/candy.jpg" width="960" height="298" alt="「マイデータ → アイテム → 使えるもの」にあるキャンディ" loading="lazy"><figcaption>「マイデータ → アイテム → 使えるもの」にあるキャンディ</figcaption></figure>
 <div class="table-scroll"><table class="plain">
 <thead><tr><th>アイテム</th><th>効果</th><th>使いどき</th></tr></thead>
 <tbody>
@@ -109,6 +118,8 @@ ARTICLE = f'''<h2>調子の管理のしかた</h2>
 <li><a href="/mylife/">マイライフ 攻略まとめ</a>｜始め方から金特・尻尾・クリスタル・ノビまで、進める順番に</li>
 <li><a href="/mylife-start/">始め方・アピールポイント（初期能力の計算）</a></li>
 <li><a href="/mylife-nobi/">ノビの上げ方</a></li>
+<li><a href="/mylife-hon/">本のプレゼントのやり方</a>｜お礼にキャンディをもらえることも</li>
+<li><a href="/mylife-mvp/">オールスターMVPの副賞</a></li>
 <li><a href="/kintoku/">能力研究所の金特ミッション一覧</a></li>
 <li><a href="/shippo/">尻尾の入手方法</a></li>
 </ul>

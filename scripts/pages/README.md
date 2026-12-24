@@ -24,6 +24,9 @@
 | p_lz.py | /lz/ |
 | p_mosaic.py | /mosaic/ |
 | p_mylife.py | /mylife/ |
+| p_choshi.py | /mylife-choshi/ |
+| p_hon.py | /mylife-hon/ |
+| p_mvp.py | /mylife-mvp/ |
 | p_nenga.py | /nenga-kuji/ |
 | p_nobi.py | /mylife-nobi/ |
 | p_nokori.py | /nokori/ |
