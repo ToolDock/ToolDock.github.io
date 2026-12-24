@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ガチャ確率計算・シミュレーター｜○連で当たる確率と天井までの平均回数 - ToolDock</title>
-<meta name="description" content="ガチャの排出率と回数を入れると、1回以上当たる確率、50%・90%・99%で当たるのに必要な回数、天井までに当たる確率と平均回数を計算する無料ツール。10連・100連を引けるガチャシミュレーターで、自分の引きが上位何%の運かもわかります。">
+<title>ガチャ確率計算機｜○連で当たる確率・欲しい枚数まで何回必要か・天井の計算 - ToolDock</title>
+<meta name="description" content="排出率と回数を入れるだけで、ガチャが当たる確率を計算する無料ツール。1枚だけでなく、完凸など欲しい枚数がそろう確率と、50%・90%・99%でそろう回数もわかります。天井2種類、持っている石で何回引けるかにも対応。10連・100連を引けるシミュレーターつき。">
 <link rel="canonical" href="https://tooldock.github.io/gacha/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="ガチャ確率計算・シミュレーター｜○連で当たる確率と天井までの平均回数 | ToolDock">
-<meta property="og:description" content="ガチャの排出率と回数を入れると、1回以上当たる確率、50%・90%・99%で当たるのに必要な回数、天井までに当たる確率と平均回数を計算する無料ツール。10連・100連を引けるガチャシミュレーターで、自分の引きが上位何%の運かもわかります。">
+<meta property="og:title" content="ガチャ確率計算機｜○連で当たる確率・欲しい枚数まで何回必要か・天井の計算 | ToolDock">
+<meta property="og:description" content="排出率と回数を入れるだけで、ガチャが当たる確率を計算する無料ツール。1枚だけでなく、完凸など欲しい枚数がそろう確率と、50%・90%・99%でそろう回数もわかります。天井2種類、持っている石で何回引けるかにも対応。10連・100連を引けるシミュレーターつき。">
 <meta property="og:url" content="https://tooldock.github.io/gacha/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/gacha.png">
 <meta property="og:image:width" content="1200">
@@ -27,6 +27,7 @@
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
 
 <style>
 body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
@@ -52,10 +53,19 @@ body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic P
 .tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
 td.num{ text-align:right; white-space:nowrap; }
 @media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
-.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px 14px; }
-.grid input{ width:100%; text-align:right; }
-.in{ display:flex; align-items:center; gap:6px; }
-.tabs{ display:flex; margin:0 0 16px; border-bottom:2px solid var(--line); }
+.g4{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 12px; }
+.g4 input{ width:100%; text-align:right; font-weight:700; }
+.in{ display:flex; align-items:center; gap:5px; } .in input{ min-width:0; }
+@media (max-width:600px){ .g4, #simRes .stats{ grid-template-columns:1fr 1fr; } }
+.more{ margin:14px 0 0; border:1px solid var(--line); padding:8px 12px; } .more summary{ cursor:pointer; font-weight:700; font-size:.92rem; }
+.more .g3{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px 12px; margin-top:10px; } .more .g3 input{ width:100%; text-align:right; }
+.more .rd{ margin:10px 0 0; font-size:.92rem; } .more .rd label{ display:block; padding:4px 0; }
+.ans{ margin:0; font-weight:700; } .pct{ font-size:2.5rem; font-weight:800; line-height:1.2; margin:0; color:var(--c); }
+.bar{ height:12px; background:#e7e4dc; margin:6px 0 8px; } .bar i{ display:block; height:100%; background:var(--c); }
+.sub{ margin:0; font-size:.92rem; }
+.need{ width:100%; border-collapse:collapse; margin:4px 0; background:#fff; } .need th, .need td{ border:1px solid var(--line); padding:7px 6px; text-align:center; } .need th{ font-size:.82rem; background:var(--surface-2, #f4f4f2); } .need td{ font-weight:800; font-size:1.05rem; } .need small{ display:block; font-weight:400; font-size:.76rem; color:#5c6470; }
+.graph svg{ display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); margin-top:12px; }
+.tabs{ display:flex; margin:0 0 14px; border-bottom:2px solid var(--line); }
 .tabs button{ flex:1; padding:11px 4px 9px; margin-bottom:-2px; border:0; border-bottom:3px solid transparent; background:none; color:#666; font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
 .tabs button.on{ color:var(--c); border-bottom-color:var(--c); }
 .pull-btns{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
@@ -72,23 +82,14 @@ td.num{ text-align:right; white-space:nowrap; }
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
-<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>ガチャ確率計算・シミュレーター</span></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "ガチャ確率計算・シミュレーター", "item": "https://tooldock.github.io/gacha/"}]}</script>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>ガチャ確率計算機・シミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "ガチャ確率計算機・シミュレーター", "item": "https://tooldock.github.io/gacha/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="container">
 <div class="td-banner">
-    <h1>ガチャ確率計算・シミュレーター</h1>
-    <p>排出率と回数を入れると、1回以上当たる確率や、天井までに当たる確率がわかります。シミュレーターでは10連・100連を引いて、自分の引きが上位何%の運かも確かめられます。</p>
-</div>
-
-<div class="f grid">
-    <div><label for="p">排出率（当たりの確率）</label><div class="in"><input type="number" id="p" min="0.001" max="100" step="0.001" value="0.7" inputmode="decimal">%</div>
-        <div class="quick" id="pq"></div></div>
-    <div><label for="ceil">天井（何回で必ずもらえるか）</label><div class="in"><input type="number" id="ceil" min="0" max="10000" step="1" value="200" inputmode="numeric">回</div>
-        <p class="note" style="margin:2px 0 0">天井がないときは 0</p></div>
-    <div><label for="cost">1回の値段（石・円など）</label><div class="in"><input type="number" id="cost" min="0" step="1" value="300" inputmode="numeric"></div>
-        <p class="note" style="margin:2px 0 0">いらなければ 0</p></div>
+    <h1>ガチャ確率計算機</h1>
+    <p>排出率と回数を入れると、当たる確率がすぐわかります。欲しい枚数がそろう確率、必要な回数、天井にも対応。</p>
 </div>
 
 <div class="tabs" role="tablist">
@@ -96,24 +97,25 @@ td.num{ text-align:right; white-space:nowrap; }
     <button type="button" id="tabSim">ガチャを引く</button>
 </div>
 
+<div class="f g4">
+    <div><label for="p">排出率</label><div class="in"><input type="number" id="p" min="0.001" max="100" step="0.001" value="0.7" inputmode="decimal">%</div></div>
+    <div id="nBox"><label for="n">引く回数</label><div class="in"><input type="number" id="n" min="1" max="100000" step="1" value="100" inputmode="numeric">回</div></div>
+    <div id="kBox"><label for="k">欲しい枚数</label><div class="in"><input type="number" id="k" min="1" max="20" step="1" value="1" inputmode="numeric">枚</div></div>
+    <div><label for="ceil">天井（なしは0）</label><div class="in"><input type="number" id="ceil" min="0" max="10000" step="1" value="200" inputmode="numeric">回</div></div>
+</div>
+
 <div id="calcBox">
-    <div class="f"><label for="n">引く回数</label><div class="in"><input type="number" id="n" min="1" max="100000" step="1" value="100" inputmode="numeric" style="width:120px">回</div>
-        <div class="quick" id="nq"></div></div>
+    <div class="f"><div class="quick" id="nq" aria-label="引く回数の候補"></div></div>
     <div class="result" aria-live="polite">
-        <p class="big" id="cBig"></p>
-        <div class="stats">
-            <div class="stat"><span class="k">当たる数の平均</span><span class="v" id="cAvg"></span></div>
-            <div class="stat"><span class="k">2枚以上当たる確率</span><span class="v" id="c2"></span></div>
-            <div class="stat"><span class="k">1枚も出ない確率</span><span class="v" id="c0"></span></div>
-            <div class="stat"><span class="k">かかる値段</span><span class="v" id="cCost"></span></div>
-        </div>
-        <div class="stats">
-            <div class="stat"><span class="k">50%で当たる回数</span><span class="v" id="c50"></span></div>
-            <div class="stat"><span class="k">90%で当たる回数</span><span class="v" id="c90"></span></div>
-            <div class="stat"><span class="k">99%で当たる回数</span><span class="v" id="c99"></span></div>
-            <div class="stat"><span class="k">1枚出るまでの平均</span><span class="v" id="cMean"></span></div>
-        </div>
-        <p class="note" id="cNote"></p>
+        <p class="ans" id="cAns"></p>
+        <p class="pct" id="cPct"></p>
+        <div class="bar" aria-hidden="true"><i id="cBar"></i></div>
+        <p class="sub" id="cSub"></p>
+        <p class="ans" id="cNeed" style="margin-top:14px"></p>
+        <table class="need"><thead><tr><th>50%の<br>人が</th><th>90%の<br>人が</th><th>99%の<br>人が</th><th>平均</th></tr></thead>
+        <tbody><tr><td id="c50"></td><td id="c90"></td><td id="c99"></td><td id="cMean"></td></tr></tbody></table>
+        <p class="note" id="cNote" style="margin:6px 0 0"></p>
+        <div class="graph" id="graph"></div>
     </div>
 </div>
 
@@ -137,6 +139,18 @@ td.num{ text-align:right; white-space:nowrap; }
         <p class="note" id="sNote"></p>
     </div>
 </div>
+
+<details class="more f" id="more"><summary>石の数・天井のしくみを設定する</summary>
+    <div class="g3">
+        <div><label for="cost">1回の値段（石・円など）</label><input type="number" id="cost" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="have">持っている石</label><input type="number" id="have" min="0" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="quick" id="haveBox" hidden><button type="button" id="useHave"></button></div>
+    <div class="rd"><b>天井のしくみ</b>
+        <label><input type="radio" name="ct" value="reset" checked> 当たりが出ると、天井までの回数が最初に戻る</label>
+        <label><input type="radio" name="ct" value="swap"> 当たっても戻らず、その回数を引くごとに1枚もらえる（ポイント交換など）</label>
+    </div>
+</details>
 
 </div>
 
@@ -173,10 +187,26 @@ td.num{ text-align:right; white-space:nowrap; }
 </tbody>
 </table></div>
 
+<h2>同じキャラを何枚もそろえる（完凸）には何回必要？</h2>
+<p>欲しい枚数が増えると、必要な回数は大きく増えます。下は、天井がない場合に<strong>90%の人がそろう回数</strong>です。上のツールの「欲しい枚数」に数を入れると、天井つきでも計算できます。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>排出率</th><th>1枚</th><th>2枚</th><th>3枚</th><th>5枚</th><th>7枚</th></tr></thead>
+<tbody>
+<tr><td>0.5%</td><td class="num">460回</td><td class="num">777回</td><td class="num">1,063回</td><td class="num">1,597回</td><td class="num">2,105回</td></tr>
+<tr><td>0.7%</td><td class="num">328回</td><td class="num">555回</td><td class="num">759回</td><td class="num">1,140回</td><td class="num">1,503回</td></tr>
+<tr><td>1%</td><td class="num">230回</td><td class="num">388回</td><td class="num">531回</td><td class="num">798回</td><td class="num">1,051回</td></tr>
+<tr><td>2%</td><td class="num">114回</td><td class="num">194回</td><td class="num">265回</td><td class="num">398回</td><td class="num">525回</td></tr>
+<tr><td>3%</td><td class="num">76回</td><td class="num">129回</td><td class="num">176回</td><td class="num">265回</td><td class="num">349回</td></tr>
+<tr><td>5%</td><td class="num">45回</td><td class="num">77回</td><td class="num">105回</td><td class="num">158回</td><td class="num">209回</td></tr>
+</tbody>
+</table></div>
+<p>すでに何枚か持っているなら、「残りの枚数」を入れてください。</p>
+
 <h2>天井があるときの考え方</h2>
 <ul>
 <li>天井とは、決まった回数を引くと必ず当たり（または交換）がもらえるしくみです。</li>
-<li>天井があると、最悪でも「天井の回数 × 1回の値段」で手に入ります。上の計算では、天井までに自力で当たる確率と、天井を含めた平均回数も出します。</li>
+<li>天井があると、1枚なら最悪でも「天井の回数 × 1回の値段」で手に入ります。上の計算は、天井でもらえる分も入れた確率と回数です。</li>
+<li>天井には、当たりが出ると回数が最初に戻るものと、引いた回数のポイントで交換するものがあります。何枚も欲しいときは結果が変わるので、「天井のしくみ」で選んでください。</li>
 <li>排出率が低いガチャほど、天井まで行く人が多くなります。排出率0.7%・天井200回なら、天井までに自力で当たるのは約75%で、4人に1人は天井までいきます。</li>
 </ul>
 
@@ -185,7 +215,8 @@ td.num{ text-align:right; white-space:nowrap; }
 
 <h2>注意</h2>
 <ul>
-<li>計算は、毎回同じ確率で、前の結果に関係なく当たる（独立）として計算しています。ゲームによっては確率が変わるしくみ（ピックアップ・すり抜け・救済など）があります。</li>
+<li>計算は、毎回同じ確率で、前の結果に関係なく当たる（独立）として計算しています。引くほど確率が上がるしくみ（ソフト天井）には対応していません。</li>
+<li>「すり抜け」があるガチャで特定のキャラを狙うときは、最高レア全体の確率ではなく、そのキャラ（ピックアップ対象）の排出率を入れてください。</li>
 <li>シミュレーターの結果は、乱数で作った架空のものです。課金は計画的に。</li>
 </ul>
 
@@ -198,47 +229,107 @@ td.num{ text-align:right; white-space:nowrap; }
     const KEY = "tooldock-gacha";
     const fmt = (v) => v.toLocaleString("ja-JP");
     const pc = (x) => x >= 0.9995 ? "99.9%以上" : x < 0.0005 && x > 0 ? (x * 100).toPrecision(2) + "%" : (x * 100).toFixed(1) + "%";
-    [0.5, 0.7, 1, 3, 5].forEach((v) => { const b = document.createElement("button"); b.type = "button"; b.textContent = v + "%"; b.addEventListener("click", () => { $("p").value = v; upd(); }); $("pq").appendChild(b); });
     [10, 50, 100, 200, 300].forEach((v) => { const b = document.createElement("button"); b.type = "button"; b.textContent = v + "回"; b.addEventListener("click", () => { $("n").value = v; upd(); }); $("nq").appendChild(b); });
-    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) ["p", "ceil", "cost", "n"].forEach((k) => { if (s[k] !== undefined) $(k).value = s[k]; }); } catch (e) {}
+    const SAVE = ["p", "ceil", "cost", "n", "k", "have"];
+    const swapEl = document.querySelector('input[name="ct"][value="swap"]');
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { SAVE.forEach((k) => { if (s[k] !== undefined) $(k).value = s[k]; }); if (s.swap) swapEl.checked = true; } } catch (e) {}
 
     const P = () => Math.min(1, Math.max(0, Number($("p").value) / 100 || 0));
-    const C = () => Math.max(0, Math.floor(Number($("ceil").value) || 0));
+    const C = () => Math.min(10000, Math.max(0, Math.floor(Number($("ceil").value) || 0)));
     const COST = () => Math.max(0, Number($("cost").value) || 0);
+    const K = () => Math.min(20, Math.max(1, Math.floor(Number($("k").value) || 1)));
+    const SWAP = () => swapEl.checked;
 
-    /* n回で当たりが0枚・1枚以上の確率（天井あり：天井の回数ごとに1枚もらえる） */
+    /* n 回引いて、自力の当たりが h 枚以上になる確率 */
+    function atLeast(n, p, h) {
+        if (h <= 0) return 1;
+        if (h > n || p <= 0) return 0;
+        if (p >= 1) return 1;
+        let s = 0, t = Math.pow(1 - p, n);
+        for (let i = 0; i < h; i++) { s += t; t = t * (n - i) / (i + 1) * p / (1 - p); }
+        return Math.min(1, Math.max(0, 1 - s));
+    }
+    /* 「n 回までに k 枚そろう確率」を返す関数と、平均回数を作る。
+       天井なし：二項分布 ／ 交換式：天井の回数ごとに1枚を足す ／ 戻る式：1枚ごとの回数の分布を k 回重ねる */
+    function model(p, c, k, swap) {
+        if (!c) return { at: (n) => atLeast(n, p, k), mean: p > 0 ? k / p : Infinity, max: Infinity };
+        const max = k * c;
+        if (swap) {
+            const at = (n) => atLeast(n, p, k - Math.floor(n / c));
+            let mean = 0; for (let n = 0; n < max; n++) mean += 1 - at(n);
+            return { at, mean, max };
+        }
+        const q = 1 - p, qc = Math.pow(q, c - 1);
+        let f = new Float64Array(max + 1); f[0] = 1;
+        for (let i = 0; i < k; i++) {
+            const g = new Float64Array(max + 1); let run = 0;                 /* run：1〜c-1 回で当たる分 */
+            for (let n = 1; n <= max; n++) {
+                run = q * run + (c > 1 ? f[n - 1] : 0) - (c > 1 && n >= c ? qc * f[n - c] : 0);
+                g[n] = Math.max(0, p * run) + (n >= c ? qc * f[n - c] : 0);
+            }
+            f = g;
+        }
+        for (let n = 1; n <= max; n++) f[n] += f[n - 1];
+        return { at: (n) => Math.min(1, n >= max ? 1 : f[n]), mean: p > 0 ? k * (1 - Math.pow(q, c)) / p : max, max };
+    }
+    /* 確率 t をこえる、いちばん少ない回数 */
+    function need(m, t) {
+        let hi = 1;
+        if (isFinite(m.max)) hi = m.max; else while (m.at(hi) < t) { hi *= 2; if (hi > 1e8) return Infinity; }
+        let lo = 1;
+        while (lo < hi) { const x = (lo + hi) >> 1; if (m.at(x) >= t - 1e-12) hi = x; else lo = x + 1; }
+        return lo;
+    }
+
     function calc() {
-        const p = P(), c = C(), n = Math.max(1, Math.floor(Number($("n").value) || 1)), cost = COST();
-        const miss = Math.pow(1 - p, n);
-        const any = c && n >= c ? 1 : 1 - miss;
-        const two = 1 - miss - n * p * Math.pow(1 - p, n - 1);
-        $("cBig").textContent = `${n}回で1回以上当たる確率：${pc(any)}`;
-        $("cAvg").textContent = (n * p).toFixed(2) + "枚";
-        $("c2").textContent = pc(Math.max(0, two));
-        $("c0").textContent = c && n >= c ? "0%（天井）" : pc(miss);
-        $("cCost").textContent = cost ? fmt(n * cost) : "-";
-        const need = (t) => { if (p <= 0) return Infinity; const k = Math.ceil(Math.log(1 - t) / Math.log(1 - p)); return c ? Math.min(k, c) : k; };
-        [["c50", .5], ["c90", .9], ["c99", .99]].forEach(([id, t]) => { const k = need(t); $(id).textContent = isFinite(k) ? fmt(k) + "回" + (cost ? `（${fmt(k * cost)}）` : "") : "-"; });
-        let mean = p > 0 ? 1 / p : Infinity;
-        if (c && p > 0) { mean = (1 - Math.pow(1 - p, c)) / p; }   /* 天井ありの平均：天井までの回数の期待値 */
-        $("cMean").textContent = isFinite(mean) ? mean.toFixed(1) + "回" : "-";
-        $("cNote").textContent = c ? `天井${fmt(c)}回までに自力で当たる確率は${pc(1 - Math.pow(1 - p, c))}。天井まで行く人は${pc(Math.pow(1 - p, c))}です。` : "天井なしで計算しています。";
+        const p = P(), c = C(), n = Math.min(1e6, Math.max(1, Math.floor(Number($("n").value) || 1))), k = K(), cost = COST(), have = Math.max(0, Number($("have").value) || 0);
+        const m = model(p, c, k, SWAP()), v = m.at(n), what = k === 1 ? "1枚以上当たる" : k + "枚そろう";
+        $("cAns").textContent = `${fmt(n)}回で${what}確率`;
+        $("cPct").textContent = v >= 1 - 1e-12 ? "100%" : v <= 0 ? "0%" : pc(v);
+        $("cBar").style.width = Math.max(0, Math.min(100, v * 100)) + "%";
+        const people = v >= 1 - 1e-12 ? "天井に届くので、必ずそろいます。" : v <= 0 ? "この条件では、まだそろいません。" : v >= .995 ? "ほとんどの人がそろいます。" : v < .005 ? "そろうのは、200人に1人もいません。" : `100人いたら、約${Math.round(v * 100)}人が${k === 1 ? "当たり" : "そろい"}、約${100 - Math.round(v * 100)}人は${k === 1 ? "外れます" : "そろいません"}。`;
+        $("cSub").textContent = people + (cost ? `かかるのは${fmt(n * cost)}です。` : "");
+        const price = (x) => cost ? `<small>${fmt(Math.round(x * cost))}</small>` : "";
+        const ks = [.5, .9, .99].map((t) => need(m, t));
+        ["c50", "c90", "c99"].forEach((id, i) => { $(id).innerHTML = isFinite(ks[i]) ? fmt(ks[i]) + "回" + price(ks[i]) : "-"; });
+        $("cMean").innerHTML = isFinite(m.mean) ? fmt(Math.round(m.mean)) + "回" + price(m.mean) : "-";
+        $("cNeed").textContent = k === 1 ? "何回引けば当たる？" : `何回引けば${k}枚そろう？`;
+        const own = 1 - Math.pow(1 - p, c);
+        $("cNote").textContent = c ? `天井${fmt(c)}回までに自力で当たるのは${pc(own)}` + (k > 1 ? `。${k}枚なら、最悪でも${fmt(m.max)}回でそろいます。` : `、天井まで行くのは${pc(1 - own)}です。`) : "天井なしで計算しています。";
+        const can = cost && have ? Math.floor(have / cost) : 0;
+        $("haveBox").hidden = !can || $("calcBox").hidden;
+        if (can) $("useHave").textContent = `持っている石で${fmt(can)}回引けます → 計算`;
+        $("useHave").onclick = () => { $("n").value = can; upd(); };
+        draw(m, n, ks, v);
+    }
+
+    /* 回数と確率のグラフ */
+    function draw(m, n, ks, v) {
+        const end = Math.max(n, isFinite(ks[2]) ? ks[2] : n, 10) * 1.05, X = (x) => 40 + x / end * 300, Y = (y) => 14 + (1 - y) * 130;
+        const pts = []; for (let i = 0; i <= 150; i++) { const x = Math.round(end * i / 150); pts.push(X(x).toFixed(1) + "," + Y(x ? m.at(x) : 0).toFixed(1)); }
+        const unit = Math.pow(10, Math.floor(Math.log10(end))), step = [.2, .5, 1, 2].map((a) => a * unit).find((a) => end / a <= 6) || unit;
+        let g = "";
+        [0, .5, .9, 1].forEach((y) => { g += `<line x1="40" x2="340" y1="${Y(y)}" y2="${Y(y)}" stroke="#e3e0d8"/><text x="35" y="${Y(y) + (y === .9 ? 7 : 4)}" text-anchor="end" font-size="10" fill="#5c6470">${y * 100}%</text>`; });
+        for (let x = step; x < end; x += step) g += `<text x="${X(x)}" y="160" text-anchor="middle" font-size="10" fill="#5c6470">${fmt(Math.round(x))}</text>`;
+        const cx = X(n), cy = Y(v), left = cx > 240;
+        g += `<polyline fill="none" stroke="var(--c)" stroke-width="2.5" points="${pts.join(" ")}"/><line x1="${cx}" x2="${cx}" y1="${cy}" y2="${Y(0)}" stroke="#1c1d1f" stroke-dasharray="3 3"/><circle cx="${cx}" cy="${cy}" r="5" fill="#1c1d1f"/><text x="${cx + (left ? -9 : 9)}" y="${Math.min(136, Math.max(26, cy + 16))}" text-anchor="${left ? "end" : "start"}" font-size="11" font-weight="700" fill="#1c1d1f" stroke="#fff" stroke-width="3" paint-order="stroke">${fmt(n)}回 ${$("cPct").textContent}</text>`;
+        $("graph").innerHTML = `<svg viewBox="0 0 350 180" role="img" aria-label="引く回数と、そろう確率のグラフ">${g}<text x="340" y="175" text-anchor="end" font-size="10" fill="#5c6470">引いた回数</text></svg>`;
     }
 
     /* シミュレーター */
-    let pulls = 0, hits = 0, sinceHit = 0, recent = [], shareBox = null, shareText = "";
-    function binomTail(n, p, h) {   /* P(X >= h) */
-        let s = 0, t = Math.pow(1 - p, n);
-        for (let k = 0; k < h; k++) { s += t; t = t * (n - k) / (k + 1) * p / (1 - p); }
-        return Math.max(0, 1 - s);
-    }
+    let pulls = 0, hits = 0, before = 0, sinceHit = 0, recent = [], shareBox = null, shareText = "";
     function pull(k) {
-        const p = P(), c = C();
+        const p = P(), c = C(); before = hits;
         for (let i = 0; i < k; i++) {
             pulls++; sinceHit++;
             let hit = Math.random() < p, byCeil = false;
-            if (!hit && c && sinceHit >= c) { hit = true; byCeil = true; }
-            if (hit) { hits++; sinceHit = 0; }
+            if (c && SWAP()) {          /* 交換式：当たっても戻らず、回数ごとに1枚もらえる */
+                if (hit) hits++;
+                if (sinceHit >= c) { hits++; sinceHit = 0; byCeil = !hit; hit = true; }
+            } else {
+                if (!hit && c && sinceHit >= c) { hit = true; byCeil = true; }
+                if (hit) { hits++; sinceHit = 0; }
+            }
             recent.push(hit ? (byCeil ? "c" : "h") : "m");
         }
         recent = recent.slice(-100);
@@ -247,16 +338,15 @@ td.num{ text-align:right; white-space:nowrap; }
     function show(k) {
         const p = P(), c = C(), cost = COST();
         $("sN").textContent = fmt(pulls) + "回"; $("sHit").textContent = hits + "枚";
-        $("sCeil").textContent = c ? fmt(c - sinceHit) + "回" : "-";
+        $("sCeil").textContent = c ? fmt(Math.max(0, c - sinceHit)) + "回" : "-";
         $("sCost").textContent = cost ? fmt(pulls * cost) : "-";
-        const last = recent.slice(-k);
-        const got = last.filter((x) => x !== "m").length;
+        const got = hits - before;
         $("sBig").textContent = got ? `${k === 1 ? "単発" : k + "連"}で当たり${got}枚！` : `${k === 1 ? "単発" : k + "連"}…当たりなし`;
         /* 運の良さ：天井なしで考えたとき、同じ回数で自分以上に当たる人の割合 */
         let luck = "";
         if (pulls && p > 0) {
             if (hits === 0) { const q = Math.pow(1 - p, pulls); luck = q < 0.2 ? `<span class="luck bad">${fmt(pulls)}回で0枚…下位${pc(q)}の不運</span>（同じ回数を引いた人の${pc(1 - q)}は1枚以上当たっています）` : `<span class="luck">${fmt(pulls)}回で0枚。まだ当たっていない人は${pc(q)}いるので、よくあることです</span>`; }
-            else { const q = binomTail(pulls, p, hits); luck = q <= 0.5 ? `<span class="luck good">${fmt(pulls)}回で${hits}枚：上位${pc(q)}の運</span>` : `<span class="luck">${fmt(pulls)}回で${hits}枚：だいたい平均くらい（平均${(pulls * p).toFixed(1)}枚）</span>`; }
+            else { const q = atLeast(pulls, p, hits); luck = q <= 0.5 ? `<span class="luck good">${fmt(pulls)}回で${hits}枚：上位${pc(q)}の運</span>` : `<span class="luck">${fmt(pulls)}回で${hits}枚：だいたい平均くらい（平均${(pulls * p).toFixed(1)}枚）</span>`; }
         }
         $("sLuck").innerHTML = luck;
         $("orbs").innerHTML = recent.slice(-50).map((x) => `<span class="orb ${x === "h" ? "hit" : x === "c" ? "ceil" : ""}" title="${x === "h" ? "当たり" : x === "c" ? "天井" : "はずれ"}">${x === "h" ? "★" : x === "c" ? "天" : ""}</span>`).join("");
@@ -269,12 +359,17 @@ td.num{ text-align:right; white-space:nowrap; }
 
     function tab(t) {
         $("tabCalc").classList.toggle("on", t === "calc"); $("tabSim").classList.toggle("on", t === "sim");
-        $("calcBox").hidden = t !== "calc"; $("simBox").hidden = t !== "sim";
+        $("calcBox").hidden = $("nBox").hidden = $("kBox").hidden = t !== "calc"; $("simBox").hidden = t !== "sim"; calc();
     }
     $("tabCalc").addEventListener("click", () => tab("calc"));
     $("tabSim").addEventListener("click", () => tab("sim"));
-    function upd() { try { localStorage.setItem(KEY, JSON.stringify({ p: $("p").value, ceil: $("ceil").value, cost: $("cost").value, n: $("n").value })); } catch (e) {} calc(); }
-    ["p", "ceil", "cost", "n"].forEach((id) => $(id).addEventListener("input", upd));
+    function upd() {
+        try { const o = { swap: SWAP() }; SAVE.forEach((k) => { o[k] = $(k).value; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+        calc();
+    }
+    SAVE.forEach((id) => $(id).addEventListener("input", upd));
+    document.querySelectorAll('input[name="ct"]').forEach((e) => e.addEventListener("change", upd));
+    if (COST() || SWAP()) $("more").open = true;
     calc();
 })();
 </script>
