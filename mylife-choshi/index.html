@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>【マイライフ】調子の上げ方｜調子バイオリズムの仕組みとキャンディ3種の使いどき - ToolDock</title>
+<meta name="description" content="パワプロ2026-2027のマイライフで調子を上げる方法のまとめ。調子は普通→好調→絶好調→好調→普通→不調…と波のように変わります。設定の「調子バイオリズム」と「ランダム」の違い、活躍で好調の期間が延びる仕組み、調子キープ・いきなり調子アップ・いきなり調子スーパーアップの使いどきを紹介します。">
+<link rel="canonical" href="https://tooldock.github.io/mylife-choshi/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "mylife-choshi"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.answer{ border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:14px 16px; margin:0 0 18px; }
+.answer p{ margin:0 0 6px; } .answer p:last-child{ margin:0; }
+.answer .h{ font-weight:800; font-size:1.05rem; }
+.wave{ margin:10px 0 16px; } .wave svg{ display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; }
+.wave figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
+.c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>【マイライフ】調子の上げ方</h1>
+    <p>パワプロ2026-2027のマイライフで、調子がどう変わるのかと、好調を長く保つ方法、キャンディの使いどきをまとめました。</p>
+</div>
+
+<div class="answer">
+<p class="h">結論：調子を上げる方法は2つ</p>
+<p><strong>1. キャンディを使う</strong>…「いきなり調子アップ」で1段階、「いきなり調子スーパーアップ」で2段階、その場で上がる。</p>
+<p><strong>2. 設定を「調子バイオリズム」にして活躍する</strong>…成績が良いほど、好調の期間が延びて不調の期間が短くなる。</p>
+<p>調子は波のように上下するので、サクセスのようにずっと絶好調のままにはできません。</p>
+</div>
+
+<h2>調子は波のように変わる</h2>
+<figure class="wave"><svg viewBox="0 0 350 180" role="img" aria-label="調子の波。普通、好調、絶好調、好調、普通、不調、絶不調、不調、普通の順に変わる">
+<line x1="56" x2="342" y1="24" y2="24" stroke="#e3e5e9"/>
+<text x="50" y="28" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">絶好調</text>
+<line x1="56" x2="342" y1="56" y2="56" stroke="#e3e5e9"/>
+<text x="50" y="60" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">好調</text>
+<line x1="56" x2="342" y1="88" y2="88" stroke="#e3e5e9"/>
+<text x="50" y="92" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">普通</text>
+<line x1="56" x2="342" y1="120" y2="120" stroke="#e3e5e9"/>
+<text x="50" y="124" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">不調</text>
+<line x1="56" x2="342" y1="152" y2="152" stroke="#e3e5e9"/>
+<text x="50" y="156" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">絶不調</text>
+<polyline fill="none" stroke="#9aa1ad" stroke-width="2.5" points="74,88 106,56 138,24 170,56 202,88 234,120 266,152 298,120 330,88"/>
+<circle cx="74" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+<circle cx="106" cy="56" r="8" fill="#f08a3c" stroke="#fff" stroke-width="2"/>
+<circle cx="138" cy="24" r="8" fill="#ee5f9b" stroke="#fff" stroke-width="2"/>
+<circle cx="170" cy="56" r="8" fill="#f08a3c" stroke="#fff" stroke-width="2"/>
+<circle cx="202" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+<circle cx="234" cy="120" r="8" fill="#3f86d6" stroke="#fff" stroke-width="2"/>
+<circle cx="266" cy="152" r="8" fill="#8557b8" stroke="#fff" stroke-width="2"/>
+<circle cx="298" cy="120" r="8" fill="#3f86d6" stroke="#fff" stroke-width="2"/>
+<circle cx="330" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+</svg><figcaption>調子の変わり方。絶不調まで下がると、また上がっていきます</figcaption></figure>
+<p>基本は、<span class="ch c3">普通</span> → <span class="ch c4">好調</span> → <span class="ch c5">絶好調</span> → <span class="ch c4">好調</span> → <span class="ch c3">普通</span> → <span class="ch c2">不調</span> → <span class="ch c1">絶不調</span> → <span class="ch c2">不調</span> → <span class="ch c3">普通</span> の順に、1段階ずつ変わります。</p>
+
+<h2>「調子バイオリズム」と「ランダム」の違い</h2>
+<p>調子の変わり方は、設定で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>設定</th><th>成績が良いとき</th><th>成績が悪いとき</th></tr></thead>
+<tbody>
+<tr><td><strong>調子バイオリズム</strong></td><td>好調の期間が延び、不調の期間が短くなる</td><td>好調の期間が短くなり、不調の期間が長くなる</td></tr>
+<tr><td><strong>ランダム</strong></td><td>変わらない</td><td>変わらない</td></tr>
+</tbody></table></div>
+<p>活躍できているなら「調子バイオリズム」が得です。逆に、始めたばかりで打てない・抑えられないうちは、不調が長引くことがあります。</p>
+
+<h2>調子のキャンディ3種と使いどき</h2>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>アイテム</th><th>効果</th><th>使いどき</th></tr></thead>
+<tbody>
+<tr><td><strong>調子キープ</strong></td><td>次の調子の変化を無効にする</td><td><span class="ch c5">絶好調</span>のとき</td></tr>
+<tr><td><strong>いきなり調子アップ</strong></td><td>調子が1段階上がる</td><td><span class="ch c4">好調</span>のとき（絶好調になる）</td></tr>
+<tr><td><strong>いきなり調子スーパーアップ</strong></td><td>調子が2段階上がる</td><td><span class="ch c3">普通</span>のとき（絶好調になる）</td></tr>
+</tbody></table></div>
+<p>どれも、無駄づかいしなければ余るほどもらえます。取っておかず、大事な試合ではどんどん使いましょう。</p>
+
+</div>
+
+<article class="tool-article">
+<h2>絶好調を長く保つには</h2>
+<ol>
+<li>設定を「調子バイオリズム」にする</li>
+<li>普通なら「いきなり調子スーパーアップ」、好調なら「いきなり調子アップ」で、絶好調にする</li>
+<li>絶好調のあいだに活躍して、期間を延ばす</li>
+<li>調子が変わる前に「調子キープ」を使い、もう一度絶好調を続ける</li>
+</ol>
+
+<h2>絶不調になったときは</h2>
+<p>絶不調からは、「いきなり調子スーパーアップ」を1つ使っても普通までしか上がりません。絶好調まで一気に上げるなら、2つ必要です。</p>
+
+<h2>よくある質問</h2>
+<h3>マイライフで調子を上げる方法は？</h3>
+<p>「いきなり調子アップ」「いきなり調子スーパーアップ」のキャンディを使うと、その場で上がります。設定を「調子バイオリズム」にして活躍すれば、好調の期間も延びます。</p>
+<h3>ずっと絶好調にできますか？</h3>
+<p>何もしなければ、調子は波のように上下します。絶好調のときに「調子キープ」を使うと、次の変化を1回なくせます。</p>
+<h3>調子バイオリズムとランダムは、どちらが良いですか？</h3>
+<p>活躍できているなら、好調の期間が延びる「調子バイオリズム」です。成績が良くないあいだは不調が長引くので、「ランダム」にしておく手もあります。</p>
+
+<h2>マイライフの他のまとめ</h2>
+<ul>
+<li><a href="/mylife/">マイライフ 攻略まとめ</a>｜始め方から金特・尻尾・クリスタル・ノビまで、進める順番に</li>
+<li><a href="/mylife-start/">始め方・アピールポイント（初期能力の計算）</a></li>
+<li><a href="/mylife-nobi/">ノビの上げ方</a></li>
+<li><a href="/kintoku/">能力研究所の金特ミッション一覧</a></li>
+<li><a href="/shippo/">尻尾の入手方法</a></li>
+</ul>
+
+</article>
+
+<script>
+"use strict";
+
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
