@@ -294,7 +294,7 @@ A. 「設定を隠して、ふつうのルーレットに見せる」を押せ�
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var secret = false;
-  var w = TDWheel({ canvas: $("wheel"), result: $("result"), share: { icon: "🎯", name: "ルーレット", after: $("play"), off: function () { return secret; } } });
+  var w = TDWheel({ canvas: $("wheel"), result: $("result"), share: { icon: "🎯", name: "ルーレット", after: $("play"), off: function () { return true; } } });
   var TAU = w.TAU, count = 0;
   /* 仕込み。at は何回目か（空なら毎回）、item は出す項目、chance は確率（%） */
   var rules = [{ at: "1", item: "", chance: "100" }];

@@ -1,5 +1,6 @@
 /* ルーレットの共通部分（/roulette/・/i_roulette/・/h_roulette/ で使う）
-   盤面を描く・回す・音・結果の表示・共有をまとめている。どう止まるかは各ページで決める。
+   盤面を描く・回す・音・結果の表示・共有・回った様子の動画をまとめている。どう止まるかは各ページで決める。
+   動画の書き出しは /js/roulette-video.js（ボタンを押したときだけ読み込む）。
 
    const w = TDWheel({ canvas, result, share: { icon, name } });
    w.set([{ name, weight }]) … 項目を入れ替えて描き直す
@@ -88,28 +89,33 @@ window.TDWheel = function (opt) {
         }
         if (!spinning) { loadFont(); labels = new Map(); }
 
-        items.forEach((v, i) => {
-            const a = angle + edges[i], b = angle + edges[i + 1];
-            ctx.beginPath();
-            if (items.length > 1) ctx.moveTo(MID, MID);
-            ctx.arc(MID, MID, R, a, b);
-            ctx.closePath();
-            ctx.fillStyle = colors[i]; ctx.fill();
-            ctx.lineWidth = 0.8; ctx.strokeStyle = "rgba(0,0,0,0.3)"; ctx.stroke();
+        paintWheel(ctx, angle, { items, colors, edges, labels });
+    }
+
+    /* 盤面を c に描く（400×400）。画面にも、動画の1こまにも使う */
+    function paintWheel(c, angle, st) {
+        st.items.forEach((v, i) => {
+            const a = angle + st.edges[i], b = angle + st.edges[i + 1];
+            c.beginPath();
+            if (st.items.length > 1) c.moveTo(MID, MID);
+            c.arc(MID, MID, R, a, b);
+            c.closePath();
+            c.fillStyle = st.colors[i]; c.fill();
+            c.lineWidth = 0.8; c.strokeStyle = "rgba(0,0,0,0.3)"; c.stroke();
 
             const size = Math.min(19, (b - a) * 125);
             if (size < 5) return;
-            if (!labels.has(i)) labels.set(i, fit(v.name, size));
-            const [text, s] = labels.get(i);
-            ctx.save();
-            ctx.translate(MID, MID); ctx.rotate((a + b) / 2);
-            ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
-            ctx.font = `500 ${s}px ${FONT}`; ctx.fillStyle = "#1c1d1f";
-            ctx.fillText(text, 164, s * 0.36);
-            ctx.restore();
+            if (!st.labels.has(i)) st.labels.set(i, fit(v.name, size));
+            const [text, s] = st.labels.get(i);
+            c.save();
+            c.translate(MID, MID); c.rotate((a + b) / 2);
+            c.textAlign = "right"; c.textBaseline = "alphabetic";
+            c.font = `500 ${s}px ${FONT}`; c.fillStyle = "#1c1d1f";
+            c.fillText(text, 164, s * 0.36);
+            c.restore();
         });
 
-        ctx.beginPath(); ctx.arc(MID, MID, 11, 0, TAU); ctx.fillStyle = "#7d7d7d"; ctx.fill();
+        c.beginPath(); c.arc(MID, MID, 11, 0, TAU); c.fillStyle = "#7d7d7d"; c.fill();
     }
 
     /* ---- 音 ---- */
@@ -146,9 +152,10 @@ window.TDWheel = function (opt) {
 
         const list = names || items.map(v => v.name), MAX = 15;
         lastText = `${opt.share.icon} ${opt.share.name}の結果は「${items[i].name}」でした！\n候補：` + (list.length > MAX ? list.slice(0, MAX).join("・") + `ほか${list.length - MAX}件` : list.join("・"));
+        offerVideo(i, c);
         /* 共有の部品（/js/share.js）は head.js があとから読み込むので、使うときに確かめる */
         if (!window.TDShare || (opt.share.off && opt.share.off())) return;
-        if (!shareBox) { shareBox = window.TDShare.attach(opt.share.after, () => lastText); shareEl = opt.share.after.nextElementSibling; }
+        if (!shareBox) { shareBox = window.TDShare.attach(videoBox, () => lastText); shareEl = videoBox.nextElementSibling; }
         shareEl.style.display = "";
         shareBox.update();
     }
@@ -156,7 +163,64 @@ window.TDWheel = function (opt) {
     /* 前の結果と共有ボタンを消す */
     function clear() {
         result.classList.remove("show");
+        resetVideo(); videoBox.hidden = true;
         if (shareEl) shareEl.style.display = "none";
+    }
+
+    /* ---- 回った様子を動画で送る ---- */
+
+    let path = [], rec = null, job = 0, url = "";
+    const css = document.createElement("style");
+    css.textContent = ".rv{max-width:440px;margin:16px auto 0;text-align:center}.rv[hidden]{display:none}" +
+        ".rv button{min-height:44px;padding:10px 22px;border:1px solid var(--line-input,#bcbab2);border-radius:var(--r-ctl,4px);background:#fff;color:#1c1d1f;font:inherit;font-weight:700;cursor:pointer}" +
+        ".rv button.send{border-color:#06a94a;background:#07883d;color:#fff}.rv button:disabled{opacity:.6;cursor:default}" +
+        ".rv .pv{display:block;width:220px;max-width:70%;height:auto;margin:0 auto 10px;border:1px solid var(--line,#d8d6cf)}.rv p{margin:8px 0 0;font-size:.85rem;color:#5c6470}";
+    document.head.appendChild(css);
+    const videoBox = document.createElement("div"), videoBtn = document.createElement("button"), videoNote = document.createElement("p");
+    videoBox.className = "rv"; videoBox.hidden = true; videoBtn.type = "button"; videoNote.setAttribute("role", "status");
+    videoBox.append(videoBtn, videoNote);
+    opt.share.after.insertAdjacentElement("afterend", videoBox);
+
+    const MAKE = "🎬 回った様子を動画で送る";
+    function resetVideo() {
+        job++; rec = null;                                     /* 作りかけの動画があれば、できても捨てる */
+        const v = videoBox.querySelector(".pv"); if (v) v.remove();
+        if (url) { URL.revokeObjectURL(url); url = ""; }
+        videoBtn.className = ""; videoBtn.textContent = MAKE; videoBtn.disabled = true; videoBtn.onclick = null; videoNote.textContent = "";
+    }
+    function offerVideo(i, color) {
+        resetVideo();
+        /* このあと項目を書きかえても、回したときの盤面で作れるように控えておく */
+        const st = { items, colors, edges, labels }, name = items[i].name;
+        const at = a => { const p = ((-a % TAU) + TAU) % TAU; for (let k = 0; k < st.items.length; k++) if (p < st.edges[k + 1]) return k; return st.items.length - 1; };
+        rec = { path, name, color, title: `${opt.share.icon} ${opt.share.name}`, sound: !muted, tick: opt.tick, indexAt: at, paint: (c, a) => paintWheel(c, a, st) };
+        videoBox.hidden = false; videoBtn.disabled = false; videoBtn.onclick = makeVideo;
+    }
+    const loadSave = () => window.TDSave ? Promise.resolve() : new Promise((ok, ng) => {
+        const e = document.createElement("script"); e.src = "/js/save-file.js"; e.onload = ok; e.onerror = ng; document.head.appendChild(e);
+    });
+    async function makeVideo() {
+        const id = job, r = rec;
+        videoBtn.disabled = true; videoBtn.textContent = "動画を作っています…";
+        try {
+            const [m] = await Promise.all([import("/js/roulette-video.js"), loadSave()]);
+            const file = await m.make(r, p => { if (id === job) videoBtn.textContent = `動画を作っています… ${Math.round(p * 100)}%`; });
+            if (id !== job) return;
+            /* 共有の画面は、ボタンを押した直後にしか開けない。できあがりを見せて、もう一度押してもらう */
+            url = URL.createObjectURL(file.blob);
+            const v = document.createElement(file.kind === "gif" ? "img" : "video");
+            v.className = "pv"; v.src = url;
+            if (file.kind === "gif") v.alt = "ルーレットが回った様子"; else { v.controls = true; v.playsInline = true; v.muted = true; v.autoplay = true; v.setAttribute("aria-label", "ルーレットが回った様子"); }
+            videoBox.prepend(v);
+            const share = window.TDSave.canShare([file]), kind = file.kind === "gif" ? "GIF" : "動画";
+            videoBtn.className = "send"; videoBtn.disabled = false;
+            videoBtn.textContent = share ? "LINEなどに送る・保存する" : `${kind}を保存する`;
+            videoNote.textContent = file.kind === "gif" ? "このブラウザでは動画を作れないため、GIFアニメにしました。" : share ? "" : "保存した動画を、LINEなどに貼って送れます。";
+            videoBtn.onclick = () => window.TDSave.save([file]);
+        } catch (e) {
+            if (id !== job) return;
+            videoBtn.disabled = false; videoBtn.textContent = MAKE; videoNote.textContent = "動画を作れませんでした。もう一度押してみてください。";
+        }
     }
 
     /* ---- 回す ---- */
@@ -166,11 +230,13 @@ window.TDWheel = function (opt) {
         unlock();
         spinning = true;
         result.classList.remove("show");
+        resetVideo(); path = [];
         let start = null, last = indexAt(angle);
         const step = now => {
             if (start === null) start = now;
             const p = plan((now - start) / 1000);
             angle = p.angle;
+            path.push([(now - start) / 1000, angle]);
             const i = indexAt(angle);
             if (i !== last) { tone("square", opt.tick ? opt.tick() : 900, 0, 0.03, 0.014); last = i; }
             draw();
