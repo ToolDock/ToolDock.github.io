@@ -83,6 +83,9 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-24", id: "mylife-mvp", kind: "new", text: "【マイライフ】オールスターMVPの副賞を公開。副賞5種と選択肢に出る条件、高級外車・スーパーカーでもらえるアイテムを写真つきで" },
+  { date: "2026-12-24", id: "mylife-hon", kind: "new", text: "【マイライフ】本のプレゼントのやり方を公開。交友ではなくアイテム画面から贈る手順を写真つきで。本屋がある地域とない地域も" },
+  { date: "2026-12-24", id: "mylife-choshi", kind: "new", text: "【マイライフ】調子の上げ方を公開。調子バイオリズムの仕組みと、調子のキャンディ3種の使いどき" },
   { date: "2026-12-24", id: "loto7", kind: "update", text: "ロト7・ナンバーズ・ビンゴ5にも、当せん確率の表と、買う口数ごとの当たる確率の計算をいちばん上に置きました" },
   { date: "2026-12-24", id: "loto6", kind: "update", text: "ロト6：1等〜5等の確率の表をいちばん上に。買う口数を入れると、等級ごとの当たる確率がわかります。確率の計算方法も追加しました" },
   { date: "2026-12-24", id: "gacha", kind: "update", text: "ガチャシミュレーター：ピックアップ・SSR・SR・Rのように、段階ごとの排出率を決めて引けるように。10連で1枚確定のおまけにも対応" },
