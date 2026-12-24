@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ロト6シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値 - ToolDock</title>
-<meta name="description" content="ロト6を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は609万6,454分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口200円で約90円）、キャリーオーバーをまとめました。ミニロトも試せます。">
+<title>ロト6の確率・期待値とシミュレーター｜1等〜5等の当せん確率、何口買えば当たる？ - ToolDock</title>
+<meta name="description" content="ロト6の当せん確率は、1等が609万6,454分の1、5等が39分の1、何か当たるのは37分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口200円で約90円）、確率の計算方法、好きな口数で抽せんできるシミュレーターも。">
 <link rel="canonical" href="https://tooldock.github.io/loto6/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
@@ -28,7 +28,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
 
-<meta name="keywords" content="ロト6,シミュレーター,シュミレーター,当選確率,1等,何口買えば当たる,期待値,当せん金,抽せん日">
+<meta name="keywords" content="ロト6,確率,シミュレーター,シュミレーター,当選確率,1等,何口買えば当たる,期待値,当せん金,抽せん日">
 
 <style>
     body {
@@ -443,8 +443,19 @@
     .chk-list li.win { background: #fef3c7; border-color: #f59e0b; }
     .chk-list .sub-btn { margin-left: auto; }
     .chk-sum { font-weight: 700; }
+
+    /* 上の確率の表（p_loto.py の top_block） */
+    .odds h2{ margin:0 0 10px; padding:0; border:0; font-size:1.15rem; }
+    .ok-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-weight:700; } .ok-row input{ width:110px; padding:7px 9px; font:inherit; font-size:16px; text-align:right; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+    .ok-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; } .ok-chips button{ padding:5px 11px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.88rem; cursor:pointer; }
+    .odds-t{ width:100%; border-collapse:collapse; font-size:.95rem; } .odds-t th, .odds-t td{ border:1px solid var(--line); padding:7px 6px; text-align:right; white-space:nowrap; } .odds-t thead th{ text-align:center; font-size:.82rem; line-height:1.4; white-space:normal; background:#f4f4f2; } .odds-t tbody th{ text-align:left; white-space:nowrap; } .odds-t small{ display:block; font-weight:400; font-size:.74rem; color:#5c6470; }
+    .odds-t .pb{ font-weight:800; color:var(--c); } .odds-t .any th, .odds-t .any td{ background:#fbf6ef; }
+    .ok-note{ margin:8px 0 14px; font-size:.88rem; color:#5c6470; }
+    #sim{ scroll-margin-top:12px; margin:26px 0 12px; padding:18px 0 0; border:0; border-top:2px solid var(--line); font-size:1.15rem; }
+    @media (max-width:420px){ .odds-t{ font-size:.82rem; } .odds-t th, .odds-t td{ padding:7px 4px; } .odds-t small{ font-size:.68rem; } }
+    @media (max-width:374px){ .odds-t th, .odds-t td, .odds-t tbody th{ white-space:normal; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ロト6の1等が当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "609万6,454分の1です。1〜43から選んだ6個が、本数字6個とすべて一致したときに当たります。"}}, {"@type": "Question", "name": "ロト6の抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎週月曜日と木曜日です。"}}, {"@type": "Question", "name": "ロト6の1等の最高額はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "キャリーオーバーがあるとき、最高6億円です。理論値は2億円です。"}}, {"@type": "Question", "name": "ミニロトの1等の確率は？", "acceptedAnswer": {"@type": "Answer", "text": "16万9,911分の1です。1〜31から5個を選び、1口200円、抽せんは毎週火曜日です。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ロト6で何か当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1等から5等までのどれかが当たる確率は、1口で約37分の1（2.7%）です。そのほとんどは5等（1,000円）です。"}}, {"@type": "Question", "name": "ロト6を100口買うと、当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "100口（2万円）買うと、どれかが当たる確率は約93.6%です。4等（6,800円）以上なら約15.4%、1等なら約0.0016%です。"}}, {"@type": "Question", "name": "ロト6の1等が当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "609万6,454分の1です。1〜43から選んだ6個が、本数字6個とすべて一致したときに当たります。"}}, {"@type": "Question", "name": "ロト6の抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎週月曜日と木曜日です。"}}, {"@type": "Question", "name": "ロト6の1等の最高額はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "キャリーオーバーがあるとき、最高6億円です。理論値は2億円です。"}}, {"@type": "Question", "name": "ミニロトの1等の確率は？", "acceptedAnswer": {"@type": "Answer", "text": "16万9,911分の1です。1〜31から5個を選び、1口200円、抽せんは毎週火曜日です。"}}]}</script>
 </head>
 
 <body>
@@ -456,14 +467,31 @@
 <div class="container">
 
     <div class="td-banner">
-      <h1>ロト6シミュレーター</h1>
+      <h1>ロト6の確率・シミュレーター</h1>
 
       <p class="description">
-          ロト6（1〜43から6個）を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。ミニロトも選べます。
+          ロト6の1等から5等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます（ミニロトも）。
       </p>
     </div>
 
-    <p class="nen-link"><a href="#rule"><strong>ロト6のルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>
+    <div class="odds" id="odds">
+    <h2>ロト6の当せん確率（1口200円）</h2>
+    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="10" inputmode="numeric">口 <span id="oddsYen">＝ 2,000円</span></div>
+    <div class="ok-chips"><button type="button" data-k="1">1口</button><button type="button" data-k="10">10口</button><button type="button" data-k="50">50口</button><button type="button" data-k="100">100口</button><button type="button" data-k="1000">1,000口</button></div>
+    <table class="odds-t" data-total="6096454" data-price="200">
+    <thead><tr><th>等級</th><th>当せん金</th><th>1口の確率</th><th><span id="oddsH">10口</span>なら</th></tr></thead>
+    <tbody>
+    <tr data-n="1"><th scope="row">1等<small>6個一致</small></th><td>2億円</td><td>6,096,454分の1</td><td class="pb">0.0002%</td></tr>
+    <tr data-n="6"><th scope="row">2等<small>5個＋ボーナス</small></th><td>1,000万円</td><td>1,016,076分の1</td><td class="pb">0.0010%</td></tr>
+    <tr data-n="216"><th scope="row">3等<small>5個一致</small></th><td>30万円</td><td>28,224分の1</td><td class="pb">0.04%</td></tr>
+    <tr data-n="9990"><th scope="row">4等<small>4個一致</small></th><td>6,800円</td><td>610分の1</td><td class="pb">1.6%</td></tr>
+    <tr data-n="155400"><th scope="row">5等<small>3個一致</small></th><td>1,000円</td><td>39分の1</td><td class="pb">22.8%</td></tr>
+    <tr class="any" data-n="165613"><th scope="row">どれか</th><td>-</td><td>37分の1</td><td class="pb">24.1%</td></tr>
+    </tbody></table>
+    <p class="ok-note"><span id="oddsWeek"></span><br>当せん金は理論値で、実際は回ごとに変わります。</p>
+    <p class="nen-link"><a href="#sim"><strong>ロト6シミュレーターで抽せんしてみる ↓</strong></a></p>
+</div>
+    <h2 id="sim">ロト6シミュレーター</h2>
     <p class="nen-link"><a href="/takarakuji/"><strong>ジャンボ宝くじやほかのくじは、宝くじシミュレーターへ</strong></a></p>
 
     <div class="form">
@@ -565,8 +593,19 @@
 
     <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>ほかの数字選択式くじ</b><br>・<a href="/loto7/">ロト7シミュレーター</a><br>・<a href="/numbers/">ナンバーズシミュレーター</a><br>・<a href="/bingo5/">ビンゴ5シミュレーター</a><br>・<a href="/tsukaikiri/">宝くじ7億円使い切りシミュレーター</a>：当たったら何に使う？</div>
 
-    <h2>使い方</h2>
-    <p>宝くじの欄で「ロト6」か「ミニロト」を選び、買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。最大1,000万口まで試せます。</p>
+    <h2>ロト6の確率の計算方法</h2>
+    <p>43個の数字から6個を選ぶ組み合わせは、<strong>609万6,454通り</strong>あります。1等はそのうちの1通りだけなので、確率は609万6,454分の1です。</p>
+    <p>ほかの等級は、「当たる組み合わせの数」を609万6,454通りで割って求めます。</p>
+    <div class="table-scroll"><table>
+    <thead><tr><th>等級</th><th>当たる条件</th><th>当たる組み合わせの数</th><th>確率</th></tr></thead>
+    <tbody>
+    <tr><td>1等</td><td>本数字6個が一致</td><td class="num">1通り</td><td class="num">6,096,454分の1</td></tr>
+    <tr><td>2等</td><td>本数字5個とボーナス数字が一致</td><td class="num">6通り</td><td class="num">1,016,076分の1</td></tr>
+    <tr><td>3等</td><td>本数字5個が一致</td><td class="num">6 × 36 ＝ 216通り</td><td class="num">28,224分の1</td></tr>
+    <tr><td>4等</td><td>本数字4個が一致</td><td class="num">15 × 666 ＝ 9,990通り</td><td class="num">610分の1</td></tr>
+    <tr><td>5等</td><td>本数字3個が一致</td><td class="num">20 × 7,770 ＝ 15万5,400通り</td><td class="num">39分の1</td></tr>
+    </tbody></table></div>
+    <p>たとえば5等は、当たり数字6個から3個を選ぶ20通りと、はずれの37個から3個を選ぶ7,770通りをかけた、15万5,400通りです。1等から5等までを合わせると16万5,613通りで、<strong>約37分の1（2.7%）</strong>で何かが当たります。</p>
 
     <h2 id="rule">ロト6のルールと抽せん日</h2>
     <ul>
@@ -575,6 +614,9 @@
         <li>1等は本数字6個がすべて一致。2等は5個とボーナス数字、3等は5個が一致、と続きます（5等まで）。</li>
         <li>ミニロトは1〜31から5個を選び、1口200円、抽せんは毎週火曜日です。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>宝くじの欄で「ロト6」か「ミニロト」を選び、買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。最大1,000万口まで試せます。</p>
 
     <h2>当せん金と確率</h2>
     <div class="table-scroll"><table>
@@ -620,6 +662,12 @@
     </p>
 
     <h2>よくある質問</h2>
+
+    <p><strong>Q. ロト6で何か当たる確率は？</strong><br>
+    A. 1等から5等までのどれかが当たる確率は、1口で約37分の1（2.7%）です。そのほとんどは5等（1,000円）です。</p>
+
+    <p><strong>Q. ロト6を100口買うと、当たる確率は？</strong><br>
+    A. 100口（2万円）買うと、どれかが当たる確率は約93.6%です。4等（6,800円）以上なら約15.4%、1等なら約0.0016%です。</p>
 
     <p><strong>Q. ロト6の1等が当たる確率は？</strong><br>
     A. 609万6,454分の1です。1〜43から選んだ6個が、本数字6個とすべて一致したときに当たります。</p>
@@ -681,5 +729,26 @@
 <!-- /RELATED --></div>
 <script src="/js/related.js"></script>
 
+<script>
+/* 上の表：買う口数を変えると、等級ごとの当たる確率を計算し直す */
+(function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), total = Number(tb.dataset.total), price = Number(tb.dataset.price);
+    var f = function (n) { return n.toLocaleString("ja-JP"); };
+    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.000001 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(6) + "%"; }
+    function yen(n) { var o = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4; return (o ? f(o) + "億" : "") + (m ? f(m) + "万" : "") + (r || !n ? f(r) : "") + "円"; }
+    function hit(n, k) { return -Math.expm1(k * Math.log1p(-n / total)); }
+    function go() {
+        var k = Math.min(1e7, Math.max(1, Math.floor(Number($("oddsK").value)) || 1));
+        $("oddsH").textContent = f(k) + "口"; $("oddsYen").textContent = "＝ " + yen(k * price);
+        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(Number(r.dataset.n), k)); });
+        var w = 2, y = total / (k * w * 52);
+        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、1等が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
+    }
+    $("oddsK").addEventListener("input", go);
+    document.querySelectorAll(".ok-chips button").forEach(function (b) { b.addEventListener("click", function () { $("oddsK").value = b.dataset.k; go(); }); });
+    go();
+})();
+</script>
 </body>
 </html>
