@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>【マイライフ】調子の上げ方｜調子バイオリズムの仕組みとキャンディ3種の使いどき - ToolDock</title>
+<meta name="description" content="パワプロ2026-2027のマイライフで調子を上げる方法のまとめ。調子は普通→好調→絶好調→好調→普通→不調…と波のように変わります。設定の「調子バイオリズム」と「ランダム」の違い、活躍で好調の期間が延びる仕組み、調子キープ・いきなり調子アップ・いきなり調子スーパーアップの使いどきを紹介します。">
+<link rel="canonical" href="https://tooldock.github.io/mylife-choshi/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="【マイライフ】調子の上げ方｜調子バイオリズムの仕組みとキャンディ3種の使いどき | ToolDock">
+<meta property="og:description" content="パワプロ2026-2027のマイライフで調子を上げる方法のまとめ。調子は普通→好調→絶好調→好調→普通→不調…と波のように変わります。設定の「調子バイオリズム」と「ランダム」の違い、活躍で好調の期間が延びる仕組み、調子キープ・いきなり調子アップ・いきなり調子スーパーアップの使いどきを紹介します。">
+<meta property="og:url" content="https://tooldock.github.io/mylife-choshi/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/mylife-choshi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "mylife-choshi"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.answer{ border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); padding:14px 16px; margin:0 0 18px; }
+.answer p{ margin:0 0 6px; } .answer p:last-child{ margin:0; }
+.answer .h{ font-weight:800; font-size:1.05rem; }
+.wave{ margin:10px 0 16px; } .wave svg{ display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; }
+.wave figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); }
+.shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.candy{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; margin:10px 0 6px; } .candy img{ display:block; width:100%; max-width:379px; height:auto; }
+.ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
+.c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=game">ゲーム</a> <span class="bc-sep">›</span> <span>【マイライフ】調子の上げ方</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ゲーム", "item": "https://tooldock.github.io/category/?cat=game"}, {"@type": "ListItem", "position": 3, "name": "【マイライフ】調子の上げ方", "item": "https://tooldock.github.io/mylife-choshi/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>【マイライフ】調子の上げ方</h1>
+    <p>パワプロ2026-2027のマイライフで、調子がどう変わるのかと、好調を長く保つ方法、キャンディの使いどきをまとめました。</p>
+</div>
+
+<div class="answer">
+<p class="h">結論：調子を上げる方法は2つ</p>
+<p><strong>1. キャンディを使う</strong>…「いきなり調子アップ」で1段階、「いきなり調子スーパーアップ」で2段階、その場で上がる。<strong>おすすめは、絶不調のとき</strong>。</p>
+<p><strong>2. 設定を「調子バイオリズム」にして活躍する</strong>…成績が良いほど、好調の期間が延びて不調の期間が短くなる。</p>
+<p>調子は波のように上下するので、サクセスのようにずっと絶好調のままにはできません。</p>
+</div>
+
+<h2>調子は波のように変わる</h2>
+<figure class="wave"><svg viewBox="0 0 350 180" role="img" aria-label="調子の波。普通、好調、絶好調、好調、普通、不調、絶不調、不調、普通の順に変わる">
+<line x1="56" x2="342" y1="24" y2="24" stroke="#e3e5e9"/>
+<text x="50" y="28" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">絶好調</text>
+<line x1="56" x2="342" y1="56" y2="56" stroke="#e3e5e9"/>
+<text x="50" y="60" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">好調</text>
+<line x1="56" x2="342" y1="88" y2="88" stroke="#e3e5e9"/>
+<text x="50" y="92" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">普通</text>
+<line x1="56" x2="342" y1="120" y2="120" stroke="#e3e5e9"/>
+<text x="50" y="124" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">不調</text>
+<line x1="56" x2="342" y1="152" y2="152" stroke="#e3e5e9"/>
+<text x="50" y="156" text-anchor="end" font-size="12" font-weight="700" fill="#1d2330">絶不調</text>
+<polyline fill="none" stroke="#9aa1ad" stroke-width="2.5" points="74,88 106,56 138,24 170,56 202,88 234,120 266,152 298,120 330,88"/>
+<circle cx="74" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+<circle cx="106" cy="56" r="8" fill="#f08a3c" stroke="#fff" stroke-width="2"/>
+<circle cx="138" cy="24" r="8" fill="#ee5f9b" stroke="#fff" stroke-width="2"/>
+<circle cx="170" cy="56" r="8" fill="#f08a3c" stroke="#fff" stroke-width="2"/>
+<circle cx="202" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+<circle cx="234" cy="120" r="8" fill="#3f86d6" stroke="#fff" stroke-width="2"/>
+<circle cx="266" cy="152" r="8" fill="#8557b8" stroke="#fff" stroke-width="2"/>
+<circle cx="298" cy="120" r="8" fill="#3f86d6" stroke="#fff" stroke-width="2"/>
+<circle cx="330" cy="88" r="8" fill="#c9a800" stroke="#fff" stroke-width="2"/>
+</svg><figcaption>調子の変わり方。絶不調まで下がると、また上がっていきます</figcaption></figure>
+<p>基本は、<span class="ch c3">普通</span> → <span class="ch c4">好調</span> → <span class="ch c5">絶好調</span> → <span class="ch c4">好調</span> → <span class="ch c3">普通</span> → <span class="ch c2">不調</span> → <span class="ch c1">絶不調</span> → <span class="ch c2">不調</span> → <span class="ch c3">普通</span> の順に、1段階ずつ変わります。</p>
+
+<h2>「調子バイオリズム」と「ランダム」の違い</h2>
+<p>調子の変わり方は、「マイライフ設定」の「ルール1」にある<strong>「調子システム」</strong>で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>設定</th><th>成績が良いとき</th><th>成績が悪いとき</th></tr></thead>
+<tbody>
+<tr><td><strong>調子バイオリズム</strong></td><td>好調の期間が延び、不調の期間が短くなる</td><td>好調の期間が短くなり、不調の期間が長くなる</td></tr>
+<tr><td><strong>ランダム</strong></td><td>変わらない</td><td>変わらない</td></tr>
+</tbody></table></div>
+<p>活躍できているなら「調子バイオリズム」が得です。逆に、始めたばかりで打てない・抑えられないうちは、不調が長引くことがあります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/settei.jpg" width="960" height="540" alt="「マイライフ設定 → ルール1 → 調子システム」で選ぶ" loading="lazy"><figcaption>「マイライフ設定 → ルール1 → 調子システム」で選ぶ</figcaption></figure>
+
+<h3>調子バイオリズムの画面の見方</h3>
+<p>「マイデータ」の「調子バイオリズム」を開くと、今の調子があと何日続くか、次の調子が何日続くか、今の調子のあいだの成績の評価が分かります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/biorhythm.jpg" width="960" height="518" alt="評価が＋3なので、次の好調が10日から13日に延びている" loading="lazy"><figcaption>評価が＋3なので、次の好調が10日から13日に延びている</figcaption></figure>
+<p>この写真の選手は「夏男」を持っているので、「特殊能力効果により絶不調となりません」とも出ています。春男・夏男・秋男は、その季節になると調子バイオリズムに良い影響があるようです。</p>
+
+<h2>調子のキャンディ3種と使いどき</h2>
+<div class="candy">
+<img src="/mylife-choshi/img/candy-keep.jpg" width="377" height="84" alt="調子キープキャンディ" loading="lazy">
+<img src="/mylife-choshi/img/candy-up.jpg" width="379" height="84" alt="いきなり調子アップキャンディ" loading="lazy">
+<img src="/mylife-choshi/img/candy-super.jpg" width="379" height="84" alt="いきなり調子スーパーアップキャンディ" loading="lazy">
+</div>
+<p class="note">「マイデータ → アイテム → 使えるもの」にあります。</p>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>アイテム</th><th>効果</th><th>使いどき</th></tr></thead>
+<tbody>
+<tr><td><strong>調子キープ</strong></td><td>次の調子の変化を無効にする</td><td><span class="ch c5">絶好調</span>のとき</td></tr>
+<tr><td><strong>いきなり調子アップ</strong></td><td>調子が1段階上がる</td><td><span class="ch c1">絶不調</span>のとき（不調に上がる）</td></tr>
+<tr><td><strong>いきなり調子スーパーアップ</strong></td><td>調子が2段階上がる</td><td><span class="ch c1">絶不調</span>のとき（普通に戻る）</td></tr>
+</tbody></table></div>
+<p>どれも、無駄づかいしなければ余るほどもらえます。取っておかず、大事な試合ではどんどん使いましょう。</p>
+
+<h3>調子アップは、好調のときに使うともったいない</h3>
+<p>調子アップ系は、早く絶好調にしたくて<span class="ch c3">普通</span>や<span class="ch c4">好調</span>のときに使いたくなりますが、波を1つ飛ばすことになり、せっかくの好調期が短くなってしまいます。</p>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>使い方</th><th>調子の変わり方</th></tr></thead>
+<tbody>
+<tr><td>使わない</td><td><span class="ch c3">普通</span> → <span class="ch c4">好調</span> → <span class="ch c5">絶好調</span> → <span class="ch c4">好調</span> → <span class="ch c3">普通</span></td></tr>
+<tr><td>普通のときにスーパーアップ</td><td><span class="ch c3">普通</span> → <span class="ch c5">絶好調</span> → <span class="ch c4">好調</span> → <span class="ch c3">普通</span>（好調が1回減る）</td></tr>
+</tbody></table></div>
+<p>逆に、<span class="ch c1">絶不調</span>のときに使えば、<strong>不調の期間のほうを短くできます</strong>。<span class="ch c4">好調</span>と<span class="ch c5">絶好調</span>にはそこまで大きな差がないのに対して、<span class="ch c2">不調</span>と<span class="ch c1">絶不調</span>は全然違います。絶好調を目指すよりも、不調期を短くするほうが大事です。</p>
+
+<h3>絶不調は、とくに避けたい</h3>
+<p>絶不調のときは、金特を含むほとんどの特殊能力の効果が無効になります。絶不調になったら、すぐに抜け出しましょう。「いきなり調子アップ」で不調に、「いきなり調子スーパーアップ」なら普通まで上がります。</p>
+
+</div>
+
+<article class="tool-article">
+<h2>調子の管理のしかた</h2>
+<ul>
+<li>設定は「調子バイオリズム」にして、活躍で好調の期間を延ばす</li>
+<li>絶好調のあいだは、調子が変わる前に「調子キープ」を使い、もう一度絶好調を続ける</li>
+<li>絶不調になったら、「いきなり調子アップ」か「いきなり調子スーパーアップ」ですぐに抜け出す</li>
+</ul>
+
+<h2>よくある質問</h2>
+<h3>マイライフで調子を上げる方法は？</h3>
+<p>「いきなり調子アップ」「いきなり調子スーパーアップ」のキャンディを使うと、その場で上がります。設定を「調子バイオリズム」にして活躍すれば、好調の期間も延びます。</p>
+<h3>調子アップのキャンディは、いつ使うのが良いですか？</h3>
+<p>絶不調のときです。好調のときに使うと波を1つ飛ばして好調期が短くなりますが、絶不調のときに使えば不調期を短くできます。</p>
+<h3>好調と絶好調は、どのくらい違いますか？</h3>
+<p>そこまで大きな差はありません。差が大きいのは不調と絶不調なので、キャンディは絶好調にするためではなく、不調期を短くするために使いましょう。</p>
+<h3>絶不調だとどうなりますか？</h3>
+<p>金特を含む、ほとんどの特殊能力の効果が無効になります。キャンディを使って、早めに抜け出すのがおすすめです。</p>
+<h3>春男・夏男・秋男は、調子に影響しますか？</h3>
+<p>影響します。その季節になると、調子バイオリズムに良い影響があるようです。夏男なら、夏の調子バイオリズムの画面に「特殊能力効果により絶不調となりません」と出ます。</p>
+<h3>ずっと絶好調にできますか？</h3>
+<p>何もしなければ、調子は波のように上下します。絶好調のときに「調子キープ」を使うと、次の変化を1回なくせます。</p>
+<h3>調子バイオリズムとランダムは、どちらが良いですか？</h3>
+<p>活躍できているなら、好調の期間が延びる「調子バイオリズム」です。成績が良くないあいだは不調が長引くので、「ランダム」にしておく手もあります。</p>
+
+<h2>マイライフの他のまとめ</h2>
+<ul>
+<li><a href="/mylife/">マイライフ 攻略まとめ</a>｜始め方から金特・尻尾・クリスタル・ノビまで、進める順番に</li>
+<li><a href="/mylife-start/">始め方・アピールポイント（初期能力の計算）</a></li>
+<li><a href="/mylife-nobi/">ノビの上げ方</a></li>
+<li><a href="/mylife-hon/">本のプレゼントのやり方</a>｜お礼にキャンディをもらえることも</li>
+<li><a href="/mylife-mvp/">オールスターMVPの副賞</a></li>
+<li><a href="/kintoku/">能力研究所の金特ミッション一覧</a></li>
+<li><a href="/shippo/">尻尾の入手方法</a></li>
+</ul>
+
+</article>
+
+<script>
+"use strict";
+
+</script>
+
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/kyudan-clicker/" class="related-tool-card"><h3>球団経営クリッカー</h3><p>球場をタップしてファンを増やす、ドット絵の野球クリッカーゲーム。施設・試合・優勝・殿堂・実績とやり込み要素たっぷり。球団名とユニフォームの色も決められます。</p></a>
+<a href="/mylife/" class="related-tool-card"><h3>【マイライフ】攻略まとめ</h3><p>始め方・金特ミッション・尻尾・クリスタル・ノビの上げ方を、進める順番に沿ってまとめた入口のページ。</p></a>
+<a href="/mylife-hon/" class="related-tool-card"><h3>【マイライフ】本のプレゼントのやり方</h3><p>本は交友ではなくアイテム画面からプレゼント。手順を写真つきで。本屋がある地域とお礼の品も。</p></a>
+<a href="/mylife-mvp/" class="related-tool-card"><h3>【マイライフ】オールスターMVPの副賞</h3><p>副賞5種と選択肢に出る条件。高級外車・スーパーカーでもらえるアイテムと、おすすめの選び方。</p></a>
+<a href="/mylife-nobi/" class="related-tool-card"><h3>【マイライフ】ノビの上げ方</h3><p>マイライフでノビを上げる2つの方法と、モデルグラブで装備品特性「ノビ」を取る手順を画像つきでまとめました。</p></a>
+<a href="/mylife-start/" class="related-tool-card"><h3>【マイライフ】始め方・アピールポイント</h3><p>経歴・ドラフト順位・アピールポイント・ウィークポイントによる初期能力とボーナスの解説です。</p></a>
+<a href="/eikan-kintoku/" class="related-tool-card"><h3>【栄冠ナイン】金特の取り方一覧</h3><p>栄冠ナインの全56種の金特ごとに、金特本・国際大会・転生選手のどれで取れるかを検索できます。</p></a>
+<a href="/eikan-tanabata/" class="related-tool-card"><h3>【栄冠ナイン】七夕イベントの選択肢とおすすめ</h3><p>7月7日に必ず起きる七夕イベントの、短冊の願い3択の効果と選び方。基本は「野球がうまく」。</p></a>
+<a href="/eikan-tensei/" class="related-tool-card"><h3>【栄冠ナイン】金特持ちの転生選手一覧</h3><p>最初から金特を持つ転生OB・転生プロ・転生コラボ65人を、金特・年度・都道府県から探せます。</p></a>
+<a href="/eikan-kokusai/" class="related-tool-card"><h3>【栄冠ナイン】国際大会で金特を取る方法</h3><p>代表に選ばれる条件と、MVP・タイトル・ベストナインごとに覚える金特。やり直し方も。</p></a>
+<a href="/eikan-kintoku-hon/" class="related-tool-card"><h3>【栄冠ナイン】金特本の入手方法</h3><p>甲子園のOBの祝いの品とアイテム業者。業者の見分け方と相場、金特本でしか取れない21種。</p></a>
+<a href="/shippo/" class="related-tool-card"><h3>【マイライフ】尻尾 入手方法一覧</h3><p>尻尾12種の入手方法とオススメ度。晩成化MAXまで多くても9個なので、あと何個かも分かります。</p></a>
+<a href="/crystal-banno/" class="related-tool-card"><h3>【マイライフ】万能クリスタル（小）（大）入手方法一覧</h3><p>万能クリスタル（小）9通りと（大）の入手方法を、チェックしながら管理できる一覧。</p></a>
+<a href="/crystal/" class="related-tool-card"><h3>【マイライフ】イベントクリスタル（小）（大）入手方法一覧</h3><p>特殊能力ファイルに使うイベントクリスタルの入手方法と、怪しい露店の交換レート一覧。</p></a>
+<a href="/kintoku-list/" class="related-tool-card"><h3>【パワプロ2026】特殊能力一覧（青特・金特・赤特・緑特）</h3><p>青特・金特・赤特・緑特の効果（発動条件と数値）と査定値、ランクのある能力のS〜G、金特の取り方をまとめた一覧。</p></a>
+<a href="/kintoku/" class="related-tool-card"><h3>【マイライフ】能力研究所の金特ミッション一覧</h3><p>マイライフの能力研究所で受けられる金特ミッションの内容と取得条件の一覧。2024-2025 とも共通です。</p></a>
+<a href="/satei/" class="related-tool-card"><h3>【パワプロ2026】査定・☆（星）計算ツール</h3><p>能力値と所持する特殊能力を入力すると、査定である☆(星)を計算します。</p></a>
+<a href="/mahjong-yaku/" class="related-tool-card"><h3>麻雀の役を超初心者向けに解説（役一覧と読み方）</h3><p>役が成り立つ条件を、牌の絵とやさしい言葉で説明。鳴くとリーチできない理由、チー・ポン・カンの違い、ドラ・本場・点数のめやすも。</p></a>
+<a href="/mahjong-words/" class="related-tool-card"><h3>麻雀用語集（読み方つき）</h3><p>麻雀の言葉を、読み方とやさしい意味つきで一覧に。聴牌・門前・振聴・本場・オーラスなど、初心者がつまずく言葉をすぐ調べられます。</p></a>
+<a href="/nanikiru/" class="related-tool-card"><h3>何切る問題道場（麻雀・初心者向け）</h3><p>麻雀の何切る問題が次々に出る練習ツール。1枚切ると、シャンテン数と受け入れ枚数で正解・惜しい・不正解を判定。正解数と連続正解を記録できます。自分の手牌を入れての答え合わせも。</p></a>
+<a href="/gacha/" class="related-tool-card"><h3>ガチャ確率計算機・シミュレーター</h3><p>排出率と回数から、ガチャが当たる確率を計算。完凸など欲しい枚数がそろう回数や天井にも対応。10連・100連を引けるシミュレーターつき。</p></a>
+<a href="/prospi/" class="related-tool-card"><h3>プロスピA風 選手画像ジェネレーター</h3><p>プロスピA風の選手画像を作れるコラ画像メーカー。写真を入れると選手を自動で切り抜き、メダル・スピリッツ・能力の枠つきの画像を作成できます。</p></a>
+<a href="/nouryoku/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（野手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。野手の能力値と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/nouryoku-pitcher/" class="related-tool-card"><h3>パワプロ風 能力画像ジェネレーター（投手）</h3><p>パワプロ風の能力画像を作れる能力メーカー。投手の能力値・変化球と特殊能力を入れるだけで、選手能力カード風の画像を作成できます。</p></a>
+<a href="/stamen/" class="related-tool-card"><h3>パワプロ風 スタメン画像ジェネレーター</h3><p>名前・守備位置・調子を入れるだけで、パワプロ風のスターティングオーダーを画像・GIFアニメ・動画にできます。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

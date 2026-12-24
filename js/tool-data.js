@@ -52,7 +52,7 @@ window.SUBGROUPS = {
     ["大学・そのほかの学習", ["gpa", "typing-game"]]
   ],
   "game": [
-    ["パワプロ2026-2027 マイライフ攻略", ["mylife", "mylife-start", "kintoku", "shippo", "crystal", "crystal-banno", "mylife-nobi"]],
+    ["パワプロ2026-2027 マイライフ攻略", ["mylife", "mylife-start", "kintoku", "shippo", "crystal", "crystal-banno", "mylife-nobi", "mylife-choshi", "mylife-hon", "mylife-mvp"]],
     ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "eikan-tensei", "eikan-kokusai", "eikan-kintoku-hon", "eikan-tanabata", "kintoku-list", "satei"]],
     ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
     ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
@@ -83,6 +83,9 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-24", id: "mylife-mvp", kind: "new", text: "【マイライフ】オールスターMVPの副賞を公開。副賞5種と選択肢に出る条件、高級外車・スーパーカーでもらえるアイテムを写真つきで" },
+  { date: "2026-12-24", id: "mylife-hon", kind: "new", text: "【マイライフ】本のプレゼントのやり方を公開。交友ではなくアイテム画面から贈る手順を写真つきで。本屋がある地域とない地域も" },
+  { date: "2026-12-24", id: "mylife-choshi", kind: "new", text: "【マイライフ】調子の上げ方を公開。調子バイオリズムの仕組みと、調子のキャンディ3種の使いどき" },
   { date: "2026-12-24", id: "loto7", kind: "update", text: "ロト7・ナンバーズ・ビンゴ5にも、当せん確率の表と、買う口数ごとの当たる確率の計算をいちばん上に置きました" },
   { date: "2026-12-24", id: "loto6", kind: "update", text: "ロト6：1等〜5等の確率の表をいちばん上に。買う口数を入れると、等級ごとの当たる確率がわかります。確率の計算方法も追加しました" },
   { date: "2026-12-24", id: "gacha", kind: "update", text: "ガチャシミュレーター：ピックアップ・SSR・SR・Rのように、段階ごとの排出率を決めて引けるように。10連で1枚確定のおまけにも対応" },
@@ -760,6 +763,36 @@ window.TOOLS = [
     seoDesc: "パワプロ2026-2027のマイライフ攻略まとめ。始め方（アピールポイント・ドラフト順位）、能力研究所の金特ミッション、尻尾で晩成化、イベントクリスタル・万能クリスタルの入手方法、ノビの上げ方を、進める順番に沿ってまとめました。",
     category: "game",
     url: "/mylife/"
+  },
+
+  {
+    id: "mylife-choshi",
+    title: "【マイライフ】調子の上げ方",
+    desc: "調子バイオリズムの仕組みと、調子のキャンディ3種の使いどき。使うのは好調ではなく絶不調のとき。",
+    seoTitle: "【マイライフ】調子の上げ方｜調子バイオリズムの仕組みとキャンディ3種の使いどき",
+    seoDesc: "パワプロ2026-2027のマイライフで調子を上げる方法のまとめ。調子は普通→好調→絶好調→好調→普通→不調…と波のように変わります。設定の「調子バイオリズム」と「ランダム」の違い、活躍で好調の期間が延びる仕組み、調子キープ・いきなり調子アップ・いきなり調子スーパーアップの使いどきを紹介します。",
+    category: "game",
+    url: "/mylife-choshi/"
+  },
+
+  {
+    id: "mylife-hon",
+    title: "【マイライフ】本のプレゼントのやり方",
+    desc: "本は交友ではなくアイテム画面からプレゼント。手順を写真つきで。本屋がある地域とお礼の品も。",
+    seoTitle: "【マイライフ】本のプレゼントのやり方｜できないときは交友ではなくアイテム画面から",
+    seoDesc: "パワプロ2026-2027のマイライフで本をプレゼントするには、交友の画面ではなく「マイデータ → アイテム → 使えるもの」から本を選びます。写真つきの手順、本屋がある地域とない地域、必要な冊数が分かるゲージの見方、お礼にもらえる特殊能力ファイル条件クリア・調子キャンディ・尻尾までまとめました。",
+    category: "game",
+    url: "/mylife-hon/"
+  },
+
+  {
+    id: "mylife-mvp",
+    title: "【マイライフ】オールスターMVPの副賞",
+    desc: "副賞5種と選択肢に出る条件。高級外車・スーパーカーでもらえるアイテムと、おすすめの選び方。",
+    seoTitle: "【マイライフ】オールスターMVPの副賞一覧とおすすめ｜高級外車・スーパーカーの条件、いりませんを選ぶと？",
+    seoDesc: "パワプロ2026-2027のマイライフで、オールスターMVPの副賞でもらえるもの全5種と、選択肢に出る条件のまとめ。高級外車はドライブレベルC、スーパーカーはA。亥の尻尾や特殊能力ファイル条件クリアがもらえるドライブのイベント、おすすめの選び方、「いりません」を選んだときの結果も写真つきで紹介します。",
+    category: "game",
+    url: "/mylife-mvp/"
   },
 
   {

@@ -10,6 +10,9 @@ CSS = BASE_CSS + '''
 .answer .h{ font-weight:800; font-size:1.05rem; }
 .wave{ margin:10px 0 16px; } .wave svg{ display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; }
 .wave figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); }
+.shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
+.candy{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; margin:10px 0 6px; } .candy img{ display:block; width:100%; max-width:379px; height:auto; }
 .ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
 .c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
 '''
@@ -41,7 +44,7 @@ BODY = f'''<div class="td-banner">
 
 <div class="answer">
 <p class="h">結論：調子を上げる方法は2つ</p>
-<p><strong>1. キャンディを使う</strong>…「いきなり調子アップ」で1段階、「いきなり調子スーパーアップ」で2段階、その場で上がる。</p>
+<p><strong>1. キャンディを使う</strong>…「いきなり調子アップ」で1段階、「いきなり調子スーパーアップ」で2段階、その場で上がる。<strong>おすすめは、絶不調のとき</strong>。</p>
 <p><strong>2. 設定を「調子バイオリズム」にして活躍する</strong>…成績が良いほど、好調の期間が延びて不調の期間が短くなる。</p>
 <p>調子は波のように上下するので、サクセスのようにずっと絶好調のままにはできません。</p>
 </div>
@@ -51,7 +54,7 @@ BODY = f'''<div class="td-banner">
 <p>基本は、{ch(3)} → {ch(4)} → {ch(5)} → {ch(4)} → {ch(3)} → {ch(2)} → {ch(1)} → {ch(2)} → {ch(3)} の順に、1段階ずつ変わります。</p>
 
 <h2>「調子バイオリズム」と「ランダム」の違い</h2>
-<p>調子の変わり方は、設定で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
+<p>調子の変わり方は、「マイライフ設定」の「ルール1」にある<strong>「調子システム」</strong>で2つから選べます。どちらも波の順番は同じで、違うのは<strong>活躍が期間に影響するかどうか</strong>です。</p>
 <div class="table-scroll"><table class="plain">
 <thead><tr><th>設定</th><th>成績が良いとき</th><th>成績が悪いとき</th></tr></thead>
 <tbody>
@@ -59,31 +62,60 @@ BODY = f'''<div class="td-banner">
 <tr><td><strong>ランダム</strong></td><td>変わらない</td><td>変わらない</td></tr>
 </tbody></table></div>
 <p>活躍できているなら「調子バイオリズム」が得です。逆に、始めたばかりで打てない・抑えられないうちは、不調が長引くことがあります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/settei.jpg" width="960" height="540" alt="「マイライフ設定 → ルール1 → 調子システム」で選ぶ" loading="lazy"><figcaption>「マイライフ設定 → ルール1 → 調子システム」で選ぶ</figcaption></figure>
+
+<h3>調子バイオリズムの画面の見方</h3>
+<p>「マイデータ」の「調子バイオリズム」を開くと、今の調子があと何日続くか、次の調子が何日続くか、今の調子のあいだの成績の評価が分かります。</p>
+<figure class="shot"><img src="/mylife-choshi/img/biorhythm.jpg" width="960" height="518" alt="評価が＋3なので、次の好調が10日から13日に延びている" loading="lazy"><figcaption>評価が＋3なので、次の好調が10日から13日に延びている</figcaption></figure>
+<p>この写真の選手は「夏男」を持っているので、「特殊能力効果により絶不調となりません」とも出ています。春男・夏男・秋男は、その季節になると調子バイオリズムに良い影響があるようです。</p>
 
 <h2>調子のキャンディ3種と使いどき</h2>
+<div class="candy">
+<img src="/mylife-choshi/img/candy-keep.jpg" width="377" height="84" alt="調子キープキャンディ" loading="lazy">
+<img src="/mylife-choshi/img/candy-up.jpg" width="379" height="84" alt="いきなり調子アップキャンディ" loading="lazy">
+<img src="/mylife-choshi/img/candy-super.jpg" width="379" height="84" alt="いきなり調子スーパーアップキャンディ" loading="lazy">
+</div>
+<p class="note">「マイデータ → アイテム → 使えるもの」にあります。</p>
 <div class="table-scroll"><table class="plain">
 <thead><tr><th>アイテム</th><th>効果</th><th>使いどき</th></tr></thead>
 <tbody>
 <tr><td><strong>調子キープ</strong></td><td>次の調子の変化を無効にする</td><td>{ch(5)}のとき</td></tr>
-<tr><td><strong>いきなり調子アップ</strong></td><td>調子が1段階上がる</td><td>{ch(4)}のとき（絶好調になる）</td></tr>
-<tr><td><strong>いきなり調子スーパーアップ</strong></td><td>調子が2段階上がる</td><td>{ch(3)}のとき（絶好調になる）</td></tr>
+<tr><td><strong>いきなり調子アップ</strong></td><td>調子が1段階上がる</td><td>{ch(1)}のとき（不調に上がる）</td></tr>
+<tr><td><strong>いきなり調子スーパーアップ</strong></td><td>調子が2段階上がる</td><td>{ch(1)}のとき（普通に戻る）</td></tr>
 </tbody></table></div>
 <p>どれも、無駄づかいしなければ余るほどもらえます。取っておかず、大事な試合ではどんどん使いましょう。</p>
-'''
-ARTICLE = f'''<h2>絶好調を長く保つには</h2>
-<ol>
-<li>設定を「調子バイオリズム」にする</li>
-<li>普通なら「いきなり調子スーパーアップ」、好調なら「いきなり調子アップ」で、絶好調にする</li>
-<li>絶好調のあいだに活躍して、期間を延ばす</li>
-<li>調子が変わる前に「調子キープ」を使い、もう一度絶好調を続ける</li>
-</ol>
 
-<h2>絶不調になったときは</h2>
-<p>絶不調からは、「いきなり調子スーパーアップ」を1つ使っても普通までしか上がりません。絶好調まで一気に上げるなら、2つ必要です。</p>
+<h3>調子アップは、好調のときに使うともったいない</h3>
+<p>調子アップ系は、早く絶好調にしたくて{ch(3)}や{ch(4)}のときに使いたくなりますが、波を1つ飛ばすことになり、せっかくの好調期が短くなってしまいます。</p>
+<div class="table-scroll"><table class="plain">
+<thead><tr><th>使い方</th><th>調子の変わり方</th></tr></thead>
+<tbody>
+<tr><td>使わない</td><td>{ch(3)} → {ch(4)} → {ch(5)} → {ch(4)} → {ch(3)}</td></tr>
+<tr><td>普通のときにスーパーアップ</td><td>{ch(3)} → {ch(5)} → {ch(4)} → {ch(3)}（好調が1回減る）</td></tr>
+</tbody></table></div>
+<p>逆に、{ch(1)}のときに使えば、<strong>不調の期間のほうを短くできます</strong>。{ch(4)}と{ch(5)}にはそこまで大きな差がないのに対して、{ch(2)}と{ch(1)}は全然違います。絶好調を目指すよりも、不調期を短くするほうが大事です。</p>
+
+<h3>絶不調は、とくに避けたい</h3>
+<p>絶不調のときは、金特を含むほとんどの特殊能力の効果が無効になります。絶不調になったら、すぐに抜け出しましょう。「いきなり調子アップ」で不調に、「いきなり調子スーパーアップ」なら普通まで上がります。</p>
+'''
+ARTICLE = f'''<h2>調子の管理のしかた</h2>
+<ul>
+<li>設定は「調子バイオリズム」にして、活躍で好調の期間を延ばす</li>
+<li>絶好調のあいだは、調子が変わる前に「調子キープ」を使い、もう一度絶好調を続ける</li>
+<li>絶不調になったら、「いきなり調子アップ」か「いきなり調子スーパーアップ」ですぐに抜け出す</li>
+</ul>
 
 <h2>よくある質問</h2>
 <h3>マイライフで調子を上げる方法は？</h3>
 <p>「いきなり調子アップ」「いきなり調子スーパーアップ」のキャンディを使うと、その場で上がります。設定を「調子バイオリズム」にして活躍すれば、好調の期間も延びます。</p>
+<h3>調子アップのキャンディは、いつ使うのが良いですか？</h3>
+<p>絶不調のときです。好調のときに使うと波を1つ飛ばして好調期が短くなりますが、絶不調のときに使えば不調期を短くできます。</p>
+<h3>好調と絶好調は、どのくらい違いますか？</h3>
+<p>そこまで大きな差はありません。差が大きいのは不調と絶不調なので、キャンディは絶好調にするためではなく、不調期を短くするために使いましょう。</p>
+<h3>絶不調だとどうなりますか？</h3>
+<p>金特を含む、ほとんどの特殊能力の効果が無効になります。キャンディを使って、早めに抜け出すのがおすすめです。</p>
+<h3>春男・夏男・秋男は、調子に影響しますか？</h3>
+<p>影響します。その季節になると、調子バイオリズムに良い影響があるようです。夏男なら、夏の調子バイオリズムの画面に「特殊能力効果により絶不調となりません」と出ます。</p>
 <h3>ずっと絶好調にできますか？</h3>
 <p>何もしなければ、調子は波のように上下します。絶好調のときに「調子キープ」を使うと、次の変化を1回なくせます。</p>
 <h3>調子バイオリズムとランダムは、どちらが良いですか？</h3>
@@ -94,6 +126,8 @@ ARTICLE = f'''<h2>絶好調を長く保つには</h2>
 <li><a href="/mylife/">マイライフ 攻略まとめ</a>｜始め方から金特・尻尾・クリスタル・ノビまで、進める順番に</li>
 <li><a href="/mylife-start/">始め方・アピールポイント（初期能力の計算）</a></li>
 <li><a href="/mylife-nobi/">ノビの上げ方</a></li>
+<li><a href="/mylife-hon/">本のプレゼントのやり方</a>｜お礼にキャンディをもらえることも</li>
+<li><a href="/mylife-mvp/">オールスターMVPの副賞</a></li>
 <li><a href="/kintoku/">能力研究所の金特ミッション一覧</a></li>
 <li><a href="/shippo/">尻尾の入手方法</a></li>
 </ul>
