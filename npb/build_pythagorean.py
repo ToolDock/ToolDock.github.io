@@ -81,7 +81,7 @@ def franchise(name):
 
 
 def facts(seasons):
-    """完了したシーズンから、運についての事実を計算する"""
+    """完了したシーズンから運についての事実を計算する"""
     done = {y: s for y, s in seasons.items() if s["final"]}
     ys = sorted(done)
     luck_now, luck_next, pct_now, pyth_now, pct_next = [], [], [], [], []
@@ -145,7 +145,7 @@ def bar_chart(teams, lg_label, year):
 
 
 def scatter(teams, year):
-    """12球団の「実力（ピタゴラス勝率）」と「実際の勝率」の散布図。斜めの線より上が、運で勝っている球団"""
+    """12球団の「実力（ピタゴラス勝率）」と「実際の勝率」の散布図。斜めの線より上が運で勝っている球団"""
     # スマホでは縮めて表示されるので、文字が小さくなりすぎないよう全体を小さめに作る
     W, H, L, R, T, B = 440, 380, 44, 12, 12, 40
     vals = [t["pct"] for t in teams] + [t["pyth"] for t in teams]
@@ -264,7 +264,7 @@ def scatter(teams, year):
     out.append("</svg>")
     return ('<figure class="scatter">' + "".join(out) +
             '<figcaption><span class="lg ce">●</span> セ・リーグ　<span class="lg pa">●</span> パ・リーグ　'
-            '点線より上の球団は、得失点から見込まれるより多く勝っています。</figcaption></figure>')
+            '点線より上の球団は得失点から見込まれるより多く勝っています。</figcaption></figure>')
 
 
 def league_table(teams):

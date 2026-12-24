@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SNSの共有カード（OGP）を、各ページのHTMLに直接書き込む。
+"""SNSの共有カード（OGP）を各ページのHTMLに直接書き込む。
 
 これまでOGPは js/head.js が document.write で書いていたが、X・LINE・Facebook などは
 JavaScriptを動かさずにページを読むので、共有してもカードが出なかった。

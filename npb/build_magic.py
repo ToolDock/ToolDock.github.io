@@ -34,7 +34,7 @@ PER_OPPONENT = 25
 INTERLEAGUE = 18
 CS_SLOTS = 3
 
-# 勝率が並んだとき、勝利数の多いほうを上位にするリーグ（セ・リーグのみ）
+# 勝率が並んだとき勝利数の多いほうを上位にするリーグ（セ・リーグのみ）
 LEAGUES = [("c", "セ・リーグ", "central"), ("p", "パ・リーグ", "pacific")]
 WINS_TIEBREAK = {"c": True, "p": False}
 

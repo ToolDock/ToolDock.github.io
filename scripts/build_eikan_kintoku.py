@@ -100,7 +100,7 @@ def kana(s):
 
 
 def dname(r):
-    """歴代レジェンドDLCの選手は、名前に（DLC）を付けて通常版と分ける"""
+    """歴代レジェンドDLCの選手は名前に（DLC）を付けて通常版と分ける"""
     return r["name"] + "（DLC）" if r["dlc"] else r["name"]
 
 
@@ -280,7 +280,7 @@ def build_book_only(rows, book):
     return (
         f'<h3 id="book-only">金特本でしか取れない金特（{len(only)}種）</h3>\n'
         '<p>次の金特は、国際大会では取れず、持っている転生選手もいません（2026年11月時点で分かっている範囲）。'
-        '栄冠ナインで付けるには、<strong>金特本が出るのを待つしかありません</strong>。'
+        '栄冠ナインで付けるには<strong>金特本が出るのを待つしかありません</strong>。'
         'OBの祝いの品とアイテム業者を毎回確かめておきましょう。</p>\n'
         f'<div class="chips">{chips}</div>'
     )
@@ -297,7 +297,7 @@ def main():
     rows = load_tensei()
     book = book_kintoku()
     # 区間は4ページに分かれている（入口・金特本・国際大会・転生）。
-    # 入口以外のページでは、金特へのリンク（#kt-…）を入口のページへ向ける。
+    # 入口以外のページでは金特へのリンク（#kt-…）を入口のページへ向ける。
     parts = {
         "KT-LIST": build_list(rows, book),
         "TENSEI-TABLE": build_table(rows),

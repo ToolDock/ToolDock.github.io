@@ -1,4 +1,4 @@
-"""管理人のブログ（/blog/）を、blog/posts/*.md から作る。
+"""管理人のブログ（/blog/）をblog/posts/*.md から作る。
 
 記事の書き方（blog/posts/<URLにする名前>.md）：
 
@@ -338,8 +338,8 @@ def main(argv):
     else:
         lst = "<p>記事を準備しています。</p>"
     (OUT / "index.html").write_text(page(
-        f"{BLOG_NAME}｜ToolDockの運営記と、ゲーム・資格の体験記", "ToolDockの管理人のブログです。サイト運営の記録や、パワプロ栄冠ナインのやり込み、資格試験の体験記などを書いています。",
-        "/blog/", BLOG_NAME, '<p class="lead">ToolDockの管理人が、サイト運営やゲーム、資格のことを書いています。</p>' + BYLINE.format(date="ToolDock"), lst,
+        f"{BLOG_NAME}｜ToolDockの運営記とゲーム・資格の体験記", "ToolDockの管理人のブログです。サイト運営の記録や、パワプロ栄冠ナインのやり込み、資格試験の体験記などを書いています。",
+        "/blog/", BLOG_NAME, '<p class="lead">ToolDockの管理人がサイト運営やゲーム、資格のことを書いています。</p>' + BYLINE.format(date="ToolDock"), lst,
         noindex=not public, crumbs=((BLOG_NAME, None),)), encoding="utf-8")
     print(f"公開 {len(public)}本" + (f"・下書き {len(built) - len(public)}本（プレビュー）" if preview else ""))
 

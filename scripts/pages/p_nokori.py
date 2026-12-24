@@ -22,7 +22,7 @@ CSS = '''.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180p
 
 BODY = '''<div class="td-banner">
     <h1>人生の残り回数カウンター</h1>
-    <p>生年月日を入れると、あと何回お正月・桜・誕生日を迎えられるかを数えます。数字にすると、1回1回が少し大切に思えるかもしれません。</p>
+    <p>生年月日を入れると、あと何回お正月・桜・誕生日を迎えられるかを数えます。数字にすると1回1回が少し大切に思えるかもしれません。</p>
 </div>
 
 <div class="f grid">
@@ -45,7 +45,7 @@ BODY = '''<div class="td-banner">
 '''
 
 ARTICLE = '''<h2>どうやって数えている？</h2>
-<p>今日から、「何歳まで生きるとして」に入れた年齢の誕生日までのあいだを数えています。日付で決まるものは、カレンダーでぴったり数えた回数（「あと○回」）、平均の頻度で数えたものは「約○回」と出します。</p>
+<p>今日から「何歳まで生きるとして」に入れた年齢の誕生日までのあいだを数えています。日付で決まるものは、カレンダーでぴったり数えた回数（「あと○回」）、平均の頻度で数えたものは「約○回」と出します。</p>
 <table>
 <thead><tr><th>項目</th><th>数え方・めやす</th></tr></thead>
 <tbody>
@@ -54,13 +54,13 @@ ARTICLE = '''<h2>どうやって数えている？</h2>
 <tr><td>休みの土日・金曜日の夜・給料日（25日）・13日の金曜日・うるう日・誕生日が土日</td><td>カレンダーで1日ずつ数えた回数</td></tr>
 <tr><td>満月</td><td>1年に約12.4回（月の満ち欠けは約29.5日）</td></tr>
 <tr><td>ブルームーン</td><td>約2.7年に1回</td></tr>
-<tr><td>三大流星群</td><td>しぶんぎ座・ペルセウス座・ふたご座で、1年に3回</td></tr>
+<tr><td>三大流星群</td><td>しぶんぎ座・ペルセウス座・ふたご座で1年に3回</td></tr>
 <tr><td>太陽のまわりを進む距離</td><td>地球の公転：1年に約9.4億km</td></tr>
 <tr><td>自転で運ばれる距離</td><td>日本（北緯35°くらい）で1日に約3.3万km</td></tr>
-<tr><td>心臓の鼓動・呼吸</td><td>大人の平均で、1分に約70回・約16回</td></tr>
+<tr><td>心臓の鼓動・呼吸</td><td>大人の平均で1分に約70回・約16回</td></tr>
 <tr><td>まばたき</td><td>起きているあいだ（24時間から睡眠時間を引いた時間）に1分約20回</td></tr>
 <tr><td>食事・歯みがき・トイレ</td><td>1日3回・2回・6回</td></tr>
-<tr><td>睡眠時間・スマホを見る時間</td><td>入力した1日の時間（はじめは睡眠7時間・スマホ3時間）を、残りの日数ぶん足した時間</td></tr>
+<tr><td>睡眠時間・スマホを見る時間</td><td>入力した1日の時間（はじめは睡眠7時間・スマホ3時間）を残りの日数ぶん足した時間</td></tr>
 <tr><td>歩く距離</td><td>1日約6,000歩、歩幅70cmとして（大人の平均歩数はおよそ6,000〜7,000歩）</td></tr>
 <tr><td>髪・手の爪が伸びる長さ</td><td>1か月に約1cm・約3mm</td></tr>
 <tr><td>参議院選挙・統一地方選挙</td><td>2028年から3年ごと・2027年から4年ごと</td></tr>
@@ -83,7 +83,7 @@ ARTICLE = '''<h2>どうやって数えている？</h2>
 </table>
 
 <h2>このツールについて</h2>
-<p>残りの回数は、あくまで計算上のめやすです。数字を見て「あと○回しかない」と落ちこむより、「今年のお正月も、桜も、ちゃんと楽しもう」と思うきっかけにしてもらえたらうれしいです。</p>
+<p>残りの回数はあくまで計算上のめやすです。数字を見て「あと○回しかない」と落ちこむより、「今年のお正月も、桜もちゃんと楽しもう」と思うきっかけにしてもらえたらうれしいです。</p>
 '''
 
 SCRIPT = r'''(function () {
@@ -92,7 +92,7 @@ SCRIPT = r'''(function () {
     const LIFE = { m: 81, f: 87 };
     try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { $("bd").value = s.bd; $("sex").value = s.sex; $("life").value = s.life; if (s.sleep !== undefined) $("sleep").value = s.sleep; if (s.phone !== undefined) $("phone").value = s.phone; } } catch (e) {}
     const fmt = (v) => Math.round(v).toLocaleString("ja-JP");
-    /* from（含まない）〜 to（含む）に、month/day が何回あるか */
+    /* from（含まない）〜 to（含む）にmonth/day が何回あるか */
     function countMD(from, to, m, d) {
         let n = 0;
         for (let y = from.getFullYear(); y <= to.getFullYear(); y++) { const t = new Date(y, m - 1, d); if (t > from && t <= to) n++; }
@@ -114,7 +114,7 @@ SCRIPT = r'''(function () {
         const lived = (now - bd) / (end - bd);
         $("bar").style.width = (lived * 100).toFixed(1) + "%";
         $("barNote").textContent = `いま${age}歳。人生の${(lived * 100).toFixed(1)}%が過ぎました。`;
-        /* 日付で数えるもの（ぴったり）と、平均の頻度で数えるもの（約） */
+        /* 日付で数えるもの（ぴったり）と平均の頻度で数えるもの（約） */
         const dayCount = (test) => { let n = 0; const d = new Date(now); d.setDate(d.getDate() + 1); for (; d <= end; d.setDate(d.getDate() + 1)) if (test(d)) n++; return n; };
         const leap = dayCount((d) => d.getMonth() === 1 && d.getDate() === 29);
         const fri13 = dayCount((d) => d.getDay() === 5 && d.getDate() === 13);

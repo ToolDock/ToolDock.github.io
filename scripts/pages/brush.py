@@ -21,7 +21,7 @@ JS = r'''
         ctx.strokeStyle = "rgba(120,100,70,.08)"; ctx.lineWidth = 1;   /* 繊維 */
         for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 60 - 30, y + r() * 60 - 30); ctx.stroke(); }
     }
-    /* 縦書き：x の位置に、上から y0〜y1 の間に文字を並べる。size は1文字の大きさの上限 */
+    /* 縦書き：x の位置に上から y0〜y1 の間に文字を並べる。size は1文字の大きさの上限 */
     function vtext(ctx, text, x, y0, y1, size, font, color) {
         const chars = [...text];
         if (!chars.length) return;

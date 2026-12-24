@@ -41,7 +41,7 @@ def sitemap_urls():
 
 
 def changed_urls(rev_range):
-    """その間に変わった（増えた）index.html を、サイトマップのURLに直す"""
+    """その間に変わった（増えた）index.html をサイトマップのURLに直す"""
     out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", rev_range],
                          cwd=ROOT, check=True, capture_output=True, text=True).stdout.split("\n")
     known = set(sitemap_urls())

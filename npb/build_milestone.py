@@ -1,6 +1,6 @@
 """記録達成カウントダウン（/milestone/）を作る。
 
-現役選手（最新のシーズンに一軍に出場した選手）の、デビューからの通算成績で
+現役選手（最新のシーズンに一軍に出場した選手）のデビューからの通算成績で
 「2000安打まであと何本」「200勝まであと何勝」を並べ、今のペースでいつ届くかを見積もる。
 
 - 通算：2004年以前はNPB公式の選手ページの記録（npb/data/player_profiles.json）、
@@ -43,7 +43,7 @@ RECORDS = [
 # 一覧に出す範囲：次の節目の、この割合以上に来ている選手だけ（騒がれ始めるころから）。
 # 2000安打なら1760本、250セーブなら220セーブ、200勝なら176勝から
 NEAR = 0.88
-# 来季以降の見込みに使う「1シーズンの量」は、直近この年数の平均（出場した年だけ）
+# 来季以降の見込みに使う「1シーズンの量」は直近この年数の平均（出場した年だけ）
 PACE_YEARS = 3
 SEASON_MONTHS = ["4月", "5月", "6月", "7月", "8月", "9月"]
 # これより先の見込みは「○シーズン以上先」とまとめる（出場が減っている選手のペースで割ると、数十年先と出てしまう）
@@ -72,7 +72,7 @@ def rec_name(e):
 
 
 def when_text(need, per_season_now, left_ratio, per_season, final):
-    """あと need を、今季の残り（今季ペース）→ 来季以降（1シーズンの量）で埋めると、いつ届くか"""
+    """あと need を今季の残り（今季ペース）→ 来季以降（1シーズンの量）で埋めると、いつ届くか"""
     if need <= 0:
         return "達成", 0
     rest_now = 0 if final else per_season_now * left_ratio
@@ -194,11 +194,11 @@ def main(argv=None):
             f'<td class="mk">{esc(rec_name(e))}'
             + ('<span class="badge">名球会</span>' if e["meikyu"] else "") + "</td>"
             f'<td class="cur">{e["cur"]}' + (f'<span class="sub">NPB {e["cur"] - e["mlb"]}＋MLB {e["mlb"]}</span>' if e["mlb"] else "")
-            # スマホでは「記録」の列を隠すので、通算の下に出す
+            # スマホでは「記録」の列を隠すので通算の下に出す
             + f'<span class="sub m-only">{esc(rec_name(e))}{"（名球会）" if e["meikyu"] else ""}</span>'
             + f'</td><td class="opt">{e["now"]}</td></tr>' for e in done)
         achieved = (f'<section class="rec" id="done"><h2>{latest}年に達成した節目の記録</h2>'
-                    f'<p class="marks">{latest}年のシーズン中に、通算で節目に届いた現役選手です（{len(done)}件）。</p>'
+                    f'<p class="marks">{latest}年のシーズン中に通算で節目に届いた現役選手です（{len(done)}件）。</p>'
                     f'<div class="tbl-wrap"><table class="std"><thead><tr><th class="nm">選手</th><th class="mk">記録</th>'
                     f'<th>通算</th><th class="opt">{latest}年</th></tr></thead><tbody>{body}</tbody></table></div></section>')
         nav.insert(0, f'<a href="#done">{latest}年に達成</a>')
@@ -209,7 +209,7 @@ def main(argv=None):
         as_of_text = f"{d.year}年{d.month}月{d.day}日" + ("（シーズン終了）" if final else "終了時点")
     except ValueError:
         as_of_text = f"{latest}年"
-    # 説明文には、名球会に近い選手を3人まで
+    # 説明文には名球会に近い選手を3人まで
     tops = sorted((e for v in rows.values() for e in v if e["meikyu"]), key=lambda e: e["need"])
     lead_bits = [f'{bp.disp(e["name"])}（{e["m"]}{e["unit"]}まであと{e["need"]}）' for e in tops[:3]]
     nxt = latest + 1
@@ -221,7 +221,7 @@ def main(argv=None):
         title_tail = f"【{nxt}年に達成が近い記録】"
         sub = f"2000本安打・200勝・250セーブ（名球会）など、{nxt}年シーズンに節目の記録へ届きそうな現役選手と、{latest}年に達成した記録をまとめています"
         lead = (f"{latest}年シーズン終了時点の通算で、節目の記録の{round(NEAR * 100)}%を超えて近づいている現役選手（{count}件）を並べています。"
-                f"「見込み」は、来季（{nxt}年）の何月ごろに届くかの目安です。")
+                f"「見込み」は来季（{nxt}年）の何月ごろに届くかの目安です。")
     else:
         desc = (f"プロ野球の現役選手が、2000本安打・200勝・250セーブ（名球会）や300本塁打・1500奪三振などの節目の記録まであと何本かを毎日更新。"
                 + (f"{'、'.join(lead_bits)}など。" if lead_bits else "")

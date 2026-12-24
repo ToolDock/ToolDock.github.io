@@ -2,7 +2,7 @@
 
 セ・パそれぞれ、6球団の貯金（勝ち数−負け数）の推移を日付ごとに線で描く。
 ページを開いたときは最終日（今季は最新の日）までを描いた静止画で、▶を押すと開幕から動き出し、
-右の順位表に、その日の順位・成績と「〇連勝」「〇連敗」を出す。
+右の順位表にその日の順位・成績と「〇連勝」「〇連敗」を出す。
 
 - 試合の結果は npb/data/games_<年>.json（npb/standings_data.py が集める）
 - /standings/ は最新の年、/standings/<年>/ はそれより前の年
@@ -76,7 +76,7 @@ def rank_order(rows):
 
 
 def league_table(teams, res, days):
-    """リーグの最終順位表と、首位にいた日数・最大連勝・最大連敗"""
+    """リーグの最終順位表と首位にいた日数・最大連勝・最大連敗"""
     walks = {t: walk(res[t]) for t in teams}
     first_days = {t: 0 for t in teams}
     for i in range(len(days)):
@@ -184,7 +184,7 @@ def year_page(year, games, years, latest, final):
               '<button type="button" data-speed="4">×4</button></span></div>'
             + "".join(sections)
             + f'<p class="note">・縦軸は貯金（勝ち数−負け数）です。順位は勝率の順で、勝率が同じときは勝ち数の多い順にしています。<br>'
-              '・連勝・連敗は、引き分けを挟んでも続けて数えています。<br>'
+              '・連勝・連敗は引き分けを挟んでも続けて数えています。<br>'
               f'・{year}年の公式戦{len(games)}試合（{jdate(days[0])}〜{last}）。交流戦も含みます。</p>'
             + f'<script type="application/json" id="standings-data">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>'
             + '<script src="/standings/chart.js" defer></script>')
@@ -265,7 +265,7 @@ ul.years span{ background:var(--ink); color:#fff; border-color:var(--ink); }
     color:var(--ink); font:inherit; font-size:var(--fs-s); font-weight:700; cursor:pointer; }
 .player .speed button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
 
-/* グラフと、右の順位表 */
+/* グラフと右の順位表 */
 .lg-body{ display:grid; grid-template-columns:minmax(0, 1fr) 260px; gap:8px; align-items:start; }
 .chart{ margin:0; background:var(--surface); border:1px solid var(--line); aspect-ratio:5 / 3; overflow:hidden; }
 .chart svg{ display:block; width:100%; height:auto; font-family:inherit; }
@@ -337,7 +337,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
   function streakText(s) { return s >= 2 ? s + "連勝" : s <= -2 ? (-s) + "連敗" : ""; }
   function jdate(d) { var p = d.split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
 
-  // 描く大きさは、表示される幅に合わせる（1単位＝1px。スマホでも文字が小さくならない）。
+  // 描く大きさは表示される幅に合わせる（1単位＝1px。スマホでも文字が小さくならない）。
   // 縦横の比は standings.css の .chart の aspect-ratio と同じにする
   var charts = [];
   var teamsByLg = {};
@@ -363,7 +363,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
       var fs = narrow ? 11 : 12;
       var L = 36, R = narrow ? 92 : 118, T = 12, B = 26;
       // 縦の目盛りは、その日までに出た貯金の幅に合わせて動かす（開幕のころは差が小さいので拡大して見せる）。
-      // pmin・pmax は、その日までの全球団の貯金の最小・最大
+      // pmin・pmax はその日までの全球団の貯金の最小・最大
       var pmin = [], pmax = [], mn = 0, mx = 0;
       for (var d = 0; d < D; d++) {
         teams.forEach(function (t) { if (d >= t.start) { var x = t.v[d][0] - t.v[d][1]; mn = Math.min(mn, x); mx = Math.max(mx, x); } });
@@ -375,7 +375,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
       function Y(v) { return T + (c.hi - v) / (c.hi - c.lo) * (H - T - B); }
 
       var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": fig.getAttribute("aria-label") });
-      // 目盛り（貯金と月の頭）は、縦横の範囲が変わるので描くたびに作り直す
+      // 目盛り（貯金と月の頭）は縦横の範囲が変わるので描くたびに作り直す
       c.grid = el("g", {});
       svg.appendChild(c.grid);
       c.months = [];
@@ -416,7 +416,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
 
   function drawGrid(c) {
     c.grid.textContent = "";
-    // 月の頭の線と名前。その日までに来た月だけ。名前は、次の月と近すぎるときは出さない
+    // 月の頭の線と名前。その日までに来た月だけ。名前は次の月と近すぎるときは出さない
     var shown = c.months.filter(function (mo) { return mo.i <= c.xmax; });
     shown.forEach(function (mo, n) {
       var x = c.X(mo.i);
@@ -434,7 +434,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
     }
   }
 
-  // dt（秒）があるときは、縦の範囲をなめらかに追いかける。無いとき（最初・つまみを動かしたとき）はすぐ合わせる
+  // dt（秒）があるときは縦の範囲をなめらかに追いかける。無いとき（最初・つまみを動かしたとき）はすぐ合わせる
   var MIN_DAYS = 7;    // 開幕直後に1日が横いっぱいに広がりすぎないよう、横は最低でも1週間ぶん見せる
 
   function draw(k, dt) {
@@ -445,7 +445,7 @@ CHART_JS = r"""// 順位推移グラフ（npb/build_standings.py が書き出す
       if (dt) {
         var a = Math.min(1, dt * 5);
         c.lo += (tg[0] - c.lo) * a; c.hi += (tg[1] - c.hi) * a;
-        // なめらかに追いかけても、描いた線がはみ出すことはないようにする
+        // なめらかに追いかけても描いた線がはみ出すことはないようにする
         var j = Math.min(D - 1, i + 1);
         var visLo = Math.min(0, c.pmin[i] + (c.pmin[j] - c.pmin[i]) * f), visHi = Math.max(0, c.pmax[i] + (c.pmax[j] - c.pmax[i]) * f);
         c.lo = Math.min(c.lo, visLo - 0.5); c.hi = Math.max(c.hi, visHi + 0.5);

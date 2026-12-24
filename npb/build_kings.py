@@ -1,11 +1,11 @@
 """プロ野球 裏タイトル・逆タイトル（/kings/ と /kings/<年>/）を作る。
 
 タイトルになる部門（首位打者・本塁打王…）だけでなく、得点・二塁打・三振・併殺打・犠打・死球・失策・
-守備機会など、ふだん順位が出ない部門も含めて、年ごと・リーグごとに上位5人を並べる。
+守備機会などふだん順位が出ない部門も含めて、年ごと・リーグごとに上位5人を並べる。
 
 - 成績は npb/data/season_<年>.json（NPB公式の個人成績）。リーグの中で移籍した選手は合計する
 - 盗塁阻止率はNPB公式の守備部門のページの上位3人（season_<年>.json の leaders）
-- 選手名は、選手ページ（/player/）がある選手だけリンクにする
+- 選手名は選手ページ（/player/）がある選手だけリンクにする
 
     python npb/build_kings.py --data npb/data --out kings
 """
@@ -108,7 +108,7 @@ def season_players(st, links):
 
     def ent(lg, kind, name, code):
         # 同じリーグの同じ登録名の別人（2014年の阪神と中日のゴメスなど）を合算しないよう、選手IDでまとめる。
-        # 照合できなかった選手は、名前と球団で分ける
+        # 照合できなかった選手は名前と球団で分ける
         tname = teams[code]["name"]
         pid = links.get((name, tname))
         e = out[lg][kind].setdefault(pid or (name, tname), {"name": name, "teams": [], "pid": pid, "games": 0})
@@ -431,7 +431,7 @@ def top1(per, with_league=False):
 
 
 def history_tables(all_groups, has_page):
-    """歴代の1位（年ごと・リーグごと）の表を、部門ごとに"""
+    """歴代の1位（年ごと・リーグごと）の表を部門ごとに"""
     out = []
     for t, short in HISTORY:
         rows = []
@@ -472,13 +472,13 @@ def year_page(y, st, groups, years, as_of_text, final):
     status = "シーズン終了" if final else f"{as_of_text}時点"
     body = (years_nav(years, y)
             + f'<p class="stamp">成績：{esc(status)}</p>'
-            + f'<p class="lead">{y}年のプロ野球で、打撃・投手・守備の{n}部門について、セ・パそれぞれの上位5人を並べています。'
+            + f'<p class="lead">{y}年のプロ野球で打撃・投手・守備の{n}部門について、セ・パそれぞれの上位5人を並べています。'
             '首位打者・本塁打王・最多勝利のようなタイトルの部門に加えて、三振・併殺打・犠打・死球・失策・守備機会など、'
             'ふだん順位が出ない部門も「王」として載せています。</p>'
             + f'<nav class="jump">{jump}</nav>' + "".join(parts)
             + '<p class="note">・「ネタ指標」は、なんJで昔から「ネタだが意外と優秀」と言われてきた小松式ドネーション・アダム・ダン率・赤星式盗塁・片岡式本塁打です。<br>'
-              '・同じ数で並んだ選手は同じ順位です。5位までに同じ数の選手が多いときは、8人まで出して残りを「ほか○人」としています。<br>'
-              '・シーズン途中で同じリーグの中で移籍した選手は、両球団の成績を足しています。<br>'
+              '・同じ数で並んだ選手は同じ順位です。5位までに同じ数の選手が多いときは8人まで出して残りを「ほか○人」としています。<br>'
+              '・シーズン途中で同じリーグの中で移籍した選手は両球団の成績を足しています。<br>'
               '・規定打席は所属球団の試合数×3.1、規定投球回は試合数×1.0です。得点圏打率はNPB公式の個人成績に無いため載せていません。</p>')
     title = f"{y}年 {NAME}｜三振王・併殺打王・犠打王・死球王・失策王（セ・パ全{n}部門）"
     desc = (f"{y}年のプロ野球の" + ("、".join(hl) + "。" if hl else "") + f"セ・パの打撃・投手・守備{n}部門の上位5人を並べています。"
@@ -503,7 +503,7 @@ def index_page(latest, groups, years, as_of_text, final, all_groups, has_page):
                     cells.append("<td>―</td>")
             rows.append(f'<tr><th>{esc(label)}</th><td><a href="/kings/{latest}/#{slug}">{esc(t)}</a></td>{"".join(cells)}</tr>')
     status = "シーズン終了" if final else f"{as_of_text}時点"
-    body = (f'<p class="lead">プロ野球の、打撃・投手・守備の部門別ランキングです。首位打者や本塁打王のようなタイトルの部門だけでなく、'
+    body = (f'<p class="lead">プロ野球の打撃・投手・守備の部門別ランキングです。首位打者や本塁打王のようなタイトルの部門だけでなく、'
             '三振王・併殺打王・犠打王・死球王・失策王・守備機会王のように、ふだん順位が出ない部門の「王」も年ごとに並べています。</p>'
             + '<h2>年を選ぶ</h2>' + years_nav(years)
             + f'<h2>{latest}年の各部門の1位（{esc(status)}）</h2>'
@@ -511,14 +511,14 @@ def index_page(latest, groups, years, as_of_text, final, all_groups, has_page):
             + f'<tbody>{"".join(rows)}</tbody></table></div>'
             + f'<p class="note">2位〜5位は<a href="/kings/{latest}/">{latest}年のページ</a>で見られます。</p>'
             + f'<h2>歴代の三振王・併殺打王・犠打王・死球王・失策王・暴投王（{min(years)}〜{latest}年）</h2>'
-            + '<p>タイトルにならない部門の、年ごとの1位です。年を押すと、その年の上位5人とほかの部門が見られます。</p>'
+            + '<p>タイトルにならない部門の年ごとの1位です。年を押すとその年の上位5人とほかの部門が見られます。</p>'
             + history_tables(all_groups, has_page))
     n = sum(len(c) for _, _, c in groups)
     return page(f"{site_name(min(years), latest)}｜三振王・併殺打王・犠打王・死球王・失策王の歴代ランキング",
                 f"プロ野球の歴代の三振王・併殺打王・犠打王・死球王・失策王・暴投王を、{min(years)}年から年ごとにセ・パ別で一覧。"
                 f"打撃・投手・守備{n}部門の上位5人や、小松式ドネーション・アダム・ダン率・赤星式盗塁・片岡式本塁打のランキングもまとめています。",
                 "/kings/", site_name(min(years), latest),
-                "三振王・併殺打王・犠打王など、タイトルにならない部門も含めた部門別の1位と上位5人", body)
+                "三振王・併殺打王・犠打王などタイトルにならない部門も含めた部門別の1位と上位5人", body)
 
 
 def main(argv=None):
@@ -568,7 +568,7 @@ def site_name(first, latest):
 
 
 def sync_tool_title(first, latest):
-    """js/tool-data.js のツール名の年を、データの範囲に合わせる"""
+    """js/tool-data.js のツール名の年をデータの範囲に合わせる"""
     if not TOOL_DATA.exists():
         return
     text = TOOL_DATA.read_text(encoding="utf-8")

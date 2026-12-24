@@ -154,7 +154,7 @@ def load(data_dir: Path, league):
     return people, by_pid, picks, profiles, stores, last_season, fielding
 
 
-# 選手ページに「獲得タイトル」を出す年（王のページと同じ集計の1位。この年から、シーズン終了した年だけ）
+# 選手ページに「獲得タイトル」を出す年（王のページと同じ集計の1位。この年からシーズン終了した年だけ）
 TITLE_FROM = 2026
 
 
@@ -179,7 +179,7 @@ FLD_KEYS = ("g", "po", "a", "e", "dp", "pb")
 
 def load_fielding(full, people):
     """守備成績（NPB公式の守備部門、2005年以降）→ {pid: [{y, pos, teams, g, po, a, e, dp, pb}]}。
-    シーズン途中で移籍した年は、同じ守備位置の成績を足す"""
+    シーズン途中で移籍した年は同じ守備位置の成績を足す"""
     links = people.link_all({y: season_rows(st) for y, st in full.items()})
     out = defaultdict(dict)
     for y, st in full.items():
@@ -208,7 +208,7 @@ def fld_pct(r):
 
 
 def fld_table(rows):
-    """守備成績の年度別の表と、守備位置ごとの通算"""
+    """守備成績の年度別の表と守備位置ごとの通算"""
     has_pb = any(r["pos"] == "捕手" for r in rows)
     head = ("<tr><th>年度</th><th class='tm'>球団</th><th class='tm'>守備位置</th><th>試合</th><th>刺殺</th><th>補殺</th>"
             "<th>失策</th><th>併殺</th>" + ("<th>捕逸</th>" if has_pb else "") + "<th>守備率</th></tr>")
@@ -284,7 +284,7 @@ def kind_of(bat, pit):
     outs = sum(r["outs"] for r in pit)
     if outs and outs >= 3 * max(10, pa / 4):
         return "p"
-    # 登板が少ない投手も、セ・リーグでは打席に立つので打席の数で野手と取り違えやすい。
+    # 登板が少ない投手もセ・リーグでは打席に立つので打席の数で野手と取り違えやすい。
     # 登板した試合が、打席に立った試合以上なら投手（2026年のビド：2登板・2試合で打席）
     if pit and sum(r["g"] for r in pit) >= sum(r["g"] for r in bat):
         return "p"
@@ -534,7 +534,7 @@ def _merge_years(rows):
 
 def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, last, cur, cur_year, summary):
     """選手ページの頭に置く「経歴と成績のまとめ」。成績・在籍・ドラフト・タイトルのデータから文章を組み立てる
-    （表だけのページにしないため。どの選手でも、その選手の数字だけで書く）"""
+    （表だけのページにしないため。どの選手でもその選手の数字だけで書く）"""
     S = []
     # 入団（ドラフト）
     origin = (prof.get("経歴") or "").split(" - ")[-1].strip()
@@ -565,7 +565,7 @@ def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, 
             seq.append((y, f))
     if len(seq) > 1:
         moves = "、".join(f"{y}年に{t}" for y, t in seq[1:4])
-        S.append(f"{seq[0][1]}から、{moves}へ移籍した。" if len(seq) <= 4 else f"{seq[0][1]}から、{moves}などへ移籍した。")
+        S.append(f"{seq[0][1]}から{moves}へ移籍した。" if len(seq) <= 4 else f"{seq[0][1]}から{moves}などへ移籍した。")
     # キャリアハイ
     if kind == "p":
         rows = [r for r in _merge_years(pit) if r["outs"] >= STORY_MIN_OUTS]
@@ -588,7 +588,7 @@ def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, 
         S.append("、".join(parts) + ("など" if len(titles) > 3 else "") + "のタイトルを獲得している。")
     # 通算
     tot = re.sub(r"(?<![0-9])0(セーブ|ホールド)", "", summary.removeprefix("通算"))
-    S.append(f"{first}〜{last}年の一軍通算は{tot}" + (f"で、簡易WARは{'2005年以降で' if first < 2005 else '通算'}{f1(war)}。" if war else "。"))
+    S.append(f"{first}〜{last}年の一軍通算は{tot}" + (f"で簡易WARは{'2005年以降で' if first < 2005 else '通算'}{f1(war)}。" if war else "。"))
     # 最新の年
     lastrows = [r for r in (_merge_years(pit) if kind == "p" else _merge_years(bat)) if r["y"] == last]
     if lastrows and last != best_y:
@@ -658,7 +658,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         state = "（入団せず）" if p["unsigned"] else ""
         dl.append(("ドラフト", f'<a href="/draft/{p["year"]}/">{esc(pick_text(p))}</a>{state}'))
     if not picks and prof.get("ドラフト"):
-        # 2004年以前のドラフト（答え合わせのページが無い）は、公式の記載をそのまま
+        # 2004年以前のドラフト（答え合わせのページが無い）は公式の記載をそのまま
         dl.append(("ドラフト", esc(prof["ドラフト"])))
     others = [n for n in seen if key(n) != key(person["name"])]
     aliases = [a for a in person["alias"] if key(a) != key(person["name"])]
@@ -668,7 +668,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
             names.append(n)
     if names:
         dl.append(("登録名・旧名", "、".join(esc(disp(n)) for n in names)))
-    # 名簿にまだ無い年の在籍は、成績の球団と、球団の選手一覧（いまの在籍）で補う
+    # 名簿にまだ無い年の在籍は成績の球団と、球団の選手一覧（いまの在籍）で補う
     max_span = max((y for y, _, _ in person["spans"]), default=0)
     extra = sorted({(r["y"], t) for r in bat + pit if r["y"] > max_span for t in r["teams"]})
     extra = [[y, t, ""] for y, t in extra]
@@ -698,7 +698,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         names = [t["title"] for t in titles[y]]
         triple = [n for n in names if n in ("三冠王", "投手四冠", "投手三冠")]
         title_txt = f"{y}年{titles[y][0]['league'][0]}・リーグ" + ("・".join(triple) if triple else "・".join(names[:3]))
-    # 「〇〇 war」「〇〇 wrc+」で探されるので、タイトルに指標の名前を、説明文の頭に最新の年の数字を出す
+    # 「〇〇 war」「〇〇 wrc+」で探されるので、タイトルに指標の名前を説明文の頭に最新の年の数字を出す
     metric = "FIP" if kind == "p" else "wRC+"
     recent = ""
     calc = [r for r in (pit if kind == "p" else bat) if r["src"] == "calc" and r.get("war") is not None]
@@ -722,7 +722,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         body.insert(2, title_html)
     story_html, _ = career_story(name, kind, bat if show_bat or kind != "p" else [], pit, picks, prof, person, titles,
                                  war, first, last, cur, cur_year, summary)
-    # まとめの文に、偏差値でいちばん突出していたシーズンを足す
+    # まとめの文に偏差値でいちばん突出していたシーズンを足す
     _, dev_text = px.devs_section(name, kind, devs)
     if dev_text:
         story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
@@ -744,13 +744,13 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         body.append(f"<h2>打撃成績（年度別）</h2>{bat_table(bat)}")
     if fld:
         body.append(f"<h2>守備成績（年度別）</h2>{fld_table(fld)}")
-    notes = ["簡易WARは、打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、"
+    notes = ["簡易WARは打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、"
              "守備の上手さ（UZR）や球場の補正は入っていません（<a href=\"/war/\">計算方法</a>）。"]
     if fld:
         notes.append("守備成績はNPB公式の守備部門の記録（2005年以降・一軍・投手を除く）です。守備率は（刺殺＋補殺）÷（刺殺＋補殺＋失策）です。")
     if first < 2005:
         notes.append("2004年以前の成績はNPB公式の記録です。wOBA・wRC+・FIP・WARは2005年以降だけ計算しています。")
-    notes.append("複数の球団に在籍した年は、その年の合計です。守備位置は最も多く守った位置です。")
+    notes.append("複数の球団に在籍した年はその年の合計です。守備位置は最も多く守った位置です。")
     body.append('<p class="note">' + "<br>".join("・" + n for n in notes) + "</p>")
     body.append(related)
     body.append(f'<p class="links"><a href="/saber/?k={"pit" if kind == "p" else "bat"}&amp;year={last}">'
@@ -767,7 +767,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
 
 
 def num_unit(v):
-    """見出しの数字を、数字は大きく・単位は小さく組む。「803試合 807安打」「.271 / .851」など"""
+    """見出しの数字を数字は大きく・単位は小さく組む。「803試合 807安打」「.271 / .851」など"""
     out = []
     for part in str(v).split(" / "):
         # 数字と単位の組は途中で折り返さない（「30勝 41敗 5S 52H」が狭い画面で収まるように）
@@ -874,7 +874,7 @@ def index_page(entries, stores_latest):
                      + "</ul>")
     body = (f'<p class="lead">2005年以降に一軍の公式戦に出場した{len(entries)}人の選手ページです。'
             '年度別の成績と通算成績、wOBA・wRC+・FIPなどのセイバー指標と簡易WAR、ドラフトの指名、登録名の変遷をまとめています。'
-            '名前・読み・出身校や、球団・ポジションで探せるほか、しりとりで使える選手も探せます。</p>'
+            '名前・読み・出身校や、球団・ポジションで探せるほかしりとりで使える選手も探せます。</p>'
             + SEARCH_HTML +
             f'<h2 class="list-head">50音順の一覧</h2><nav class="kana-nav">{nav}</nav>' + "".join(parts)
             + '<script src="/player/search.js" defer></script>')
@@ -1313,7 +1313,7 @@ def main(argv=None):
     built_path = out / "built.json"
     built = json.loads(built_path.read_text(encoding="utf-8")) if built_path.exists() else {}
     # 全ページを作り直すのは、最新のシーズンが終わってまだ作っていないとき（と --force）。
-    # それ以外は、新しい選手と在籍が変わった選手のページだけ（毎日）
+    # それ以外は新しい選手と在籍が変わった選手のページだけ（毎日）
     full = args.force or not built or (final and not (built.get("season") == latest and built.get("final")))
 
     if not args.no_fetch:

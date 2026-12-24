@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""静的な表と、計算機が読むJSONを、data.py から作る。"""
+"""静的な表と計算機が読むJSONをdata.py から作る。"""
 import html, json, re
 import data as d
 
