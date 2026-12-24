@@ -24,7 +24,7 @@ ul.years span{ background:var(--ink); color:#fff; border-color:var(--ink); }
     color:var(--ink); font:inherit; font-size:var(--fs-s); font-weight:700; cursor:pointer; }
 .player .speed button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
 
-/* グラフと、右の順位表 */
+/* グラフと右の順位表 */
 .lg-body{ display:grid; grid-template-columns:minmax(0, 1fr) 260px; gap:8px; align-items:start; }
 .chart{ margin:0; background:var(--surface); border:1px solid var(--line); aspect-ratio:5 / 3; overflow:hidden; }
 .chart svg{ display:block; width:100%; height:auto; font-family:inherit; }

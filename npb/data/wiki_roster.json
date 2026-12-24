@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-24",
+"fetched": "2026-12-25",
 "teams": {
 "阪神": [
 {
@@ -104,6 +104,13 @@
 "no": "42",
 "name": "イーストン・ルーカス",
 "disp": "ルーカス",
+"group": "投手",
+"ikusei": false
+},
+{
+"no": "43",
+"name": "ブラッドリー・ブレイロック",
+"disp": "ブレイロック",
 "group": "投手",
 "ikusei": false
 },
@@ -314,6 +321,13 @@
 "no": "25",
 "name": "谷端将伍",
 "disp": "谷端将伍",
+"group": "内野手",
+"ikusei": false
+},
+{
+"no": "26",
+"name": "パトリック・ウィズダム",
+"disp": "ウィズダム",
 "group": "内野手",
 "ikusei": false
 },
@@ -6137,6 +6151,20 @@
 "disp": "田中皐晴",
 "group": "外野手",
 "ikusei": false
+},
+{
+"no": "121",
+"name": "早坂響",
+"disp": "早坂響",
+"group": "投手",
+"ikusei": true
+},
+{
+"no": "122",
+"name": "森遼大朗",
+"disp": "森遼大朗",
+"group": "投手",
+"ikusei": true
 },
 {
 "no": "123",
