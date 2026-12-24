@@ -13,7 +13,7 @@ CSS = BASE_CSS + '''
 .shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); }
 .shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
 .candy{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; margin:10px 0 6px; } .candy img{ display:block; width:100%; max-width:379px; height:auto; }
-.cmp{ width:100%; table-layout:fixed; border-collapse:collapse; margin:8px 0 14px; font-size:.92rem; background:#fff; } .cmp th, .cmp td{ border:1px solid var(--line); padding:8px; text-align:center; vertical-align:top; } .cmp th{ background:var(--surface-2, #f4f4f2); } .cmp img{ display:block; width:100%; height:auto; margin:0 auto 6px; } .cmp img[height="300"]{ max-width:220px; }
+.cmp{ width:100%; table-layout:fixed; border-collapse:collapse; margin:8px 0 14px; font-size:.92rem; background:#fff; } .cmp th, .cmp td{ border:1px solid var(--line); padding:8px; text-align:center; vertical-align:top; } .cmp th{ background:var(--surface-2, #f4f4f2); } .cmp img{ display:block; width:100%; height:auto; margin:0 auto 6px; }
 .ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
 .c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
 '''
@@ -103,8 +103,8 @@ BODY = f'''<div class="td-banner">
 <thead><tr><th>{ch(2)}</th><th>{ch(1)}</th></tr></thead>
 <tbody>
 <tr><td><img src="/mylife-choshi/img/fuchou-tokunou.jpg" width="352" height="152" alt="不調のとき。打者の特殊能力が6個発動している" loading="lazy">特殊能力が<strong>6個</strong>発動</td><td><img src="/mylife-choshi/img/zeffuchou-tokunou.jpg" width="352" height="152" alt="絶不調のとき。打者の特殊能力が1つも発動していない" loading="lazy"><strong>1つも発動していない</strong></td></tr>
-<tr><td><img src="/mylife-choshi/img/fuchou-meet.jpg" width="300" height="300" alt="不調のときのミートカーソル" loading="lazy">ミートカーソル</td><td><img src="/mylife-choshi/img/zeffuchou-meet.jpg" width="300" height="300" alt="絶不調のときのミートカーソル。不調のときより小さい" loading="lazy">ミートカーソルが<strong>小さい</strong></td></tr>
 </tbody></table>
+<figure class="shot"><img src="/mylife-choshi/img/meet-hikaku.jpg" width="496" height="470" alt="不調と絶不調のミートカーソルの比較。赤い点線は不調のときの幅で、絶不調のほうが小さい" loading="lazy"><figcaption>ミートカーソルの比較。赤い点線は、不調のときのカーソルの幅です。絶不調のほうが、赤く塗った分だけ小さくなっています</figcaption></figure>
 <p>不調のほうのミートカーソルのまわりにある青い影は、「初球○」が発動しているしるしです。絶不調のほうもまだストライクを取られていない場面ですが、「初球○」は発動していません。</p>
 <p class="note">ストライクゾーンの枠の色が違うのは、球場によるものです。調子とは関係ありません。</p>
 <p>さらに、絶不調のときは強振しても打球の伸びが悪く、パワーも落ちているように感じます。</p>
