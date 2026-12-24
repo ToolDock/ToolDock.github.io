@@ -52,26 +52,31 @@ def faq_html(faq):
 def faq_ld(faq):
     return json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",a)}} for q,a in faq]}, ensure_ascii=False)
 
-def top_block(gid, how, k0=10):
-    """ページのいちばん上に置く、確率の表と「○口買うと当たる確率」の計算。how は等級ごとの当たりの条件"""
-    g = G[gid]; nm = g["name"]; rows = []
-    for (t, p, n), h in zip(g["tiers"], how):
-        rows.append(f'<tr data-n="{n}"><th scope="row">{t}<small>{h}</small></th><td>{man(p)}</td><td>{odds(n, g["total"])}</td><td class="pb">{pct(1 - (1 - n / g["total"]) ** k0)}</td></tr>')
-    n = sum(x[2] for x in g["tiers"])
-    rows.append(f'<tr class="any" data-n="{n}"><th scope="row">どれか</th><td>-</td><td>{odds(n, g["total"])}</td><td class="pb">{pct(1 - (1 - n / g["total"]) ** k0)}</td></tr>')
+def top_block(nm, price, rows, anyrow, top1, k0=10):
+    """ページのいちばん上に置く、確率の表と「○口買うと当たる確率」の計算。
+    rows は (等級, 条件, 当せん金, 当たる組み合わせ, 全部の組み合わせ)、top1 は「何年に1回」の文に出す当たりの名前（1行目）"""
+    tr = []
+    for t, h, p, n, tot in rows:
+        tr.append(f'<tr data-n="{n}" data-total="{tot}"><th scope="row">{t}<small>{h}</small></th><td>{man(p)}</td><td>{odds(n, tot)}</td><td class="pb">{pct(1 - (1 - n / tot) ** k0)}</td></tr>')
+    if anyrow:
+        n, tot = sum(r[3] for r in rows), rows[0][4]
+        tr.append(f'<tr class="any" data-n="{n}" data-total="{tot}"><th scope="row">どれか</th><td>-</td><td>{odds(n, tot)}</td><td class="pb">{pct(1 - (1 - n / tot) ** k0)}</td></tr>')
     chips = "".join(f'<button type="button" data-k="{k}">{c(k)}口</button>' for k in [1, 10, 50, 100, 1000])
     return f"""<div class="odds" id="odds">
-    <h2>{nm}の当せん確率（1口{g["price"]}円）</h2>
-    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="{k0}" inputmode="numeric">口 <span id="oddsYen">＝ {c(k0*g["price"])}円</span></div>
+    <h2>{nm}の当せん確率（1口{price}円）</h2>
+    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="{k0}" inputmode="numeric">口 <span id="oddsYen">＝ {c(k0*price)}円</span></div>
     <div class="ok-chips">{chips}</div>
-    <table class="odds-t" data-total="{g["total"]}" data-price="{g["price"]}">
+    <table class="odds-t" data-price="{price}" data-top="{top1}">
     <thead><tr><th>等級</th><th>当せん金</th><th>1口の確率</th><th><span id="oddsH">{c(k0)}口</span>なら</th></tr></thead>
     <tbody>
-    """ + "\n    ".join(rows) + f"""
+    """ + "\n    ".join(tr) + f"""
     </tbody></table>
     <p class="ok-note"><span id="oddsWeek"></span><br>当せん金は理論値で、実際は回ごとに変わります。</p>
-    <p class="nen-link"><a href="#sim"><strong>{nm}シミュレーターで抽せんしてみる ↓</strong></a></p>
+    <p class="nen-link"><a href="#sim"><strong>{nm}を買ってみる（シミュレーター）↓</strong></a></p>
 </div>"""
+def tiers_block(gid, how):
+    g = G[gid]
+    return top_block(g["name"], g["price"], [(t.split("（")[0], h, p, n, g["total"]) for (t, p, n), h in zip(g["tiers"], how)], True, "1等")
 
 TOP_CSS = """
     /* 上の確率の表（p_loto.py の top_block） */
@@ -89,17 +94,17 @@ TOP_JS = """<script>
 /* 上の表：買う口数を変えると、等級ごとの当たる確率を計算し直す */
 (function () {
     "use strict";
-    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), total = Number(tb.dataset.total), price = Number(tb.dataset.price);
+    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), price = Number(tb.dataset.price);
     var f = function (n) { return n.toLocaleString("ja-JP"); };
-    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.000001 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(6) + "%"; }
+    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.0000005 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(5) + "%"; }
     function yen(n) { var o = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4; return (o ? f(o) + "億" : "") + (m ? f(m) + "万" : "") + (r || !n ? f(r) : "") + "円"; }
-    function hit(n, k) { return -Math.expm1(k * Math.log1p(-n / total)); }
+    function hit(r, k) { return -Math.expm1(k * Math.log1p(-Number(r.dataset.n) / Number(r.dataset.total))); }
     function go() {
         var k = Math.min(1e7, Math.max(1, Math.floor(Number($("oddsK").value)) || 1));
         $("oddsH").textContent = f(k) + "口"; $("oddsYen").textContent = "＝ " + yen(k * price);
-        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(Number(r.dataset.n), k)); });
-        var w = WEEKLY, y = total / (k * w * 52);
-        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、1等が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
+        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(r, k)); });
+        var r1 = tb.querySelector("tr[data-n]"), w = WEEKLY, y = Number(r1.dataset.total) / Number(r1.dataset.n) / (k * w * 52);
+        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、" + tb.dataset.top + "が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
     }
     $("oddsK").addEventListener("input", go);
     document.querySelectorAll(".ok-chips button").forEach(function (b) { b.addEventListener("click", function () { $("oddsK").value = b.dataset.k; go(); }); });
@@ -112,12 +117,24 @@ PAGES = []
 
 g = G["loto7"]
 PAGES.append(dict(id="loto7", only=["loto7"],
- title="ロト7シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値",
- desc=f"ロト7を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は1,029万5,472分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口300円で約{round(ev(g))}円）、キャリーオーバーをまとめました。",
- h1="ロト7シミュレーター", lead="ロト7（1〜37から7個）を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。等級ごとの確率と、何口買えば当たるかもまとめました。",
+ title="ロト7の確率・買ってみたシミュレーター｜1等〜6等の当せん確率・期待値、何口買えば当たる？",
+ top=tiers_block("loto7", ["7個一致", "6個＋ボーナス", "6個一致", "5個一致", "4個一致", "3個＋ボーナス"]), weekly=1,
+ desc=f"ロト7の当せん確率は、1等が1,029万5,472分の1、6等が42分の1、何か当たるのは26分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口300円で約{round(ev(g))}円）、確率の計算方法、好きな口数で買ってみたつもりになれるシミュレーターも。",
+ h1="ロト7の確率・買ってみたシミュレーター", lead="ロト7の1等から6等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます。",
  body=f'''
-    <h2>使い方</h2>
-    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口300円で、最大1,000万口まで試せます。</p>
+    <h2>確率の計算方法</h2>
+    <p>37個の数字から7個を選ぶ組み合わせは、<strong>1,029万5,472通り</strong>あります。1等はそのうちの1通りだけです。ほかの等級は、「当たる組み合わせの数」を1,029万5,472通りで割って求めます。</p>
+    <div class="table-scroll"><table>
+    <thead><tr><th>等級</th><th>当たる条件</th><th>当たる組み合わせの数</th></tr></thead>
+    <tbody>
+    <tr><td>1等</td><td>本数字7個が一致</td><td class="num">1通り</td></tr>
+    <tr><td>2等</td><td>本数字6個とボーナス数字1個が一致</td><td class="num">7 × 2 ＝ 14通り</td></tr>
+    <tr><td>3等</td><td>本数字6個が一致</td><td class="num">7 × 28 ＝ 196通り</td></tr>
+    <tr><td>4等</td><td>本数字5個が一致</td><td class="num">21 × 435 ＝ 9,135通り</td></tr>
+    <tr><td>5等</td><td>本数字4個が一致</td><td class="num">35 × 4,060 ＝ 14万2,100通り</td></tr>
+    <tr><td>6等</td><td>本数字3個とボーナス数字1個か2個が一致</td><td class="num">35 × 6,930 ＝ 24万2,550通り</td></tr>
+    </tbody></table></div>
+    <p>1等から6等までを合わせると39万3,996通りで、<strong>約26分の1（3.8%）</strong>で何かが当たります。</p>
 
     <h2 id="rule">ロト7のルールと抽せん日</h2>
     <ul>
@@ -125,6 +142,9 @@ PAGES.append(dict(id="loto7", only=["loto7"],
         <li>抽せんは<strong>毎週金曜日</strong>。本数字7個とボーナス数字2個が選ばれます。</li>
         <li>1等は本数字7個がすべて一致。2等は6個とボーナス数字1個、3等は6個が一致、と続きます（6等まで）。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口300円で、最大1,000万口まで試せます。</p>
 
     <h2>当せん金と確率</h2>
     {tier_table(["loto7"])}
@@ -149,7 +169,8 @@ PAGES.append(dict(id="loto7", only=["loto7"],
         キャリーオーバーがあると、1等の当せん金は<strong>最高10億円</strong>まで増えます。当たる確率は変わりません。
     </p>
 ''',
- faq=[("ロト7の1等が当たる確率は？","1,029万5,472分の1です。1〜37から選んだ7個が、本数字7個とすべて一致したときに当たります。"),
+ faq=[("ロト7で何か当たる確率は？","1等から6等までのどれかが当たる確率は、1口で約26分の1（3.8%）です。いちばん多いのは6等（1,000円）です。"),
+      ("ロト7の1等が当たる確率は？","1,029万5,472分の1です。1〜37から選んだ7個が、本数字7個とすべて一致したときに当たります。"),
       ("ロト7の抽せん日はいつですか？","毎週金曜日です。"),
       ("ロト7の1等の最高額はいくらですか？","キャリーオーバーがあるとき、最高10億円です。"),
       ("ロト6とロト7はどちらが当たりやすいですか？","1等の確率はロト6が609万6,454分の1、ロト7が1,029万5,472分の1で、ロト6のほうが当たりやすいです。1口の値段はロト6が200円、ロト7が300円です。")],
@@ -157,10 +178,10 @@ PAGES.append(dict(id="loto7", only=["loto7"],
 
 g = G["loto6"]
 PAGES.append(dict(id="loto6", only=["loto6","miniloto"],
- title="ロト6の確率・期待値とシミュレーター｜1等〜5等の当せん確率、何口買えば当たる？",
- top=top_block("loto6", ["6個一致", "5個＋ボーナス", "5個一致", "4個一致", "3個一致"]), weekly=2,
+ title="ロト6の確率・買ってみたシミュレーター｜1等〜5等の当せん確率・期待値、何口買えば当たる？",
+ top=tiers_block("loto6", ["6個一致", "5個＋ボーナス", "5個一致", "4個一致", "3個一致"]), weekly=2,
  desc=f"ロト6の当せん確率は、1等が609万6,454分の1、5等が39分の1、何か当たるのは37分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口200円で約{round(ev(g))}円）、確率の計算方法、好きな口数で抽せんできるシミュレーターも。",
- h1="ロト6の確率・シミュレーター", lead="ロト6の1等から5等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます（ミニロトも）。",
+ h1="ロト6の確率・買ってみたシミュレーター", lead="ロト6の1等から5等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます（ミニロトも）。",
  body=f"""
     <h2>ロト6の確率の計算方法</h2>
     <p>43個の数字から6個を選ぶ組み合わせは、<strong>609万6,454通り</strong>あります。1等はそのうちの1通りだけなので、確率は609万6,454分の1です。</p>
@@ -216,12 +237,19 @@ PAGES.append(dict(id="loto6", only=["loto6","miniloto"],
 
 g4 = G["numbers4-st"]; g3 = G["numbers3-st"]
 PAGES.append(dict(id="numbers", only=["numbers4-st","numbers4-box","numbers3-st","numbers3-box"],
- title="ナンバーズシミュレーター｜ナンバーズ3・4のストレート・ボックスの確率と期待値",
- desc="ナンバーズ4・ナンバーズ3を好きな口数だけ買ったつもりで抽せんするシミュレーター。ストレートの確率はナンバーズ4が1万分の1、ナンバーズ3が1,000分の1。ボックスとの違い、当せん金（理論値）、何口買えば当たるか、期待値をまとめました。",
- h1="ナンバーズシミュレーター", lead="ナンバーズ4・ナンバーズ3を、ストレートかボックスで好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。",
+ title="ナンバーズの確率・買ってみたシミュレーター｜ナンバーズ3・4のストレート・ボックスの当せん確率・期待値",
+ top=top_block("ナンバーズ", 200, [("N4 ストレート", "並び順も一致", 900000, 1, 10000), ("N4 ボックス", "並び順は自由", 37500, 24, 10000), ("N3 ストレート", "並び順も一致", 90000, 1, 1000), ("N3 ボックス", "並び順は自由", 15000, 6, 1000)], False, "ナンバーズ4のストレート"), weekly=5,
+ desc="ナンバーズの当せん確率は、ナンバーズ4のストレートが1万分の1・ボックスが417分の1、ナンバーズ3のストレートが1,000分の1・ボックスが167分の1。買う口数を入れると当たる確率を計算します。期待値と、好きな口数で買ってみたつもりになれるシミュレーターも。",
+ h1="ナンバーズの確率・買ってみたシミュレーター", lead="ナンバーズ4・ナンバーズ3のストレートとボックスの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます。",
  body=f'''
-    <h2>使い方</h2>
-    <p>宝くじの欄で、ナンバーズ4かナンバーズ3と、ストレートかボックスを選びます。買う口数を入れて「抽せんする」を押してください。</p>
+    <h2>確率の計算方法</h2>
+    <p>表の「N4」はナンバーズ4、「N3」はナンバーズ3です。</p>
+    <ul>
+        <li><strong>ナンバーズ4のストレート</strong>：0000〜9999の1万通りのうち1通りなので、1万分の1です。</li>
+        <li><strong>ナンバーズ4のボックス</strong>：4つとも違う数字なら、並べ方は 4 × 3 × 2 × 1 ＝ 24通り。1万通りのうち24通りなので、約417分の1です。</li>
+        <li><strong>ナンバーズ3のストレート</strong>：000〜999の1,000通りのうち1通りなので、1,000分の1です。</li>
+        <li><strong>ナンバーズ3のボックス</strong>：3つとも違う数字なら、並べ方は 3 × 2 × 1 ＝ 6通り。約167分の1です。</li>
+    </ul>
 
     <h2 id="rule">ナンバーズのルールと抽せん日</h2>
     <ul>
@@ -230,6 +258,9 @@ PAGES.append(dict(id="numbers", only=["numbers4-st","numbers4-box","numbers3-st"
         <li><strong>ストレート</strong>は、数字と並び順がどちらも一致で当たり。<strong>ボックス</strong>は、並び順は問わず数字の組み合わせが一致で当たりです。</li>
         <li>ストレートとボックスを半分ずつ買う「セット」、ナンバーズ3の下2桁を当てる「ミニ」もあります。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>宝くじの欄で、ナンバーズ4かナンバーズ3と、ストレートかボックスを選びます。買う口数を入れて「抽せんする」を押してください。</p>
 
     <h2>当せん金と確率</h2>
     {tier_table(["numbers4-st","numbers4-box","numbers3-st","numbers3-box"])}
@@ -259,12 +290,14 @@ PAGES.append(dict(id="numbers", only=["numbers4-st","numbers4-box","numbers3-st"
 
 g = G["bingo5"]
 PAGES.append(dict(id="bingo5", only=["bingo5"],
- title="ビンゴ5シミュレーター｜1等の確率とライン数ごとの当せん金・期待値",
- desc=f"ビンゴ5を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等（8ライン）の確率は39万625分の1。ライン数ごとの当せん金（理論値）と確率、何口買えば当たるか、期待値（1口200円で約{round(ev(g))}円）をまとめました。",
- h1="ビンゴ5シミュレーター", lead="ビンゴ5を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。ライン数ごとの確率もまとめました。",
+ title="ビンゴ5の確率・買ってみたシミュレーター｜1等〜7等の当せん確率一覧・期待値、何口買えば当たる？",
+ top=tiers_block("bingo5", ["8ライン", "6ライン", "5ライン", "4ライン", "3ライン", "2ライン", "1ライン"]), weekly=1,
+ desc=f"ビンゴ5の当せん確率は、1等（8ライン）が39万625分の1、7等（1ライン）が6.9分の1、何か当たるのは6分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口200円で約{round(ev(g))}円）と、好きな口数で買ってみたつもりになれるシミュレーターも。",
+ h1="ビンゴ5の確率・買ってみたシミュレーター", lead="ビンゴ5の1等から7等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます。",
  body=f'''
-    <h2>使い方</h2>
-    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口200円で、最大1,000万口まで試せます。</p>
+    <h2>確率の計算方法</h2>
+    <p>8つのマスそれぞれに5つの数字があるので、数字の選び方は 5を8回かけた<strong>39万625通り</strong>です。8マス全部が当たるのは1通りだけなので、1等の確率は39万625分の1です。</p>
+    <p>ほかの等級は、「その本数のラインがそろう当たり方」が何通りあるかを数えて、39万625通りで割ります。7等（1ライン）は5万6,832通りで約6.9分の1、1等から7等までを合わせると6万4,993通りで、<strong>約6分の1（16.6%）</strong>で何かが当たります。</p>
 
     <h2 id="rule">ビンゴ5のルールと抽せん日</h2>
     <ul>
@@ -272,6 +305,9 @@ PAGES.append(dict(id="bingo5", only=["bingo5"],
         <li>抽せんは<strong>毎週水曜日</strong>。8マスそれぞれの当せん数字が選ばれます。</li>
         <li>当たったマスでそろった縦・横・ななめの<strong>ライン数</strong>で等級が決まります。8ラインそろえば1等です。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口200円で、最大1,000万口まで試せます。</p>
 
     <h2>当せん金と確率</h2>
     {tier_table(["bingo5"])}
@@ -322,7 +358,7 @@ for P in PAGES:
     sub(r'<p class="nen-link"><a href="#schedule">.*?</p>', f'<p class="nen-link"><a href="#rule"><strong>{P["h1"].replace("シミュレーター","")}のルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>', re.S)
     if P.get("top"):
         """確率の表を上に置き、シミュレーターはその下に"""
-        nm = G[P["only"][0]]["name"]
+        nm = G[P["only"][0]]["name"].split("4（")[0]
         s = re.sub(r'<p class="nen-link"><a href="#rule">.*?</p>', lambda m: P["top"] + f'\n    <h2 id="sim">{nm}シミュレーター</h2>', s, count=1, flags=re.S)
         s = s.replace("</style>", TOP_CSS + "</style>", 1)
         s = s.replace("</body>", TOP_JS.replace("WEEKLY", str(P["weekly"])) + "</body>", 1)
