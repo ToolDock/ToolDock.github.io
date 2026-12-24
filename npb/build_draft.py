@@ -7,7 +7,7 @@
   （npb/data/register.json）の「人」に、名前・指名した球団・入団した年で結びつける。
   成績も名簿の「人」ごとにまとめる（npb/people.py）ので、登録名を変えた選手
   （岡田貴弘→T-岡田、中川颯→颯 など）も変更後の成績まで含まれ、同姓同名の別人とも区別できる。
-- 名簿が無いときは、名前だけで照合する古いやり方（assign）を使う。
+- 名簿が無いときは名前だけで照合する古いやり方（assign）を使う。
 - 簡易WARは /saber/ と同じ計算（守備・走塁・球場補正なし）。
 """
 
@@ -98,7 +98,7 @@ def load_drafts(data_dir):
         picks = [p for p in d["picks"] if not p["name"].startswith(("（", "("))]
         for p in picks:   # 名前の後ろの「※」などの印を外す
             p["name"] = re.sub(r"[\s\u3000]*[※＊*]+$", "", p["name"])
-        # 手入力の年は、指名がまだ無くても（ドラフト会議の開催前でも）ページを作る
+        # 手入力の年は指名がまだ無くても（ドラフト会議の開催前でも）ページを作る
         if picks or d.get("source") == "manual":
             drafts[d["year"]] = picks
     pts = data_dir / "draft-points.json"
@@ -111,12 +111,12 @@ REDRAFT_GAP = 5      # 入団せずに再指名されるのは、この年数以
 
 
 def assign(drafts, by_name):
-    """指名ごとに、そのあとの一軍成績を割り当てる。
+    """指名ごとにそのあとの一軍成績を割り当てる。
 
     同じ名前の指名が複数あるとき
       - 前の指名から5年以内・守備位置が同じで、前の指名の選手がまだ一軍に出ていない → 同じ人の再指名
         （入団拒否→大学・社会人を経て再指名など）。成績は新しいほうの指名に付ける
-      - それ以外 → 同姓同名の別人。その年の成績は、前年か前々年にも出場していた
+      - それ以外 → 同姓同名の別人。その年の成績は前年か前々年にも出場していた
         （現役を続けている）ほうに付ける。あとから指名された同名の選手は、
         成績が混ざっている可能性があるので集計しない
     """
@@ -158,7 +158,7 @@ def assign(drafts, by_name):
             if len(cands) > 1:
                 cont = [g for g in cands if any(py in (y - 1, y - 2) for py, _ in seasons_of[id(g)])]
                 owner = cont[0] if cont else cands[-1]
-                # 成績が混ざっている可能性があるのは、持ち主より新しく指名された同名の選手だけ
+                # 成績が混ざっている可能性があるのは持ち主より新しく指名された同名の選手だけ
                 # （引退した古いほうの選手とは取り違えようがない）
                 for g in cands:
                     if g is not owner and g[0]["year"] > owner[0]["year"]:
@@ -206,7 +206,7 @@ def assign_people(drafts, people, by_pid, by_name):
 
     - 見つかれば、その人の一軍成績を（登録名が変わった年の分も含めて）すべて付ける
     - 見つからず、5年以内に同じ名前が再指名されていれば「入団せず」（入団拒否→再指名）
-    - 名簿で見つからないときだけ、名簿と結びつかなかった成績を名前で拾う
+    - 名簿で見つからないときだけ名簿と結びつかなかった成績を名前で拾う
     """
     picks_by_key = defaultdict(list)
     for y, picks in drafts.items():
@@ -216,7 +216,7 @@ def assign_people(drafts, people, by_pid, by_name):
             picks_by_key[p["key"]].append(p)
 
     def first_after(person, y):
-        """指名の年より後で、最初に在籍した年と、その年の球団"""
+        """指名の年より後で最初に在籍した年とその年の球団"""
         after = sorted(s for s in person["spans"] if s[0] > y)
         if not after:
             return None, set()
@@ -227,7 +227,7 @@ def assign_people(drafts, people, by_pid, by_name):
         return any(s[0] <= y for s in person["spans"])
 
     def pick_score(p, q):
-        """指名の名前と、名簿の新人の名前の近さ。下の名前が同じなら改姓とみなす（大滝愛斗→武田愛斗）"""
+        """指名の名前と名簿の新人の名前の近さ。下の名前が同じなら改姓とみなす（大滝愛斗→武田愛斗）"""
         sc = people._score(p["key"], q)
         given_p = re.split(r"[\s\u3000]+", p["name"].strip())
         given_q = re.split(r"[\s\u3000]+", q["name"].strip())
@@ -249,7 +249,7 @@ def assign_people(drafts, people, by_pid, by_name):
         for p in picks:
             team = franchise(p["team"])
             found = []
-            # ドラフトのあとで改名した選手（李秉諺→李杜軒）は、手で補った対応表で探す
+            # ドラフトのあとで改名した選手（李秉諺→李杜軒）は手で補った対応表で探す
             for person in people.by_key.get(people.manual.get(p["key"], p["key"]), []):
                 first, teams = first_after(person, y)
                 if first and first <= y + 2 and team in teams:
@@ -278,7 +278,7 @@ def assign_people(drafts, people, by_pid, by_name):
                 taken.add(person["pid"])
                 p["pid"] = person["pid"]
                 seasons = list(by_pid.get(p["pid"], []))
-                # 名簿にまだ載っていない今シーズンの成績で、名簿と結びつかなかった行は名前で拾う
+                # 名簿にまだ載っていない今シーズンの成績で名簿と結びつかなかった行は名前で拾う
                 have = {yy for yy, _, _ in seasons}
                 for k in person["keys"]:
                     seasons += [s for s in by_name.get(k, []) if s[0] > people.max_year and s[0] not in have]
@@ -489,7 +489,7 @@ def shell(title, desc, canonical, h1, sub, body, tool_id, crumb=None, banner_att
 
 
 def name_link(p):
-    """選手ページ（/player/<id>/）がある選手は、名前をリンクにする"""
+    """選手ページ（/player/<id>/）がある選手は名前をリンクにする"""
     n = esc(disp(p["name"]))
     return f'<a class="pl" href="/player/{p["page"]}/">{n}</a>' if p.get("page") else n
 
@@ -562,7 +562,7 @@ def pick_order(p):
 
 
 def team_jump(teams):
-    """指名選手一覧の上の、球団の見出しへ飛ぶリンク"""
+    """指名選手一覧の上の球団の見出しへ飛ぶリンク"""
     return '<ul class="years teams">' + "".join(
         f'<li><a href="#t-{TEAM_SLUG[team_short_franchise(t)]}">{esc(t)}</a></li>' for t in teams) + "</ul>"
 
@@ -583,7 +583,7 @@ def group_tbodies(groups, ncols, rows_fn):
 
 
 def team_groups(picks, ncols, rows_fn):
-    """年ごとのページの指名選手一覧を、球団ごとに分ける"""
+    """年ごとのページの指名選手一覧を球団ごとに分ける"""
     groups = []
     for t in sorted({p["team"] for p in picks}, key=team_sort_key):
         slug = TEAM_SLUG[team_short_franchise(t)]
@@ -593,7 +593,7 @@ def team_groups(picks, ncols, rows_fn):
 
 
 def year_points(year, picks, played, team_rank, early):
-    """その年の見どころを、データから短い文で書く → (4位以下の当たり, [文...])"""
+    """その年の見どころをデータから短い文で書く → (4位以下の当たり, [文...])"""
     def who(p):
         return f'{disp(p["name"])}（{p["team"]}{"育成" if p["ikusei"] else ""}{pick_label(p)}・通算WAR {p["career"]["war"]:.1f}）'
 
@@ -608,7 +608,7 @@ def year_points(year, picks, played, team_rank, early):
         stars = sorted((p for p in top_picks if p["career"]["war"] >= STAR_WAR), key=lambda p: -p["career"]["war"])
         # 2005〜2007年は高校生と大学生・社会人に分かれていて、1巡目と希望枠がある
         t = (f"1巡目・希望枠の{len(top_picks)}人" if year <= 2007 else f"1位指名{len(top_picks)}人") + \
-            f"のうち、一軍に出場したのは{len(up)}人。"
+            f"のうち一軍に出場したのは{len(up)}人。"
         if stars:
             t += f"通算WAR{STAR_WAR}以上の主力級は{len(stars)}人（{'・'.join(disp(p['name']) for p in stars[:4])}{'など' if len(stars) > 4 else ''}）。"
         elif not early:
@@ -640,7 +640,7 @@ def year_points(year, picks, played, team_rank, early):
             f'{disp(p["name"])}（{p["team"]}{pick_label(p)}→{p["redrafted"][0]}年に{p["redrafted"][1]}が再指名）'
             for p in uns) + "。")
     if early:
-        pts.append("指名から日が浅いため、評価はこれからです。")
+        pts.append("指名から日が浅いため評価はこれからです。")
     return (low[0] if low else None), pts
 
 
@@ -650,7 +650,7 @@ def latest_result_box(years, year=None):
     if latest == year or not result_mode(latest):
         return ""
     return (f'<a class="now-box" href="/draft/{latest}/"><b>{latest}年ドラフトの指名結果はこちら</b>'
-            f'<span>12球団の1位指名と、球団ごとの全指名選手（支配下・育成）</span></a>')
+            f'<span>12球団の1位指名と球団ごとの全指名選手（支配下・育成）</span></a>')
 
 
 def year_page(year, picks, years, last_season):
@@ -703,7 +703,7 @@ def year_page(year, picks, years, last_season):
 </tbody></table></div>
 
 <h2>球団別のドラフト採点（{year}年）</h2>
-<p>その年に指名した選手の、一軍での通算WARの合計です。</p>
+<p>その年に指名した選手の一軍での通算WARの合計です。</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>順位</th><th>球団</th><th class="n">指名</th><th class="n">一軍出場</th><th class="n">通算WAR合計</th></tr></thead>
 <tbody>
@@ -712,7 +712,7 @@ def year_page(year, picks, years, last_season):
 
 <h2>{year}年ドラフト 指名選手一覧とその後</h2>
 {team_jump(sorted(by_team, key=team_sort_key))}
-<p class="note">表の見出しを押すと、球団の中で並べ替えられます。</p>
+<p class="note">表の見出しを押すと球団の中で並べ替えられます。</p>
 <div class="tbl-wrap"><table class="sortable" id="picks">
 <thead><tr><th data-k>指名</th><th data-k>選手</th><th data-k>守備</th><th data-k>出身</th><th data-k class="n">一軍</th><th data-k>一軍通算成績</th><th data-k class="n">通算WAR</th></tr></thead>
 {team_groups(picks, 7, pick_rows)}
@@ -720,7 +720,7 @@ def year_page(year, picks, years, last_season):
 <p class="note">・「一軍」は一軍の公式戦に出場したシーズン数です。<br>
 ・簡易WARは、打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、守備の上手さ（UZR）や球場の補正は入っていません（<a href="/war/">計算方法</a>）。<br>
 ・登録名を変えた選手は「岡田 貴弘（T-岡田）」のように表示し、変更後の成績も含めて集計しています。<br>
-・「入団せず」は、指名後に入団せず、のちに再指名された選手です。</p>
+・「入団せず」は指名後に入団せず、のちに再指名された選手です。</p>
 {'<p class="note">・2005〜2007年は高校生と大学生・社会人でドラフトが分かれていたため、「高1巡目」「大社1巡目」のように表記しています。「希望枠」は希望入団枠での獲得です。</p>' if year <= 2007 else ''}
 """
     # タイトルは「ドラフト結果」で探す人に向けて先頭に置き、「答え合わせ」はすぐ後ろに残す（2026-12：持ち主と決めた）
@@ -737,7 +737,7 @@ def year_page(year, picks, years, last_season):
             + f"全{n_all}人の指名結果と、その後の一軍通算成績・簡易WARをまとめています。"
             + (f"通算WARトップは{disp(tops[0]['name'])}（{tops[0]['team']}{pick_label(tops[0])}）。" if tops else ""))
     return shell(title, desc, f"/draft/{year}/", f"{year}年ドラフト 答え合わせ",
-                 "指名選手のその後を、一軍の通算成績と簡易WARで振り返ります", body, "draft",
+                 "指名選手のその後を一軍の通算成績と簡易WARで振り返ります", body, "draft",
                  crumb=f"{year}年")
 
 
@@ -754,19 +754,19 @@ def school_kind(p):
 def wiki_note(year):
     """NPB公式以外から取った年は、取り元を書く（Wikipedia の記事は CC BY-SA 4.0）"""
     if SOURCES.get(year) == "manual":
-        return ("<br>・この年の指名選手は、ドラフト会議の中継をもとに当サイトで入力しています。"
+        return ("<br>・この年の指名選手はドラフト会議の中継をもとに当サイトで入力しています。"
                 "NPB公式サイトの一覧が取れるようになれば、そちらに置き換えます。")
     if SOURCES.get(year) != "wikipedia":
         return ""
     title = f"{year}年度新人選手選択会議 (日本プロ野球)"
     url = "https://ja.wikipedia.org/wiki/" + title.replace(" ", "_")
-    return (f'<br>・この年の指名選手は、Wikipediaの記事「<a href="{esc(url)}" rel="noopener">{esc(title)}</a>」'
+    return (f'<br>・この年の指名選手はWikipediaの記事「<a href="{esc(url)}" rel="noopener">{esc(title)}</a>」'
             f'（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" rel="noopener">CC BY-SA 4.0</a>）をもとにしています。'
             f'NPB公式サイトの一覧が取れるようになれば、そちらに置き換えます。')
 
 
 def result_page(year, picks, years):
-    """ドラフト会議の直後の「指名結果一覧」。成績はまだ無いので、指名の中身だけを並べる"""
+    """ドラフト会議の直後の「指名結果一覧」。成績はまだ無いので指名の中身だけを並べる"""
     n_all = len(picks)
     n_ik = sum(p["ikusei"] for p in picks)
     teams = sorted({p["team"] for p in picks}, key=team_sort_key)
@@ -805,23 +805,23 @@ def result_page(year, picks, years):
                 f'<td class="sub" data-v="{esc(p["from"])}">{esc(p["from"])}</td></tr>')
 
     if not picks:
-        # ドラフト会議の開催前（手入力の年だけ）。指名が入り始めたら、下の一覧のページになる
+        # ドラフト会議の開催前（手入力の年だけ）。指名が入り始めたら下の一覧のページになる
         body = f"""
 {nav}
-<p class="lead">{year}年のプロ野球ドラフト会議の指名結果を、このページにまとめます。会議が始まったら、12球団の1位指名と、球団ごとの指名選手（支配下・育成）を、決まった順に追加していきます。</p>
-<p class="note">・過去の年の指名選手と、そのその後（一軍の成績と簡易WAR）は、上の年の一覧から見られます。{wiki_note(year)}</p>
+<p class="lead">{year}年のプロ野球ドラフト会議の指名結果をこのページにまとめます。会議が始まったら、12球団の1位指名と球団ごとの指名選手（支配下・育成）を決まった順に追加していきます。</p>
+<p class="note">・過去の年の指名選手と、そのその後（一軍の成績と簡易WAR）は上の年の一覧から見られます。{wiki_note(year)}</p>
 """
         return shell(f"{year}年ドラフト 指名結果一覧｜12球団の1位指名・全指名選手と育成指名",
-                     f"{year}年のプロ野球ドラフト会議の指名結果一覧。12球団の1位指名と、球団ごとの指名選手（支配下・育成）を、決まった順にまとめます。",
+                     f"{year}年のプロ野球ドラフト会議の指名結果一覧。12球団の1位指名と、球団ごとの指名選手（支配下・育成）を決まった順にまとめます。",
                      f"/draft/{year}/", f"{year}年ドラフト 指名結果一覧",
-                     "12球団の指名選手を、1位指名と球団別の一覧でまとめています", body, "draft",
+                     "12球団の指名選手を1位指名と球団別の一覧でまとめています", body, "draft",
                      crumb=f"{year}年")
 
     points = (f'<h2>{year}年ドラフトの見どころ</h2>\n<ul class="points">\n'
               + "".join(f"<li>{esc(t)}</li>" for t in POINTS[year]) + "\n</ul>\n\n") if POINTS.get(year) else ""
     body = f"""
 {nav}
-<p class="lead">{year}年のプロ野球ドラフト会議で指名された{n_all}人（支配下{n_all - n_ik}人・育成{n_ik}人）の一覧です。12球団の1位指名と、球団ごとの指名選手をまとめています。</p>
+<p class="lead">{year}年のプロ野球ドラフト会議で指名された{n_all}人（支配下{n_all - n_ik}人・育成{n_ik}人）の一覧です。12球団の1位指名と球団ごとの指名選手をまとめています。</p>
 
 <div class="cards">
   <div class="card"><div class="k">指名された選手</div><div class="v">{n_all}人</div><div class="s">支配下 {n_all - n_ik}人・育成 {n_ik}人</div></div>
@@ -847,8 +847,8 @@ def result_page(year, picks, years):
 <thead><tr><th>球団</th><th class="n">支配下</th><th class="n">育成</th><th class="n">投手</th><th class="n">野手</th><th class="n">高校</th><th class="n">大学</th><th class="n">社会人・独立ほか</th></tr></thead>
 <tbody>{team_rows}</tbody></table></div>
 
-<p class="note">・{year + 1}年のシーズンが始まる前に、このページは指名選手のその後（一軍の成績と簡易WAR）を振り返る「答え合わせ」に切り替わります。過去の年の答え合わせは、上の年の一覧から見られます。<br>
-・出身の区分（高校・大学・社会人など）は、{"NPBの発表" if year not in SOURCES else ("記事" if SOURCES[year] == "wikipedia" else "中継で発表された")}の出身校・所属先の名前から分けています。{wiki_note(year)}</p>
+<p class="note">・{year + 1}年のシーズンが始まる前に、このページは指名選手のその後（一軍の成績と簡易WAR）を振り返る「答え合わせ」に切り替わります。過去の年の答え合わせは上の年の一覧から見られます。<br>
+・出身の区分（高校・大学・社会人など）は{"NPBの発表" if year not in SOURCES else ("記事" if SOURCES[year] == "wikipedia" else "中継で発表された")}の出身校・所属先の名前から分けています。{wiki_note(year)}</p>
 """
     top = "・".join(f'{disp(p["name"])}（{p["team"]}）' for p in firsts[:4])
     title = f"{year}年ドラフト 指名結果一覧｜12球団の1位指名・全指名選手と育成指名"
@@ -856,7 +856,7 @@ def result_page(year, picks, years):
             + (f"1位指名は{top}など。" if top else "")
             + "12球団の指名選手を球団ごとに分けて並べ、投手・野手、高校・大学・社会人の内訳もまとめています。")
     return shell(title, desc, f"/draft/{year}/", f"{year}年ドラフト 指名結果一覧",
-                 "12球団の指名選手を、1位指名と球団別の一覧でまとめています", body, "draft",
+                 "12球団の指名選手を1位指名と球団別の一覧でまとめています", body, "draft",
                  crumb=f"{year}年")
 
 
@@ -915,7 +915,7 @@ def index_page(drafts, last_season):
 
     body = f"""
 {latest_result_box(sorted(drafts))}
-<p class="lead">{min(drafts)}年以降のプロ野球ドラフト会議で指名された全{len(all_picks)}人について、その後の一軍通算成績と簡易WARを集計しました。年ごとの「答え合わせ」ページで、どの球団のどの指名が当たりだったのかを振り返れます。</p>
+<p class="lead">{min(drafts)}年以降のプロ野球ドラフト会議で指名された全{len(all_picks)}人について、その後の一軍通算成績と簡易WARを集計しました。年ごとの「答え合わせ」ページでどの球団のどの指名が当たりだったのかを振り返れます。</p>
 
 <h2>年別のドラフト答え合わせ</h2>
 <div class="tbl-wrap"><table>
@@ -941,12 +941,12 @@ def index_page(drafts, last_season):
 <div class="tbl-wrap"><table>
 <thead><tr><th>順位</th><th>球団</th><th class="n">通算WAR合計</th></tr></thead>
 <tbody>{team_rows}</tbody></table></div>
-<p class="note">横浜（〜2011年）はDeNAに含めています。球団名から、その球団の年ごとの指名とその後を見られます。</p>
+<p class="note">横浜（〜2011年）はDeNAに含めています。球団名からその球団の年ごとの指名とその後を見られます。</p>
 
 <article>
 <h2>このページについて</h2>
 <p>NPB公式サイトのドラフト会議の指名選手一覧と、各年の個人成績（一軍）を、NPBの在籍者名簿（在籍した年・球団・改名の履歴）で1人ずつ照合して集計しています。簡易WARの計算方法は<a href="/war/">WAR計算ツール</a>、毎年の選手ごとの指標は<a href="/saber/">セイバーメトリクス ランキング</a>で見られます。</p>
-<p class="note">・登録名を変えた選手（T-岡田、颯など）も、変更後の成績まで含めて1人の選手として集計しています。同姓同名の別人は、在籍した球団と年で区別しています。<br>
+<p class="note">・登録名を変えた選手（T-岡田、颯など）も、変更後の成績まで含めて1人の選手として集計しています。同姓同名の別人は在籍した球団と年で区別しています。<br>
 ・簡易WARには守備の上手さ（UZR）や球場の補正が入っていないため、守備の名手は低めに出ます。<br>
 ・成績は毎日更新しています。その年のドラフト会議が終わると、翌日以降に新しい年のページが追加されます。</p>
 </article>
@@ -955,7 +955,7 @@ def index_page(drafts, last_season):
     desc = (f"{min(drafts)}年以降のプロ野球ドラフト会議で指名された全{len(all_picks)}人の、その後の一軍通算成績と簡易WARを年別に集計。"
             "指名順位ごとの当たりの確率、球団別のドラフト採点、通算WARランキングもまとめています。")
     return shell(title, desc, "/draft/", "ドラフト答え合わせ",
-                 "指名選手のその後を、一軍の通算成績と簡易WARで年ごとに振り返ります", body, "draft")
+                 "指名選手のその後を一軍の通算成績と簡易WARで年ごとに振り返ります", body, "draft")
 
 
 def team_short_franchise(t):
@@ -975,7 +975,7 @@ def team_link(t):
 
 
 def team_page(team, drafts, last_season):
-    """1球団の、年ごとの指名とその後"""
+    """1球団の年ごとの指名とその後"""
     years = sorted(drafts)
     graded_years = [y for y in years if not result_mode(y)]
     mine = [p for y in years for p in drafts[y] if team_short_franchise(p["team"]) == team]
@@ -1006,7 +1006,7 @@ def team_page(team, drafts, last_season):
             if not p["ambiguous"]:
                 all_tot[team_short_franchise(p["team"])] += p["career"]["war"]
     all_rank = sorted(all_tot, key=lambda t: -all_tot[t]).index(team) + 1 if team in all_tot else None
-    # 当たり年は、評価が固まってきた年（指名から5年以上。指名順位ごとの集計と同じ）から選ぶ
+    # 当たり年は評価が固まってきた年（指名から5年以上。指名順位ごとの集計と同じ）から選ぶ
     best_years = sorted((y for y in ranks if ranks[y] and last_season - y >= 5), key=lambda y: ranks[y])[:3]
     tops = sorted(played, key=lambda p: -p["career"]["war"])[:10]
 
@@ -1056,7 +1056,7 @@ def team_page(team, drafts, last_season):
 {f'<p>{esc(team)}のドラフトの「当たり年」は、その年の指名選手の通算WAR合計が12球団で上位だった{best_txt}です。</p>' if best_years else ""}
 
 <h2>{esc(team)}のドラフト 年別の採点</h2>
-<p>その年に指名した選手の、一軍での通算WARの合計と、12球団の中での順位です。</p>
+<p>その年に指名した選手の一軍での通算WARの合計と、12球団の中での順位です。</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>年</th><th class="n">指名</th><th class="n">一軍出場</th><th class="n">通算WAR合計</th><th class="n">12球団中</th><th>その年のトップ</th></tr></thead>
 <tbody>{"".join(year_rows)}</tbody></table></div>
@@ -1069,14 +1069,14 @@ def team_page(team, drafts, last_season):
 </tbody></table></div>
 
 <h2>指名順位ごとの「当たり」（{esc(team)}）</h2>
-<p>指名から5年以上たったドラフト（{first}〜{last_season - 5}年）について、指名順位ごとに一軍に出場した割合と、通算WAR{STAR_WAR}以上の主力級の人数です。</p>
+<p>指名から5年以上たったドラフト（{first}〜{last_season - 5}年）について指名順位ごとに一軍に出場した割合と、通算WAR{STAR_WAR}以上の主力級の人数です。</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>指名順位</th><th class="n">人数</th><th class="n">一軍出場</th><th class="n">WAR{STAR_WAR}以上</th><th class="n">平均WAR</th></tr></thead>
 <tbody>{rank_rows}</tbody></table></div>
 
 <h2>{esc(team)}のドラフト指名選手一覧とその後</h2>
 <ul class="years teams">{"".join(f'<li><a href="#{g[0]}">{g[0][2:]}</a></li>' for g in groups)}</ul>
-<p class="note">表の見出しを押すと、年の中で並べ替えられます。</p>
+<p class="note">表の見出しを押すと年の中で並べ替えられます。</p>
 <div class="tbl-wrap"><table class="sortable" id="picks">
 <thead><tr><th data-k>指名</th><th data-k>選手</th><th data-k>守備</th><th data-k>出身</th><th data-k class="n">一軍</th><th data-k>一軍通算成績</th><th data-k class="n">通算WAR</th></tr></thead>
 {group_tbodies(groups, 7, pick_rows)}
@@ -1087,11 +1087,11 @@ def team_page(team, drafts, last_season):
 """
     top_txt = "・".join(disp(p["name"]) for p in tops[:3])
     title = f"{team}のドラフト答え合わせ｜{first}年以降の指名選手のその後と当たり年"
-    desc = (f"{first}年以降に{team}{yokohama}がドラフトで指名した{len(mine)}人の、その後の一軍通算成績と簡易WAR。"
+    desc = (f"{first}年以降に{team}{yokohama}がドラフトで指名した{len(mine)}人のその後の一軍通算成績と簡易WAR。"
             + (f"通算WARトップは{top_txt}。" if top_txt else "")
             + f"年別の採点（12球団中の順位）と指名順位ごとの当たりの割合もまとめています。")
     return shell(title, desc, f"/draft/team/{TEAM_SLUG[team]}/", f"{team}のドラフト答え合わせ",
-                 "指名選手のその後を、一軍の通算成績と簡易WARで振り返ります", body, "draft", crumb=team,
+                 "指名選手のその後を一軍の通算成績と簡易WARで振り返ります", body, "draft", crumb=team,
                  banner_attr=team_style(team))
 
 

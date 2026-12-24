@@ -7,14 +7,14 @@
 <!-- このファイルは npb/template_hensachi.html から npb/build_hensachi.py が生成する。
      hensachi/index.html を直接書き換えても、次の自動更新で消える -->
 <title>プロ野球選手の成績を偏差値で測ってみた【2005-2026】｜歴代の本塁打・打率・防御率の偏差値ランキング - ToolDock</title>
-<meta name="description" content="プロ野球2005〜2026年の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。歴代の本塁打の偏差値1位は2011年の中村 剛也（88.3）、防御率は2021年の山本 由伸（78.8）。打高・投低の年の違いをならして、成績の突出度が分かります。">
+<meta name="description" content="プロ野球2005〜2026年の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。歴代の本塁打の偏差値1位は2011年の中村 剛也（88.3）、防御率は2021年の山本 由伸（78.8）。打高・投低の年の違いをならして成績の突出度が分かります。">
 <link rel="canonical" href="https://tooldock.github.io/hensachi/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="プロ野球選手の成績を偏差値で測ってみた【2005-2026】｜歴代の本塁打・打率・防御率の偏差値ランキング | ToolDock">
-<meta property="og:description" content="プロ野球2005年以降の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。打高・投低の年の違いをならして、成績の突出度が分かります。">
+<meta property="og:description" content="プロ野球2005年以降の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。打高・投低の年の違いをならして成績の突出度が分かります。">
 <meta property="og:url" content="https://tooldock.github.io/hensachi/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/hensachi.png">
 <meta property="og:image:width" content="1200">
@@ -118,7 +118,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 
 <div class="container">
 
-<p class="stamp"><span>対象：<strong>2005〜2026年</strong></span><span>最終更新：2026年12月24日 11:33</span></p>
+<p class="stamp"><span>対象：<strong>2005〜2026年</strong></span><span>最終更新：2026年12月24日 18:26</span></p>
 
 <div class="panel" id="app" data-ad-wait>
     <div class="seg" role="group" aria-label="野手・投手の切り替え">
@@ -157,10 +157,10 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <article>
 
 <h2 data-ad-spot>成績を偏差値で比べると何が分かる？</h2>
-<p>同じ30本塁打でも、ボールが飛ぶ年と飛ばない年では、すごさがまったく違います。テストの点数だけを見ても、その問題が難しかったのか簡単だったのか分からないのと同じです。</p>
-<p>そこで、このページでは成績を<strong>偏差値</strong>に直しています。同じ年・同じリーグの規定到達者の中で、平均からどれだけ離れているかを表すので、打高の年と投低の年、セ・リーグとパ・リーグのように条件が違っても、同じものさしで比べられます。</p>
+<p>同じ30本塁打でもボールが飛ぶ年と飛ばない年ではすごさがまったく違います。テストの点数だけを見ても、その問題が難しかったのか簡単だったのか分からないのと同じです。</p>
+<p>そこで、このページでは成績を<strong>偏差値</strong>に直しています。同じ年・同じリーグの規定到達者の中で平均からどれだけ離れているかを表すので、打高の年と投低の年、セ・リーグとパ・リーグのように条件が違っても、同じものさしで比べられます。</p>
 
-<h3>例：2012年の中村剛也と、2026年の牧秀悟の本塁打</h3>
+<h3>例：2012年の中村剛也と2026年の牧秀悟の本塁打</h3>
 <table><thead><tr><th>選手</th><th>本塁打</th><th>リーグの規定打席到達者の平均</th><th>偏差値</th><th>リーグ順位</th></tr></thead><tbody><tr><td>2012年 中村 剛也（西武）</td><td>27本</td><td>7.7本</td><td class="key">76.8</td><td>30人中1位</td></tr><tr><td>2026年 牧 秀悟（DeNA）</td><td>30本</td><td>13.9本</td><td class="key">63.8</td><td>19人中3位</td></tr></tbody></table>
 <p>本数だけなら牧のほうが多いのに、偏差値では中村が大きく上回ります。2012年は統一球の影響で本塁打が極端に出にくい年で、その中での27本はリーグで頭ひとつ抜けた数字でした。</p>
 
@@ -168,7 +168,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <table>
 <thead><tr><th style="white-space:nowrap">偏差値</th><th>めやす（成績が正規分布に近いとき）</th></tr></thead>
 <tbody>
-<tr><td>80以上</td><td>歴史的な突出。リーグの中で、ほかに並ぶ選手がいないレベル</td></tr>
+<tr><td>80以上</td><td>歴史的な突出。リーグの中でほかに並ぶ選手がいないレベル</td></tr>
 <tr><td>70前後</td><td>上位約2%。タイトル争いの中心</td></tr>
 <tr><td>60前後</td><td>上位約16%。チームの主力級</td></tr>
 <tr><td>50</td><td>規定到達者の平均</td></tr>
@@ -182,18 +182,18 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <ul>
 <li><strong>比べる相手</strong>：同じ年・同じリーグで、規定打席（所属球団の試合数×3.1）または規定投球回（試合数×1.0）に到達した選手</li>
 <li><strong>小さいほうが良い成績</strong>（防御率・WHIP）：向きを逆にして、高いほど良いにそろえています</li>
-<li><strong>球団で絞ったとき</strong>：1つの球団の規定到達者は数人しかいないため、球団の中だけで偏差値を出すと数字が意味を持ちません。リーグ内の偏差値のまま、その球団の選手だけを並べます</li>
+<li><strong>球団で絞ったとき</strong>：1つの球団の規定到達者は数人しかいないため、球団の中だけで偏差値を出すと数字が意味を持ちません。リーグ内の偏差値のままその球団の選手だけを並べます</li>
 <li><strong>シーズン途中の移籍</strong>：2球団の成績を合わせて1人として数えます</li>
 </ul>
 <p class="note">投手は規定投球回に届く選手が1リーグで10人前後と少ないため、打者より偏差値が大きく振れやすくなります。</p>
 
 <h2>よくある質問</h2>
-<p><strong>Q. 偏差値が高いほど、すごい成績ですか？</strong><br>
-A. その年・そのリーグの中で、どれだけ突出していたかを表します。打者の数が多い年や、成績が団子になった年は偏差値が出にくく、1人だけ抜けた年は高く出ます。</p>
+<p><strong>Q. 偏差値が高いほどすごい成績ですか？</strong><br>
+A. その年・そのリーグの中でどれだけ突出していたかを表します。打者の数が多い年や、成績が団子になった年は偏差値が出にくく、1人だけ抜けた年は高く出ます。</p>
 <p><strong>Q. いつの成績が見られますか？</strong><br>
-A. 2005年から2026年までです。シーズン中は、NPB公式の成績をもとに自動で更新します。</p>
+A. 2005年から2026年までです。シーズン中はNPB公式の成績をもとに自動で更新します。</p>
 <p><strong>Q. 球団の中での偏差値は出せますか？</strong><br>
-A. 球団の規定到達者は数人しかいないため、球団の中だけの偏差値は出していません。球団で絞ると、リーグ内の偏差値でその球団の選手を並べます。</p>
+A. 球団の規定到達者は数人しかいないため球団の中だけの偏差値は出していません。球団で絞るとリーグ内の偏差値でその球団の選手を並べます。</p>
 
 </article>
 

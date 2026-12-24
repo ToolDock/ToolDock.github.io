@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""トップページのツール一覧を、生のHTMLとして index.html に書き込む。
+"""トップページのツール一覧を生のHTMLとして index.html に書き込む。
 
 これまで一覧は tool-data.js からJSで組み立てていた。JSを動かさないと
 リンクが1本も存在しないので、Googlebot がツールのページを見つけるのが
@@ -53,7 +53,7 @@ def parse_subgroups():
 
 
 def group_items(key, items, subgroups):
-    """カテゴリ key のツールを、小見出しごとに分ける。[(見出し or None, [tool…]), …]"""
+    """カテゴリ key のツールを小見出しごとに分ける。[(見出し or None, [tool…]), …]"""
     groups = subgroups.get(key)
     if not groups:
         return [(None, items)]
@@ -95,7 +95,7 @@ def parse_updates():
 
 def group_updates(updates):
     """同じツールの更新は1つにまとめる。いちばん新しい更新を代表にし、ほかの件数を数える。
-    どれかが「NEW」（公開）なら、まとめた行も NEW にする"""
+    どれかが「NEW」（公開）ならまとめた行も NEW にする"""
     from datetime import date
     days = lambda a, b: (date.fromisoformat(a) - date.fromisoformat(b)).days
     groups, order = {}, []
@@ -155,7 +155,7 @@ POPULAR = 8
 def card(t, rank=None):
     """ツール1件のカード。一覧は <div id="tool-list"> の中に置くので </div> は使わない"""
     badge = f'<span class="tc-rank">{rank}</span>' if rank else ""
-    # 管理人のブログは、説明が入りきるようにツール2つ分の幅にする
+    # 管理人のブログは説明が入りきるようにツール2つ分の幅にする
     li = '<li class="wide">' if t["id"] == "blog" else "<li>"
     return (f'    {li}<a class="tool-card c-{html.escape(t["category"])}" '
             f'href="{html.escape(t["url"])}">{badge}'
@@ -222,7 +222,7 @@ SUBS = parse_subgroups()
 
 
 def render_category(tools):
-    """「すべてのツール」のページ（/category/）のカード。?cat= での絞り込みは、ページのJSが data-cat を見て行う"""
+    """「すべてのツール」のページ（/category/）のカード。?cat= での絞り込みはページのJSが data-cat を見て行う"""
     out = [BEGIN]
     order = []
     for t in tools:                       # カテゴリが最初に出てくる順を保つ

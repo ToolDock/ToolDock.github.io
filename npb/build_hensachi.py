@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""保存済みの個人成績から、成績の「偏差値」を計算して /hensachi/ を作る。
+"""保存済みの個人成績から成績の「偏差値」を計算して /hensachi/ を作る。
 
     python3 npb/build_hensachi.py --data npb/data --league war/league.json --out hensachi
 
 偏差値 ＝ 50 ＋ 10 ×（その選手の成績 − 平均）÷ 標準偏差
-- 比べる相手（母集団）は、同じ年・同じリーグの規定打席（規定投球回）に到達した選手
+- 比べる相手（母集団）は同じ年・同じリーグの規定打席（規定投球回）に到達した選手
 - 防御率・WHIP のように小さいほうが良い成績は、向きを逆にして「高いほど良い」にそろえる
 - 球団の中だけで偏差値を出すと、規定到達が数人しかいないので数字が意味を持たない。
-  球団で絞ったときは、リーグ内の偏差値のまま、その球団の選手だけを並べる
+  球団で絞ったときはリーグ内の偏差値のままその球団の選手だけを並べる
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ PIT = [("era", "防御率", 2, -1), ("so", "奪三振", 0, 1), ("w", "勝利", 0
 
 
 def dev_table(rows, metrics):
-    """rows（同じ年・同じリーグの規定到達者）に、各成績の偏差値と順位を付ける"""
+    """rows（同じ年・同じリーグの規定到達者）に各成績の偏差値と順位を付ける"""
     for key, _, _, sign in metrics:
         vals = [r[key] for r in rows]
         if len(vals) < 3:
@@ -144,7 +144,7 @@ def find(rows, year, name):
 
 
 def example(bat_rows):
-    """記事の例：2012年の中村剛也と、2026年の牧秀悟の本塁打"""
+    """記事の例：2012年の中村剛也と2026年の牧秀悟の本塁打"""
     a, b = find(bat_rows, 2012, "中村剛也"), find(bat_rows, 2026, "牧秀悟")
     if not a or not b:
         return ""
@@ -168,7 +168,7 @@ def render(bat_rows, pit_rows, years, as_of, final):
     desc = (f"プロ野球{years[0]}〜{latest}年の打撃・投手成績を、同じ年・同じリーグの規定到達者の中での偏差値で比べるランキング。"
             f"歴代の本塁打の偏差値1位は{hr1['year']}年の{short_name(hr1['name']).split('（')[0]}（{hr1['d_hr']:.1f}）、"
             f"防御率は{era1['year']}年の{short_name(era1['name']).split('（')[0]}（{era1['d_era']:.1f}）。"
-            "打高・投低の年の違いをならして、成績の突出度が分かります。")
+            "打高・投低の年の違いをならして成績の突出度が分かります。")
     tables = "\n".join([all_time_table(bat_rows, k, l, d) for k, l, d, _ in BAT if k in ("hr", "avg", "ops", "sb")]
                        + [all_time_table(pit_rows, k, l, d) for k, l, d, _ in PIT if k in ("era", "so")])
     opts = "".join(f'<option value="{y}">{y}年{"（シーズン中）" if y == latest and not final else ""}</option>'

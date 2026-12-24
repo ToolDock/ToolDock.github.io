@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NPB公式の成績から、WAR計算に使うリーグ平均値を作る。
+"""NPB公式の成績からWAR計算に使うリーグ平均値を作る。
 
     python3 npb/build_league.py --out war
     python3 npb/build_league.py --html-dir _probe --year 2026 --out /tmp/war
@@ -8,7 +8,7 @@
 式の枠組みは DELTA（1.02）の WAR の説明に合わせている。
 
 - 打撃の平均（wOBA・打席あたり得点・盗塁）は「野手」の平均。
-  セ・リーグは投手も打席に立つので、各球団の個人打撃成績から
+  セ・リーグは投手も打席に立つので各球団の個人打撃成績から
   投手（個人投手成績に名前がある選手）の打席を除いて集計する。
 - 失点・投球回・RPW などはチーム成績の合計から出す。
 - 過去のシーズンは一度作れば変わらないので、ファイルに残して使い回す。
@@ -35,7 +35,7 @@ from build_magic import JST, _cell, fetch  # noqa: E402
 BASE = "https://npb.jp/bis/{year}/stats/{page}.html"
 LEAGUES = [("c", "central", "セ・リーグ"), ("p", "pacific", "パ・リーグ")]
 
-# wOBA の係数（打席結果ごとの得点価値）と、wOBA を得点に戻す係数
+# wOBA の係数（打席結果ごとの得点価値）とwOBA を得点に戻す係数
 WOBA_W = {"bb": 0.7, "1b": 0.9, "2b": 1.3, "3b": 1.6, "hr": 2.0}
 WOBA_SCALE = 1.24
 RUN_SB = 0.2
@@ -52,8 +52,8 @@ YEARLY = "https://npb.jp/bis/yearly/{name}_{year}.html"
 YEARLY_NAME = {"c": "centralleague", "p": "pacificleague"}
 
 # まとめて選べる時代。期間中のシーズンの値を単純平均する。
-# 2004年以前は、NPB公式に四球・死球・犠飛や投手の被本塁打・与四球が
-# 載っていないため、2005年の同じリーグの割合で補った推定値になる
+# 2004年以前はNPB公式に四球・死球・犠飛や投手の被本塁打・与四球が
+# 載っていないため2005年の同じリーグの割合で補った推定値になる
 ERAS = {
     "2001-2005": {"label": "2001〜2005年平均（飛ぶボール期）", "years": [2001, 2002, 2003, 2004, 2005]},
     "2011-2012": {"label": "2011〜2012年平均（統一球期）", "years": [2011, 2012]},
@@ -88,7 +88,7 @@ def table_heads(table):
     # 古い年は投球回が「1060」「.2」の2列に分かれ、端数の列は見出しが空
     heads = ["投球回端数" if h == "" and i and heads[i - 1] == "投球回" else h
              for i, h in enumerate(heads)]
-    # 古い年の個人投手成績は、選手名の見出しが「投手」
+    # 古い年の個人投手成績は選手名の見出しが「投手」
     return ["選手" if h == "投手" and "登板" in heads else h for h in heads]
 
 
@@ -152,7 +152,7 @@ def total(rows, key):
 
 
 def position_player_batting(src, year, codes):
-    """各球団の個人打撃成績から、投手を除いた野手の合計を出す。"""
+    """各球団の個人打撃成績から投手を除いた野手の合計を出す。"""
     tot = dict.fromkeys(BAT_KEYS, 0)
     pitcher_pa = 0
     for code in codes:
@@ -271,7 +271,7 @@ def season_from_store(st):
 
 def estimate_season(src, year, ref_year=FULL_STATS_FROM):
     """2004年以前：年度別成績のページ（打数・安打・本塁打・得点・盗塁、防御率・投球回・
-    奪三振・失点）に、ref_year の同じリーグの割合を当てはめて推定する。"""
+    奪三振・失点）にref_year の同じリーグの割合を当てはめて推定する。"""
     if not any(k[0] == ref_year for k in _DETAIL):
         build_season(src, ref_year)
     season = {"as_of": None, "estimated": True}
@@ -297,7 +297,7 @@ def estimate_season(src, year, ref_year=FULL_STATS_FROM):
                "hr": bat["本塁打"], "bb": bat["四球"], "ibb": bat["故意四"], "hbp": bat["死球"]}
 
         allc = league_constants(bat, bat["得点"], pit)
-        # 投手の打席を除いた分の差は、ref_year の差をそのまま使う
+        # 投手の打席を除いた分の差はref_year の差をそのまま使う
         c = dict(allc)
         for k in ("woba", "obp", "avg", "slg", "wsb_rate"):
             c[k] = round(allc[k] + ref["const"][k] - ref["all"][k], 5 if k == "wsb_rate" else 4)

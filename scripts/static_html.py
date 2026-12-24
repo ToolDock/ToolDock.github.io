@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""JavaScriptで作っている部品のうち、SNSとGoogleに読ませたいものを、各ページのHTMLに書き込む。
+"""JavaScriptで作っている部品のうち、SNSとGoogleに読ませたいものを各ページのHTMLに書き込む。
 
 SNS（X・LINEなど）はJavaScriptを動かさずにページを読み、Googleも最初はHTMLだけを読む
 （JavaScriptを動かす2回目の読み込みは後回しにされやすい）。そこで次の3つを焼き込む。
@@ -8,10 +8,10 @@ SNS（X・LINEなど）はJavaScriptを動かさずにページを読み、Googl
 - パンくずリストと、その構造化データ … このファイル（head.js と同じ中身）
 - 「同じカテゴリのツール」の欄      … scripts/static_related.py（related.js と同じ中身）
 
-head.js・related.js は、HTMLにすでにあれば作らない。どれも印で囲み、次からはそこだけ
+head.js・related.js はHTMLにすでにあれば作らない。どれも印で囲み、次からはそこだけ
 書き換える。中身が変わらないファイルは書き換えない（毎日の更新で差分を出さない）。
 
-ツールを足したり、名前・説明を変えたりしたら実行する。毎日の自動更新でも、作り直した
+ツールを足したり、名前・説明を変えたりしたら実行する。毎日の自動更新でも作り直した
 ページに書き足すために実行している。
 
     python3 scripts/static_html.py
@@ -100,7 +100,7 @@ SUFFIX = " - " + SITE_NAME
 
 def write_title_suffix(argv):
     """検索結果で「どこのサイトか」が分かるよう、<title> の末尾に「 - ToolDock」を付ける（2026-11-21）。
-    サイト名がすでに入っているページ（トップなど）と、転送ページには付けない。
+    サイト名がすでに入っているページ（トップなど）と転送ページには付けない。
     プロ野球データのページは毎日作り直されるので、そのたびにここで付け直す"""
     roots = [ROOT / a for a in argv] or [ROOT]
     changed = 0

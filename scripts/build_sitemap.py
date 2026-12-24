@@ -3,11 +3,11 @@
 
 各ページの index.html に書いてある <link rel="canonical"> を集めて並べるだけ。
 ツールを足したときも、ドラフト答え合わせの年別ページ（/draft/2025/ など）が
-増えたときも、ここを直さずにそのまま載る。
+増えたときもここを直さずにそのまま載る。
 
 - noindex のページは載せない
 - 同じ canonical を指すページ（market/web → /us-market/）は1つにまとめる
-- lastmod は、ページの中身が変わった日（日本時間）。CIの取り出しではファイルの日時が当てに
+- lastmod はページの中身が変わった日（日本時間）。CIの取り出しではファイルの日時が当てに
   ならないので、ページごとの中身のハッシュと日付を sitemap-lastmod.json に持っておき、
   ハッシュが変わったときだけ日付を今日にする。「最終更新」の時刻だけの違いは数えない
 - 同じ中身のテキスト形式 sitemap.txt も書く
@@ -62,7 +62,7 @@ def page_files():
 
 
 def content_hash(path):
-    """「最終更新」の時刻だけが変わった日は、中身が変わったと数えない"""
+    """「最終更新」の時刻だけが変わった日は中身が変わったと数えない"""
     text = path.read_text(encoding="utf-8", errors="replace")
     text = "\n".join(line for line in text.split("\n") if "最終更新" not in line)
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]

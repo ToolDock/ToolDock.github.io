@@ -3,12 +3,12 @@
 
     python3 npb/build_geneki.py --data npb/data --league war/league.json --out geneki-draft
 
-- 移籍の一覧は npb/data/geneki_draft.json（手で入れる。毎年12月の開催日に、その年の分を足す）
+- 移籍の一覧は npb/data/geneki_draft.json（手で入れる。毎年12月の開催日にその年の分を足す）
 - 年ごとのページ（/geneki-draft/2026/ など）も書く。開催の年は翌年の開幕前（build_draft.RESULT_UNTIL）まで
   「結果一覧」（移籍前の成績だけ）にし、その日からの最初の更新で自動で「答え合わせ」に切り替わる
 - 選手は在籍者名簿（npb/data/register.json）の「人」に、名前と「指名の年に元の球団にいたこと」で結びつける。
   成績・簡易WARはドラフト答え合わせ（build_draft.py）と同じ集計を使う
-- 移籍前は、移籍の年までの3シーズン。移籍後は、移籍の翌年から最新のシーズンまで（移籍先を出た後も含む）
+- 移籍前は移籍の年までの3シーズン。移籍後は移籍の翌年から最新のシーズンまで（移籍先を出た後も含む）
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import build_draft as bd  # noqa: E402
 from build_draft import disp, esc  # noqa: E402
 from people import People, franchise, key  # noqa: E402
 
-BEFORE_YEARS = 3     # 移籍前は、移籍の年を含めた直近この年数
+BEFORE_YEARS = 3     # 移籍前は移籍の年を含めた直近この年数
 GOOD_WAR = 1.0       # 1シーズンでこれ以上のWARなら「主力級のシーズン」と数える
 # 開催日（分かっている年だけ）。結果はNPBが例年17時すぎ〜18時すぎに公式サイトで発表する
 # （2022年17:07・2023年17:04・2024年18:08・2025年17:02。2巡目の指名がある年は18時台にずれこむ）
@@ -36,7 +36,7 @@ def when(y):
 
 
 FOOTER = """移籍の一覧はNPB（日本野球機構）の現役ドラフト結果、成績はNPB公式サイトの個人成績をもとに、当サイトが独自に集計したものです。
-成績は一軍の公式戦のみです。選手と成績は、NPBの在籍者名簿（在籍した年・球団・改名の履歴）で照合しています。"""
+成績は一軍の公式戦のみです。選手と成績はNPBの在籍者名簿（在籍した年・球団・改名の履歴）で照合しています。"""
 
 
 def load_moves(path):
@@ -85,7 +85,7 @@ def fip_war(seasons):
 
 
 def ra9_seasons(seasons):
-    """投手の部分のWARを、防御率ベース（実際の失点から）に置きかえた年度別成績"""
+    """投手の部分のWARを防御率ベース（実際の失点から）に置きかえた年度別成績"""
     out = []
     for y, b, p in seasons:
         if p and p.get("war_ra9") is not None:
@@ -109,7 +109,7 @@ def move_text(m):
 
 
 def war_cell(c, played, fip=None):
-    """投手のWARは防御率ベース。参考に、FIPベースの値を下に添える（下の「投手のWARについて」）"""
+    """投手のWARは防御率ベース。参考にFIPベースの値を下に添える（下の「投手のWARについて」）"""
     if not played:
         return "―"
     return f'{c["war"]:.1f}' + (f'<span class="ra9">（FIP {fip:.1f}）</span>' if fip is not None else "")
@@ -130,10 +130,10 @@ def points(done, latest):
         pts.append(txt)
     up = [m for m in ok if m["after"]["years"]]
     good = [m for m in ok if m["good"]]
-    pts.append(f'{len(ok)}人のうち、移籍後に一軍に出場したのは{len(up)}人。'
+    pts.append(f'{len(ok)}人のうち移籍後に一軍に出場したのは{len(up)}人。'
                f'1シーズンでWAR{GOOD_WAR:.0f}以上を記録したのは{len(good)}人'
                + (f'（{"・".join(disp(m["name"]) for m in sorted(good, key=lambda m: -m["after"]["war"]))}）' if 0 < len(good) <= 5 else "")
-               + "。移籍をきっかけに主力へ定着できたのは、ごく一握りだ。")
+               + "。移籍をきっかけに主力へ定着できたのはごく一握りだ。")
     rise = [m for m in up if m["after_per"] > m["before_per"] + 0.3]
     if rise:
         pts.append(f'1シーズンあたりのWARが移籍前より上がったのは{len(rise)}人'
@@ -143,15 +143,15 @@ def points(done, latest):
         by_year[m["year"]] += m["after"]["war"]
     if by_year:
         y = max(by_year, key=lambda y: by_year[y])
-        pts.append(f'年別では{y}年の移籍組が、移籍後のWAR合計{by_year[y]:.1f}で最も多い。')
+        pts.append(f'年別では{y}年の移籍組が移籍後のWAR合計{by_year[y]:.1f}で最も多い。')
     pit = [m for m in ok if m["pos"] == "投手"]
     fld = [m for m in ok if m["pos"] != "投手"]
     if pit and fld:
         pw = sum(m["after"]["war"] for m in pit)
         fw = sum(m["after"]["war"] for m in fld)
         pts.append(f'投手は{len(pit)}人で移籍後のWAR合計{pw:.1f}、野手は{len(fld)}人で{fw:.1f}。'
-                   + ("野手のほうが、移籍で出番をつかみやすい傾向がある。" if fw / len(fld) > pw / len(pit)
-                      else "投手のほうが、移籍で出番をつかみやすい傾向がある。"))
+                   + ("野手のほうが移籍で出番をつかみやすい傾向がある。" if fw / len(fld) > pw / len(pit)
+                      else "投手のほうが移籍で出番をつかみやすい傾向がある。"))
     return pts
 
 
@@ -201,7 +201,7 @@ def build(moves, by_pid, people, has_page, latest):
     tops = sorted(played, key=lambda m: -m["after"]["war"])
     good = [m for m in done if m["pid"] and m["good"]]
 
-    # 球団別：獲得した選手と、放出した選手の、移籍後のWAR合計
+    # 球団別：獲得した選手と放出した選手の移籍後のWAR合計
     led = defaultdict(lambda: {"got": 0.0, "gave": 0.0, "got_n": 0, "gave_n": 0, "best": None})
     for m in done:
         if not m["pid"]:
@@ -243,7 +243,7 @@ def build(moves, by_pid, people, has_page, latest):
         ms = moves[y]
         if not ms:
             if y >= latest:
-                upcoming = (f'<p class="note">・{y}年の現役ドラフトは{when(y)}。結果が出たら、このページに追加します。</p>')
+                upcoming = (f'<p class="note">・{y}年の現役ドラフトは{when(y)}。結果が出たらこのページに追加します。</p>')
             continue
         if y >= latest:
             label_small = "・移籍後の成績はこれから"
@@ -259,7 +259,7 @@ def build(moves, by_pid, people, has_page, latest):
 
     body = f"""
 {now_box(moves)}
-<p class="lead">現役ドラフトは、出場機会の少ない選手に移籍のチャンスを与えるため、{first}年に始まった制度です。毎年12月、12球団が2人以上の選手を候補に出し合い、1人ずつ指名して獲得します。このページでは、これまでに移籍した{len(done)}人について、移籍前（移籍の年までの{BEFORE_YEARS}年間）と移籍後の一軍成績・簡易WARを比べ、移籍が「当たり」だったかを振り返ります。成績は{latest}年シーズンまでの一軍公式戦の合計です。</p>
+<p class="lead">現役ドラフトは出場機会の少ない選手に移籍のチャンスを与えるため、{first}年に始まった制度です。毎年12月、12球団が2人以上の選手を候補に出し合い、1人ずつ指名して獲得します。このページでは、これまでに移籍した{len(done)}人について、移籍前（移籍の年までの{BEFORE_YEARS}年間）と移籍後の一軍成績・簡易WARを比べ、移籍が「当たり」だったかを振り返ります。成績は{latest}年シーズンまでの一軍公式戦の合計です。</p>
 
 <div class="cards">
   <div class="card"><div class="k">移籍した選手（{first}〜{last_done}年）</div><div class="v">{len(done)}人</div><div class="s">うち投手 {sum(m["pos"] == "投手" for m in done)}人</div></div>
@@ -274,20 +274,20 @@ def build(moves, by_pid, people, has_page, latest):
 </ul>
 
 <h2>現役ドラフトの「当たり」トップ10</h2>
-<p>移籍の翌年から{latest}年までの、一軍での通算WARの順です。投手のWARは、実際の失点から計算した「防御率ベース」です（<a href="#ra9">理由</a>）。</p>
+<p>移籍の翌年から{latest}年までの一軍での通算WARの順です。投手のWARは実際の失点から計算した「防御率ベース」です（<a href="#ra9">理由</a>）。</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>順位</th><th>選手</th><th>年</th><th>移籍</th><th>移籍後の一軍成績</th><th class="n">移籍前3年WAR</th><th class="n">移籍後WAR</th></tr></thead>
 <tbody>{top_rows}</tbody></table></div>
 
 <h2>球団別の損得</h2>
-<p>獲得した選手と、出ていった選手の、移籍後の通算WARの合計を比べます。差がプラスなら、現役ドラフトで得をしている球団です。</p>
+<p>獲得した選手と、出ていった選手の移籍後の通算WARの合計を比べます。差がプラスなら現役ドラフトで得をしている球団です。</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>順位</th><th>球団</th><th class="n">獲得した選手</th><th class="n">出ていった選手</th><th class="n">差</th><th>獲得した選手のトップ</th></tr></thead>
 <tbody>{led_rows}</tbody></table></div>
 
 <h2>年ごとの現役ドラフト 移籍した選手とその後</h2>
 {year_nav}
-<p class="note">表の見出しを押すと、年の中で並べ替えられます。「移籍前3年」は、移籍の年までの3シーズンの合計です。投手のWARは「防御率ベース」で、下の（　）は参考のFIPベースの値です（<a href="#ra9">理由</a>）。</p>
+<p class="note">表の見出しを押すと年の中で並べ替えられます。「移籍前3年」は移籍の年までの3シーズンの合計です。投手のWARは「防御率ベース」で下の（　）は参考のFIPベースの値です（<a href="#ra9">理由</a>）。</p>
 <div class="tbl-wrap"><table class="sortable" id="picks">
 <thead><tr><th data-k>選手（元の球団→移籍先）</th><th data-k>守備</th><th data-k class="n">移籍後WAR</th><th data-k class="n">移籍前3年WAR</th><th data-k>移籍後の一軍成績</th><th data-k>移籍前3年の一軍成績</th></tr></thead>
 {tbodies}
@@ -295,17 +295,17 @@ def build(moves, by_pid, people, has_page, latest):
 {upcoming}
 
 <h2 id="ra9">投手のWARについて（このページは「防御率ベース」を使う理由）</h2>
-<p>このサイトの簡易WARは、投手の部分を防御率ではなくFIP（奪三振・与四死球・被本塁打だけから計算する指標）で出しています。運に左右されにくく、他のページではこの値だけを使っています。ただしFIPでは、次のような投手が実際の働きより低く出やすくなります。</p>
+<p>このサイトの簡易WARは、投手の部分を防御率ではなくFIP（奪三振・与四死球・被本塁打だけから計算する指標）で出しています。運に左右されにくく、他のページではこの値だけを使っています。ただしFIPでは次のような投手が実際の働きより低く出やすくなります。</p>
 <ul class="points">
 <li>制球と緩急で弱い打球を打たせて取る投手（三振が少なくても、失点が少ない投手）</li>
 <li>救援投手（WARは投げたイニングに比例するので、年に50イニングほどでは、よく抑えても1前後にとどまる）</li>
 </ul>
-<p>現役ドラフトで移籍した選手は半分以上が投手で、その多くが救援です。移籍後に「実際にどれだけ失点を防いだか」も見ないと、移籍の当たり外れを見誤りやすいため、このページでは投手のWARに、実際の失点から計算した「防御率ベース」の値を使っています。順位や球団別の合計もこの値です。他のページと同じFIPベースの値は、参考としてWARの下に（　）で添えています。</p>
-<p>なお、救援投手が勝敗を左右する場面で投げた価値（メジャーのWARでは上乗せされる分）は、どちらの値にも入っていません。</p>
+<p>現役ドラフトで移籍した選手は半分以上が投手で、その多くが救援です。移籍後に「実際にどれだけ失点を防いだか」も見ないと、移籍の当たり外れを見誤りやすいため、このページでは投手のWARに実際の失点から計算した「防御率ベース」の値を使っています。順位や球団別の合計もこの値です。他のページと同じFIPベースの値は参考としてWARの下に（　）で添えています。</p>
+<p>なお救援投手が勝敗を左右する場面で投げた価値（メジャーのWARでは上乗せされる分）は、どちらの値にも入っていません。</p>
 
 <p class="note">・簡易WARは、打撃・盗塁・守備位置・代替水準（このページの投手は防御率ベース）から計算したもので、守備の上手さ（UZR）や球場の補正は入っていません（<a href="/war/">計算方法</a>）。<br>
-・移籍後の成績には、移籍先から別の球団に移った後の成績も含めています。<br>
-・ドラフト会議で指名された選手のその後は、<a href="/draft/">ドラフト答え合わせ</a>で見られます。</p>
+・移籍後の成績には移籍先から別の球団に移った後の成績も含めています。<br>
+・ドラフト会議で指名された選手のその後は<a href="/draft/">ドラフト答え合わせ</a>で見られます。</p>
 """
     top_txt = "・".join(f'{disp(m["name"])}（{m["after"]["war"]:.1f}）' for m in tops[:3])
     title = f"現役ドラフト答え合わせ｜移籍した選手のその後・成績とWAR【{first}年〜】"
@@ -313,7 +313,7 @@ def build(moves, by_pid, people, has_page, latest):
             + (f"移籍後のWARトップは{top_txt}。" if top_txt else "")
             + "球団別の損得や、年ごとの移籍選手のその後もまとめています。")
     return bd.shell(title, desc, "/geneki-draft/", "現役ドラフト答え合わせ",
-                    "移籍した選手の「移籍前」と「移籍後」を、一軍の成績と簡易WARで比べます", body, "geneki-draft",
+                    "移籍した選手の「移籍前」と「移籍後」を一軍の成績と簡易WARで比べます", body, "geneki-draft",
                     footer=FOOTER).replace("</style>", CSS + "</style>", 1)
 
 
@@ -322,7 +322,7 @@ def now_box(moves, year=None):
     y = max(moves)
     if y == year or not bd.result_mode(y):
         return ""
-    sub = (f"移籍した{len(moves[y])}人と、移籍前3年の一軍成績" if moves[y]
+    sub = (f"移籍した{len(moves[y])}人と移籍前3年の一軍成績" if moves[y]
            else f"{DATES.get(y, '12月')}の17時すぎ〜18時すぎに結果発表の見込み。移籍した選手をまとめます")
     return (f'<a class="now-box" href="/geneki-draft/{y}/"><b>{y}年の現役ドラフト 結果はこちら</b>'
             f'<span>{sub}</span></a>')
@@ -351,7 +351,7 @@ def list_rows(ms, has_page):
     return "\n".join(out)
 
 
-RA9_NOTE = '投手のWARは、実際の失点から計算した「防御率ベース」です。下の（　）は参考のFIPベースの値です（<a href="/geneki-draft/#ra9">理由</a>）。'
+RA9_NOTE = '投手のWARは実際の失点から計算した「防御率ベース」です。下の（　）は参考のFIPベースの値です（<a href="/geneki-draft/#ra9">理由</a>）。'
 
 
 def year_page(y, moves, has_page, latest):
@@ -361,8 +361,8 @@ def year_page(y, moves, has_page, latest):
         if not ms:
             body = f"""
 {nav}
-<p class="lead">{y}年のプロ野球の現役ドラフトは、<strong>{when(y)}</strong>。結果が出たら、移籍した選手と、移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
-<p class="note">・これまでの結果発表は、2022年17時07分、2023年17時04分、2024年18時08分、2025年17時02分でした。2巡目の指名がある年は、18時台にずれこむことがあります。</p>
+<p class="lead">{y}年のプロ野球の現役ドラフトは<strong>{when(y)}</strong>。結果が出たら、移籍した選手と移籍前3年間の一軍成績・簡易WARをこのページにまとめます。</p>
+<p class="note">・これまでの結果発表は、2022年17時07分、2023年17時04分、2024年18時08分、2025年17時02分でした。2巡目の指名がある年は18時台にずれこむことがあります。</p>
 <p class="note">・これまでの現役ドラフトで移籍した選手のその後は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
 """
         else:
@@ -370,7 +370,7 @@ def year_page(y, moves, has_page, latest):
             best = max(ms, key=lambda m: m["before"]["war"] if m["before"]["years"] else -99)
             body = f"""
 {nav}
-<p class="lead">{y}年のプロ野球の現役ドラフトで移籍した{len(ms)}人の一覧です。移籍先の球団ごとに、元の球団と、移籍前3年間（{y - BEFORE_YEARS + 1}〜{y}年）の一軍成績・簡易WARを並べています。</p>
+<p class="lead">{y}年のプロ野球の現役ドラフトで移籍した{len(ms)}人の一覧です。移籍先の球団ごとに元の球団と、移籍前3年間（{y - BEFORE_YEARS + 1}〜{y}年）の一軍成績・簡易WARを並べています。</p>
 
 <div class="cards">
   <div class="card"><div class="k">移籍した選手</div><div class="v">{len(ms)}人</div><div class="s">投手 {pit}人・野手 {len(ms) - pit}人</div></div>
@@ -395,7 +395,7 @@ def year_page(y, moves, has_page, latest):
                 + (f"移籍した{len(ms)}人（{names}など）の、元の球団と移籍前3年間の一軍成績・簡易WARをまとめています。" if ms
                    else f"{DATES.get(y, '12月')}の開催日（結果は17時すぎ〜18時すぎ発表の見込み）に、移籍した選手と移籍前3年間の一軍成績・簡易WARをまとめます。"))
         return bd.shell(title, desc, f"/geneki-draft/{y}/", f"{y}年 現役ドラフト 結果一覧",
-                        "移籍した選手と、移籍前3年間の一軍成績をまとめています", body, "geneki-draft",
+                        "移籍した選手と移籍前3年間の一軍成績をまとめています", body, "geneki-draft",
                         crumb=f"{y}年", footer=FOOTER).replace("</style>", CSS + "</style>", 1)
 
     # 答え合わせ（翌年の開幕前から）
@@ -404,7 +404,7 @@ def year_page(y, moves, has_page, latest):
     good = [m for m in ok if m["good"]]
     tops = sorted(played, key=lambda m: -m["after"]["war"])
     total = sum(m["after"]["war"] for m in ok)
-    tail = ("移籍後のシーズンはこれからです。シーズンが始まると、成績が毎日更新されます。" if y >= latest
+    tail = ("移籍後のシーズンはこれからです。シーズンが始まると成績が毎日更新されます。" if y >= latest
             else f"移籍後の成績は{latest}年シーズンまでの一軍公式戦の合計です。")
     top_card = ((esc(move_text(tops[0])) + f' ・WAR {tops[0]["after"]["war"]:.1f}') if tops else "")
     sorted_ms = sorted(ms, key=lambda m: -m["after"]["war"] if m["after"]["years"] else 999)
@@ -420,7 +420,7 @@ def year_page(y, moves, has_page, latest):
 </div>
 
 <h2>{y}年 現役ドラフトで移籍した選手とその後</h2>
-<p class="note">表の見出しを押すと並べ替えられます。「移籍前3年」は、移籍の年までの3シーズンの合計です。{RA9_NOTE}</p>
+<p class="note">表の見出しを押すと並べ替えられます。「移籍前3年」は移籍の年までの3シーズンの合計です。{RA9_NOTE}</p>
 <div class="tbl-wrap"><table class="sortable" id="picks">
 <thead><tr><th data-k>選手（元の球団→移籍先）</th><th data-k>守備</th><th data-k class="n">移籍後WAR</th><th data-k class="n">移籍前3年WAR</th><th data-k>移籍後の一軍成績</th><th data-k>移籍前3年の一軍成績</th></tr></thead>
 <tbody>
@@ -428,15 +428,15 @@ def year_page(y, moves, has_page, latest):
 </tbody></table></div>
 
 <p class="note">・簡易WARは、打撃・盗塁・守備位置・代替水準（このページの投手は防御率ベース）から計算したもので、守備の上手さ（UZR）や球場の補正は入っていません（<a href="/war/">計算方法</a>）。<br>
-・移籍後の成績には、移籍先から別の球団に移った後の成績も含めています。<br>
-・ほかの年の現役ドラフトと、球団別の損得は、<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
+・移籍後の成績には移籍先から別の球団に移った後の成績も含めています。<br>
+・ほかの年の現役ドラフトと、球団別の損得は<a href="/geneki-draft/">現役ドラフト答え合わせ</a>で見られます。</p>
 """
     top_txt = "・".join(f'{disp(m["name"])}（{m["after"]["war"]:.1f}）' for m in tops[:3])
     title = f"{y}年 現役ドラフト答え合わせ｜移籍した選手のその後・移籍前後の成績とWAR"
     desc = (f"{y}年のプロ野球の現役ドラフトで移籍した{len(ms)}人の、移籍前と移籍後の一軍成績・簡易WARを比較。"
-            + (f"移籍後のWARトップは{top_txt}。" if top_txt else "移籍後の成績は、シーズンが始まると毎日更新されます。"))
+            + (f"移籍後のWARトップは{top_txt}。" if top_txt else "移籍後の成績はシーズンが始まると毎日更新されます。"))
     return bd.shell(title, desc, f"/geneki-draft/{y}/", f"{y}年 現役ドラフト答え合わせ",
-                    "移籍した選手の「移籍前」と「移籍後」を、一軍の成績と簡易WARで比べます", body, "geneki-draft",
+                    "移籍した選手の「移籍前」と「移籍後」を一軍の成績と簡易WARで比べます", body, "geneki-draft",
                     crumb=f"{y}年", footer=FOOTER).replace("</style>", CSS + "</style>", 1)
 
 

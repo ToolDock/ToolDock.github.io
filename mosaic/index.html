@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>画像モザイク加工｜なぞるだけで顔や名前を隠せる（モザイク・ぼかし・塗りつぶし） - ToolDock</title>
-<meta name="description" content="写真やスクリーンショットを、指やマウスでなぞるだけで隠せる無料ツール。モザイク・ぼかし・塗りつぶしの3種類から選べ、太さと強さも調整できます。四角で囲んで隠すこともでき、やり直しも自由。登録不要で、画像はどこにも送信されません。">
+<meta name="description" content="写真やスクリーンショットを指やマウスでなぞるだけで隠せる無料ツール。モザイク・ぼかし・塗りつぶしの3種類から選べ、太さと強さも調整できます。四角で囲んで隠すこともでき、やり直しも自由。登録不要で、画像はどこにも送信されません。">
 <link rel="canonical" href="https://tooldock.github.io/mosaic/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
 <meta property="og:title" content="画像モザイク加工｜なぞるだけで顔や名前を隠せる（モザイク・ぼかし・塗りつぶし） | ToolDock">
-<meta property="og:description" content="写真やスクリーンショットを、指やマウスでなぞるだけで隠せる無料ツール。モザイク・ぼかし・塗りつぶしの3種類から選べ、太さと強さも調整できます。四角で囲んで隠すこともでき、やり直しも自由。登録不要で、画像はどこにも送信されません。">
+<meta property="og:description" content="写真やスクリーンショットを指やマウスでなぞるだけで隠せる無料ツール。モザイク・ぼかし・塗りつぶしの3種類から選べ、太さと強さも調整できます。四角で囲んで隠すこともでき、やり直しも自由。登録不要で、画像はどこにも送信されません。">
 <meta property="og:url" content="https://tooldock.github.io/mosaic/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/mosaic.png">
 <meta property="og:image:width" content="1200">
@@ -91,7 +91,7 @@ td.num{ text-align:right; white-space:nowrap; }
 <div class="container">
 <div class="td-banner">
     <h1><span class="nb">画像モザイク加工</span><span class="nb">（なぞって隠す）</span></h1>
-    <p>写真やスクリーンショットの、隠したい所をなぞるだけ。モザイク・ぼかし・塗りつぶしの3種類から選べます。画像はどこにも送信されません。</p>
+    <p>写真やスクリーンショットの隠したい所をなぞるだけ。モザイク・ぼかし・塗りつぶしの3種類から選べます。画像はどこにも送信されません。</p>
 </div>
 
 <label id="drop"><input type="file" id="file" accept="image/*,.heic,.heif"><b>画像を選ぶ</b><br>ドラッグや貼り付け（Ctrl+V）でも入ります</label>
@@ -130,35 +130,35 @@ td.num{ text-align:right; white-space:nowrap; }
 <article class="tool-article">
 <h2>使い方</h2>
 <ol>
-<li>画像を選びます。パソコンでは、ドラッグや、コピーした画像の貼り付け（Ctrl+V）もできます</li>
+<li>画像を選びます。パソコンではドラッグや、コピーした画像の貼り付け（Ctrl+V）もできます</li>
 <li>モザイク・ぼかし・塗りつぶしから選んで、隠したい所を指やマウスでなぞります</li>
 <li>「画像を保存」を押します。元の画像はそのまま残ります</li>
 </ol>
-<p>はみ出したら「1つ戻す」で取り消せます。細かい所は、2本の指で広げるか「拡大」を押すと、なぞりやすくなります。文字の列のようなまっすぐな所は「四角で囲む」が便利です。</p>
+<p>はみ出したら「1つ戻す」で取り消せます。細かい所は2本の指で広げるか「拡大」を押すと、なぞりやすくなります。文字の列のようなまっすぐな所は「四角で囲む」が便利です。</p>
 
 <h2>3種類の使い分け</h2>
 <div class="table-scroll"><table>
 <thead><tr><th>隠し方</th><th>見た目</th><th>向いているもの</th></tr></thead>
 <tbody>
 <tr><td>モザイク</td><td>四角いマス目になる</td><td>人の顔、車のナンバー、背景の看板</td></tr>
-<tr><td>ぼかし</td><td>なめらかにぼやける</td><td>写真の雰囲気を残したいとき、背景の人</td></tr>
+<tr><td>ぼかし</td><td>なめらかにぼやける</td><td>写真の雰囲気を残したいとき背景の人</td></tr>
 <tr><td>塗りつぶし</td><td>1色で完全に隠れる</td><td>住所、電話番号、メールアドレス、パスワード、カード番号</td></tr>
 </tbody>
 </table></div>
 
 <h2>文字を隠すときは「塗りつぶし」が安全</h2>
-<p>モザイクやぼかしは、元の色を平均して見せているので、弱くかけると読み取られたり、文字を推測されたりすることがあります。個人情報や番号のように、<strong>絶対に知られたくないものは「塗りつぶし」</strong>を使ってください。塗りつぶした所には、元の情報が残りません。</p>
-<p>モザイクで隠すときは、「強さ」を上げて、文字の形が分からないくらいのマス目にします。</p>
+<p>モザイクやぼかしは元の色を平均して見せているので、弱くかけると読み取られたり、文字を推測されたりすることがあります。個人情報や番号のように<strong>絶対に知られたくないものは「塗りつぶし」</strong>を使ってください。塗りつぶした所には元の情報が残りません。</p>
+<p>モザイクで隠すときは「強さ」を上げて、文字の形が分からないくらいのマス目にします。</p>
 
 <h2>よくある質問</h2>
 <p><strong>Q. 画像はサーバーに送られますか？</strong><br>
 A. 送られません。読み込みも加工も、お使いの端末の中だけで行います。</p>
-<p><strong>Q. 保存した画像から、元に戻されることはありますか？</strong><br>
-A. 保存した画像に、元の画像や操作の記録は入りません。ただし、弱いモザイクやぼかしは、上に書いたように推測されることがあります。</p>
+<p><strong>Q. 保存した画像から元に戻されることはありますか？</strong><br>
+A. 保存した画像に元の画像や操作の記録は入りません。ただし弱いモザイクやぼかしは上に書いたように推測されることがあります。</p>
 <p><strong>Q. 写真に入っている位置情報はどうなりますか？</strong><br>
 A. 保存するときに画像を作り直すので、撮影した場所や日時などの情報は消えます。</p>
 <p><strong>Q. 画質は落ちますか？</strong><br>
-A. 大きさはそのままです。ただし、1,600万画素を超える写真は、スマホでも動くように少し縮めます。JPEGの写真は高画質のJPEGで、それ以外はPNGで保存します。</p>
+A. 大きさはそのままです。ただし1,600万画素を超える写真はスマホでも動くように少し縮めます。JPEGの写真は高画質のJPEGで、それ以外はPNGで保存します。</p>
 </article>
 
 <script src="/js/save-file.js"></script>
@@ -210,7 +210,7 @@ A. 大きさはそのままです。ただし、1,600万画素を超える写真
     const block = Math.max(4, Math.max(W, H) * (0.004 + 0.0032 * power));
     const tw = Math.max(1, Math.round(W / block)), th = Math.max(1, Math.round(H / block));
     const smooth = (src, w, h) => { const c = canvas(w, h), g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, c.width, c.height); return c; };
-    /* 半分ずつ縮めて、マスの中の色をきちんと平均する */
+    /* 半分ずつ縮めてマスの中の色をきちんと平均する */
     let s = base; while (s.width > tw * 2 || s.height > th * 2) s = smooth(s, Math.max(tw, s.width / 2), Math.max(th, s.height / 2));
     s = smooth(s, tw, th);
     const e = Math.min(1, 1600 / Math.max(W, H)), ew = Math.round(W * e), eh = Math.round(H * e);
@@ -362,7 +362,7 @@ A. 大きさはそのままです。ただし、1,600万画素を超える写真
 <section class="related-tools-section">
 <h2>同じカテゴリのツール</h2>
 <div class="related-tools-grid">
-<a href="/todolist/" class="related-tool-card"><h3>Todoリスト</h3><p>期限と優先度をつけて、やることを管理できるTodoリスト。登録不要で使えます。</p></a>
+<a href="/todolist/" class="related-tool-card"><h3>Todoリスト</h3><p>期限と優先度をつけてやることを管理できるTodoリスト。登録不要で使えます。</p></a>
 <a href="/genkoyosi/" class="related-tool-card"><h3>原稿用紙エディタ（Web原稿用紙）</h3><p>原稿用紙のマスに直接書けるエディタ。縦書き・横書きに対応し、字下げや句読点の処理は自動。印刷のほか、PDF・画像で保存もできます。</p></a>
 <a href="/timer/" class="related-tool-card"><h3>Webタイマー・ストップウォッチ</h3><p>1分・3分・5分などをワンタッチで測れるタイマーとストップウォッチ。</p></a>
 <a href="/makejson/" class="related-tool-card"><h3>JSON成形・圧縮ツール</h3><p>JSONの整形・圧縮・検証ができるツール。エラー箇所も分かります。</p></a>

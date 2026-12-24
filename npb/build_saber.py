@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""保存済みの個人成績から、選手ごとのセイバー指標を計算して /saber/ を作る。
+"""保存済みの個人成績から選手ごとのセイバー指標を計算して /saber/ を作る。
 
     python3 npb/build_saber.py --data npb/data --league war/league.json --out saber
 
 計算式は /war/ の計算ツールと同じ（DELTAの枠組み）。守備（UZR）と
 盗塁以外の走塁（UBR）、球場補正は公開データでは出せないので入れない「簡易WAR」。
 
-- 守備位置補正は個人守備成績の試合数から。外野手は左・中・右の区別がないので、3つの平均
+- 守備位置補正は個人守備成績の試合数から。外野手は左・中・右の区別がないので3つの平均
 - 指名打者の試合数は「打席 ÷ 4.2 − 守備に就いた試合」で推定する（代打の出場と区別できないため）
-- 投手の先発・救援は、1登板あたりの投球回が3回以上なら先発として扱う
-- シーズン途中の移籍は、名前でまとめて1人として数える
+- 投手の先発・救援は1登板あたりの投球回が3回以上なら先発として扱う
+- シーズン途中の移籍は名前でまとめて1人として数える
 """
 
 from __future__ import annotations
@@ -203,7 +203,7 @@ def compute_season(st, lg_consts, links=None, include_zero=False):
         role = "先発" if g and ip / g >= SP_IP_PER_GAME else "救援"
         base = 0.30 if role == "先発" else -0.55
         rar = (1.19 * L["ra9"] + base - fip_ra) / 9 * ip
-        # 防御率ベース（実際の失点から）。FIPでは低く出る打たせて取る投手を見るため、現役ドラフト答え合わせで添える
+        # 防御率ベース（実際の失点から）。FIPでは低く出る打たせて取る投手を見るため現役ドラフト答え合わせで添える
         rar_ra9 = (1.19 * L["ra9"] + base - 9 * p["失点"] / ip) / 9 * ip
         pitchers.append({
             "name": name, "pid": idt[1] if idt[0] == "p" else None,
