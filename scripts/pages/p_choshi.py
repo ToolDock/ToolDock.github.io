@@ -13,6 +13,7 @@ CSS = BASE_CSS + '''
 .shot{ margin:10px 0 14px; } .shot img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); }
 .shot figcaption{ font-size:.85rem; color:#5c6470; margin-top:4px; }
 .candy{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; margin:10px 0 6px; } .candy img{ display:block; width:100%; max-width:379px; height:auto; }
+.cmp{ width:100%; table-layout:fixed; border-collapse:collapse; margin:8px 0 14px; font-size:.92rem; background:#fff; } .cmp th, .cmp td{ border:1px solid var(--line); padding:8px; text-align:center; vertical-align:top; } .cmp th{ background:var(--surface-2, #f4f4f2); } .cmp img{ display:block; width:100%; height:auto; margin:0 auto 6px; } .cmp img[height="300"]{ max-width:220px; }
 .ch{ display:inline-block; padding:0 8px; border-radius:99px; font-weight:700; font-size:.88rem; white-space:nowrap; color:#1d2330; }
 .c5{ background:#f9b6d3; } .c4{ background:#fbc9a0; } .c3{ background:#f6e48b; } .c2{ background:#b5d3f5; } .c1{ background:#d3bdea; }
 '''
@@ -97,6 +98,14 @@ BODY = f'''<div class="td-banner">
 
 <h3>絶不調は、とくに避けたい</h3>
 <p>絶不調のときは、金特を含むほとんどの特殊能力の効果が無効になります。絶不調になったら、すぐに抜け出しましょう。「いきなり調子アップ」で不調に、「いきなり調子スーパーアップ」なら普通まで上がります。</p>
+<p>同じ選手の、不調のときと絶不調のときを比べた写真です。</p>
+<table class="cmp">
+<thead><tr><th>{ch(2)}</th><th>{ch(1)}</th></tr></thead>
+<tbody>
+<tr><td><img src="/mylife-choshi/img/fuchou-tokunou.jpg" width="352" height="152" alt="不調のとき。打者の特殊能力が6個発動している" loading="lazy">特殊能力が<strong>6個</strong>発動</td><td><img src="/mylife-choshi/img/zeffuchou-tokunou.jpg" width="352" height="152" alt="絶不調のとき。打者の特殊能力が1つも発動していない" loading="lazy"><strong>1つも発動していない</strong></td></tr>
+<tr><td><img src="/mylife-choshi/img/fuchou-meet.jpg" width="300" height="300" alt="不調のときのミートカーソル" loading="lazy">ミートカーソル</td><td><img src="/mylife-choshi/img/zeffuchou-meet.jpg" width="300" height="300" alt="絶不調のときのミートカーソル。不調のときより小さい" loading="lazy">ミートカーソルが<strong>小さい</strong></td></tr>
+</tbody></table>
+<p>さらに、絶不調のときは強振しても打球の伸びが悪く、パワーも落ちているように感じます。</p>
 '''
 ARTICLE = f'''<h2>調子の管理のしかた</h2>
 <ul>
@@ -113,7 +122,7 @@ ARTICLE = f'''<h2>調子の管理のしかた</h2>
 <h3>好調と絶好調は、どのくらい違いますか？</h3>
 <p>そこまで大きな差はありません。差が大きいのは不調と絶不調なので、キャンディは絶好調にするためではなく、不調期を短くするために使いましょう。</p>
 <h3>絶不調だとどうなりますか？</h3>
-<p>金特を含む、ほとんどの特殊能力の効果が無効になります。キャンディを使って、早めに抜け出すのがおすすめです。</p>
+<p>金特を含む、ほとんどの特殊能力の効果が無効になります。ミートカーソルも、不調のときより小さくなります。キャンディを使って、早めに抜け出すのがおすすめです。</p>
 <h3>春男・夏男・秋男は、調子に影響しますか？</h3>
 <p>影響します。その季節になると、調子バイオリズムに良い影響があるようです。夏男なら、夏の調子バイオリズムの画面に「特殊能力効果により絶不調となりません」と出ます。</p>
 <h3>ずっと絶好調にできますか？</h3>

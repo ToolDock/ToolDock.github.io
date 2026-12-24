@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-24", id: "mylife-choshi", kind: "update", text: "【マイライフ】調子の上げ方：不調と絶不調の違い（発動する特殊能力の数・ミートカーソルの大きさ）を、並べた写真で追加" },
   { date: "2026-12-24", id: "mylife-choshi", kind: "update", text: "【マイライフ】調子の上げ方：「ランダム」の説明を訂正（波があるのは「調子バイオリズム」だけで、「ランダム」は完全にランダム）" },
   { date: "2026-12-24", id: "mylife-mvp", kind: "new", text: "【マイライフ】オールスターMVPの副賞を公開。副賞5種と選択肢に出る条件、高級外車・スーパーカーでもらえるアイテムを写真つきで" },
   { date: "2026-12-24", id: "mylife-hon", kind: "new", text: "【マイライフ】本のプレゼントのやり方を公開。交友ではなくアイテム画面から贈る手順を写真つきで。本屋がある地域とない地域も" },
