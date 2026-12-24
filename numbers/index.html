@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ナンバーズシミュレーター｜ナンバーズ3・4のストレート・ボックスの確率と期待値 - ToolDock</title>
-<meta name="description" content="ナンバーズ4・ナンバーズ3を好きな口数だけ買ったつもりで抽せんするシミュレーター。ストレートの確率はナンバーズ4が1万分の1、ナンバーズ3が1,000分の1。ボックスとの違い、当せん金（理論値）、何口買えば当たるか、期待値をまとめました。">
+<title>ナンバーズの確率・買ってみたシミュレーター｜ナンバーズ3・4のストレート・ボックスの当せん確率・期待値 - ToolDock</title>
+<meta name="description" content="ナンバーズの当せん確率は、ナンバーズ4のストレートが1万分の1・ボックスが417分の1、ナンバーズ3のストレートが1,000分の1・ボックスが167分の1。買う口数を入れると当たる確率を計算します。期待値と、好きな口数で買ってみたつもりになれるシミュレーターも。">
 <link rel="canonical" href="https://tooldock.github.io/numbers/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="ナンバーズシミュレーター｜ナンバーズ3・4のストレート・ボックスの確率と期待値 | ToolDock">
-<meta property="og:description" content="ナンバーズ4・ナンバーズ3を好きな口数だけ買ったつもりで抽せんするシミュレーター。ストレートの確率はナンバーズ4が1万分の1、ナンバーズ3が1,000分の1。ボックスとの違い、当せん金（理論値）、何口買えば当たるか、期待値をまとめました。">
+<meta property="og:title" content="ナンバーズの確率・買ってみたシミュレーター｜ナンバーズ3・4のストレート・ボックスの当せん確率・期待値 | ToolDock">
+<meta property="og:description" content="ナンバーズの当せん確率は、ナンバーズ4のストレートが1万分の1・ボックスが417分の1、ナンバーズ3のストレートが1,000分の1・ボックスが167分の1。買う口数を入れると当たる確率を計算します。期待値と、好きな口数で買ってみたつもりになれるシミュレーターも。">
 <meta property="og:url" content="https://tooldock.github.io/numbers/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/numbers.png">
 <meta property="og:image:width" content="1200">
@@ -443,27 +443,53 @@
     .chk-list li.win { background: #fef3c7; border-color: #f59e0b; }
     .chk-list .sub-btn { margin-left: auto; }
     .chk-sum { font-weight: 700; }
+
+    /* 上の確率の表（p_loto.py の top_block） */
+    .odds h2{ margin:0 0 10px; padding:0; border:0; font-size:1.15rem; }
+    .ok-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-weight:700; } .ok-row input{ width:110px; padding:7px 9px; font:inherit; font-size:16px; text-align:right; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+    .ok-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; } .ok-chips button{ padding:5px 11px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.88rem; cursor:pointer; }
+    .odds-t{ width:100%; border-collapse:collapse; font-size:.95rem; } .odds-t th, .odds-t td{ border:1px solid var(--line); padding:7px 6px; text-align:right; white-space:nowrap; } .odds-t thead th{ text-align:center; font-size:.82rem; line-height:1.4; white-space:normal; background:#f4f4f2; } .odds-t tbody th{ text-align:left; white-space:nowrap; } .odds-t small{ display:block; font-weight:400; font-size:.74rem; color:#5c6470; }
+    .odds-t .pb{ font-weight:800; color:var(--c); } .odds-t .any th, .odds-t .any td{ background:#fbf6ef; }
+    .ok-note{ margin:8px 0 14px; font-size:.88rem; color:#5c6470; }
+    #sim{ scroll-margin-top:12px; margin:26px 0 12px; padding:18px 0 0; border:0; border-top:2px solid var(--line); font-size:1.15rem; }
+    @media (max-width:420px){ .odds-t{ font-size:.82rem; } .odds-t th, .odds-t td{ padding:7px 4px; } .odds-t small{ font-size:.68rem; } }
+    @media (max-width:374px){ .odds-t th, .odds-t td, .odds-t tbody th{ white-space:normal; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ナンバーズ4のストレートが当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1万分の1です。ナンバーズ3のストレートは1,000分の1です。"}}, {"@type": "Question", "name": "ストレートとボックスの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "ストレートは数字と並び順がどちらも一致で当たり、ボックスは並び順を問わず数字の組み合わせが一致で当たりです。ボックスは当たりやすいぶん、当せん金が低くなります。"}}, {"@type": "Question", "name": "ナンバーズの抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "平日の毎日（月曜日〜金曜日）です。"}}, {"@type": "Question", "name": "ナンバーズのボックスで当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "4つとも違う数字を選んだ場合、ナンバーズ4のボックスは約417分の1（24通り）、ナンバーズ3のボックスは約167分の1（6通り）です。"}}]}</script>
 </head>
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
-<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>ナンバーズシミュレーター</span></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "ナンバーズシミュレーター", "item": "https://tooldock.github.io/numbers/"}]}</script>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>ナンバーズの確率・買ってみたシミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "ナンバーズの確率・買ってみたシミュレーター", "item": "https://tooldock.github.io/numbers/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="container">
 
     <div class="td-banner">
-      <h1>ナンバーズシミュレーター</h1>
+      <h1>ナンバーズの確率・買ってみたシミュレーター</h1>
 
       <p class="description">
-          ナンバーズ4・ナンバーズ3を、ストレートかボックスで好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。
+          ナンバーズ4・ナンバーズ3のストレートとボックスの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます。
       </p>
     </div>
 
-    <p class="nen-link"><a href="#rule"><strong>ナンバーズのルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>
+    <div class="odds" id="odds">
+    <h2>ナンバーズの当せん確率（1口200円）</h2>
+    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="10" inputmode="numeric">口 <span id="oddsYen">＝ 2,000円</span></div>
+    <div class="ok-chips"><button type="button" data-k="1">1口</button><button type="button" data-k="10">10口</button><button type="button" data-k="50">50口</button><button type="button" data-k="100">100口</button><button type="button" data-k="1000">1,000口</button></div>
+    <table class="odds-t" data-price="200" data-top="ナンバーズ4のストレート">
+    <thead><tr><th>等級</th><th>当せん金</th><th>1口の確率</th><th><span id="oddsH">10口</span>なら</th></tr></thead>
+    <tbody>
+    <tr data-n="1" data-total="10000"><th scope="row">N4 ストレート<small>並び順も一致</small></th><td>90万円</td><td>10,000分の1</td><td class="pb">0.10%</td></tr>
+    <tr data-n="24" data-total="10000"><th scope="row">N4 ボックス<small>並び順は自由</small></th><td>37,500円</td><td>417分の1</td><td class="pb">2.4%</td></tr>
+    <tr data-n="1" data-total="1000"><th scope="row">N3 ストレート<small>並び順も一致</small></th><td>9万円</td><td>1,000分の1</td><td class="pb">1.00%</td></tr>
+    <tr data-n="6" data-total="1000"><th scope="row">N3 ボックス<small>並び順は自由</small></th><td>15,000円</td><td>167分の1</td><td class="pb">5.8%</td></tr>
+    </tbody></table>
+    <p class="ok-note"><span id="oddsWeek"></span><br>当せん金は理論値で、実際は回ごとに変わります。</p>
+    <p class="nen-link"><a href="#sim"><strong>ナンバーズを買ってみる（シミュレーター）↓</strong></a></p>
+</div>
+    <h2 id="sim">ナンバーズシミュレーター</h2>
     <p class="nen-link"><a href="/takarakuji/"><strong>ジャンボ宝くじやほかのくじは、宝くじシミュレーターへ</strong></a></p>
 
     <div class="form">
@@ -565,8 +591,14 @@
 
     <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>ほかの数字選択式くじ</b><br>・<a href="/loto6/">ロト6シミュレーター</a><br>・<a href="/loto7/">ロト7シミュレーター</a><br>・<a href="/bingo5/">ビンゴ5シミュレーター</a><br>・<a href="/tsukaikiri/">宝くじ7億円使い切りシミュレーター</a>：当たったら何に使う？</div>
 
-    <h2>使い方</h2>
-    <p>宝くじの欄で、ナンバーズ4かナンバーズ3と、ストレートかボックスを選びます。買う口数を入れて「抽せんする」を押してください。</p>
+    <h2>確率の計算方法</h2>
+    <p>表の「N4」はナンバーズ4、「N3」はナンバーズ3です。</p>
+    <ul>
+        <li><strong>ナンバーズ4のストレート</strong>：0000〜9999の1万通りのうち1通りなので、1万分の1です。</li>
+        <li><strong>ナンバーズ4のボックス</strong>：4つとも違う数字なら、並べ方は 4 × 3 × 2 × 1 ＝ 24通り。1万通りのうち24通りなので、約417分の1です。</li>
+        <li><strong>ナンバーズ3のストレート</strong>：000〜999の1,000通りのうち1通りなので、1,000分の1です。</li>
+        <li><strong>ナンバーズ3のボックス</strong>：3つとも違う数字なら、並べ方は 3 × 2 × 1 ＝ 6通り。約167分の1です。</li>
+    </ul>
 
     <h2 id="rule">ナンバーズのルールと抽せん日</h2>
     <ul>
@@ -575,6 +607,9 @@
         <li><strong>ストレート</strong>は、数字と並び順がどちらも一致で当たり。<strong>ボックス</strong>は、並び順は問わず数字の組み合わせが一致で当たりです。</li>
         <li>ストレートとボックスを半分ずつ買う「セット」、ナンバーズ3の下2桁を当てる「ミニ」もあります。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>宝くじの欄で、ナンバーズ4かナンバーズ3と、ストレートかボックスを選びます。買う口数を入れて「抽せんする」を押してください。</p>
 
     <h2>当せん金と確率</h2>
     <div class="table-scroll"><table>
@@ -652,9 +687,9 @@
 <a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
 <a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
 <a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
-<a href="/loto7/" class="related-tool-card"><h3>ロト7シミュレーター</h3><p>ロト7を好きな口数だけ抽せん。1等の確率、何口買えば当たるか、期待値。</p></a>
-<a href="/loto6/" class="related-tool-card"><h3>ロト6の確率・シミュレーター</h3><p>ロト6の1等〜5等の当せん確率と、買う口数ごとの当たる確率・期待値。確率どおりに抽せんできるシミュレーターつき（ミニロトも）。</p></a>
-<a href="/bingo5/" class="related-tool-card"><h3>ビンゴ5シミュレーター</h3><p>ビンゴ5を好きな口数だけ抽せん。ライン数ごとの確率と期待値。</p></a>
+<a href="/loto7/" class="related-tool-card"><h3>ロト7の確率・買ってみたシミュレーター</h3><p>ロト7の1等〜6等の当せん確率と、買う口数ごとの当たる確率・期待値。買ったつもりで抽せんできるシミュレーターつき。</p></a>
+<a href="/loto6/" class="related-tool-card"><h3>ロト6の確率・買ってみたシミュレーター</h3><p>ロト6の1等〜5等の当せん確率と、買う口数ごとの当たる確率・期待値。買ったつもりで抽せんできるシミュレーターつき（ミニロトも）。</p></a>
+<a href="/bingo5/" class="related-tool-card"><h3>ビンゴ5の確率・買ってみたシミュレーター</h3><p>ビンゴ5の1等〜7等の当せん確率と、買う口数ごとの当たる確率・期待値。買ったつもりで抽せんできるシミュレーターつき。</p></a>
 <a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
 <a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
 <a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
@@ -668,5 +703,26 @@
 <!-- /RELATED --></div>
 <script src="/js/related.js"></script>
 
+<script>
+/* 上の表：買う口数を変えると、等級ごとの当たる確率を計算し直す */
+(function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), price = Number(tb.dataset.price);
+    var f = function (n) { return n.toLocaleString("ja-JP"); };
+    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.0000005 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(5) + "%"; }
+    function yen(n) { var o = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4; return (o ? f(o) + "億" : "") + (m ? f(m) + "万" : "") + (r || !n ? f(r) : "") + "円"; }
+    function hit(r, k) { return -Math.expm1(k * Math.log1p(-Number(r.dataset.n) / Number(r.dataset.total))); }
+    function go() {
+        var k = Math.min(1e7, Math.max(1, Math.floor(Number($("oddsK").value)) || 1));
+        $("oddsH").textContent = f(k) + "口"; $("oddsYen").textContent = "＝ " + yen(k * price);
+        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(r, k)); });
+        var r1 = tb.querySelector("tr[data-n]"), w = 5, y = Number(r1.dataset.total) / Number(r1.dataset.n) / (k * w * 52);
+        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、" + tb.dataset.top + "が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
+    }
+    $("oddsK").addEventListener("input", go);
+    document.querySelectorAll(".ok-chips button").forEach(function (b) { b.addEventListener("click", function () { $("oddsK").value = b.dataset.k; go(); }); });
+    go();
+})();
+</script>
 </body>
 </html>

@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ロト7シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値 - ToolDock</title>
-<meta name="description" content="ロト7を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は1,029万5,472分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口300円で約134円）、キャリーオーバーをまとめました。">
+<title>ロト7の確率・買ってみたシミュレーター｜1等〜6等の当せん確率・期待値、何口買えば当たる？ - ToolDock</title>
+<meta name="description" content="ロト7の当せん確率は、1等が1,029万5,472分の1、6等が42分の1、何か当たるのは26分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口300円で約134円）、確率の計算方法、好きな口数で買ってみたつもりになれるシミュレーターも。">
 <link rel="canonical" href="https://tooldock.github.io/loto7/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="ロト7シミュレーター｜1等の確率と何口買えば当たるか、当せん金・期待値 | ToolDock">
-<meta property="og:description" content="ロト7を好きな口数だけ買ったつもりで抽せんするシミュレーター。1等の確率は1,029万5,472分の1。何口買えば当たるか、等級ごとの当せん金（理論値）・確率、期待値（1口300円で約134円）、キャリーオーバーをまとめました。">
+<meta property="og:title" content="ロト7の確率・買ってみたシミュレーター｜1等〜6等の当せん確率・期待値、何口買えば当たる？ | ToolDock">
+<meta property="og:description" content="ロト7の当せん確率は、1等が1,029万5,472分の1、6等が42分の1、何か当たるのは26分の1。買う口数を入れると、等級ごとの当たる確率を計算します。期待値（1口300円で約134円）、確率の計算方法、好きな口数で買ってみたつもりになれるシミュレーターも。">
 <meta property="og:url" content="https://tooldock.github.io/loto7/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/loto7.png">
 <meta property="og:image:width" content="1200">
@@ -443,27 +443,56 @@
     .chk-list li.win { background: #fef3c7; border-color: #f59e0b; }
     .chk-list .sub-btn { margin-left: auto; }
     .chk-sum { font-weight: 700; }
+
+    /* 上の確率の表（p_loto.py の top_block） */
+    .odds h2{ margin:0 0 10px; padding:0; border:0; font-size:1.15rem; }
+    .ok-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-weight:700; } .ok-row input{ width:110px; padding:7px 9px; font:inherit; font-size:16px; text-align:right; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+    .ok-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; } .ok-chips button{ padding:5px 11px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.88rem; cursor:pointer; }
+    .odds-t{ width:100%; border-collapse:collapse; font-size:.95rem; } .odds-t th, .odds-t td{ border:1px solid var(--line); padding:7px 6px; text-align:right; white-space:nowrap; } .odds-t thead th{ text-align:center; font-size:.82rem; line-height:1.4; white-space:normal; background:#f4f4f2; } .odds-t tbody th{ text-align:left; white-space:nowrap; } .odds-t small{ display:block; font-weight:400; font-size:.74rem; color:#5c6470; }
+    .odds-t .pb{ font-weight:800; color:var(--c); } .odds-t .any th, .odds-t .any td{ background:#fbf6ef; }
+    .ok-note{ margin:8px 0 14px; font-size:.88rem; color:#5c6470; }
+    #sim{ scroll-margin-top:12px; margin:26px 0 12px; padding:18px 0 0; border:0; border-top:2px solid var(--line); font-size:1.15rem; }
+    @media (max-width:420px){ .odds-t{ font-size:.82rem; } .odds-t th, .odds-t td{ padding:7px 4px; } .odds-t small{ font-size:.68rem; } }
+    @media (max-width:374px){ .odds-t th, .odds-t td, .odds-t tbody th{ white-space:normal; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ロト7の1等が当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1,029万5,472分の1です。1〜37から選んだ7個が、本数字7個とすべて一致したときに当たります。"}}, {"@type": "Question", "name": "ロト7の抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎週金曜日です。"}}, {"@type": "Question", "name": "ロト7の1等の最高額はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "キャリーオーバーがあるとき、最高10億円です。"}}, {"@type": "Question", "name": "ロト6とロト7はどちらが当たりやすいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1等の確率はロト6が609万6,454分の1、ロト7が1,029万5,472分の1で、ロト6のほうが当たりやすいです。1口の値段はロト6が200円、ロト7が300円です。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ロト7で何か当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1等から6等までのどれかが当たる確率は、1口で約26分の1（3.8%）です。いちばん多いのは6等（1,000円）です。"}}, {"@type": "Question", "name": "ロト7の1等が当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "1,029万5,472分の1です。1〜37から選んだ7個が、本数字7個とすべて一致したときに当たります。"}}, {"@type": "Question", "name": "ロト7の抽せん日はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎週金曜日です。"}}, {"@type": "Question", "name": "ロト7の1等の最高額はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "キャリーオーバーがあるとき、最高10億円です。"}}, {"@type": "Question", "name": "ロト6とロト7はどちらが当たりやすいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1等の確率はロト6が609万6,454分の1、ロト7が1,029万5,472分の1で、ロト6のほうが当たりやすいです。1口の値段はロト6が200円、ロト7が300円です。"}}]}</script>
 </head>
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
-<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>ロト7シミュレーター</span></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "ロト7シミュレーター", "item": "https://tooldock.github.io/loto7/"}]}</script>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=life">生活</a> <span class="bc-sep">›</span> <span>ロト7の確率・買ってみたシミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "生活", "item": "https://tooldock.github.io/category/?cat=life"}, {"@type": "ListItem", "position": 3, "name": "ロト7の確率・買ってみたシミュレーター", "item": "https://tooldock.github.io/loto7/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="container">
 
     <div class="td-banner">
-      <h1>ロト7シミュレーター</h1>
+      <h1>ロト7の確率・買ってみたシミュレーター</h1>
 
       <p class="description">
-          ロト7（1〜37から7個）を、好きな口数だけ買ったつもりで抽せんします。1回分の結果と、1万回くり返したときに黒字になった割合が分かります。等級ごとの確率と、何口買えば当たるかもまとめました。
+          ロト7の1等から6等までの当せん確率と、買う口数ごとの当たる確率が分かります。下のシミュレーターでは、実際の確率どおりに抽せんを試せます。
       </p>
     </div>
 
-    <p class="nen-link"><a href="#rule"><strong>ロト7のルール・抽せん日と、等級ごとの確率はこちら</strong></a></p>
+    <div class="odds" id="odds">
+    <h2>ロト7の当せん確率（1口300円）</h2>
+    <div class="ok-row"><label for="oddsK">買う口数</label><input type="number" id="oddsK" min="1" max="10000000" step="1" value="10" inputmode="numeric">口 <span id="oddsYen">＝ 3,000円</span></div>
+    <div class="ok-chips"><button type="button" data-k="1">1口</button><button type="button" data-k="10">10口</button><button type="button" data-k="50">50口</button><button type="button" data-k="100">100口</button><button type="button" data-k="1000">1,000口</button></div>
+    <table class="odds-t" data-price="300" data-top="1等">
+    <thead><tr><th>等級</th><th>当せん金</th><th>1口の確率</th><th><span id="oddsH">10口</span>なら</th></tr></thead>
+    <tbody>
+    <tr data-n="1" data-total="10295472"><th scope="row">1等<small>7個一致</small></th><td>7億円</td><td>10,295,472分の1</td><td class="pb">0.0001%</td></tr>
+    <tr data-n="14" data-total="10295472"><th scope="row">2等<small>6個＋ボーナス</small></th><td>6,077,700円</td><td>735,391分の1</td><td class="pb">0.0014%</td></tr>
+    <tr data-n="196" data-total="10295472"><th scope="row">3等<small>6個一致</small></th><td>50万円</td><td>52,528分の1</td><td class="pb">0.02%</td></tr>
+    <tr data-n="9135" data-total="10295472"><th scope="row">4等<small>5個一致</small></th><td>6,500円</td><td>1,127分の1</td><td class="pb">0.88%</td></tr>
+    <tr data-n="142100" data-total="10295472"><th scope="row">5等<small>4個一致</small></th><td>1,400円</td><td>72分の1</td><td class="pb">13.0%</td></tr>
+    <tr data-n="242550" data-total="10295472"><th scope="row">6等<small>3個＋ボーナス</small></th><td>1,000円</td><td>42分の1</td><td class="pb">21.2%</td></tr>
+    <tr class="any" data-n="393996" data-total="10295472"><th scope="row">どれか</th><td>-</td><td>26分の1</td><td class="pb">32.3%</td></tr>
+    </tbody></table>
+    <p class="ok-note"><span id="oddsWeek"></span><br>当せん金は理論値で、実際は回ごとに変わります。</p>
+    <p class="nen-link"><a href="#sim"><strong>ロト7を買ってみる（シミュレーター）↓</strong></a></p>
+</div>
+    <h2 id="sim">ロト7シミュレーター</h2>
     <p class="nen-link"><a href="/takarakuji/"><strong>ジャンボ宝くじやほかのくじは、宝くじシミュレーターへ</strong></a></p>
 
     <div class="form">
@@ -565,8 +594,19 @@
 
     <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>ほかの数字選択式くじ</b><br>・<a href="/loto6/">ロト6シミュレーター</a><br>・<a href="/numbers/">ナンバーズシミュレーター</a><br>・<a href="/bingo5/">ビンゴ5シミュレーター</a><br>・<a href="/tsukaikiri/">宝くじ7億円使い切りシミュレーター</a>：当たったら何に使う？</div>
 
-    <h2>使い方</h2>
-    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口300円で、最大1,000万口まで試せます。</p>
+    <h2>確率の計算方法</h2>
+    <p>37個の数字から7個を選ぶ組み合わせは、<strong>1,029万5,472通り</strong>あります。1等はそのうちの1通りだけです。ほかの等級は、「当たる組み合わせの数」を1,029万5,472通りで割って求めます。</p>
+    <div class="table-scroll"><table>
+    <thead><tr><th>等級</th><th>当たる条件</th><th>当たる組み合わせの数</th></tr></thead>
+    <tbody>
+    <tr><td>1等</td><td>本数字7個が一致</td><td class="num">1通り</td></tr>
+    <tr><td>2等</td><td>本数字6個とボーナス数字1個が一致</td><td class="num">7 × 2 ＝ 14通り</td></tr>
+    <tr><td>3等</td><td>本数字6個が一致</td><td class="num">7 × 28 ＝ 196通り</td></tr>
+    <tr><td>4等</td><td>本数字5個が一致</td><td class="num">21 × 435 ＝ 9,135通り</td></tr>
+    <tr><td>5等</td><td>本数字4個が一致</td><td class="num">35 × 4,060 ＝ 14万2,100通り</td></tr>
+    <tr><td>6等</td><td>本数字3個とボーナス数字1個か2個が一致</td><td class="num">35 × 6,930 ＝ 24万2,550通り</td></tr>
+    </tbody></table></div>
+    <p>1等から6等までを合わせると39万3,996通りで、<strong>約26分の1（3.8%）</strong>で何かが当たります。</p>
 
     <h2 id="rule">ロト7のルールと抽せん日</h2>
     <ul>
@@ -574,6 +614,9 @@
         <li>抽せんは<strong>毎週金曜日</strong>。本数字7個とボーナス数字2個が選ばれます。</li>
         <li>1等は本数字7個がすべて一致。2等は6個とボーナス数字1個、3等は6個が一致、と続きます（6等まで）。</li>
     </ul>
+
+    <h2>シミュレーターの使い方</h2>
+    <p>買う口数を入れて「抽せんする」を押します。数字は自動で選んだ扱いです。1口300円で、最大1,000万口まで試せます。</p>
 
     <h2>当せん金と確率</h2>
     <div class="table-scroll"><table>
@@ -616,6 +659,9 @@
     </p>
 
     <h2>よくある質問</h2>
+
+    <p><strong>Q. ロト7で何か当たる確率は？</strong><br>
+    A. 1等から6等までのどれかが当たる確率は、1口で約26分の1（3.8%）です。いちばん多いのは6等（1,000円）です。</p>
 
     <p><strong>Q. ロト7の1等が当たる確率は？</strong><br>
     A. 1,029万5,472分の1です。1〜37から選んだ7個が、本数字7個とすべて一致したときに当たります。</p>
@@ -661,9 +707,9 @@
 <a href="/tsukaikiri/" class="related-tool-card"><h3>宝くじ7億円使い切りシミュレーター</h3><p>年末ジャンボの7億円が当たったら何に使う？約80の買い物から選んで使い切りに挑戦。使い道レシートを画像で保存。</p></a>
 <a href="/takarakuji/" class="related-tool-card"><h3>宝くじシミュレーター</h3><p>ジャンボ・ロト・ナンバーズ・ビンゴ5を、実際の当せん確率のとおりに何枚でも買って抽せん。当せん枚数と収支、1万回くり返したときの黒字の割合が分かります。</p></a>
 <a href="/nenmatsu-jumbo/" class="related-tool-card"><h3>年末ジャンボ2026 シミュレーター</h3><p>2026年の年末ジャンボ（第1134回・1等7億円）とミニを、公式の当せん金と本数のとおりに抽せん。確率・期待値・去年との違いも。</p></a>
-<a href="/loto6/" class="related-tool-card"><h3>ロト6の確率・シミュレーター</h3><p>ロト6の1等〜5等の当せん確率と、買う口数ごとの当たる確率・期待値。確率どおりに抽せんできるシミュレーターつき（ミニロトも）。</p></a>
-<a href="/numbers/" class="related-tool-card"><h3>ナンバーズシミュレーター</h3><p>ナンバーズ3・4のストレート・ボックスを抽せん。確率と期待値、何回で当たるか。</p></a>
-<a href="/bingo5/" class="related-tool-card"><h3>ビンゴ5シミュレーター</h3><p>ビンゴ5を好きな口数だけ抽せん。ライン数ごとの確率と期待値。</p></a>
+<a href="/loto6/" class="related-tool-card"><h3>ロト6の確率・買ってみたシミュレーター</h3><p>ロト6の1等〜5等の当せん確率と、買う口数ごとの当たる確率・期待値。買ったつもりで抽せんできるシミュレーターつき（ミニロトも）。</p></a>
+<a href="/numbers/" class="related-tool-card"><h3>ナンバーズの確率・買ってみたシミュレーター</h3><p>ナンバーズ3・4のストレート・ボックスの当せん確率と期待値。買ったつもりで抽せんできるシミュレーターつき。</p></a>
+<a href="/bingo5/" class="related-tool-card"><h3>ビンゴ5の確率・買ってみたシミュレーター</h3><p>ビンゴ5の1等〜7等の当せん確率と、買う口数ごとの当たる確率・期待値。買ったつもりで抽せんできるシミュレーターつき。</p></a>
 <a href="/valentine-jumbo/" class="related-tool-card"><h3>バレンタインジャンボ2027 シミュレーター</h3><p>バレンタインジャンボとミニの発売期間・抽せん日、当せん金と確率。公式の当せん金どおりに買ったつもりで抽せんして、何枚で当たるか試せます。</p></a>
 <a href="/nenga-kuji/" class="related-tool-card"><h3>お年玉付年賀はがき2027 当せん番号チェック</h3><p>2027年用お年玉くじの抽せん日（1月25日）・賞品・確率と、年賀状の番号をまとめて照合できるチェッカー。何枚で当たるかのシミュレーターも。</p></a>
 <a href="/otoshidama/" class="related-tool-card"><h3>お年玉の相場計算2027</h3><p>子どもの年齢・学年を選ぶだけで、相場どおりのお年玉の金額と合計がわかります。用意するお札の枚数も。</p></a>
@@ -677,5 +723,26 @@
 <!-- /RELATED --></div>
 <script src="/js/related.js"></script>
 
+<script>
+/* 上の表：買う口数を変えると、等級ごとの当たる確率を計算し直す */
+(function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); }, tb = document.querySelector(".odds-t"), price = Number(tb.dataset.price);
+    var f = function (n) { return n.toLocaleString("ja-JP"); };
+    function pct(x) { return x >= 0.9995 ? "99.9%以上" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : x >= 0.0001 ? (x * 100).toFixed(2) + "%" : x >= 0.0000005 ? (x * 100).toFixed(4) + "%" : (x * 100).toFixed(5) + "%"; }
+    function yen(n) { var o = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4; return (o ? f(o) + "億" : "") + (m ? f(m) + "万" : "") + (r || !n ? f(r) : "") + "円"; }
+    function hit(r, k) { return -Math.expm1(k * Math.log1p(-Number(r.dataset.n) / Number(r.dataset.total))); }
+    function go() {
+        var k = Math.min(1e7, Math.max(1, Math.floor(Number($("oddsK").value)) || 1));
+        $("oddsH").textContent = f(k) + "口"; $("oddsYen").textContent = "＝ " + yen(k * price);
+        tb.querySelectorAll("tr[data-n]").forEach(function (r) { r.querySelector(".pb").textContent = pct(hit(r, k)); });
+        var r1 = tb.querySelector("tr[data-n]"), w = 1, y = Number(r1.dataset.total) / Number(r1.dataset.n) / (k * w * 52);
+        $("oddsWeek").textContent = "毎回の抽せん（週" + w + "回）で" + f(k) + "口ずつ買うと、" + tb.dataset.top + "が当たるのは平均で" + (y >= 1 ? "約" + (y >= 10 ? f(Math.round(y)) : y.toFixed(1)) + "年に1回です。" : "1年に約" + f(Math.round(1 / y)) + "回です。");
+    }
+    $("oddsK").addEventListener("input", go);
+    document.querySelectorAll(".ok-chips button").forEach(function (b) { b.addEventListener("click", function () { $("oddsK").value = b.dataset.k; go(); }); });
+    go();
+})();
+</script>
 </body>
 </html>
