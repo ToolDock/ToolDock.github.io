@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-24", id: "gacha", kind: "update", text: "ガチャシミュレーター：ピックアップ・SSR・SR・Rのように、段階ごとの排出率を決めて引けるように。10連で1枚確定のおまけにも対応" },
   { date: "2026-12-24", id: "gacha", kind: "update", text: "ガチャ確率計算機：欲しい枚数（完凸など）がそろう確率と回数、グラフ、2種類の天井、持っている石の計算に対応。スマホで答えがすぐ見えるようにしました" },
   { date: "2026-12-24", id: "roulette", kind: "update", text: "ルーレット3種（ふつう・イカサマ・ヒリつく）で、回った様子を動画にしてLINEなどに送れるようにしました" },
   { date: "2026-12-23", id: "mosaic", kind: "new", text: "画像モザイク加工を公開。写真やスクリーンショットの隠したい所を、なぞるだけでモザイク・ぼかし・塗りつぶしにできます" },
