@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-24", id: "roulette", kind: "update", text: "ルーレット3種（ふつう・イカサマ・ヒリつく）で、回った様子を動画にしてLINEなどに送れるようにしました" },
   { date: "2026-12-23", id: "mosaic", kind: "new", text: "画像モザイク加工を公開。写真やスクリーンショットの隠したい所を、なぞるだけでモザイク・ぼかし・塗りつぶしにできます" },
   { date: "2026-12-23", id: "genkoyosi", kind: "update", text: "原稿用紙エディタ：マスを押して、原稿用紙にそのまま書けるように。横書きの数字・英小文字を1マスに2字入れる決まりにも対応しました" },
   { date: "2026-12-23", id: "mojibake", kind: "update", text: "文字化けツール：11種類の文字化けを一度に作れるように。化け方を自動で見分けて元に戻す機能と、Excelで化けるCSVを直して保存する機能を追加。一部の文章が元に戻らない不具合も修正" },

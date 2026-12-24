@@ -286,6 +286,10 @@ A. ページを開いてから「回す」を押した回数です。設定の�
 A. 「設定を隠して、ふつうのルーレットに見せる」を押せば、画面からは分かりません。
 ただし、ページのアドレス（i_roulette）は変わらないので、アドレス欄を見せないようにしてください。</p>
 
+<p><strong>Q. 結果をLINEなどで送れますか？</strong><br>
+A. 送れます。回し終わると出る「回った様子を動画で送る」を押すと、回転から結果までが短い動画になります。
+動画にはページのアドレスも仕込みのことも出ないので、ふつうのルーレットを回したように見えます。</p>
+
 </article>
 
 <script src="/js/roulette.js"></script>
@@ -294,7 +298,7 @@ A. 「設定を隠して、ふつうのルーレットに見せる」を押せ�
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var secret = false;
-  var w = TDWheel({ canvas: $("wheel"), result: $("result"), share: { icon: "🎯", name: "ルーレット", after: $("play"), off: function () { return secret; } } });
+  var w = TDWheel({ canvas: $("wheel"), result: $("result"), share: { icon: "🎯", name: "ルーレット", after: $("play"), off: function () { return true; } } });
   var TAU = w.TAU, count = 0;
   /* 仕込み。at は何回目か（空なら毎回）、item は出す項目、chance は確率（%） */
   var rules = [{ at: "1", item: "", chance: "100" }];
