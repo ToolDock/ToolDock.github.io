@@ -169,24 +169,33 @@ def fielding_section(rows):
 # ---------------------------------------------------------------- UZRを入れて守備込みのWAR
 
 UZR_MIN_PA = 100
+# その年のUZRを見られる 1.02（DELTA社）のページ（守備のベストナインの発表。各守備位置の表へ進める）。
+# 毎年11月ごろに次の年の分が出る。分からない年はトップページ
+UZR_TOP = "https://1point02.jp/"
+UZR_PAGE = UZR_TOP + "op/gnav/column/bs/column.aspx?cid="
+UZR_CID = {2026: 54109, 2025: 54049, 2024: 53993, 2023: 53938, 2021: 53776, 2020: 53663}
 
 
 def uzr_section(rows, league):
     """見る人がUZRを入れると、その場で守備込みのWARを出す欄（動きは /player/uzr.js）。
     rows：by_pid の (年, 打者の行, 投手の行)。UZR は他社のデータなので、こちらでは持たない・載せない"""
-    opts = []
+    opts, years = [], []
     for y, b, _ in sorted(rows, key=lambda r: -r[0]):
         if not b or b["pa"] < UZR_MIN_PA or b["pos"] in ("指", "代"):
             continue
         rpw = league[str(y)][b["lg"]]["rpw"]
-        opts.append(f'<option value="{rpw:.3f},{b["war"]:.1f}">{y}年</option>')
+        opts.append(f'<option value="{rpw:.3f},{b["war"]:.1f}" data-y="{y}">{y}年</option>')
+        years.append(y)
     if not opts:
         return ""
+    y = years[0]
+    href = UZR_PAGE + str(UZR_CID[y]) if y in UZR_CID else UZR_TOP
     return ('<h2>守備を入れたWARを計算する</h2>'
             '<p>簡易WARには守備の上手さが入っていません。UZR（守備で防いだ点）を入れると、守備込みのWARが出ます。</p>'
             '<div class="uzr" id="uzr"><div class="uzr-in">'
             f'<label>シーズン<select id="uzr-y">{"".join(opts)}</select></label>'
             '<label>UZR<input id="uzr-v" type="text" inputmode="text" autocomplete="off" placeholder="例 5.2 や -3.1"></label></div>'
+            f'<p class="uzr-l"><a id="uzr-l" href="{href}" target="_blank" rel="noopener">{f"{y}年の" if y in UZR_CID else ""}UZRを1.02（DELTA社）で見る</a></p>'
             '<div class="uzr-b" role="group" aria-label="UZRが分からないとき">'
             '<span>分からないときは印象で</span>'
             '<button type="button" data-v="15">名手</button><button type="button" data-v="8">上手い</button>'
@@ -194,7 +203,7 @@ def uzr_section(rows, league):
             '<div class="uzr-out" aria-live="polite"><div><span>簡易WAR</span><b id="uzr-a"></b></div><i>→</i>'
             '<div class="on"><span>守備込みのWAR</span><b id="uzr-w">―</b></div></div>'
             '<p class="uzr-t" id="uzr-t"></p></div>'
-            '<p class="note">・UZRは同じ守備位置の平均的な選手を0として、守備で何点防いだかを表す指標です。1.02（DELTA社）などで公開されている、そのシーズンの値を入れてください。<br>'
+            '<p class="note">・UZRは同じ守備位置の平均的な選手を0として、守備で何点防いだかを表す指標です。リンク先の1.02では、守備のベストナインを選ぶ記事に各守備位置の主な選手のUZRが載っています（守った回が少ない選手は載っていないことがあります）。<br>'
             '・守備込みのWAR ＝ 簡易WAR ＋ UZR ÷ 1勝に必要な得点（年とリーグで変わり、8〜10点くらい）。球場の補正と盗塁以外の走塁は入っていません（<a href="/war/">計算方法</a>）。</p>')
 
 
@@ -207,6 +216,12 @@ UZR_JS = r"""// 選手ページの「守備を入れたWARを計算する」（n
   function num(s) {   // 全角の数字・いろいろなマイナス記号・「+」も受け付ける
     s = s.normalize("NFKC").replace(/[−‐-―ー]/g, "-").replace(/\s/g, "");
     return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : null;
+  }
+  var cid = __CID__, top = "__TOP__", page = "__PAGE__";
+  function link() {   // その年のUZRが載っているページ
+    var s = $("uzr-y"), y = s.options[s.selectedIndex].getAttribute("data-y"), a = $("uzr-l");
+    a.href = cid[y] ? page + cid[y] : top;
+    a.textContent = (cid[y] ? y + "年の" : "") + "UZRを1.02（DELTA社）で見る";
   }
   function draw() {
     var d = $("uzr-y").value.split(",").map(Number), raw = $("uzr-v").value, v = num(raw);
@@ -223,11 +238,12 @@ UZR_JS = r"""// 選手ページの「守備を入れたWARを計算する」（n
     $("uzr-t").textContent = d[1].toFixed(1) + (v < 0 ? " − " : " ＋ ") + Math.abs(v) + " ÷ " + d[0].toFixed(2) + " ＝ " + (w === 0 ? 0 : w).toFixed(1);
   }
   $("uzr-v").addEventListener("input", draw);
-  $("uzr-y").addEventListener("change", function () { $("uzr-v").value = ""; draw(); });   // UZRは年ごとの値なので消す
+  $("uzr-y").addEventListener("change", function () { $("uzr-v").value = ""; link(); draw(); });   // UZRは年ごとの値なので消す
   btns.forEach(function (b) { b.addEventListener("click", function () { $("uzr-v").value = b.dataset.v; draw(); }); });
+  link();
   draw();
 })();
-"""
+""".replace("__CID__", json.dumps({str(k): v for k, v in UZR_CID.items()})).replace("__TOP__", UZR_TOP).replace("__PAGE__", UZR_PAGE)
 
 
 # ---------------------------------------------------------------- 通算記録
@@ -355,6 +371,7 @@ ul.fa span{ font-weight:700; }
 .uzr-in{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; max-width:460px; }
 .uzr-in label{ display:flex; flex-direction:column; gap:3px; font-size:var(--fs-xs); font-weight:700; min-width:0; }
 .uzr-in select, .uzr-in input{ width:100%; min-width:0; font:inherit; font-size:16px; height:44px; box-sizing:border-box; margin:0; padding:8px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:var(--surface); color:var(--ink); }
+p.uzr-l{ margin:8px 0 0; font-size:var(--fs-s); }
 .uzr-b{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 0; font-size:var(--fs-s); }
 .uzr-b span{ flex-basis:100%; }
 .uzr-b button{ font:inherit; font-size:var(--fs-s); padding:6px 14px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:var(--surface-2); color:var(--ink); cursor:pointer; }

@@ -24,6 +24,7 @@
 <script> const CURRENT_TOOL = "player"; </script>
 <script> const BREADCRUMB_EXTRA = { name: "元木 大介", url: "/player/01103883/" }; </script>
 <script src="/player/chart.js" defer></script>
+<script src="/player/uzr.js" defer></script>
 <script src="/js/tool-data.js"></script>
 <script src="/js/head.js"></script>
 <script src="/js/analytics.js"></script>
@@ -45,6 +46,7 @@
 <p class="stamp">成績は2026年シーズン終了までの一軍公式戦です。</p>
 <div class="cards"><div class="card"><div class="k">通算</div><div class="v"><span class="nu">1205<small>試合</small></span> <span class="nu">891<small>安打</small></span></div></div><div class="card"><div class="k">本塁打</div><div class="v">66</div></div><div class="card"><div class="k">打率 / OPS</div><div class="v">.262<span class="sep">/</span>.695</div></div><div class="card"><div class="k">簡易WAR（2005年〜）</div><div class="v">0.1</div></div></div>
 <div class="story"><h2>元木 大介の経歴と成績のまとめ</h2><p>上宮高から1990年ドラフト1位で巨人に入団。プロ2年目の1992年に一軍初出場。最も活躍したのは2005年で、41試合で打率.305・0本塁打・8打点（簡易WAR 0.1）。1992〜2005年の一軍通算は1205試合891安打66本塁打378打点21盗塁、打率.262、OPS.695で簡易WARは2005年以降で0.1。最後の一軍出場となった2005年がキャリアハイだった。</p></div>
+<h2>守備を入れたWARを計算する</h2><p>簡易WARには守備の上手さが入っていません。UZR（守備で防いだ点）を入れると、守備込みのWARが出ます。</p><div class="uzr" id="uzr"><div class="uzr-in"><label>シーズン<select id="uzr-y"><option value="9.937,0.1" data-y="2005">2005年</option></select></label><label>UZR<input id="uzr-v" type="text" inputmode="text" autocomplete="off" placeholder="例 5.2 や -3.1"></label></div><p class="uzr-l"><a id="uzr-l" href="https://1point02.jp/" target="_blank" rel="noopener">UZRを1.02（DELTA社）で見る</a></p><div class="uzr-b" role="group" aria-label="UZRが分からないとき"><span>分からないときは印象で</span><button type="button" data-v="15">名手</button><button type="button" data-v="8">上手い</button><button type="button" data-v="0">平均</button><button type="button" data-v="-8">苦手</button></div><div class="uzr-out" aria-live="polite"><div><span>簡易WAR</span><b id="uzr-a"></b></div><i>→</i><div class="on"><span>守備込みのWAR</span><b id="uzr-w">―</b></div></div><p class="uzr-t" id="uzr-t"></p></div><p class="note">・UZRは同じ守備位置の平均的な選手を0として、守備で何点防いだかを表す指標です。リンク先の1.02では、守備のベストナインを選ぶ記事に各守備位置の主な選手のUZRが載っています（守った回が少ない選手は載っていないことがあります）。<br>・守備込みのWAR ＝ 簡易WAR ＋ UZR ÷ 1勝に必要な得点（年とリーグで変わり、8〜10点くらい）。球場の補正と盗塁以外の走塁は入っていません（<a href="/war/">計算方法</a>）。</p>
 <h2>プロフィール</h2><dl class="prof"><dt>読み</dt><dd>もとき・だいすけ</dd><dt>所属</dt><dd>巨人（2005年まで）</dd><dt>投打</dt><dd>右投右打</dd><dt>身長／体重</dt><dd>180cm／83kg</dd><dt>生年月日</dt><dd>1971年12月30日</dd><dt>経歴</dt><dd>上宮高</dd><dt>ドラフト</dt><dd>1990年ドラフト1位</dd><dt>在籍</dt><dd>1991〜2005 巨人、2019〜2023 巨人</dd></dl>
 <h2>通算記録の節目</h2><p>現役で到達した節目：1000試合</p>
 <h2>年度別の推移</h2><div class="trend" data-kind="b" data-rows="[[1992,null,0.535],[1993,null,0.701],[1994,null,0.709],[1995,null,0.654],[1996,null,0.672],[1997,null,0.722],[1998,null,0.799],[1999,null,0.626],[2000,null,0.724],[2001,null,0.771],[2002,null,0.649],[2003,null,0.547],[2004,null,0.604],[2005,0.1,0.705]]"><figure class="tchart" data-series="war"><figcaption>簡易WAR</figcaption></figure><figure class="tchart" data-series="val"><figcaption>OPS<span>（50打席以上の年）</span></figcaption></figure></div>
