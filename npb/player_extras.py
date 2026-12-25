@@ -232,6 +232,11 @@ def uzr_section(rows, league):
             '・守備込みのWAR ＝ 簡易WAR ＋ UZR ÷ 1勝に必要な得点（年とリーグで変わり、8〜10点くらい）。球場の補正と盗塁以外の走塁は入っていません（<a href="/war/">計算方法</a>）。</p>')
 
 
+# WAR計算ツール（/war/）も同じ一覧を使う
+UZR_DATA_JS = ("// 1.02（DELTA社）のUZRの記事の番号。npb/player_extras.py の UZR_CID から書き出す（/war/ で使う）\n"
+               "window.UZR_LINKS = " + json.dumps({"page": UZR_PAGE, "list": UZR_LIST, "pos": UZR_POS,
+                                                  "cid": {str(k): v for k, v in UZR_CID.items()}}, ensure_ascii=False) + ";\n")
+
 UZR_JS = r"""// 選手ページの「守備を入れたWARを計算する」（npb/build_players.py が書き出す）。
 (function () {
   "use strict";

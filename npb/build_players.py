@@ -1401,6 +1401,7 @@ def main(argv=None):
     (out / "search.js").write_text(SEARCH_JS, encoding="utf-8")
     (out / "chart.js").write_text(CHART_JS, encoding="utf-8")
     (out / "uzr.js").write_text(px.UZR_JS, encoding="utf-8")
+    (out / "uzr-data.js").write_text(px.UZR_DATA_JS, encoding="utf-8")
     keep = {"season": latest, "final": final, "as_of": as_of} if full else \
         {k: built[k] for k in ("season", "final", "as_of")}
     built_path.write_text(json.dumps({**keep, "pids": pids,
