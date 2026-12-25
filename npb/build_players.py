@@ -609,7 +609,7 @@ def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, 
 
 
 def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_of_text, final, related="", fld=None,
-                  cur=None, cur_year=None, titles=None, devs=None, latest=None):
+                  cur=None, cur_year=None, titles=None, devs=None, latest=None, fld_ranks=None):
     """cur：球団の選手一覧で、いま在籍している球団と育成か (球団, 育成か)。退団・引退していれば None。
     cur_year：その選手一覧の年度（一覧が無いときは None で、成績だけで判断する）"""
     name = disp(person["name"])
@@ -727,6 +727,9 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
     if dev_text:
         story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
     body.insert(2, story_html)
+    fr_html = px.fielding_section(fld_ranks) if kind != "p" else ""
+    if fr_html:
+        body.insert(3, fr_html)
     # ほかのサイトに無い情報：偏差値・通算記録の節目・FA権の目安
     active = bool(cur) if cur_year else last >= (latest or last)
     dev_html, _ = px.devs_section(name, kind, devs)
@@ -1326,6 +1329,11 @@ def main(argv=None):
     people, by_pid, picks, profiles, stores, last_season, fielding = load(data, league)
     titles = load_titles(data, people)
     devs = px.load_devs(data, league)
+    team_games = {}
+    for f in data.glob("season_*.json"):
+        st = json.loads(f.read_text(encoding="utf-8"))
+        team_games[st["year"]] = max(t.get("games") or 0 for t in st["teams"].values()) or 143
+    fld_ranks = px.load_fld_ranks(fielding, by_pid, team_games)
     as_of = st_latest.get("as_of") or f"{latest}-12-31"
     d = datetime.strptime(as_of, "%Y-%m-%d")
     as_of_text = f"{d.year}年{d.month}月{d.day}日" if not final else f"{latest}年シーズン終了"
@@ -1378,7 +1386,7 @@ def main(argv=None):
         html_text = render_player(pid, person, people.display(pid), seen, bat, pit, picks.get(pid, []),
                                   profile, as_of_text, final, related_html(pid, entries, data, picks),
                                   fielding.get(pid), people.current.get(pid), people.current_year, titles.get(pid),
-                                  devs.get(pid), latest)
+                                  devs.get(pid), latest, fld_ranks.get(pid))
         d_ = out / pid
         d_.mkdir(exist_ok=True)
         (d_ / "index.html").write_text(html_text, encoding="utf-8")
