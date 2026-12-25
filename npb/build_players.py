@@ -609,7 +609,7 @@ def career_story(name, kind, bat, pit, picks, prof, person, titles, war, first, 
 
 
 def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_of_text, final, related="", fld=None,
-                  cur=None, cur_year=None, titles=None, devs=None, latest=None, fld_ranks=None):
+                  cur=None, cur_year=None, titles=None, devs=None, latest=None, fld_ranks=None, uzr_html=""):
     """cur：球団の選手一覧で、いま在籍している球団と育成か (球団, 育成か)。退団・引退していれば None。
     cur_year：その選手一覧の年度（一覧が無いときは None で、成績だけで判断する）"""
     name = disp(person["name"])
@@ -730,6 +730,8 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
     fr_html = px.fielding_section(fld_ranks) if kind != "p" else ""
     if fr_html:
         body.insert(3, fr_html)
+    if kind != "p" and uzr_html:
+        body.insert(4 if fr_html else 3, uzr_html)
     # ほかのサイトに無い情報：偏差値・通算記録の節目・FA権の目安
     active = bool(cur) if cur_year else last >= (latest or last)
     dev_html, _ = px.devs_section(name, kind, devs)
@@ -762,6 +764,8 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
     crumb = f'<script> const BREADCRUMB_EXTRA = {{ name: "{esc(name)}", url: "/player/{pid}/" }}; </script>'
     if trend:
         crumb += '\n<script src="/player/chart.js" defer></script>'
+    if kind != "p" and uzr_html:
+        crumb += '\n<script src="/player/uzr.js" defer></script>'
     # 見出しの帯は、いまの球団（引退・退団した選手は最後の球団）の色にし、名前の横に球団名を添える
     h1_html = (f'{name}<span class="team">{esc(team_now)}</span>'
                + (f"<span class='kana'>{esc(kana)}</span>" if kana else ""))
@@ -1386,7 +1390,7 @@ def main(argv=None):
         html_text = render_player(pid, person, people.display(pid), seen, bat, pit, picks.get(pid, []),
                                   profile, as_of_text, final, related_html(pid, entries, data, picks),
                                   fielding.get(pid), people.current.get(pid), people.current_year, titles.get(pid),
-                                  devs.get(pid), latest, fld_ranks.get(pid))
+                                  devs.get(pid), latest, fld_ranks.get(pid), px.uzr_section(by_pid[pid], league))
         d_ = out / pid
         d_.mkdir(exist_ok=True)
         (d_ / "index.html").write_text(html_text, encoding="utf-8")
@@ -1396,6 +1400,7 @@ def main(argv=None):
     (out / "players.json").write_text(search_data(entries, latest), encoding="utf-8")
     (out / "search.js").write_text(SEARCH_JS, encoding="utf-8")
     (out / "chart.js").write_text(CHART_JS, encoding="utf-8")
+    (out / "uzr.js").write_text(px.UZR_JS, encoding="utf-8")
     keep = {"season": latest, "final": final, "as_of": as_of} if full else \
         {k: built[k] for k in ("season", "final", "as_of")}
     built_path.write_text(json.dumps({**keep, "pids": pids,
