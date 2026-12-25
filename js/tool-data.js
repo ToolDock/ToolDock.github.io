@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-25", id: "war", kind: "update", text: "WAR計算ツールに、選んだ年と守備位置のUZRを調べられるリンクを追加" },
   { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備を入れたWARを計算する」を追加（UZRを入れると守備込みのWARがその場で出る。野手871人）" },
   { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備の記録と順位」を追加（補殺・刺殺・守備率・WARが同じ守備位置の選手の中で何位か。野手542人）" },
   { date: "2026-12-24", id: "mylife-mvp", kind: "update", text: "【マイライフ】オールスターMVPの副賞：車を買えるディーラーがある地域を追加" },

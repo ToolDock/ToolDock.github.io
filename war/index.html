@@ -128,6 +128,7 @@ details.adv summary{ cursor:pointer; font-size:0.86rem; font-weight:700; color:v
 .stats .lg{ font-size:0.7rem; color:var(--ink-mute); }
 
 .warn{ font-size:0.86rem; color:var(--minus); margin:0 0 10px; }
+.uzr-l{ margin:10px 0 0; font-size:0.84rem; line-height:1.7; }
 .note{ margin-top:10px; font-size:0.84rem; color:var(--ink-mute); }
 
 /* ── 解説 ───────────────────────────── */
@@ -250,6 +251,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
                 <div class="field"><label for="b_fld">守備の得点（UZRなど）</label><input id="b_fld" type="number" step="0.1" inputmode="decimal" placeholder="0"><span class="hint">UZRが分からない場合は選択肢から主観でお選びください</span></div>
                 <div class="field"><label for="b_ubr">盗塁以外の走塁（UBR）</label><input id="b_ubr" type="number" step="0.1" inputmode="decimal" placeholder="0"><span class="hint">公開値があれば。無ければ0</span></div>
             </div>
+            <p class="uzr-l">UZRを調べる（1.02・DELTA社）：<span id="uzr_l"></span></p>
         </fieldset>
     </div>
 
@@ -491,6 +493,7 @@ A. 保存も送信もされません。計算はすべてブラウザの中で�
 
 </div>
 
+<script src="/player/uzr-data.js"></script>
 <script>
 "use strict";
 
@@ -768,7 +771,32 @@ function renderPitcher(){
     result.innerHTML = html;
 }
 
+/* 選んだ年と守備位置のUZRの表が載っている記事（1.02・DELTA社）へのリンク。番号の一覧は /player/uzr-data.js */
+var UZR_KEY = { C:"捕", "1B":"一", "2B":"二", "3B":"三", SS:"遊", LF:"左", CF:"中", RF:"右" };
+function drawUzrLinks(){
+    var U = window.UZR_LINKS, box = $("uzr_l"), row = box.parentNode;
+    var y = $("league").value.split(":")[0], c = U && U.cid[y];   // 「時代の平均」のときは年が無い
+    var keys = [$("b_pos").value, $("b_pos2").value].map(function(k){ return UZR_KEY[k]; })
+        .filter(function(k, i, a){ return k && a.indexOf(k) === i; });
+    row.hidden = !U || !keys.length;
+    if (row.hidden) return;
+    var out = [], rest = false;
+    if (!c) out.push([U.list, "守備の記事の一覧"]);
+    else {
+        keys.forEach(function(k){ if (c[k]) out.push([U.page + c[k], y + "年の" + U.pos[k]]); else rest = true; });
+        if (rest) out.push([U.page + c["発"], y + "年の受賞者の発表"]);
+    }
+    box.textContent = "";
+    out.forEach(function(o, i){
+        var a = document.createElement("a");
+        a.href = o[0]; a.target = "_blank"; a.rel = "noopener"; a.textContent = o[1];
+        if (i) box.appendChild(document.createTextNode("・"));
+        box.appendChild(a);
+    });
+}
+
 function render(){
+    drawUzrLinks();
     if (calc.dataset.kind === "pitcher") renderPitcher();
     else renderBatter();
 }
