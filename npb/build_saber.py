@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_magic import JST  # noqa: E402
 from people import People  # noqa: E402
+from player_extras import uzr_links_all  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template_saber.html"
@@ -284,6 +285,8 @@ def render(year, as_of, final, batters, pitchers, years):
     return (tpl.replace("{{DESCRIPTION}}", html.escape(desc, quote=True))
                .replace("{{STAMP}}", html.escape(stamp))
                .replace("{{YEAR}}", str(year))
+               .replace("{{UZR_YEAR}}", str(uzr_links_all(year)[0]))
+               .replace("{{UZR_LINKS}}", uzr_links_all(year)[1])
                .replace("{{YEAR_OPTIONS}}", opts)
                .replace("{{UPDATED}}", datetime.now(JST).strftime("%Y年%-m月%-d日 %H:%M"))
                .replace("{{TOP_TABLES}}", "\n".join(blocks)))

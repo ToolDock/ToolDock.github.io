@@ -186,6 +186,12 @@ UZR_CID = {
 UZR_POS = {"捕": "捕手", "一": "一塁手", "二": "二塁手", "三": "三塁手", "遊": "遊撃手", "左": "左翼手", "中": "中堅手", "右": "右翼手"}
 
 
+def uzr_links_all(y):
+    """y年以前でいちばん新しい年の、全部の守備位置の記事へのリンク → (年, html)"""
+    y = max((k for k in UZR_CID if k <= y), default=max(UZR_CID))
+    return y, "・".join(uzr_links(y, k) for k in "捕一二三遊左中右")
+
+
 def uzr_links(y, pos):
     """その年・守備位置のUZRが載っている記事へのリンク（/player/uzr.js の links と同じ形）"""
     a = '<a href="{}" target="_blank" rel="noopener">{}</a>'
@@ -216,7 +222,7 @@ def uzr_section(rows, league):
     if not opts:
         return ""
     return ('<h2>守備を入れたWARを計算する</h2>'
-            '<p>簡易WARには守備の上手さが入っていません。UZR（守備で防いだ点）を入れると、守備込みのWARが出ます。</p>'
+            '<p>簡易WARには守備の上手さが入っていません。UZR（守備で防いだ点）を入れると、守備込みのWARが出ます。著作権の関係でUZRの値はこのサイトに載せられないので、下のリンク先を参考にして入れてください。</p>'
             '<div class="uzr" id="uzr"><div class="uzr-in">'
             f'<label>シーズン<select id="uzr-y">{"".join(opts)}</select></label>'
             '<label>UZR<input id="uzr-v" type="text" inputmode="text" autocomplete="off" placeholder="例 5.2 や -3.1"></label></div>'
