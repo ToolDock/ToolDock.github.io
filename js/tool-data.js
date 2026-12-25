@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備の記録と順位」を追加（補殺・刺殺・守備率・WARが同じ守備位置の選手の中で何位か。野手542人）" },
   { date: "2026-12-24", id: "mylife-mvp", kind: "update", text: "【マイライフ】オールスターMVPの副賞：車を買えるディーラーがある地域を追加" },
   { date: "2026-12-24", id: "mylife-choshi", kind: "update", text: "【マイライフ】調子の上げ方：不調と絶不調の違い（発動する特殊能力の数・ミートカーソルの大きさ）を、並べた写真で追加" },
   { date: "2026-12-24", id: "mylife-choshi", kind: "update", text: "【マイライフ】調子の上げ方：「ランダム」の説明を訂正（波があるのは「調子バイオリズム」だけで、「ランダム」は完全にランダム）" },

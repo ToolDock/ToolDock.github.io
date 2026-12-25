@@ -92,8 +92,8 @@ def devs_section(name, kind, dv):
              f"<div class='tbl-wrap'><table class='stats dev'><thead><tr><th>年度</th><th class='tm'>球団</th>{head}</tr></thead>"
              f"<tbody>{''.join(body)}</tbody></table></div>"
              f'<p class="note">・偏差値は同じ年・同じリーグで{unit}に到達した選手の中で計算しています（50が平均、70以上は青字）。'
-             + ('小さいほど良い成績（防御率・WHIP）は、高いほど良いにそろえています。' if kind == "p" else "") + '<br>'
-             f'・下の小さい数字は、その年の成績とリーグ内の順位です。'
+             + ('小さいほど良い成績（防御率・WHIP）は高いほど良いにそろえています。' if kind == "p" else "") + '<br>'
+             f'・下の小さい数字はその年の成績とリーグ内の順位です。'
              f'<a href="/hensachi/?{"kind=pit&amp;" if kind == "p" else ""}name={esc(q)}">偏差値ランキングで見る</a></p>')
     return html_, text
 
@@ -209,7 +209,7 @@ def milestones_section(kind, bat, pit, t_bat, t_pit, active, latest):
         out.append(f'<p>{"到達した節目" if active else "現役で到達した節目"}：{esc("・".join(done))}</p>')
     if todo:
         out.append('<p class="note">・通算はNPB一軍の公式戦（2004年以前はNPB公式の記録）です。名球会の日米通算とは違います。'
-                   '見込みは、直近のペースが続いた場合の目安です。<a href="/milestone/">記録達成カウントダウン</a></p>')
+                   '見込みは直近のペースが続いた場合の目安です。<a href="/milestone/">記録達成カウントダウン</a></p>')
     return "".join(out)
 
 
@@ -265,12 +265,12 @@ def fa_section(name, kind, bat, pit, prof, picks, active, foreign, cur_year):
         else:
             lines.append(f"<li><b>{label}</b>（{need}シーズン）：<span>あと約{left}日（約{left / FA_DAYS:.1f}シーズン）</span></li>")
     head = (f"{join}年のドラフトで{route}で、国内FA権は{domestic}シーズン、海外FA権は9シーズンの"
-            f"出場選手登録で取得できます。一軍の出場から推し量った登録は、これまでに約{credit:.1f}シーズン（約{days}日）です。")
+            f"出場選手登録で取得できます。一軍の出場から推し量った登録はこれまでに約{credit:.1f}シーズン（約{days}日）です。")
     return (f'<h2>FA権の取得の目安</h2><p>{esc(head)}</p><ul class="fa">{"".join(lines)}</ul>'
-            '<p class="note">・FA権は、出場選手登録の日数（145日で1シーズン）で決まります。登録日数は公表されていないため、'
+            '<p class="note">・FA権は出場選手登録の日数（145日で1シーズン）で決まります。登録日数は公表されていないため'
             '一軍の出場試合数・登板数から推し量った目安です（野手は110試合、投手は45登板か120投球回で1シーズン分とみなしています）。'
             '実際の日数とはずれることがあります。<br>'
-            '・すでにFA権を行使した選手は、再取得までの年数が別に決まっているため、この目安は当てはまりません。</p>')
+            '・すでにFA権を行使した選手は再取得までの年数が別に決まっているため、この目安は当てはまりません。</p>')
 
 
 CSS = """
