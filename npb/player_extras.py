@@ -169,33 +169,58 @@ def fielding_section(rows):
 # ---------------------------------------------------------------- UZRを入れて守備込みのWAR
 
 UZR_MIN_PA = 100
-# その年のUZRを見られる 1.02（DELTA社）のページ（守備のベストナインの発表。各守備位置の表へ進める）。
-# 毎年11月ごろに次の年の分が出る。分からない年はトップページ
-UZR_TOP = "https://1point02.jp/"
-UZR_PAGE = UZR_TOP + "op/gnav/column/bs/column.aspx?cid="
-UZR_CID = {2026: 54109, 2025: 54049, 2024: 53993, 2023: 53938, 2021: 53776, 2020: 53663}
+# その年のUZRの表が載っている 1.02（DELTA社）の記事（守備のベストナイン）の番号。守備位置ごとに1本ある。
+# 「発」は受賞者の発表ページ（UZRの表は無い）で、守備位置の記事の番号が分からないときだけ使う。
+# 毎年11月〜12月に次の年の分が出るので足す。2019年以前は記事の一覧へつなぐ
+UZR_PAGE = "https://1point02.jp/op/gnav/column/bs/column.aspx?cid="
+UZR_LIST = "https://1point02.jp/op/gnav/column/bs/column_archive.aspx?type=tag&word=1.02+FIELDING+AWARDS"
+UZR_CID = {
+    2026: {"捕": 54118, "一": 54117, "二": 54115, "三": 54114, "遊": 54113, "左": 54112, "中": 54111, "右": 54110},
+    2025: {"捕": 54051, "一": 54052, "二": 54053, "三": 54054, "遊": 54055, "左": 54056, "中": 54057, "右": 54058},
+    2024: {"捕": 54003, "一": 54002, "二": 54001, "三": 54000, "遊": 53998, "左": 53997, "中": 53996, "右": 53995},
+    2023: {"捕": 53940, "一": 53941, "二": 53942, "三": 53943, "遊": 53944, "左": 53945, "中": 53946, "右": 53947},
+    2022: {"一": 53879, "二": 53882, "三": 53883, "遊": 53884, "左": 53885, "中": 53886, "発": 53878},
+    2021: {"捕": 53779, "一": 53781, "二": 53780, "三": 53783, "遊": 53777, "左": 53778, "中": 53784, "発": 53776},
+    2020: {"捕": 53669, "一": 53670, "二": 53673, "三": 53664, "遊": 53671, "左": 53668, "中": 53674, "発": 53663},
+}
+UZR_POS = {"捕": "捕手", "一": "一塁手", "二": "二塁手", "三": "三塁手", "遊": "遊撃手", "左": "左翼手", "中": "中堅手", "右": "右翼手"}
+
+
+def uzr_links(y, pos):
+    """その年・守備位置のUZRが載っている記事へのリンク（/player/uzr.js の links と同じ形）"""
+    a = '<a href="{}" target="_blank" rel="noopener">{}</a>'
+    c = UZR_CID.get(y)
+    if not c:
+        return a.format(esc(UZR_LIST), "守備の記事の一覧")
+    out, rest = [], False
+    for k in ("左中右" if pos == "外" else pos):
+        if k in c:
+            out.append(a.format(UZR_PAGE + str(c[k]), UZR_POS[k]))
+        else:
+            rest = True
+    if rest:
+        out.append(a.format(UZR_PAGE + str(c["発"]), "受賞者の発表"))
+    return "・".join(out)
 
 
 def uzr_section(rows, league):
     """見る人がUZRを入れると、その場で守備込みのWARを出す欄（動きは /player/uzr.js）。
     rows：by_pid の (年, 打者の行, 投手の行)。UZR は他社のデータなので、こちらでは持たない・載せない"""
-    opts, years = [], []
+    opts, first = [], None
     for y, b, _ in sorted(rows, key=lambda r: -r[0]):
         if not b or b["pa"] < UZR_MIN_PA or b["pos"] in ("指", "代"):
             continue
         rpw = league[str(y)][b["lg"]]["rpw"]
-        opts.append(f'<option value="{rpw:.3f},{b["war"]:.1f}" data-y="{y}">{y}年</option>')
-        years.append(y)
+        opts.append(f'<option value="{rpw:.3f},{b["war"]:.1f}" data-y="{y}" data-p="{esc(b["pos"])}">{y}年</option>')
+        first = first or (y, b["pos"])
     if not opts:
         return ""
-    y = years[0]
-    href = UZR_PAGE + str(UZR_CID[y]) if y in UZR_CID else UZR_TOP
     return ('<h2>守備を入れたWARを計算する</h2>'
             '<p>簡易WARには守備の上手さが入っていません。UZR（守備で防いだ点）を入れると、守備込みのWARが出ます。</p>'
             '<div class="uzr" id="uzr"><div class="uzr-in">'
             f'<label>シーズン<select id="uzr-y">{"".join(opts)}</select></label>'
             '<label>UZR<input id="uzr-v" type="text" inputmode="text" autocomplete="off" placeholder="例 5.2 や -3.1"></label></div>'
-            f'<p class="uzr-l"><a id="uzr-l" href="{href}" target="_blank" rel="noopener">{f"{y}年の" if y in UZR_CID else ""}UZRを1.02（DELTA社）で見る</a></p>'
+            f'<p class="uzr-l">UZRを調べる（1.02・DELTA社）：<span id="uzr-l">{uzr_links(*first)}</span></p>'
             '<div class="uzr-b" role="group" aria-label="UZRが分からないとき">'
             '<span>分からないときは印象で</span>'
             '<button type="button" data-v="15">名手</button><button type="button" data-v="8">上手い</button>'
@@ -203,7 +228,7 @@ def uzr_section(rows, league):
             '<div class="uzr-out" aria-live="polite"><div><span>簡易WAR</span><b id="uzr-a"></b></div><i>→</i>'
             '<div class="on"><span>守備込みのWAR</span><b id="uzr-w">―</b></div></div>'
             '<p class="uzr-t" id="uzr-t"></p></div>'
-            '<p class="note">・UZRは同じ守備位置の平均的な選手を0として、守備で何点防いだかを表す指標です。リンク先の1.02では、守備のベストナインを選ぶ記事に各守備位置の主な選手のUZRが載っています（守った回が少ない選手は載っていないことがあります）。<br>'
+            '<p class="note">・UZRは同じ守備位置の平均的な選手を0として、守備で何点防いだかを表す指標です。リンク先は1.02の守備のベストナインの記事で、その守備位置を500イニング以上守った選手の表があります（捕手はUZRではなく守備評価の合計）。<br>'
             '・守備込みのWAR ＝ 簡易WAR ＋ UZR ÷ 1勝に必要な得点（年とリーグで変わり、8〜10点くらい）。球場の補正と盗塁以外の走塁は入っていません（<a href="/war/">計算方法</a>）。</p>')
 
 
@@ -217,11 +242,19 @@ UZR_JS = r"""// 選手ページの「守備を入れたWARを計算する」（n
     s = s.normalize("NFKC").replace(/[−‐-―ー]/g, "-").replace(/\s/g, "");
     return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : null;
   }
-  var cid = __CID__, top = "__TOP__", page = "__PAGE__";
-  function link() {   // その年のUZRが載っているページ
-    var s = $("uzr-y"), y = s.options[s.selectedIndex].getAttribute("data-y"), a = $("uzr-l");
-    a.href = cid[y] ? page + cid[y] : top;
-    a.textContent = (cid[y] ? y + "年の" : "") + "UZRを1.02（DELTA社）で見る";
+  var cid = __CID__, name = __POS__, page = "__PAGE__", list = "__LIST__";
+  function links() {   // その年・守備位置のUZRが載っている記事
+    var s = $("uzr-y"), o = s.options[s.selectedIndex], c = cid[o.getAttribute("data-y")], p = o.getAttribute("data-p"), box = $("uzr-l"), rest = false;
+    box.textContent = "";
+    function add(url, text) {
+      var a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = text;
+      if (box.firstChild) box.appendChild(document.createTextNode("・"));
+      box.appendChild(a);
+    }
+    if (!c) { add(list, "守備の記事の一覧"); return; }
+    (p === "外" ? "左中右" : p).split("").forEach(function (k) { if (c[k]) add(page + c[k], name[k]); else rest = true; });
+    if (rest) add(page + c["発"], "受賞者の発表");
   }
   function draw() {
     var d = $("uzr-y").value.split(",").map(Number), raw = $("uzr-v").value, v = num(raw);
@@ -238,12 +271,12 @@ UZR_JS = r"""// 選手ページの「守備を入れたWARを計算する」（n
     $("uzr-t").textContent = d[1].toFixed(1) + (v < 0 ? " − " : " ＋ ") + Math.abs(v) + " ÷ " + d[0].toFixed(2) + " ＝ " + (w === 0 ? 0 : w).toFixed(1);
   }
   $("uzr-v").addEventListener("input", draw);
-  $("uzr-y").addEventListener("change", function () { $("uzr-v").value = ""; link(); draw(); });   // UZRは年ごとの値なので消す
+  $("uzr-y").addEventListener("change", function () { $("uzr-v").value = ""; links(); draw(); });   // UZRは年ごとの値なので消す
   btns.forEach(function (b) { b.addEventListener("click", function () { $("uzr-v").value = b.dataset.v; draw(); }); });
-  link();
   draw();
 })();
-""".replace("__CID__", json.dumps({str(k): v for k, v in UZR_CID.items()})).replace("__TOP__", UZR_TOP).replace("__PAGE__", UZR_PAGE)
+""".replace("__CID__", json.dumps({str(k): v for k, v in UZR_CID.items()}, ensure_ascii=False)).replace(
+    "__POS__", json.dumps(UZR_POS, ensure_ascii=False)).replace("__PAGE__", UZR_PAGE).replace("__LIST__", UZR_LIST)
 
 
 # ---------------------------------------------------------------- 通算記録
