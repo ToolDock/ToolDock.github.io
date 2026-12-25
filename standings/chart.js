@@ -32,7 +32,7 @@
   function streakText(s) { return s >= 2 ? s + "連勝" : s <= -2 ? (-s) + "連敗" : ""; }
   function jdate(d) { var p = d.split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
 
-  // 描く大きさは、表示される幅に合わせる（1単位＝1px。スマホでも文字が小さくならない）。
+  // 描く大きさは表示される幅に合わせる（1単位＝1px。スマホでも文字が小さくならない）。
   // 縦横の比は standings.css の .chart の aspect-ratio と同じにする
   var charts = [];
   var teamsByLg = {};
@@ -58,7 +58,7 @@
       var fs = narrow ? 11 : 12;
       var L = 36, R = narrow ? 92 : 118, T = 12, B = 26;
       // 縦の目盛りは、その日までに出た貯金の幅に合わせて動かす（開幕のころは差が小さいので拡大して見せる）。
-      // pmin・pmax は、その日までの全球団の貯金の最小・最大
+      // pmin・pmax はその日までの全球団の貯金の最小・最大
       var pmin = [], pmax = [], mn = 0, mx = 0;
       for (var d = 0; d < D; d++) {
         teams.forEach(function (t) { if (d >= t.start) { var x = t.v[d][0] - t.v[d][1]; mn = Math.min(mn, x); mx = Math.max(mx, x); } });
@@ -70,7 +70,7 @@
       function Y(v) { return T + (c.hi - v) / (c.hi - c.lo) * (H - T - B); }
 
       var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": fig.getAttribute("aria-label") });
-      // 目盛り（貯金と月の頭）は、縦横の範囲が変わるので描くたびに作り直す
+      // 目盛り（貯金と月の頭）は縦横の範囲が変わるので描くたびに作り直す
       c.grid = el("g", {});
       svg.appendChild(c.grid);
       c.months = [];
@@ -111,7 +111,7 @@
 
   function drawGrid(c) {
     c.grid.textContent = "";
-    // 月の頭の線と名前。その日までに来た月だけ。名前は、次の月と近すぎるときは出さない
+    // 月の頭の線と名前。その日までに来た月だけ。名前は次の月と近すぎるときは出さない
     var shown = c.months.filter(function (mo) { return mo.i <= c.xmax; });
     shown.forEach(function (mo, n) {
       var x = c.X(mo.i);
@@ -129,7 +129,7 @@
     }
   }
 
-  // dt（秒）があるときは、縦の範囲をなめらかに追いかける。無いとき（最初・つまみを動かしたとき）はすぐ合わせる
+  // dt（秒）があるときは縦の範囲をなめらかに追いかける。無いとき（最初・つまみを動かしたとき）はすぐ合わせる
   var MIN_DAYS = 7;    // 開幕直後に1日が横いっぱいに広がりすぎないよう、横は最低でも1週間ぶん見せる
 
   function draw(k, dt) {
@@ -140,7 +140,7 @@
       if (dt) {
         var a = Math.min(1, dt * 5);
         c.lo += (tg[0] - c.lo) * a; c.hi += (tg[1] - c.hi) * a;
-        // なめらかに追いかけても、描いた線がはみ出すことはないようにする
+        // なめらかに追いかけても描いた線がはみ出すことはないようにする
         var j = Math.min(D - 1, i + 1);
         var visLo = Math.min(0, c.pmin[i] + (c.pmin[j] - c.pmin[i]) * f), visHi = Math.max(0, c.pmax[i] + (c.pmax[j] - c.pmax[i]) * f);
         c.lo = Math.min(c.lo, visLo - 0.5); c.hi = Math.max(c.hi, visHi + 0.5);
