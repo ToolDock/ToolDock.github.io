@@ -92,10 +92,78 @@ def devs_section(name, kind, dv):
              f"<div class='tbl-wrap'><table class='stats dev'><thead><tr><th>年度</th><th class='tm'>球団</th>{head}</tr></thead>"
              f"<tbody>{''.join(body)}</tbody></table></div>"
              f'<p class="note">・偏差値は同じ年・同じリーグで{unit}に到達した選手の中で計算しています（50が平均、70以上は青字）。'
-             + ('小さいほど良い成績（防御率・WHIP）は、高いほど良いにそろえています。' if kind == "p" else "") + '<br>'
-             f'・下の小さい数字は、その年の成績とリーグ内の順位です。'
+             + ('小さいほど良い成績（防御率・WHIP）は高いほど良いにそろえています。' if kind == "p" else "") + '<br>'
+             f'・下の小さい数字はその年の成績とリーグ内の順位です。'
              f'<a href="/hensachi/?{"kind=pit&amp;" if kind == "p" else ""}name={esc(q)}">偏差値ランキングで見る</a></p>')
     return html_, text
+
+
+# ---------------------------------------------------------------- 守備の記録と順位
+
+def load_fld_ranks(fielding, by_pid, games):
+    """pid → [守備の順位の行]。同じ年に12球団でその位置を半分以上の試合で守った選手どうしで比べる。
+    fielding：build_players.load_fielding の結果、games：{年: チームの試合数（最大）}"""
+    war = {(pid, y): b for pid, rows in by_pid.items() for y, b, _ in rows if b}
+    pool = {}
+    for pid, rows in fielding.items():
+        for r in rows:
+            n = r["po"] + r["a"] + r["e"]
+            if n and r["g"] * 2 >= games.get(r["y"], 143):
+                b = war.get((pid, r["y"])) or {}
+                pool.setdefault((r["y"], r["pos"]), []).append(
+                    dict(r, pid=pid, pct=(r["po"] + r["a"]) / n, war=b.get("war"), tg=b.get("g"),
+                         full=b.get("g") == games.get(r["y"])))
+    out = {}
+    for (y, pos), rows in pool.items():
+        for r in rows:
+            r["n"] = len(rows)
+            for k in ("po", "a", "dp", "pb", "pct", "war"):
+                if r[k] is None:
+                    r["r_" + k] = None
+                elif k == "pb":
+                    r["r_" + k] = 1 + sum(q[k] < r[k] for q in rows)
+                else:
+                    r["r_" + k] = 1 + sum(q[k] is not None and q[k] > r[k] for q in rows)
+            out.setdefault(r["pid"], []).append(r)
+    return out
+
+
+def fielding_section(rows):
+    """→ html（半分以上の試合で守ったシーズンが無ければ ""）"""
+    if not rows:
+        return ""
+    rows = sorted(rows, key=lambda r: (-r["y"], -r["g"]))
+    r = rows[0]
+    catcher = any(x["pos"] == "捕手" for x in rows)
+    cols = [("a", "補殺", 0), ("po", "刺殺", 0), ("dp", "併殺", 0)] + ([("pb", "捕逸", 0)] if catcher else []) \
+        + [("pct", "守備率", 3), ("war", "簡易WAR", 1)]
+    # 文章には上位3位までの項目だけを、順位の高い順に書く
+    good = {}
+    for k, label, d in cols[:-1]:
+        if k == "pb" and r["pos"] != "捕手":
+            continue
+        if r["r_" + k] <= 3:
+            good.setdefault(r["r_" + k], []).append(f"{label}{fmt(r[k], d)}")
+    text = f"{r['y']}年は{'全試合に出場し、' if r['full'] else ''}{r['pos']}として{r['g']}試合を守った。"
+    if good:
+        parts = [f"{'と'.join(v) if len(v) < 3 else '・'.join(v)}が{rk}位" for rk, v in sorted(good.items())]
+        text += f"12球団の{r['pos']}{r['n']}人の中で{'、'.join(parts)}。"
+    body = []
+    for x in rows:
+        cells = []
+        for k, label, d in cols:
+            if x[k] is None or (k == "pb" and x["pos"] != "捕手"):
+                cells.append("<td>―</td>")
+                continue
+            cls = ' class="hi"' if x["r_" + k] <= 3 else ""
+            cells.append(f'<td{cls}><b>{fmt(x[k], d)}</b><small>{x["r_" + k]}位</small></td>')
+        body.append(f'<tr><td>{x["y"]}<small>{x["n"]}人中</small></td><td class="tm">{esc(x["pos"])}<small>{x["g"]}試合</small></td>{"".join(cells)}</tr>')
+    head = "".join(f"<th>{label.replace('簡易', '')}</th>" for _, label, _ in cols)
+    return (f'<h2>守備の記録と順位</h2><p>{esc(text)}</p>'
+            f"<div class='tbl-wrap'><table class='stats dev'><thead><tr><th>年度</th><th class='tm'>守備位置</th>{head}</tr></thead>"
+            f"<tbody>{''.join(body)}</tbody></table></div>"
+            '<p class="note">・順位は12球団でその守備位置を半分以上の試合で守った選手の中のものです（3位までは青字）。<br>'
+            '・WARは簡易WARで、守備の上手さ（UZR）は入っていません。補殺や刺殺は飛んできた打球の数でも変わるため、多いほど上手いとは限りません。</p>')
 
 
 # ---------------------------------------------------------------- 通算記録
@@ -141,7 +209,7 @@ def milestones_section(kind, bat, pit, t_bat, t_pit, active, latest):
         out.append(f'<p>{"到達した節目" if active else "現役で到達した節目"}：{esc("・".join(done))}</p>')
     if todo:
         out.append('<p class="note">・通算はNPB一軍の公式戦（2004年以前はNPB公式の記録）です。名球会の日米通算とは違います。'
-                   '見込みは、直近のペースが続いた場合の目安です。<a href="/milestone/">記録達成カウントダウン</a></p>')
+                   '見込みは直近のペースが続いた場合の目安です。<a href="/milestone/">記録達成カウントダウン</a></p>')
     return "".join(out)
 
 
@@ -197,12 +265,12 @@ def fa_section(name, kind, bat, pit, prof, picks, active, foreign, cur_year):
         else:
             lines.append(f"<li><b>{label}</b>（{need}シーズン）：<span>あと約{left}日（約{left / FA_DAYS:.1f}シーズン）</span></li>")
     head = (f"{join}年のドラフトで{route}で、国内FA権は{domestic}シーズン、海外FA権は9シーズンの"
-            f"出場選手登録で取得できます。一軍の出場から推し量った登録は、これまでに約{credit:.1f}シーズン（約{days}日）です。")
+            f"出場選手登録で取得できます。一軍の出場から推し量った登録はこれまでに約{credit:.1f}シーズン（約{days}日）です。")
     return (f'<h2>FA権の取得の目安</h2><p>{esc(head)}</p><ul class="fa">{"".join(lines)}</ul>'
-            '<p class="note">・FA権は、出場選手登録の日数（145日で1シーズン）で決まります。登録日数は公表されていないため、'
+            '<p class="note">・FA権は出場選手登録の日数（145日で1シーズン）で決まります。登録日数は公表されていないため'
             '一軍の出場試合数・登板数から推し量った目安です（野手は110試合、投手は45登板か120投球回で1シーズン分とみなしています）。'
             '実際の日数とはずれることがあります。<br>'
-            '・すでにFA権を行使した選手は、再取得までの年数が別に決まっているため、この目安は当てはまりません。</p>')
+            '・すでにFA権を行使した選手は再取得までの年数が別に決まっているため、この目安は当てはまりません。</p>')
 
 
 CSS = """
