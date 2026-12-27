@@ -218,13 +218,13 @@ $("again").onclick = () => { sel.clear(); $("dreams").querySelectorAll("button")
 let shareBox = null;
 function share() {
   if (!window.TDShare || !last) return;
-  if (!shareBox) shareBox = TDShare.attach($("shareBox"), () => `🌅 ${Y}年の初夢は「${last.ids.map(i => D[i][1]).join("・")}」。初夢占いの結果は【${last.f}】でした！`);
+  if (!shareBox) shareBox = TDShare.attach($("shareBox"), () => `🌅 ${Y}年の初夢は「${last.ids.map(i => D[i][1]).join("・")}」。初夢占いの結果は【${last.f}】でした！`, { image: drawCard });
   shareBox.update();
 }
 const MIN = "'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif";
 if (document.fonts) { try { document.fonts.load(`800 40px "Shippori Mincho"`, "初夢占い年大中小末吉金運恋愛仕事健康見た夢ラッキーアイテムカラー開運アクション★☆" + D.map(d => d[1]).join("") + LUCKY_ITEM.join("") + LUCKY_COLOR.join("") + LUCKY_ACT.join("") + "最高の一年の幕開けいい流れに乗れる着実に運が育つ小さな幸せが積み重なる後半にかけて運が開けるとくにが好調です").catch(() => {}); } catch (e) {} }
-$("saveImg").onclick = () => {
-  const o = last; if (!o) return;
+function drawCard() {
+  const o = last; if (!o) return null;
   const W = 720, H = 1000, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   /* 夜空から夜明けへ */
@@ -262,8 +262,9 @@ $("saveImg").onclick = () => {
   x.fillText("ラッキーカラー　" + o.color, W / 2, 766);
   x.fillText("開運アクション　" + o.act, W / 2, 804);
   x.textAlign = "left"; x.fillStyle = "rgba(253,246,227,.8)"; x.font = `18px ${MIN}`; x.fillText("tooldock.github.io/hatsuyume/", 44, H - 44);
-  c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "hatsuyume-" + Y + ".png" }]); }, "image/png");
-};
+  return c;
+}
+$("saveImg").onclick = () => { const c = drawCard(); if (c) c.toBlob(blob => { if (window.TDSave) TDSave.save([{ blob, name: "hatsuyume-" + Y + ".png" }]); }, "image/png"); };
 })();
 '''
 make("hatsuyume", TITLE, DESC, CSS, BODY, ARTICLE, SCRIPT, head_extra=HEAD + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">', pre_script='<script src="/js/save-file.js"></script>')

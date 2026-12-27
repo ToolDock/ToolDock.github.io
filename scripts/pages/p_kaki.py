@@ -69,7 +69,7 @@ SCRIPT = brush.JS + r'''
     const IDEAS = ''' + str(IDEAS).replace("'", '"') + r''';
     const cv = $("cv"), ctx = cv.getContext("2d");
     IDEAS.slice(0, 10).forEach((w) => { const b = document.createElement("button"); b.type = "button"; b.textContent = w; b.addEventListener("click", () => { $("word").value = w; draw(); }); $("ideas").appendChild(b); });
-    let shareBox = null;
+    let shareBox = null, shown = false;   /* 最初の見本のときは共有を出さない */
     async function draw() {
         const word = $("word").value.trim() || "書初", name = $("name").value.trim(), grade = $("grade").value.trim(), font = $("font").value;
         await loadFonts(word + name + grade + "印");
@@ -85,11 +85,15 @@ SCRIPT = brush.JS + r'''
         }
         if (grade) vtext(ctx, grade, W * 0.13, H * 0.52, H * 0.70, W * 0.07, font);
         if (name) { const fs = vtext(ctx, name.replace(/\s+/g, ""), W * 0.13, grade ? H * 0.71 : H * 0.6, H * 0.9, W * 0.075, font); stamp(ctx, [...name][0], W * 0.09, H * 0.915, W * 0.075); }
+        if (shown) {
+            if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `2027年の書き初めは「${$("word").value.trim()}」にしました\n#書き初め #書き初めジェネレーター`, { image: () => cv });
+            if (shareBox) shareBox.update();
+        }
+        shown = true;
     }
     ["word", "name", "grade", "font"].forEach((id) => $(id).addEventListener("input", draw));
     $("random").addEventListener("click", () => { $("word").value = IDEAS[Math.floor(Math.random() * IDEAS.length)]; draw(); });
     $("save").addEventListener("click", () => saveCanvas(cv, "kakizome.png"));
-    if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `2027年の書き初めは「${$("word").value.trim()}」にしました\n#書き初め #書き初めジェネレーター`);
     draw();
 })();'''
 
