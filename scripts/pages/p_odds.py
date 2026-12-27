@@ -8,14 +8,15 @@ CSS = BASE_CSS + '''
 .mode{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin:0 0 16px; border-bottom:3px solid var(--c); }
 .mode button{ padding:11px 4px; border:0; background:none; font:inherit; font-weight:700; font-size:.95rem; color:#5c6470; cursor:pointer; }
 .mode button[aria-selected="true"]{ background:var(--c); color:#fff; }
-.board{ background:#101318; color:#fff; padding:16px 16px 14px; margin:0 0 16px; text-align:center; }
-.board .k{ font-size:.85rem; color:#c9ced6; }
-.board .v{ font-size:clamp(28px, 9vw, 56px); font-weight:900; line-height:1.25; color:#ffb52e; font-variant-numeric:tabular-nums; }
-.board .v.rg{ font-size:clamp(22px, 6.4vw, 44px); }
-.board .v span, .board .s span{ display:inline-block; }
+.board{ position:relative; background:#101318; color:#fff; padding:16px 16px 14px; margin:0 0 16px; text-align:center; }
+.board .k{ color:#c9ced6; }
+.board .k, .board .s{ font-family:"DotGothic16","Noto Sans JP",sans-serif; font-size:16px; }
+.board canvas{ display:block; width:100%; margin:8px 0; }
+.board .v{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.board .s span{ display:inline-block; }
 .board .s > span{ margin:0 .45em; }
-.board .s{ font-size:.92rem; color:#e6e9ee; min-height:1.6em; }
-.board .s b{ color:#7CFC9A; } .board .s b.m{ color:#ff9a8a; }
+.board .s{ color:#e6e9ee; min-height:1.6em; }
+.board .s b{ color:#7CFC9A; font-weight:400; } .board .s b.m{ color:#ff9a8a; }
 .rows{ display:grid; gap:8px; }
 .r{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 40px; gap:4px 8px; align-items:end; border:1px solid var(--line); background:#fff; padding:10px 12px; }
 .r label, .bud label{ font-size:.8rem; font-weight:700; min-width:0; }
@@ -56,7 +57,8 @@ BODY = '''<div class="td-banner">
 
 <div class="board" aria-live="polite">
   <div class="k" id="bk"></div>
-  <div class="v" id="bv">0円</div>
+  <div class="v" id="bv"></div>
+  <canvas id="led" height="60" aria-hidden="true"></canvas>
   <div class="s" id="bs"></div>
 </div>
 
@@ -176,6 +178,7 @@ FAQ = [
 ARTICLE = ARTICLE.replace("<!--FAQ-->", "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in FAQ))
 LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 HEAD = '<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>'
+HEAD += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">'
 
 SCRIPT = r'''
 (() => {
@@ -324,20 +327,41 @@ function dream(r) {
     + (S.mode === "roll" && n - r.cost > 500000 ? "利益が大きいと税金（一時所得）もかかります。" : "");
 }
 
-let shown = 0, raf = 0, last = null;
-function count(to, text) {   /* 数字が回ってから決まる */
+/* 電光掲示板。字の形は DotGothic16（SIL Open Font License 1.1、The DotGothic16 Project Authors）から取った16段のドット */
+const DOT = {"0":[8,"0 38 44 82 82 82 82 82 82 82 82 82 44 38 0 0"],"1":[8,"0 38 8 8 8 8 8 8 8 8 8 8 8 8 0 0"],"2":[8,"0 38 44 82 82 82 4 8 30 40 80 80 80 fe 0 0"],"3":[8,"0 38 44 82 82 2 4 38 4 2 82 82 44 38 0 0"],"4":[8,"0 2 6 6 a a 12 12 22 22 42 ff 2 2 0 0"],"5":[8,"0 fc 80 80 80 80 b8 c4 82 2 2 82 44 38 0 0"],"6":[8,"0 38 44 82 82 80 b8 c4 82 82 82 82 44 38 0 0"],"7":[8,"0 fe 2 4 4 8 8 8 10 10 10 20 20 20 0 0"],"8":[8,"0 38 44 82 82 82 44 38 44 82 82 82 44 38 0 0"],"9":[8,"0 38 44 82 82 82 82 82 46 3a 2 82 44 38 0 0"],",":[4,"0 0 0 0 0 0 0 0 0 0 0 6 6 2 4 0"],"円":[16,"0 3ffc 2104 2104 2104 2104 2104 2104 3ffc 2004 2004 2004 2004 2004 2038 0"],"万":[16,"0 7ffe 400 400 400 400 7f8 408 408 808 808 1008 1008 2008 c0f0 0"],"億":[16,"1040 17fc 1110 20a0 2ffe 6000 63f8 a208 a3f8 2208 23f8 2040 2524 290a 28f8 0"],"兆":[16,"480 480 4488 2488 14b0 14c0 480 480 1cc0 e4b0 488 882 882 3082 c07c 0"],"〜":[16,"0 0 0 0 0 0 1c02 2302 40c4 4038 0 0 0 0 0 0"],"―":[16,"0 0 0 0 0 0 0 0 0 ffff 0 0 0 0 0 0"]};
+const GL = {}; for (const c in DOT) { const [w, h] = DOT[c]; GL[c] = { w, r: h.split(" ").map(x => parseInt(x, 16).toString(2).padStart(w, "0")) }; }
+const wide = t => [...t].reduce((n, c) => n + (GL[c] ? GL[c].w : 8), 0);
+let raf = 0, last = null, now = "―";
+function led(text, layout) {   /* layout：粒の大きさを決める文字（数字が回っている間も大きさを変えない） */
+  const cv = $("led"), W = cv.clientWidth; if (!W) return;
+  const dpr = Math.max(2, window.devicePixelRatio || 1);
+  let lines = [layout], tl = [text];
+  if (layout.includes("〜")) { const cut = x => { const k = x.indexOf("〜"); return [x.slice(0, k), x.slice(k)]; }; if (W / (wide(layout) + 4) < 3) { lines = cut(layout); tl = cut(text); } }
+  const cell = Math.min(7, Math.max(1.5, W / (Math.max(...lines.map(wide)) + 4)));
+  const cols = Math.floor(W / cell), rows = lines.length * 18 + 2, off = (W - cols * cell) / 2;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(rows * cell * dpr); cv.style.height = rows * cell + "px";
+  const on = new Set();
+  tl.forEach((t, li) => { let x = Math.floor((cols - wide(t)) / 2) + (t.startsWith("〜") ? 0 : 1); for (const c of t) { const g = GL[c]; if (g) g.r.forEach((r, y) => { for (let k = 0; k < g.w; k++) if (r[k] === "1") on.add((y + 2 + li * 18) * 1000 + x + k); }); x += g ? g.w : 8; } });
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const dots = (lit, color, rad) => { g.fillStyle = color; g.beginPath(); for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (on.has(y * 1000 + x) === lit) { const cx = off + (x + .5) * cell, cy = (y + .5) * cell; g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 6.3); } g.fill(); };
+  dots(false, "#29231c", cell * .3); dots(true, "#ffae1f", cell * .46);
+}
+function count(text) {   /* 数字がばらばらに回って、左から順に止まる */
   cancelAnimationFrame(raf);
-  const from = shown, t0 = performance.now(), el = $("bv");
-  if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { shown = to; el.innerHTML = text.split("〜").map((x, i) => `<span>${i ? "〜" : ""}${x}</span>`).join(""); return; }
-  const f = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); if (k < 1) { shown = Math.round(from + (to - from) * e); el.textContent = yen(shown); raf = requestAnimationFrame(f); } else { shown = to; el.innerHTML = text.split("〜").map((x, i) => `<span>${i ? "〜" : ""}${x}</span>`).join(""); } };
+  $("bv").textContent = text;
+  if (text === now) { led(text, text); return; }
+  now = text;
+  if (text === "―" || matchMedia("(prefers-reduced-motion: reduce)").matches) { led(text, text); return; }
+  const t0 = performance.now(), n = text.length;
+  const f = t => { const k = (t - t0) / 600; if (k >= 1) { led(text, text); return; } led([...text].map((c, i) => /\d/.test(c) && k < .25 + .75 * (i + 1) / n ? Math.floor(Math.random() * 10) : c).join(""), text); raf = requestAnimationFrame(f); };
   raf = requestAnimationFrame(f);
 }
+addEventListener("resize", () => { cancelAnimationFrame(raf); led(now, now); });
 let box = null;
 function calc() {
   const r = ({ pay, roll, split })[S.mode](); last = r;
   $("bk").textContent = r.k;
-  $("bv").classList.toggle("rg", r.lo !== r.hi);
-  if (r.hi) count(r.hi, span(r.lo, r.hi)); else { cancelAnimationFrame(raf); shown = 0; $("bv").textContent = "―"; }
+  count(r.hi ? span(r.lo, r.hi) : "―");
   $("bs").innerHTML = r.hi ? r.s : "オッズを入れると計算します";
   const w = r.msg || (r.bad ? "読めない数字があります。オッズは1.0倍以上、金額は100円〜1億円で入れてください。" : r.cut ? "投票券は100円単位なので、100円未満は切り捨てて計算しています。" : "");
   $("warn").textContent = w; $("warn").hidden = !w;
@@ -354,7 +378,7 @@ function text() {
 function mode(m, focus) {
   S.mode = m;
   for (const k of ["pay", "roll", "split"]) { const on = k === m; $("t-" + k).setAttribute("aria-selected", on); $("t-" + k).tabIndex = on ? 0 : -1; $("p-" + k).hidden = !on; if (on && focus) $("t-" + k).focus(); }
-  shown = 0; calc();
+  calc();
 }
 ["pay", "roll", "split"].forEach((k, i, a) => { $("t-" + k).onclick = () => mode(k); $("t-" + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (d) mode(a[(i + d) % 3], true); }; });
 const chip = (box, t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; $(box).append(b); };
