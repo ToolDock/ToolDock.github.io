@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-27", id: "odds", kind: "update", text: "オッズ計算ツール：「万馬券」「100万馬券」などの目安を有名なレースの実際のオッズで追加" },
   { date: "2026-12-27", id: "odds", kind: "new", text: "オッズ計算ツールを公開。当たったときの払戻金を計算。有馬記念2026で賭けた馬が勝っていたら？伝説の大波乱に賭けていたら？も試せます" },
   { date: "2026-12-25", id: "war", kind: "update", text: "WAR計算ツールに、選んだ年と守備位置のUZRを調べられるリンクを追加" },
   { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備を入れたWARを計算する」を追加（UZRを入れると守備込みのWARがその場で出る。野手871人）" },
