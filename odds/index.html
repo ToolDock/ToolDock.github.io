@@ -185,7 +185,7 @@ h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
     <div class="bets" id="bets" role="group" aria-label="券種"></div>
     <p class="how" id="how"></p>
     <div class="hs" id="arima"></div>
-    <div class="quick" id="comboQ" hidden></div>
+    <div class="quick" id="comboQ"></div>
   </div>
   <div id="nextBox" hidden>
     <select class="race" id="next" aria-label="向こう1か月のG1"></select>
@@ -526,7 +526,7 @@ function drawBets() {
   const [, n, ord] = BET[S.bet], on = S.what[0] === "a" || S.what === "m", tan = S.bet === "tan";
   document.querySelectorAll("#bets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === S.bet));
   $("how").textContent = { tan: "1着になる馬を選びます。", uren: "1着と2着に入る2頭を選びます（順番は問いません）。", utan: "1着・2着の順に2頭を選びます。", wide: "3着までに入る2頭を選びます（順番は問いません）。", fuku3: "3着までに入る3頭を選びます（順番は問いません）。", tan3: "1着・2着・3着の順に3頭を選びます。" }[S.bet] + (tan ? "" : "馬名についている倍率は単勝です。");
-  $("comboQ").hidden = tan;
+  { const q = $("comboQ").querySelectorAll("button"); if (q.length) { q[0].textContent = tan ? "勝った馬" : "実際の当たり"; q[4].hidden = tan; } }   /* 単勝は選び直しが要らない */
   document.querySelectorAll("#arima button").forEach((b, i) => {
     const q = on && !tan ? S.pk.indexOf(i) : -1;
     b.setAttribute("aria-pressed", tan ? S.what === "a" + i : q >= 0);
@@ -754,8 +754,9 @@ document.querySelectorAll("#bets button").forEach(b => b.onclick = () => {
   if (S.bet === "tan") { S.pk = [S.pk[0] ?? dpick(race())]; S.what = "a" + S.pk[0]; } else { S.what = "m"; loadAO(); }
   calc();
 });
-const setPk = f => () => { const AO = AOS[race().id]; if (!AO) { loadAO(); return; } S.what = "m"; S.pk = f(AO[S.bet]).slice(); calc(); toBoard(); };
-const best = up => D => { let k = 0; const v = i => [].concat(D.od[i])[0]; D.list.forEach((_, i) => { if (v(i) && (up ? v(i) > v(k) : v(i) < v(k))) k = i; }); return D.list[k]; };
+const TAN = () => { const H = race().h; return { list: H.map((_, i) => [i]), od: H.map(h => h[1]) }; };
+const setPk = f => () => { if (S.bet === "tan") { S.pk = f(TAN()).slice(); S.what = "a" + S.pk[0]; calc(); toBoard(); return; } const AO = AOS[race().id]; if (!AO) { loadAO(); return; } S.what = "m"; S.pk = f(AO[S.bet]).slice(); calc(); toBoard(); };
+const best = up => D => { const v = i => [].concat(D.od[i])[0]; let k = D.list.findIndex((_, i) => v(i)); D.list.forEach((_, i) => { if (v(i) && (up ? v(i) > v(k) : v(i) < v(k))) k = i; }); return D.list[k]; };
 chip("comboQ", "実際の当たり", setPk(() => top3().slice(0, BET[S.bet][1])));
 chip("comboQ", "いちばん人気", setPk(best(false)));
 chip("comboQ", "いちばん高い", setPk(best(true)));
