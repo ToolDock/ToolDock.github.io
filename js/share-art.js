@@ -108,27 +108,26 @@
     vignette(.4);
   }
 
-  /* ---- ロト：抽せん機と玉。金額は玉に入れず、大きな文字で読ませる ---- */
+  /* ---- ロト：数字を塗った申込カードと、大きな文字の金額 ---- */
   function balls(d) {
     const th = d.id === "loto7" ? ["#5a3508", "#170b02", "#ffc861"] : d.id === "miniloto" ? ["#0f5a37", "#031a10", "#8ff0b4"] : ["#123f78", "#030d20", "#9ccfff"];
     const k = g.createRadialGradient(W * .3, 250, 30, W / 2, 300, 860); k.addColorStop(0, th[0]); k.addColorStop(1, th[1]); g.fillStyle = k; g.fillRect(0, 0, W, H); noise(.25);
-    const C = [["#ff5a4d", "#a30b12", "#3f0205"], ["#ffa63d", "#c95a00", "#4d1f00"], ["#ffe04a", "#c99700", "#4f3700"], ["#58d06b", "#137a30", "#022e0e"], ["#55a8ff", "#0f55b5", "#021f4a"], ["#b07cf5", "#5a24a8", "#1e0744"], ["#ff83b5", "#bd1f63", "#470521"]];
-    const ball = (x, y, r, i) => {
-      const c = C[i % 7], q = g.createRadialGradient(x - r * .32, y - r * .42, r * .04, x, y, r); q.addColorStop(0, "#fff"); q.addColorStop(.18, c[0]); q.addColorStop(.64, c[1]); q.addColorStop(1, c[2]);
-      shadow(true, 14, 6, "rgba(0,0,0,.5)"); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); shadow(false);
-      g.fillStyle = grad(0, y - r * .9, 0, y - r * .4, "rgba(255,255,255,.8)", "rgba(255,255,255,0)"); g.beginPath(); g.ellipse(x - r * .1, y - r * .66, r * .46, r * .23, -.12, 0, TAU); g.fill();
-    };
-    const cx = 300, cy = 292, Q = 226, r = 45;
-    /* 台 */
-    shadow(true, 30, 14, "rgba(0,0,0,.6)"); g.fillStyle = goldH(cx - 170, cx + 170); g.beginPath(); g.moveTo(cx - 118, cy + 190); g.lineTo(cx + 118, cy + 190); g.lineTo(cx + 168, 590); g.lineTo(cx - 168, 590); g.closePath(); g.fill(); shadow(false);
-    g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(cx - 168, 578, 336, 12);
-    g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.arc(cx, cy, Q, 0, TAU); g.fill();
-    g.save(); g.beginPath(); g.arc(cx, cy, Q - 4, 0, TAU); g.clip();
-    /* 底にたまった玉と、舞い上がった玉 */
-    [[-124, 128], [-42, 172], [46, 172], [128, 124], [-166, 48], [-84, 74], [2, 98], [86, 70], [168, 42], [-42, 12], [44, 14], [-120, -34], [112, -30], [-10, -84], [70, -136], [-84, -138]].forEach(([x, y], i) => ball(cx + x, cy + y, r, i * 3 + (i >> 2)));
-    g.fillStyle = grad(cx - Q, cy - Q, cx + Q, cy + Q, "rgba(255,255,255,.3)", "rgba(255,255,255,0)", "rgba(255,255,255,0)", "rgba(255,255,255,.14)"); g.fillRect(cx - Q, cy - Q, Q * 2, Q * 2);
-    g.fillStyle = "rgba(255,255,255,.16)"; g.beginPath(); g.ellipse(cx - 70, cy - 130, 110, 56, -.55, 0, TAU); g.fill(); g.restore();
-    g.strokeStyle = goldH(cx - Q, cx + Q); g.lineWidth = 9; g.beginPath(); g.arc(cx, cy, Q, 0, TAU); g.stroke(); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, Q - 7, 0, TAU); g.stroke();
+    /* 数字を塗る申込カード。塗る数字は飾り（買った口数から決まる） */
+    const [max, pick, ink] = d.id === "loto7" ? [37, 7, "#b06a12"] : d.id === "miniloto" ? [31, 5, "#1d7a4a"] : [43, 6, "#1f5fa6"], R = rng(d.n * 31 + d.win + 5), on = new Set();
+    while (on.size < pick) on.add(1 + Math.floor(R() * max));
+    at(300, 314, -.04, () => {
+      const w = 440, h = 540, x = -w / 2, y = -h / 2, cw = 57, ch = max > 37 ? 58 : 66, rows = Math.ceil(max / 7);
+      shadow(true, 36, 18, "rgba(0,0,0,.6)"); g.fillStyle = grad(x, y, x + w, y + h, "#fffefa", "#f0eadc"); g.fillRect(x, y, w, h); shadow(false);
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fibers(40, "#cbbd9c", x, y, w, h); noise(.22); g.restore();
+      g.fillStyle = ink; g.fillRect(x, y, w, 82); text(d.name, x + 28, y + 43, 44, MIN, "#fff", { align: "left" }); text(`${pick}個選ぶ`, x + w - 28, y + 46, 24, MIN, "#fff", { align: "right" });
+      const top = y + 82 + (h - 82 - rows * ch) / 2 + ch / 2;
+      for (let v = 1; v <= max; v++) {
+        const px = ((v - 1) % 7 - 3) * cw, py = top + Math.floor((v - 1) / 7) * ch, hit = on.has(v);
+        g.strokeStyle = ink; g.lineWidth = 1.8; rr(px - 19, py - 24, 38, 48, 19); g.stroke();
+        text(String(v), px, py + 1, 22, MIN, ink);
+        if (hit) { g.save(); g.translate(px, py); g.rotate((R() - .5) * .16); g.fillStyle = "#23211f"; rr(-19, -24, 38, 48, 18); g.fill(); g.strokeStyle = "rgba(255,255,255,.13)"; g.lineWidth = 1.5; for (let q = -4; q < 5; q++) { g.beginPath(); g.moveTo(-15, q * 5 + 4); g.lineTo(15, q * 5 - 4); g.stroke(); } text(String(v), 0, 1, 22, MIN, "#fff"); g.restore(); }
+      }
+    });
     const x = 868; text(d.name, x, 104, 62, MIN, "#fff", { max: 560 }); text(`${comma(d.n)}口買ってみた`, x, 168, 34, MIN, "#fff", { max: 560 });
     g.fillStyle = goldH(x - 260, x + 260); g.fillRect(x - 260, 206, 520, 2); text("当　せ　ん　金", x, 240, 24, MIN, th[2]);
     big(comma(d.win), "円", x, 330, 150, MIN, "#fff", { max: 580 });
