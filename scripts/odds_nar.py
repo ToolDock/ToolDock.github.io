@@ -17,11 +17,18 @@ OUT = Path(__file__).resolve().parent.parent / "odds"
 URL = "https://www.keiba.go.jp/KeibaWeb/DataDownload/%sDataDownload?type=daily"
 
 
+CACHE = {}
+
+
 def tables(src):
-    b = Path(src).read_bytes() if not src.startswith("http") else urllib.request.urlopen(
-        urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
-    z = zipfile.ZipFile(io.BytesIO(b))
-    return {n.rsplit("_", 1)[-1][:-4]: list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8-sig")))) for n in z.namelist()}
+    """zip の中のCSVを {種類: 行} で返す（月次のオッズは10日ごとに分かれているので、つなげる）"""
+    if src not in CACHE:
+        CACHE[src] = Path(src).read_bytes() if not src.startswith("http") else urllib.request.urlopen(
+            urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=90).read()
+    z, out = zipfile.ZipFile(io.BytesIO(CACHE[src])), {}
+    for n in z.namelist():
+        out.setdefault(n.rsplit("_", 1)[-1][:-4], []).extend(csv.DictReader(io.StringIO(z.read(n).decode("utf-8-sig"))))
+    return out
 
 
 def main(rid, day, place, no, name, race=URL % "Race", odds=URL % "Odds"):

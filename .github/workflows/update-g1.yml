@@ -1,0 +1,44 @@
+# オッズ計算ツール（/odds/）の「もしも」のG1を更新する。
+#   - G1の2日前から：出走馬と発走時刻を「これからのG1」に入れる
+#   - G1の当日の夜：確定オッズ・着順を取り、発表の払戻金と合えば「過去のG1」に足す（だめなら翌朝もう一度。それでもだめならエラーのメールが届く）
+# 日程は odds/schedule.json。G1の無い日は、どこにもつながずに終わる。中身は scripts/g1_auto.py。
+# 標準ライブラリだけで動くので、依存のインストールはない。
+
+name: G1のオッズを更新
+
+on:
+  schedule:
+    # 日本時間 7:17（朝）・18:37（JRAのG1のあと）・21:47（地方の夜のG1のあと）
+    - cron: "17 22 * * *"
+    - cron: "37 9 * * *"
+    - cron: "47 12 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: update-g1
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取り込んで公開
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            rc=0; python3 scripts/g1_auto.py || rc=$?
+            git add odds index.html category/index.html js/tool-data.js sitemap.xml sitemap.txt sitemap-tools.xml sitemap-lastmod.json
+            git diff --cached --quiet && exit $rc
+            git commit -qm "chore: G1のオッズを更新 ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push && exit $rc
+            # ほかの更新と重なったら、最新の状態からやり直す
+            sleep 150
+            git fetch origin main && git reset -q --hard origin/main
+          done
+          exit 1

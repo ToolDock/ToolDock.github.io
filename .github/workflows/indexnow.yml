@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["プロ野球データを更新"]
+    workflows: ["プロ野球データを更新", "G1のオッズを更新"]
     types: [completed]
   workflow_dispatch: {}
 
