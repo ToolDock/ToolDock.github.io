@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """オッズ計算ツール（/odds/）の「もしも」のG1を、日程（odds/schedule.json）に合わせて自動で更新する。
 
-.github/workflows/update-g1.yml が毎日動かす。G1の無い日は、どこにもつながずに終わる。
+.github/workflows/update-g1.yml が動かす。G1の無い日は、どこにもつながずに終わる。
   - これから2日以内のG1：出走馬と発走時刻を schedule.json に入れる
   - 終わって3日以内のG1：確定オッズ・着順を取り、発表の払戻金と合えば races.json に足す（odds_jra.py・odds_nar.py）
 翌日になっても結果を入れられなければ、エラーで終える（GitHubから持ち主にメールが届く）。
@@ -50,7 +50,7 @@ def nar_race(r, monthly):
     return race, T, urls
 
 
-def entries(r, morning):
+def entries(r):
     if r["place"] in JRA:
         c = jra_cname(r)
         if not c:
@@ -58,8 +58,6 @@ def entries(r, morning):
         s = odds_jra.page(c)
         names = {int(a): b for a, b in re.findall(r'<td class="num">(\d+)</td>\s*<td class="horse">.*?>([^<>]+)</a>', s, re.S)}
         t = re.search(r"発走時刻：\s*(\d+)時(\d+)分", strip(s))
-    elif not morning:
-        return False   # 地方競馬の月次ファイルは1日1回までなので、朝の回だけ使う
     else:
         race, T, _ = nar_race(r, True)
         if not race:
@@ -89,27 +87,24 @@ def result(r, today):
 
 def main(today=None):
     now = datetime.datetime.now(JST)
-    morning = bool(today) or now.hour < 12
     real = not today
     today = today or now.date().isoformat()
     day = datetime.date.fromisoformat(today)
     plan = json.loads(PLAN.read_text())
     have = {x["name"] for x in json.loads(DONE.read_text())}
-    late, added, changed = [], [], False   # 終わったG1の取り直しと、そのエラーは朝の回だけ
+    late, added, changed = [], [], False
     for r in plan:
         gap = (datetime.date.fromisoformat(r["date"]) - day).days
         if r["name"] in have or not -3 <= gap <= 2:
             continue
         if gap >= 0 and not r.get("h"):
             try:
-                ok = entries(r, morning)
+                ok = entries(r)
             except Exception as e:
                 ok = False
                 print("::warning::", r["name"], "出走馬：", repr(e))
             print(r["name"], "出走馬", len(r["h"]) if ok else "まだ出ていない")
             changed |= ok
-        if gap < 0 and not morning:
-            continue
         if gap == 0 and real and r.get("time") and now < datetime.datetime.strptime(f"{today} {r['time']}", "%Y-%m-%d %H:%M").replace(tzinfo=JST) + datetime.timedelta(minutes=20):
             continue   # まだ発走していない
         if gap <= 0:
