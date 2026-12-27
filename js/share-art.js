@@ -52,7 +52,6 @@
   const gold = (y, h) => { const k = g.createLinearGradient(0, y - h / 2, 0, y + h / 2); [[0, "#fff3c4"], [.28, "#f0cd76"], [.5, "#b98527"], [.56, "#fbe7a6"], [.8, "#d9a93f"], [1, "#8f6118"]].forEach((c) => k.addColorStop(...c)); return k; };
   const goldH = (x0, x1) => grad(x0, 0, x1, 0, "#9c6f1e", "#f6dd94", "#c4922f", "#fff0bd", "#b07d22", "#efcf7e", "#8f6118");
   function fibers(n, c, x, y, w, h) { const R = rng(21); g.lineCap = "round"; for (let i = 0; i < n; i++) { const a = R() * TAU, l = 14 + R() * 44, px = x + R() * w, py = y + R() * h; g.strokeStyle = c; g.globalAlpha = .15 + R() * .5; g.lineWidth = .5 + R() * 1.1; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + l * .6 * Math.cos(a + .5), py + l * .6 * Math.sin(a + .5), px + l * Math.cos(a), py + l * Math.sin(a)); g.stroke(); } g.globalAlpha = 1; g.lineCap = "butt"; }
-  function flakes(n, seed) { const R = rng(seed); for (let i = 0; i < n; i++) { const s = 2 + R() * R() * 15; at(...((x, y) => [x > 560 && y > 80 ? x - 560 : x, y])(R() * W, R() * H), R() * TAU, () => { g.globalAlpha = .35 + R() * .6; g.fillStyle = grad(-s, -s, s, s, "#fff0b8", "#c99534", "#f5d98c"); g.beginPath(); g.moveTo(-s, -s * R()); g.lineTo(s * R(), -s); g.lineTo(s, s * R()); g.lineTo(-s * R(), s); g.closePath(); g.fill(); }); } g.globalAlpha = 1; }
   function waves(c, r = 46) { g.strokeStyle = c; g.lineWidth = 1.4; for (let j = 0; j < H / (r * .5) + 3; j++) for (let i = -1; i < W / (r * 2) + 1; i++) for (const q of [1, .74, .48, .22]) { g.beginPath(); g.arc(i * r * 2 + (j % 2) * r, j * r * .5, r * q, Math.PI * 1.17, Math.PI * 1.83); g.stroke(); } }
   /* 紙幣のような、細い線を重ねた模様 */
   function rosette(cx, cy, r, c, k = 12, a = 1) { g.save(); g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = .9; for (let m = 0; m < 14; m++) { const ph = m / 14 * TAU; g.beginPath(); for (let i = 0; i <= 360; i++) { const t = i / 360 * TAU, q = r * (.68 + .3 * Math.sin(k * t + ph)) * (1 - .018 * m); g.lineTo(cx + q * Math.cos(t), cy + q * Math.sin(t)); } g.stroke(); } g.restore(); }
@@ -109,40 +108,42 @@
     vignette(.4);
   }
 
-  /* ---- ロト：抽せんの玉 ---- */
+  /* ---- ロト：抽せん機と玉。金額は玉に入れず、大きな文字で読ませる ---- */
   function balls(d) {
-    const th = d.id === "loto7" ? ["#5a3508", "#170b02", "#ffc861"] : d.id === "miniloto" ? ["#0f5a37", "#031a10", "#8ff0b4"] : ["#123f78", "#030d20", "#7dbdff"];
-    const k = g.createRadialGradient(W / 2, 250, 30, W / 2, 300, 820); k.addColorStop(0, th[0]); k.addColorStop(1, th[1]); g.fillStyle = k; g.fillRect(0, 0, W, H);
-    g.save(); g.globalCompositeOperation = "screen";
-    for (const [x, a] of [[170, .3], [430, .11], [770, -.11], [1030, -.3]]) at(x, -60, -a, () => { const q = grad(0, 0, 0, 560, "rgba(255,255,255,.2)", "rgba(255,255,255,0)"); g.fillStyle = q; g.beginPath(); g.moveTo(-14, 0); g.lineTo(14, 0); g.lineTo(130, 560); g.lineTo(-130, 560); g.fill(); });
-    const R = rng(8); for (let i = 0; i < 34; i++) { g.globalAlpha = .1 + R() * .3; glow(R() * W, R() * 420, 8 + R() * 34, th[2]); } g.restore();
-    g.fillStyle = grad(0, 384, 0, H, "rgba(0,0,0,.12)", "rgba(0,0,0,.5)"); g.fillRect(0, 384, W, H - 384);
-    g.fillStyle = grad(0, 0, W, 0, "rgba(255,255,255,0)", "rgba(255,255,255,.5)", "rgba(255,255,255,0)"); g.fillRect(0, 383, W, 1.5);
+    const th = d.id === "loto7" ? ["#5a3508", "#170b02", "#ffc861"] : d.id === "miniloto" ? ["#0f5a37", "#031a10", "#8ff0b4"] : ["#123f78", "#030d20", "#9ccfff"];
+    const k = g.createRadialGradient(W * .3, 250, 30, W / 2, 300, 860); k.addColorStop(0, th[0]); k.addColorStop(1, th[1]); g.fillStyle = k; g.fillRect(0, 0, W, H); noise(.25);
     const C = [["#ff5a4d", "#a30b12", "#3f0205"], ["#ffa63d", "#c95a00", "#4d1f00"], ["#ffe04a", "#c99700", "#4f3700"], ["#58d06b", "#137a30", "#022e0e"], ["#55a8ff", "#0f55b5", "#021f4a"], ["#b07cf5", "#5a24a8", "#1e0744"], ["#ff83b5", "#bd1f63", "#470521"]];
-    const ball = (x, y, r, t, i) => {
-      const c = C[i % 7], q = g.createRadialGradient(x - r * .32, y - r * .42, r * .04, x, y, r); q.addColorStop(0, "#fff"); q.addColorStop(.16, c[0]); q.addColorStop(.62, c[1]); q.addColorStop(1, c[2]);
-      g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-      g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); g.fillStyle = grad(0, y + r * .5, 0, y + r, "rgba(255,255,255,0)", "rgba(255,255,255,.28)"); g.fillRect(x - r, y + r * .5, r * 2, r * .5); g.restore();
-      const w = g.createRadialGradient(x - r * .15, y - r * .2, 0, x, y, r * .64); w.addColorStop(0, "#fff"); w.addColorStop(.8, "#f1ede4"); w.addColorStop(1, "#bdb5a5"); g.fillStyle = w; g.beginPath(); g.arc(x, y + r * .02, r * .62, 0, TAU); g.fill();
-      text(t, x, y + r * .06, r * .98, MIN, "#17171b");
-      g.save(); g.globalAlpha = .75; g.fillStyle = grad(0, y - r * .92, 0, y - r * .5, "rgba(255,255,255,.95)", "rgba(255,255,255,0)"); g.beginPath(); g.ellipse(x - r * .1, y - r * .7, r * .44, r * .2, -.12, 0, TAU); g.fill(); g.restore();
+    const ball = (x, y, r, i) => {
+      const c = C[i % 7], q = g.createRadialGradient(x - r * .32, y - r * .42, r * .04, x, y, r); q.addColorStop(0, "#fff"); q.addColorStop(.18, c[0]); q.addColorStop(.64, c[1]); q.addColorStop(1, c[2]);
+      shadow(true, 14, 6, "rgba(0,0,0,.5)"); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); shadow(false);
+      g.fillStyle = grad(0, y - r * .9, 0, y - r * .4, "rgba(255,255,255,.8)", "rgba(255,255,255,0)"); g.beginPath(); g.ellipse(x - r * .1, y - r * .66, r * .46, r * .23, -.12, 0, TAU); g.fill();
     };
-    text(`${d.name}を${comma(d.n)}口買ってみた`, W / 2, 84, 52, MIN, "#fff", { max: 1080 });
-    text("当　せ　ん　金", W / 2, 150, 26, MIN, th[2]);
-    const s = comma(d.win), ds = s.replace(/,/g, "").length, cs = s.length - ds, r = Math.min(86, 1040 / (ds * 2.06 + cs * .42 + 1.2)), base = 392;
-    const all = (ds * 2.06 + cs * .42 + 1.2) * r, y = base - r;
-    const row = () => { let x = W / 2 - all / 2, i = 0; for (const c of s) { if (c === ",") { text(",", x + r * .21, y + r * .5, r * .95, MIN, "#fff"); x += r * .42; } else { ball(x + r * 1.03, y, r, c, i++); x += r * 2.06; } } text("円", x + r * .62, y + r * .42, r * .95, MIN, "#fff"); };
-    for (let q = 0; q < 12; q++) { g.save(); g.beginPath(); g.rect(0, base + q * 6, W, 6); g.clip(); g.translate(0, base * 2); g.scale(1, -1); g.globalAlpha = .3 * (1 - q / 12); row(); g.restore(); }   /* 床への映り込み */
-    row();
-    text(d.wins || "当せんなし", W / 2, 500, 36, MIN, "#fff", { max: 1080 });
-    text(`買った額 ${comma(d.cost)}円　　収支 ${d.net < 0 ? "−" : "＋"}${comma(Math.abs(d.net))}円`, W / 2, 550, 30, MIN, d.net < 0 ? "#cfe0f5" : "#ffd66b", { max: 1080 });
-    text(url(), W / 2, 600, 20, MARU, "rgba(255,255,255,.6)");
+    const cx = 300, cy = 292, Q = 226, r = 45;
+    /* 台 */
+    shadow(true, 30, 14, "rgba(0,0,0,.6)"); g.fillStyle = goldH(cx - 170, cx + 170); g.beginPath(); g.moveTo(cx - 118, cy + 190); g.lineTo(cx + 118, cy + 190); g.lineTo(cx + 168, 590); g.lineTo(cx - 168, 590); g.closePath(); g.fill(); shadow(false);
+    g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(cx - 168, 578, 336, 12);
+    g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.arc(cx, cy, Q, 0, TAU); g.fill();
+    g.save(); g.beginPath(); g.arc(cx, cy, Q - 4, 0, TAU); g.clip();
+    /* 底にたまった玉と、舞い上がった玉 */
+    [[-124, 128], [-42, 172], [46, 172], [128, 124], [-166, 48], [-84, 74], [2, 98], [86, 70], [168, 42], [-42, 12], [44, 14], [-120, -34], [112, -30], [-10, -84], [70, -136], [-84, -138]].forEach(([x, y], i) => ball(cx + x, cy + y, r, i * 3 + (i >> 2)));
+    g.fillStyle = grad(cx - Q, cy - Q, cx + Q, cy + Q, "rgba(255,255,255,.3)", "rgba(255,255,255,0)", "rgba(255,255,255,0)", "rgba(255,255,255,.14)"); g.fillRect(cx - Q, cy - Q, Q * 2, Q * 2);
+    g.fillStyle = "rgba(255,255,255,.16)"; g.beginPath(); g.ellipse(cx - 70, cy - 130, 110, 56, -.55, 0, TAU); g.fill(); g.restore();
+    g.strokeStyle = goldH(cx - Q, cx + Q); g.lineWidth = 9; g.beginPath(); g.arc(cx, cy, Q, 0, TAU); g.stroke(); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, Q - 7, 0, TAU); g.stroke();
+    const x = 868; text(d.name, x, 104, 62, MIN, "#fff", { max: 560 }); text(`${comma(d.n)}口買ってみた`, x, 168, 34, MIN, "#fff", { max: 560 });
+    g.fillStyle = goldH(x - 260, x + 260); g.fillRect(x - 260, 206, 520, 2); text("当　せ　ん　金", x, 240, 24, MIN, th[2]);
+    big(comma(d.win), "円", x, 330, 150, MIN, "#fff", { max: 580 });
+    text(d.wins || "当せんなし", x, 440, 32, MIN, "#fff", { max: 580 });
+    text(`買った額 ${comma(d.cost)}円`, x, 490, 28, MIN, th[2], { max: 570 }); text(`収支 ${d.net < 0 ? "−" : "＋"}${comma(Math.abs(d.net))}円`, x, 534, 34, MIN, d.net < 0 ? th[2] : "#ffd66b", { max: 570 });
+    text(url(), x, 596, 20, MARU, "rgba(255,255,255,.6)"); vignette(.35);
   }
 
   /* ---- お年玉：ポチ袋 ---- */
   function pochi(d) {
-    const k = g.createRadialGradient(330, 260, 40, 560, 320, 860); k.addColorStop(0, "#a81a26"); k.addColorStop(1, "#4c050d"); g.fillStyle = k; g.fillRect(0, 0, W, H);
-    fibers(260, "#ff9c8f", 0, 0, W, H); noise(.45); flakes(110, 4); glow(320, 300, 420, "rgba(255,190,110,.22)");
+    /* 白い和紙に、薄い霞と若松 */
+    g.fillStyle = grad(0, 0, W, H, "#fdfaf2", "#f3ebdb"); g.fillRect(0, 0, W, H); fibers(240, "#c9b993", 0, 0, W, H);
+    for (const [x, y, l, c] of [[-60, 70, 520, "#e9c9bd"], [40, 112, 640, "#eedccb"], [-60, 500, 460, "#d5dcc6"], [90, 542, 560, "#e3e4d2"], [760, 548, 520, "#eedccb"], [900, 38, 420, "#d5dcc6"]]) { g.fillStyle = c; g.globalAlpha = .6; rr(x, y, l, 42, 21); g.fill(); } g.globalAlpha = 1;
+    const pine = (x, y, r) => { g.lineCap = "round"; for (let i = 0; i < 34; i++) { const a = Math.PI + i / 33 * Math.PI; g.strokeStyle = i % 3 ? "#4e7355" : "#7f9c74"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); g.stroke(); } g.fillStyle = "#8a5a34"; g.beginPath(); g.arc(x, y, 4, 0, TAU); g.fill(); g.lineCap = "butt"; };
+    pine(1128, 98, 52); pine(1070, 128, 44); pine(1172, 146, 40); noise(.3);
     const n = Math.min(5, d.kids), P = [["#fffdf6", "#efe5d0"], ["#b61e2c", "#7a0a16"], ["#1f3a5f", "#0d1d36"], ["#d9b45c", "#a87b22"], ["#2c6650", "#12382a"]];
     const cord = (y, c) => { g.lineCap = "round"; for (let i = 0; i < 5; i++) { const q = y + i * 5; g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 4.6; g.beginPath(); g.moveTo(-121, q + 2); g.lineTo(121, q + 2); g.stroke(); g.strokeStyle = c(i); g.lineWidth = 4; g.beginPath(); g.moveTo(-121, q); g.lineTo(121, q); g.stroke(); }
       for (const m of [-1, 1]) for (let i = 0; i < 5; i++) { const e = i * 5; for (const [lw, col, o] of [[4.8, "rgba(0,0,0,.25)", 2], [4, c(i), 0]]) { g.lineWidth = lw; g.strokeStyle = col; g.beginPath(); g.moveTo(0, y + 10 + o); g.bezierCurveTo(m * (62 + e), y - 74 - e + o, m * (112 + e), y + 6 + o, m * 8, y + 12 + o); g.stroke(); g.beginPath(); g.moveTo(m * 4, y + 14 + o); g.quadraticCurveTo(m * (30 + e), y + 34 + o, m * (46 + e * 1.4), y + 82 - e + o); g.stroke(); } }
@@ -150,7 +151,7 @@
     for (let q = n - 1; q >= 0; q--) { const m = q - (n - 1) / 2;
       at(318 + m * (n > 3 ? 48 : 66), 322 + Math.abs(m) * 10, m * .1 + (n === 1 ? -.05 : 0), () => {
         const w = 244, h = 430, x = -w / 2, y = -h / 2;
-        shadow(true, 30, 16, "rgba(0,0,0,.55)"); g.fillStyle = grad(x, y, x + w, y + h, ...P[q]); g.fillRect(x, y, w, h); shadow(false);
+        shadow(true, 30, 16, "rgba(0,0,0,.32)"); g.fillStyle = grad(x, y, x + w, y + h, ...P[q]); g.fillRect(x, y, w, h); shadow(false);
         g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fibers(60, q ? "#fff" : "#c9b48a", x, y, w, h);
         g.fillStyle = "rgba(0,0,0,.1)"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + 44); g.lineTo(x, y + 44); g.fill(); g.fillStyle = "rgba(255,255,255,.45)"; g.fillRect(x, y + 44, w, 1.5);
         g.fillStyle = goldH(x, x + w); g.fillRect(x + w - 42, y, 3, h); g.fillRect(x + w - 34, y, 1.5, h);
@@ -158,11 +159,11 @@
         ["お", "年", "玉"].forEach((t, i) => text(t, 0, y + 92 + i * 60, 56, FUDE, q ? "#fdf0cf" : "#1c1512"));
         cord(56, (i) => i > 2 ? "#c9983a" : (q === 1 ? "#fff6e0" : i ? "#d8323c" : "#e9c263"));
       }); }
-    const x = 850; text("お年玉の合計", x, 128, 46, MIN, "#fbe9c4");
-    g.fillStyle = goldH(x - 260, x + 260); g.fillRect(x - 260, 172, 520, 2);
-    foil(comma(d.total), "円", x, 272, 150, { max: 590 });
-    d.list.slice(0, 4).forEach((t, i) => text(t, x, 394 + i * 44, 30, MIN, "#fff4e2", { max: 560 }));
-    text(url(), x, 588, 20, MARU, "rgba(255,240,215,.7)"); vignette(.45);
+    const x = 850; text("お年玉の合計", x, 142, 46, FUDE, "#5b4a3c");
+    big(comma(d.total), "円", x, 272, 168, FUDE, "#1f1a17", { max: 580 });
+    g.fillStyle = "#b8323a"; g.fillRect(x - 46, 366, 92, 3);
+    d.list.slice(0, 4).forEach((t, i) => text(t, x, 410 + i * 42, 30, MIN, "#4d4037", { max: 560 }));
+    text(url(), x, 598, 20, MARU, "#94856f");
   }
 
   /* ---- 厄年：絵馬 ---- */
