@@ -1,0 +1,20 @@
+name: G1の取り元につながるか（実験）
+on:
+  push:
+    branches: ["claude/github-connection-check-uc6ibx"]
+    paths: [".github/workflows/tmp-g1-check.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for i in 1 2; do
+            curl -s -m 30 -A "Mozilla/5.0" -o j.html -w "JRA %{http_code} %{size_download} %{time_total}\n" -d "cname=pw151ouS306202605081120261227Z/76" https://www.jra.go.jp/JRADB/accessO.html || echo "JRA NG $?"
+            sleep 5
+          done
+          iconv -f cp932 -t utf-8 -c j.html | grep -c "クロワデュノール" || true
+          curl -s -m 60 -L -A "Mozilla/5.0" -o r.zip -w "NAR %{http_code} %{size_download} %{time_total}\n" "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=daily" || echo "NAR NG $?"
+          unzip -l r.zip || true
