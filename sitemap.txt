@@ -64,6 +64,7 @@ https://tooldock.github.io/nokori/
 https://tooldock.github.io/nouryoku-pitcher/
 https://tooldock.github.io/nouryoku/
 https://tooldock.github.io/numbers/
+https://tooldock.github.io/odds/
 https://tooldock.github.io/ode/
 https://tooldock.github.io/omikuji/
 https://tooldock.github.io/otoshidama/

@@ -21,7 +21,7 @@ window.CATEGORY_NAMES = {
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
   "life": [
-    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji"]],
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
     ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-27", id: "odds", kind: "new", text: "オッズ計算ツールを公開。当たったときの払戻金を計算。有馬記念2026で賭けた馬が勝っていたら？伝説の大波乱に賭けていたら？も試せます" },
   { date: "2026-12-25", id: "war", kind: "update", text: "WAR計算ツールに、選んだ年と守備位置のUZRを調べられるリンクを追加" },
   { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備を入れたWARを計算する」を追加（UZRを入れると守備込みのWARがその場で出る。野手871人）" },
   { date: "2026-12-25", id: "player", kind: "update", text: "選手ページに「守備の記録と順位」を追加（補殺・刺殺・守備率・WARが同じ守備位置の選手の中で何位か。野手542人）" },
@@ -917,6 +918,15 @@ window.TOOLS = [
     url: "/kintoku/"
   },
 
+  {
+    id: "odds",
+    title: "オッズ計算ツール",
+    desc: "オッズと買った金額から当たったときの払戻金を計算。有馬記念2026や伝説の大波乱に賭けていたら？も試せる。転がし・合成オッズも。",
+    seoTitle: "オッズ計算ツール｜当たったときの払戻金を計算・有馬記念2026や伝説のレースも",
+    seoDesc: "オッズと買った金額を入れるだけで、当たったときの払戻金がわかります。2026年の有馬記念で賭けた馬が勝っていたら？伝説の大波乱に賭けていたら？も試せます。転がし・合成オッズ・資金配分の計算にも対応。競馬・競輪・ボートレースに。",
+    category: "life",
+    url: "/odds/"
+  },
   {
     id: "tsukaikiri",
     title: "宝くじ7億円使い切りシミュレーター",
