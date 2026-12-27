@@ -21,7 +21,7 @@ window.CATEGORY_NAMES = {
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
   "life": [
-    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji"]],
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
     ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
@@ -917,6 +917,15 @@ window.TOOLS = [
     url: "/kintoku/"
   },
 
+  {
+    id: "odds",
+    title: "オッズ計算ツール",
+    desc: "オッズと買った金額を入れると当たったときの払戻金がわかる。転がし・合成オッズ・資金配分も。競馬・競輪・ボートレースに対応。",
+    seoTitle: "オッズ計算ツール｜当たったときの払戻金・転がし・合成オッズを計算",
+    seoDesc: "オッズと買った金額を入れるだけで、当たったときの払戻金と利益がわかります。競馬・競輪・ボートレース・オートレースに対応。当たった分を次のレースに全部つぎ込む「転がし」や、合成オッズ・資金配分も計算できます。",
+    category: "life",
+    url: "/odds/"
+  },
   {
     id: "tsukaikiri",
     title: "宝くじ7億円使い切りシミュレーター",

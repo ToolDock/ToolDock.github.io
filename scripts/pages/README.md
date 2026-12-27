@@ -30,6 +30,7 @@
 | p_nenga.py | /nenga-kuji/ |
 | p_nobi.py | /mylife-nobi/ |
 | p_nokori.py | /nokori/ |
+| p_odds.py | /odds/ |
 | p_otoshi.py | /otoshidama/ |
 | p_tanabata.py | /eikan-tanabata/ |
 | p_tokunou.py | /kintoku-list/（特殊能力一覧。データは tokuno.json） |
