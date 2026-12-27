@@ -46,11 +46,7 @@ h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
 .bets{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px; }
 .bets button{ min-height:42px; padding:4px 2px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-size:.92rem; font-weight:700; cursor:pointer; }
 .bets button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
-.races{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:6px; margin:0 0 8px; }
-.races button{ min-height:46px; padding:6px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
-.races button small{ display:block; font-size:.78rem; font-weight:400; line-height:1.45; }
-.races button[aria-pressed="true"]{ border-color:var(--c); box-shadow:inset 0 0 0 2px var(--c); background:color-mix(in srgb, var(--c) 6%, #fff); }
-.races button:disabled{ background:#f4f2ee; color:#5c6470; cursor:default; }
+.race{ width:100%; max-width:420px; height:48px; margin:0 0 8px; padding:6px 10px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-size:17px; font-weight:700; }
 .hs button:disabled{ opacity:.55; cursor:default; }
 .how{ margin:8px 0; font-size:.9rem; }
 #comboQ{ margin-top:8px; }
@@ -97,7 +93,8 @@ BODY = '''<div class="td-banner">
   <div class="bud"><label>賭けた金額<span class="in"><input type="text" inputmode="numeric" id="whatAmt" autocomplete="off">円</span></label></div>
   <div class="quick" id="whatQ"><span class="q">金額</span></div>
   <h2 class="wh">あのG1、賭けた馬が来ていたら？</h2>
-  <div class="races" id="races" role="group" aria-label="レース"></div>
+  <select class="race" id="race" aria-label="レース"></select>
+  <p class="how" id="next" hidden></p>
   <div class="bets" id="bets" role="group" aria-label="券種"></div>
   <p class="how" id="how"></p>
   <div class="hs" id="arima"></div>
@@ -388,7 +385,7 @@ function drawBets() {
     b.setAttribute("aria-pressed", tan ? S.what === "a" + i : q >= 0);
     b.firstChild.innerHTML = (q >= 0 ? `<span class="pk">${ord ? q + 1 + "着" : "選択"}</span>` : "") + race().h[i][0];
   });
-  document.querySelectorAll("#races button").forEach(b => b.setAttribute("aria-pressed", on && b.dataset.r === race().id));
+  $("race").value = race().id;
   document.querySelectorAll("#legend button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.what));
 }
 function what() {
@@ -549,8 +546,11 @@ $("splitAdd").onclick = () => { S.split.push(""); drawRows(); calc(); $("splitRo
 document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { const d = INIT(), k = b.dataset.clear; S[k] = d[k]; if (k !== "pay") S[k + "Amt"] = d[k + "Amt"]; drawRows(); calc(); });
 const pickBtn = (k, html) => `<button type="button" data-k="${k}" aria-pressed="false">${html}</button>`;
 /* レースと馬のボタン。レースを替えたら馬のボタンを作り直す */
-$("races").innerHTML = RACES.map(r => `<button type="button" data-r="${r.id}" aria-pressed="false"${r.h ? "" : " disabled"}>${r.name}${r.soon ? `<small>${r.soon}</small>` : ""}</button>`).join("");
-document.querySelectorAll("#races button").forEach(b => b.onclick = () => { S.race = b.dataset.r; S.pk = S.bet === "tan" ? [dpick(race())] : []; S.what = S.bet === "tan" ? "a" + S.pk[0] : "m"; if (S.bet !== "tan") loadAO(); drawHorses(); calc(); });
+/* レースは年ごとにまとめた選択欄（増えても長くならない）。これからのレースは下に1行で予告する */
+const yearOf = r => r.id.slice(-4);
+$("race").innerHTML = [...new Set(LIVE.map(yearOf))].map(y => `<optgroup label="${y}年">${LIVE.filter(r => yearOf(r) === y).map(r => `<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>`).join("");
+const soon = RACES.find(r => !r.h); $("next").hidden = !soon; if (soon) $("next").textContent = `次は${soon.name}（${soon.soon}）`;
+$("race").onchange = e => { S.race = e.target.value; S.pk = S.bet === "tan" ? [dpick(race())] : []; S.what = S.bet === "tan" ? "a" + S.pk[0] : "m"; if (S.bet !== "tan") loadAO(); drawHorses(); calc(); };
 /* 馬を押す：選んでいれば外す。もういっぱいなら最後の1頭と入れ替える */
 function drawHorses() {
   $("arima").innerHTML = race().h.map((h, i) => pickBtn("a" + i, `<span></span><i>${h[1] ? od(h[1]) : "取消"}</i>`)).join("");
