@@ -1,11 +1,11 @@
-import sys, json
+import sys, json, re
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from mkpage import make, BASE_CSS
 TITLE = "オッズ計算ツール｜当たったときの払戻金・転がし・合成オッズを計算"
 DESC = "オッズと買った金額を入れるだけで、当たったときの払戻金と利益がわかります。競馬・競輪・ボートレース・オートレースに対応。当たった分を次のレースに全部つぎ込む「転がし」や、合成オッズ・資金配分も計算できます。"
 
 CSS = BASE_CSS + '''
-.mode{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin:0 0 16px; border-bottom:3px solid var(--c); }
+.mode{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:0 0 16px; border-bottom:3px solid var(--c); }
 .mode button{ padding:11px 4px; border:0; background:none; font:inherit; font-weight:700; font-size:.95rem; color:#5c6470; cursor:pointer; }
 .mode button[aria-selected="true"]{ background:var(--c); color:#fff; }
 .board{ position:relative; background:#101318; color:#fff; padding:16px 16px 14px; margin:0 0 16px; text-align:center; }
@@ -13,7 +13,7 @@ CSS = BASE_CSS + '''
 .board .k, .board .s{ font-family:"DotGothic16","Noto Sans JP",sans-serif; font-size:16px; }
 .board canvas{ display:block; width:100%; margin:8px 0; }
 .board .v{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.board .s span{ display:inline-block; }
+.board .s span, .board .k span{ display:inline-block; }
 .board .s > span{ margin:0 .45em; }
 .board .s{ color:#e6e9ee; min-height:1.6em; }
 .board .s b{ color:#7CFC9A; font-weight:400; } .board .s b.m{ color:#ff9a8a; }
@@ -35,6 +35,15 @@ CSS = BASE_CSS + '''
 .bud{ margin:0 0 12px; max-width:320px; }
 .acts{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
 .quick .q{ align-self:center; font-size:.85rem; font-weight:700; }
+h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
+.hs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap:6px; }
+.lg{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:8px; }
+.hs button, .lg button{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; align-items:center; padding:8px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-size:.95rem; font-weight:700; text-align:left; cursor:pointer; }
+.hs button i, .lg button i{ font-style:normal; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lg button small{ grid-column:1 / -1; font-size:.8rem; font-weight:400; line-height:1.5; }
+.lg button span small{ display:block; }
+.hs button[aria-pressed="true"], .lg button[aria-pressed="true"]{ border-color:var(--c); box-shadow:inset 0 0 0 2px var(--c); background:color-mix(in srgb, var(--c) 6%, #fff); }
+@media (max-width:600px){ .hs{ grid-template-columns:1fr 1fr; } .hs button{ grid-template-columns:1fr; padding:7px 10px; font-size:.9rem; line-height:1.45; } }
 .dream{ margin:16px 0 0; border:1px solid var(--line); background:#fff; padding:12px 16px; }
 .dream h2{ margin:0 0 6px; font-size:1.02rem; border:0; padding:0; }
 .dream ul{ margin:0; padding-left:1.2em; }
@@ -46,11 +55,12 @@ CSS = BASE_CSS + '''
 
 BODY = '''<div class="td-banner">
     <h1>オッズ計算ツール</h1>
-    <p>オッズと買った金額を入れると、当たったときの払戻金がわかります。転がしや合成オッズの計算もできます</p>
+    <p>オッズと買った金額を入れると、当たったときの払戻金がわかります。伝説のレースや2026年の有馬記念に賭けていたら？も試せます</p>
 </div>
 
 <div class="mode" role="tablist" aria-label="計算の種類">
   <button type="button" role="tab" id="t-pay" aria-controls="p-pay" aria-selected="true">払戻金</button>
+  <button type="button" role="tab" id="t-what" aria-controls="p-what" aria-selected="false">もしも</button>
   <button type="button" role="tab" id="t-roll" aria-controls="p-roll" aria-selected="false">転がし</button>
   <button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="false">資金配分</button>
 </div>
@@ -67,6 +77,16 @@ BODY = '''<div class="td-banner">
   <div class="quick" id="payAmt"><span class="q">金額</span></div>
   <div class="quick" id="payOdds"><span class="q">夢を見る</span></div>
   <div class="acts"><button type="button" class="btn sub" id="payAdd">買い目を足す</button><button type="button" class="btn sub" data-clear="pay">はじめから</button></div>
+</section>
+
+<section id="p-what" role="tabpanel" aria-labelledby="t-what" hidden>
+  <div class="bud"><label>賭けた金額<span class="in"><input type="text" inputmode="numeric" id="whatAmt" autocomplete="off">円</span></label></div>
+  <div class="quick" id="whatQ"><span class="q">金額</span></div>
+  <h2 class="wh">2026年の有馬記念、賭けた馬が勝っていたら？</h2>
+  <div class="hs" id="arima"></div>
+  <h2 class="wh">あの伝説のレースに賭けていたら？</h2>
+  <div class="lg" id="legend"></div>
+  <p class="note">オッズと払戻金はJRAが発表した確定の値です（単勝。「三連単」と書いたものは三連単）。自分が買うことで下がるぶんは考えていません。</p>
 </section>
 
 <section id="p-roll" role="tabpanel" aria-labelledby="t-roll" hidden>
@@ -117,6 +137,17 @@ ARTICLE = '''<h2>オッズと払戻金の計算方法</h2>
 <p>複勝やワイドは当たりが複数あり、どの組み合わせで決まるかによって払戻金が変わります。
 そのためオッズが「2.1-3.4」のように幅で表示されます。
 このツールでは<strong>「2.1-3.4」とそのまま入れれば</strong>、いちばん低い場合と高い場合の両方を計算します。</p>
+
+<h2>伝説のレースに1,000円賭けていたら</h2>
+<p>「もしも」のタブでは、2026年の有馬記念に出た16頭と、語り継がれるレースで試せます。1,000円を賭けていたときの払戻金は次のとおりです。</p>
+<table>
+<thead><tr><th>レース</th><th>勝ち馬</th><th>オッズ</th><th>1,000円なら</th></tr></thead>
+<tbody>
+<!--LEGEND-->
+</tbody>
+</table>
+<p>オッズはJRAが発表した確定の値です。2026年の有馬記念は1番人気のクロワデュノールが勝ち、単勝は4.0倍でした。
+なお、たくさん買うとオッズそのものが下がります。小倉6レースの三連単は当たりが1票だけだったので、実際に1,000円ぶん買っていたら倍率はずっと低くなっていました。</p>
 
 <h2>転がしとは</h2>
 <p>当たった払戻金を次のレースに全部つぎ込む買い方です。オッズがかけ算でふくらむので、低いオッズでも連勝すると大きくなります。</p>
@@ -175,6 +206,14 @@ FAQ = [
  ("計算した金額と実際の払戻金が違うのはなぜですか？", "オッズは締め切りまで変わり続けるためです。確定したオッズを入れれば、実際の払戻金と同じになります。"),
  ("入れた数字はどこかに送られますか？", "送られません。計算はすべてブラウザの中で行っています。"),
 ]
+def man(n):
+    a, b = divmod(n, 10000); o, a = divmod(a, 10000)
+    return (f"{o:,}億" if o else "") + (f"{a:,}万" if a else "") + (f"{b:,}" if b else "") + "円"
+LEGEND = json.loads(re.search(r"const LEGEND = (\[.*?\])\.map", open(__file__, encoding="utf-8").read())[1])
+def lrow(x):
+    tri = isinstance(x[2], str); o = float(x[2].split()[-1]) if tri else x[2]
+    return f'<tr><td>{x[0]}</td><td>{x[1] if "最高" not in x[1] else "（JRA史上最高）"}</td><td class="num">{"三連単 " if tri else ""}{o:,.1f}倍</td><td class="num">{man(round(o * 10) * 100)}</td></tr>'
+ARTICLE = ARTICLE.replace("<!--LEGEND-->", "\n".join(map(lrow, LEGEND)))
 ARTICLE = ARTICLE.replace("<!--FAQ-->", "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in FAQ))
 LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 HEAD = '<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>'
@@ -214,8 +253,12 @@ function yen(n) {
 const num = n => yen(n).slice(0, -1);
 const span = (a, b) => a === b ? yen(a) : yen(a) + "〜" + yen(b);
 
+/* JRA発表の確定オッズ・払戻金（2026-12-27に確認）。有馬は馬番順で [馬名, 単勝, 着順] */
+const ARIMA = [["クロワデュノール", 4.0, 1], ["ダノンデサイル", 5.0, 3], ["エコロディノス", 87.5, 14], ["アドマイヤテラ", 91.0, 9], ["ファミリータイム", 46.9, 13], ["ヴェルテンベルク", 120.7, 5], ["コスモキュランダ", 65.5, 16], ["メイショウタバル", 10.8, 12], ["スティンガーグラス", 112.6, 7], ["マスカレードボール", 6.5, 10], ["レガレイラ", 5.5, 11], ["ヘデントール", 93.2, 8], ["ロブチェン", 9.7, 6], ["ジュウリョクピエロ", 24.0, 15], ["バステール", 17.8, 2], ["ゴリアット", 11.4, 4]];
+const LEGEND = [["1989年 エリザベス女王杯", "サンドピアリス", 430.6, "20番人気からの大逆転。GIの単勝では今も最高記録"], ["1990年 有馬記念", "オグリキャップ", 5.5, "引退レースを4番人気で勝利"], ["1991年 有馬記念", "ダイユウサク", 137.9, "14番人気が1番人気メジロマックイーンを破ってレコード勝ち"], ["1993年 有馬記念", "トウカイテイオー", 9.4, "364日ぶりのレースで復活の勝利"], ["2005年 菊花賞", "ディープインパクト", 1.0, "無敗の三冠達成。人気がありすぎて100円が100円のまま"], ["2007年 有馬記念", "マツリダゴッホ", "三連単 8008.8", "9番人気が勝ち、2着ダイワスカーレット・3着ダイワメジャー"], ["2008年 天皇賞（秋）", "ウオッカ", 2.7, "ダイワスカーレットとの大接戦をハナ差で制す"], ["2009年 エリザベス女王杯", "クィーンスプマンテ", "三連単 15457.6", "11番人気と12番人気が1着・2着。3着が1番人気ブエナビスタ"], ["2012年 天皇賞（春）", "ビートブラック", 159.6, "14番人気が4馬身差の圧勝"], ["2014年 フェブラリーS", "コパノリッキー", 272.1, "16番人気での勝利"], ["2015年 ヴィクトリアマイル", "ストレイトガール", "三連単 207058.1", "3着に18番人気ミナレット。当時のGI史上最高の払戻金"], ["2026年 小倉6レース", "JRA史上最高の払戻金", "三連単 583670.6", "18番・17番・10番人気の組み合わせで、当たったのは1票だけ"]].map(x => ({ race: x[0], name: x[1], o: parseFloat(String(x[2]).replace(/^\D+/, "")), tri: typeof x[2] === "string", note: x[3] }));
+
 /* 状態。同じブラウザなら続きから使える */
-const INIT = () => ({ mode: "pay", pay: [{ o: "", a: "100" }], rollAmt: "100", roll: ["", ""], splitAmt: "10000", split: ["", ""] });
+const INIT = () => ({ mode: "pay", pay: [{ o: "", a: "100" }], whatAmt: "1000", what: "a10", rollAmt: "100", roll: ["", ""], splitAmt: "10000", split: ["", ""] });
 const KEY = "td-odds"; let S = INIT();
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.pay) && s.pay.length && Array.isArray(s.roll) && Array.isArray(s.split)) S = Object.assign(S, s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -265,6 +308,14 @@ function pay() {
   const syn = multi && ok.every(r => r.o[0] === r.o[1]) ? "合成オッズ " + (1 / ok.reduce((t, r) => t + 100 / r.o[0], 0)).toFixed(2) + "倍" : "";
   return Object.assign(res, { k: multi ? "いちばん高いのが当たったとき" : "当たったときの払戻金", lo: best.lo, hi: best.hi, win: best.a, prob: Math.min(prob, 1),
     s: best.lo === best.hi ? sp(`買った合計 ${yen(cost)}`, `利益 ${profit(best.hi, cost)}`, syn) : sp(`買った合計 ${yen(cost)}`, `利益 ${profit(best.lo, cost)}〜${profit(best.hi, cost)}`) });
+}
+function what() {
+  const a = readAmt(S.whatAmt), k = S.what[0], i = Number(S.what.slice(1)), L = k === "l" ? LEGEND[i] : null, H = L ? null : ARIMA[i] || ARIMA[0];
+  document.querySelectorAll("#arima button, #legend button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.what));
+  const res = { bad: a === null, cut: cutOf(S.whatAmt), cost: a || 0, k: L ? `${L.race}　${L.name}` : `有馬記念2026　${H[0]}が勝っていたら` };
+  if (!a) return res;
+  const o = L ? L.o : H[1], p = Math.round(o * 100) * a / 100;
+  return Object.assign(res, { lo: p, hi: p, win: a, prob: Math.min(1, RATE / o), s: sp(`${L && L.tri ? "三連単" : "単勝"} ${o.toLocaleString(undefined, { minimumFractionDigits: 1 })}倍を${yen(a)}`, `利益 ${profit(p, a)}`, L ? "" : H[2] === 1 ? "本当に勝ちました！" : `実際は${H[2]}着でした`) });
 }
 function roll() {
   const a0 = readAmt(S.rollAmt), O = S.roll.map(readOdds), bad = a0 === null || O.some(o => o === null);
@@ -327,8 +378,8 @@ function dream(r) {
     + (S.mode === "roll" && n - r.cost > 500000 ? "利益が大きいと税金（一時所得）もかかります。" : "");
 }
 
-/* 電光掲示板。字の形は DotGothic16（SIL Open Font License 1.1、The DotGothic16 Project Authors）から取った16段のドット */
-const DOT = {"0":[8,"0 38 44 82 82 82 82 82 82 82 82 82 44 38 0 0"],"1":[8,"0 38 8 8 8 8 8 8 8 8 8 8 8 8 0 0"],"2":[8,"0 38 44 82 82 82 4 8 30 40 80 80 80 fe 0 0"],"3":[8,"0 38 44 82 82 2 4 38 4 2 82 82 44 38 0 0"],"4":[8,"0 2 6 6 a a 12 12 22 22 42 ff 2 2 0 0"],"5":[8,"0 fc 80 80 80 80 b8 c4 82 2 2 82 44 38 0 0"],"6":[8,"0 38 44 82 82 80 b8 c4 82 82 82 82 44 38 0 0"],"7":[8,"0 fe 2 4 4 8 8 8 10 10 10 20 20 20 0 0"],"8":[8,"0 38 44 82 82 82 44 38 44 82 82 82 44 38 0 0"],"9":[8,"0 38 44 82 82 82 82 82 46 3a 2 82 44 38 0 0"],",":[4,"0 0 0 0 0 0 0 0 0 0 0 6 6 2 4 0"],"円":[16,"0 3ffc 2104 2104 2104 2104 2104 2104 3ffc 2004 2004 2004 2004 2004 2038 0"],"万":[16,"0 7ffe 400 400 400 400 7f8 408 408 808 808 1008 1008 2008 c0f0 0"],"億":[16,"1040 17fc 1110 20a0 2ffe 6000 63f8 a208 a3f8 2208 23f8 2040 2524 290a 28f8 0"],"兆":[16,"480 480 4488 2488 14b0 14c0 480 480 1cc0 e4b0 488 882 882 3082 c07c 0"],"〜":[16,"0 0 0 0 0 0 1c02 2302 40c4 4038 0 0 0 0 0 0"],"―":[16,"0 0 0 0 0 0 0 0 0 ffff 0 0 0 0 0 0"]};
+/* 電光掲示板。字の形は DotGothic16（SIL Open Font License 1.1、The DotGothic16 Project Authors）から取った16段のドット。円・万・億・兆は小さく描いた自作 */
+const DOT = {"0":[8,"0 38 44 82 82 82 82 82 82 82 82 82 44 38 0 0"],"1":[8,"0 38 8 8 8 8 8 8 8 8 8 8 8 8 0 0"],"2":[8,"0 38 44 82 82 82 4 8 30 40 80 80 80 fe 0 0"],"3":[8,"0 38 44 82 82 2 4 38 4 2 82 82 44 38 0 0"],"4":[8,"0 2 6 6 a a 12 12 22 22 42 ff 2 2 0 0"],"5":[8,"0 fc 80 80 80 80 b8 c4 82 2 2 82 44 38 0 0"],"6":[8,"0 38 44 82 82 80 b8 c4 82 82 82 82 44 38 0 0"],"7":[8,"0 fe 2 4 4 8 8 8 10 10 10 20 20 20 0 0"],"8":[8,"0 38 44 82 82 82 44 38 44 82 82 82 44 38 0 0"],"9":[8,"0 38 44 82 82 82 82 82 46 3a 2 82 44 38 0 0"],",":[4,"0 0 0 0 0 0 0 0 0 0 0 6 6 2 4 0"],"円":[9,"0 0 0 0 0 0 fe 92 92 fe 82 82 82 86 0 0"],"万":[10,"0 0 0 0 0 0 1fe 40 40 7c 44 44 84 118 0 0"],"億":[13,"0 0 0 210 2fe 444 5fe cf8 488 4f8 488 4f8 54a 532 0 0"],"兆":[13,"0 0 0 0 120 924 528 330 120 330 528 924 222 43e 0 0"],"〜":[16,"0 0 0 0 0 0 1c02 2302 40c4 4038 0 0 0 0 0 0"],"―":[16,"0 0 0 0 0 0 0 0 0 ffff 0 0 0 0 0 0"]};
 const GL = {}; for (const c in DOT) { const [w, h] = DOT[c]; GL[c] = { w, r: h.split(" ").map(x => parseInt(x, 16).toString(2).padStart(w, "0")) }; }
 const wide = t => [...t].reduce((n, c) => n + (GL[c] ? GL[c].w : 8), 0);
 let raf = 0, last = null, now = "―";
@@ -359,8 +410,8 @@ function count(text) {   /* 数字がばらばらに回って、左から順に�
 addEventListener("resize", () => { cancelAnimationFrame(raf); led(now, now); });
 let box = null;
 function calc() {
-  const r = ({ pay, roll, split })[S.mode](); last = r;
-  $("bk").textContent = r.k;
+  const r = ({ pay, what, roll, split })[S.mode](); last = r;
+  $("bk").innerHTML = r.k.split("　").map(x => `<span>${x}</span>`).join("　");
   count(r.hi ? span(r.lo, r.hi) : "―");
   $("bs").innerHTML = r.hi ? r.s : "オッズを入れると計算します";
   const w = r.msg || (r.bad ? "読めない数字があります。オッズは1.0倍以上、金額は100円〜1億円で入れてください。" : r.cut ? "投票券は100円単位なので、100円未満は切り捨てて計算しています。" : "");
@@ -371,16 +422,18 @@ function calc() {
 }
 function text() {
   const r = last; if (!r || !r.hi) return "オッズ計算ツール";
+  if (S.mode === "what") { const L = S.what[0] === "l" && LEGEND[Number(S.what.slice(1))]; return L ? `${L.race}の${L.tri ? "三連単" : L.name}に${yen(r.cost)}賭けていたら${yen(r.hi)}！` : `2026年の有馬記念で${(ARIMA[Number(S.what.slice(1))] || ARIMA[0])[0]}が勝っていたら、${yen(r.cost)}が${yen(r.hi)}に！`; }
   if (S.mode === "roll") return `${yen(r.cost)}を${r.k.replace("したとき", "")}まで転がすと${span(r.lo, r.hi)}！`;
   if (S.mode === "split") return `${yen(r.cost)}を${S.split.filter(o => readOdds(o)).length}点に分けると、どれが当たっても${span(r.lo, r.hi)}！`;
   return `${yen(r.cost)}買って当たれば${span(r.lo, r.hi)}！`;
 }
+const TABS = ["pay", "what", "roll", "split"];
 function mode(m, focus) {
   S.mode = m;
-  for (const k of ["pay", "roll", "split"]) { const on = k === m; $("t-" + k).setAttribute("aria-selected", on); $("t-" + k).tabIndex = on ? 0 : -1; $("p-" + k).hidden = !on; if (on && focus) $("t-" + k).focus(); }
+  for (const k of TABS) { const on = k === m; $("t-" + k).setAttribute("aria-selected", on); $("t-" + k).tabIndex = on ? 0 : -1; $("p-" + k).hidden = !on; if (on && focus) $("t-" + k).focus(); }
   calc();
 }
-["pay", "roll", "split"].forEach((k, i, a) => { $("t-" + k).onclick = () => mode(k); $("t-" + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (d) mode(a[(i + d) % 3], true); }; });
+TABS.forEach((k, i, a) => { $("t-" + k).onclick = () => mode(k); $("t-" + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 3 }[e.key]; if (d) mode(a[(i + d) % 4], true); }; });
 const chip = (box, t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; $(box).append(b); };
 [["100円", 100], ["500円", 500], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("payAmt", t, () => { S.pay.forEach(r => r.a = String(v)); drawRows(); calc(); }));
 [["10倍", "10"], ["万馬券 100倍", "100"], ["100万馬券 1万倍", "10000"], ["JRA史上最高 583,670.6倍", "583670.6"]].forEach(([t, v]) => chip("payOdds", t, () => { S.pay[S.pay.length - 1].o = v; drawRows(); calc(); }));
@@ -391,7 +444,14 @@ $("payAdd").onclick = () => { S.pay.push({ o: "", a: S.pay[S.pay.length - 1].a }
 $("rollAdd").onclick = () => { S.roll.push(""); drawRows(); calc(); $("rollRows").lastChild.querySelector(".o").focus(); };
 $("splitAdd").onclick = () => { S.split.push(""); drawRows(); calc(); $("splitRows").lastChild.querySelector(".o").focus(); };
 document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { const d = INIT(), k = b.dataset.clear; S[k] = d[k]; if (k !== "pay") S[k + "Amt"] = d[k + "Amt"]; drawRows(); calc(); });
-drawRows(); mode(["pay", "roll", "split"].includes(S.mode) ? S.mode : "pay");
+const pickBtn = (k, html) => `<button type="button" data-k="${k}" aria-pressed="false">${html}</button>`, od = o => o.toLocaleString(undefined, { minimumFractionDigits: 1 }) + "倍";
+$("arima").innerHTML = ARIMA.map((h, i) => pickBtn("a" + i, `<span>${h[0]}</span><i>${od(h[1])}</i>`)).join("");
+$("legend").innerHTML = LEGEND.map((l, i) => pickBtn("l" + i, `<span><small>${l.race}</small>${l.name}</span><i>${l.tri ? "三連単 " : ""}${od(l.o)}</i><small>${l.note}</small>`)).join("");
+document.querySelectorAll("#arima button, #legend button").forEach(b => b.onclick = () => { S.what = b.dataset.k; calc(); const t = document.querySelector(".board"); if (t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+$("whatAmt").oninput = e => { S.whatAmt = e.target.value; calc(); };
+[["100円", 100], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("whatQ", t, () => { S.whatAmt = $("whatAmt").value = String(v); calc(); }));
+$("whatAmt").value = S.whatAmt;
+drawRows(); mode(TABS.includes(S.mode) ? S.mode : "pay");
 })();
 '''
 make("odds", TITLE, DESC, CSS, BODY, ARTICLE, SCRIPT, HEAD)
