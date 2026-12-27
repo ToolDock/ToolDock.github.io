@@ -122,7 +122,6 @@ textarea#myNums{ width:100%; min-height:110px; font-variant-numeric:tabular-nums
 <article class="tool-article">
 <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>あわせて使いたい</b><br>・<a href="/nenmatsu-jumbo/">年末ジャンボの当せん番号チェック</a>：12月31日の抽せん後、買った券をすぐ照合<br>・<a href="/otoshidama/">お年玉の相場</a>：年齢別の金額のめやす</div>
 
-
 <h2>2027年用お年玉付年賀はがきの抽せん日と引き換え期間</h2>
 <div class="table-scroll"><table>
 <tbody>
@@ -238,7 +237,7 @@ textarea#myNums{ width:100%; min-height:110px; font-variant-numeric:tabular-nums
             ul.appendChild(li);
         });
         $("result").hidden = false;
-        card = { k: `年賀状${n.toLocaleString("ja-JP")}枚で運だめし`, v: cnt[1] ? "1等 当せん！" : cnt[2] ? "2等 当せん！" : cnt[3] ? `3等 ${cnt[3].toLocaleString("ja-JP")}枚` : "はずれ…", s: [cnt[1] ? "現金30万円" : cnt[3] ? "切手シート" : "", "お年玉付年賀はがきシミュレーター"] };
+        card = { art: "hagaki", n, hit: !!(cnt[1] || cnt[2] || cnt[3]), v: cnt[1] ? "1等 当せん！" : cnt[2] ? "2等 当せん！" : cnt[3] ? `3等 ${cnt[3].toLocaleString("ja-JP")}枚` : "はずれ…", sub: cnt[1] ? "現金30万円" : !cnt[2] && cnt[3] ? "お年玉切手シート" : "" };
         shareText = `お年玉付年賀はがきシミュレーター：年賀状${n.toLocaleString("ja-JP")}枚 → ${best}\n#お年玉付年賀はがき #年賀状`;
         if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText, { image: () => card });
         if (shareBox) shareBox.update();

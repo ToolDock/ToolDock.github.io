@@ -453,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ========================= */
 
 {
-  const PARTS_VERSION = 59;
+  const PARTS_VERSION = 60;
 
   const parts = [
     "/js/sidebar.js",

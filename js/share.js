@@ -319,29 +319,15 @@
 
   const toFile = (blob) => new File([blob], (document.documentElement.dataset.tool || location.pathname.replace(/\W+/g, "") || "result") + ".png", { type: "image/png" });
 
-  const FONT = '"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif';
-
-  /* { k, v, s } を 1200×630（Xの大きいカードと同じ比率）の画像にする */
-  function drawCard(d) {
-    const W = 1200, H = 630, c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    const g = c.getContext("2d");
-    const accent = getComputedStyle(document.documentElement).getPropertyValue("--c").trim() || "#1d4ed8";
-    const line = (text, y, size, weight, color, max = W - 140) => {
-      do { g.font = `${weight} ${size}px ${FONT}`; size -= 2; } while (g.measureText(text).width > max && size > 18);
-      g.fillStyle = color;
-      g.fillText(text, W / 2, y);
-    };
-    g.fillStyle = "#14161a"; g.fillRect(0, 0, W, H);
-    g.fillStyle = accent; g.fillRect(0, 0, W, 16); g.fillRect(0, H - 84, W, 84);
-    g.textAlign = "center"; g.textBaseline = "middle";
-    const sub = (d.s || []).filter(Boolean).slice(0, 4);
-    const top = 250 - (sub.length > 2 ? 40 : 0);
-    line(d.k, top - 135, 46, 700, "#ffffff");
-    line(d.v, top, 150, 900, "#ffd23f");
-    sub.forEach((t, i) => line(t, top + 125 + i * 54, 38, 500, "#e6e9ee"));
-    line(`ToolDock　${pageUrl().replace(/^https?:\/\//, "")}`, H - 41, 32, 700, "#ffffff");
-    return c;
+  /* 結果の画像の絵は js/share-art.js（ツールごとに別の絵）。使うときに一度だけ読み込む */
+  let artReady = null;
+  function drawArt(d) {
+    if (!artReady) artReady = new Promise((ok, ng) => {
+      const el = document.createElement("script");
+      el.src = "/js/share-art.js?v=1"; el.onload = ok; el.onerror = () => { artReady = null; ng(new Error("share-art.js")); };
+      document.head.appendChild(el);
+    });
+    return artReady.then(() => window.TDArt.draw(d));
   }
 
   /* 画像の見本と、送る・保存するボタン。refresh() で作り直す */
@@ -392,12 +378,15 @@
       });
     }
 
-    function make() {
+    async function make() {
       const mine = ++no;
-      let r = null;
-      try { r = getImage(); } catch (e) { console.error(e); }
-      if (!r) { wrap.hidden = true; blob = null; return; }
-      const c = r instanceof HTMLCanvasElement ? r : drawCard(r);
+      let c = null;
+      try {
+        const r = getImage();
+        if (r) c = r instanceof HTMLCanvasElement ? r : await drawArt(r);
+      } catch (e) { console.error(e); }
+      if (mine !== no) return;
+      if (!c) { wrap.hidden = true; blob = null; return; }
       c.toBlob((b) => {
         if (!b || mine !== no) return;
         blob = b;
@@ -408,7 +397,7 @@
       }, "image/png");
     }
 
-    return { el: wrap, refresh() { blob = null; clearTimeout(timer); timer = setTimeout(make, 350); } };
+    return { el: wrap, refresh() { blob = null; no++; clearTimeout(timer); timer = setTimeout(make, 350); } };
   }
 
   /* ---- ツールの結果の共有 ----
