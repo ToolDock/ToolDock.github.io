@@ -122,3 +122,4 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
 - 微分方程式（/ode/）：`ode/cas.js`（式の計算）・`ode/solve.js`（解き方）・`ode/app.js`（画面）。直したら `node scripts/test_ode.js`（ランダムな問題で答えを確かめる）
 - 文字化け（/mojibake/）：`mojibake/core.js`。直したら `node scripts/test_mojibake.js [化け方の名前の一部]`（全部だと1分以上かかるので、分けて動かす）
 - スマホで表の列がつぶれるのは、`.table-scroll` に入れておけば `js/head.js` の widenColumns が直す。見出しの折り返し位置は `<span class="nb">` でまとまりを作る
+- 結果を共有する画像の絵は `js/share-art.js`（ツールごとに別の絵と書体。全部同じデザインのカードにはしない：2026-12-27 持ち主）。直したら `js/share.js` の中の `share-art.js?v=` と `js/head.js` の `PARTS_VERSION` を1つ上げる
