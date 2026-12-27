@@ -179,7 +179,7 @@ td.num{ text-align:right; white-space:nowrap; }
         got = true; setHeading((h + 360) % 360);
     }
     $("start").addEventListener("click", async () => {
-        if (window.TDShare && !window.__eh) { window.__eh = 1; TDShare.attach($("cnote"), () => "2027年の恵方は「北北西やや北」！スマホで向きがわかる恵方コンパス\n#恵方巻 #節分", { image: () => ({ k: "2027年の恵方", v: "北北西やや北", s: ["節分に恵方巻を食べる向き"] }) }).update(); }
+        if (window.TDShare && !window.__eh) { window.__eh = 1; TDShare.attach($("cnote"), () => "2027年の恵方は「北北西やや北」！スマホで向きがわかる恵方コンパス\n#恵方巻 #節分", { image: () => ({ art: "compass", year: 2027, v: "北北西やや北", deg: EHOU }) }).update(); }
         try {
             if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
                 const r = await DeviceOrientationEvent.requestPermission();

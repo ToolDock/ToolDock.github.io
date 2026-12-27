@@ -692,7 +692,13 @@ function run() {
 
     /* 共有の文章 */
     const won = tiers.map((t, i) => (hits[i] > 0 ? `${t.name}×${comma(hits[i])}` : "")).filter(Boolean);
-    shareCard = { k: `${lot.name}を${how}${comma(n)}${word}買ってみた結果`, v: `当せん金 ${yen(win)}`, s: [`買った額 ${yen(cost)}`, `収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）`, won.length ? `当せん：${won.slice(0, 3).join("、")}${won.length > 3 ? " ほか" : ""}` : ""] };
+    const kind = lot.type === "jumbo" ? "ticket" : lot.id.startsWith("numbers") ? "reels" : lot.id === "bingo5" ? "bingo" : lot.id === CUSTOM_ID ? "ticket" : "balls";
+    const top = tiers.findIndex((t, i) => hits[i] > 0);
+    shareCard = {
+        art: kind, id: lot.id, name: lot.id === CUSTOM_ID ? "オリジナル宝くじ" : lot.name, how, n, word, win, cost, net,
+        wins: won.length ? `${won.slice(0, 3).join("、")}${won.length > 3 ? " ほか" : ""}` : "",
+        lines: top < 0 ? 0 : Number((tiers[top].name.match(/(\d)ライン/) || [])[1]) || 0
+    };
     shareText = `🎫 ${lot.name}を${how}${comma(n)}${word}（${yen(cost)}）買ってみた結果\n`
         + `当せん：${won.length ? won.join("、") : "なし"}\n`
         + `当せん金 ${yen(win)}／収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）\n`

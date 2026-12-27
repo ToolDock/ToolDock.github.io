@@ -172,7 +172,7 @@ SCRIPT = r'''(function () {
         $("sum").textContent = n ? `${Y}年は、${people.length}人中${n}人が厄年です` : `${Y}年は入れた人の中に厄年の人はいません`;
         const me = judge(people[0].y, people[0].g, Y);
         shareText = `${Y}年の厄年チェック：${people[0].y}年生まれ（${people[0].g === "m" ? "男性" : "女性"}）は「${me.t}」でした\n#厄年 #厄年${Y}`;
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("res"), () => shareText, { image: () => { const p = people[0], m = judge(p.y, p.g, Number(ys.value)); return { k: `${ys.value}年の厄年チェック`, v: m.t, s: [`${p.y}年生まれ・${p.g === "m" ? "男性" : "女性"}（数え${m.k}歳）`] }; } });
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("res"), () => shareText, { image: () => { const p = people[0], m = judge(p.y, p.g, Number(ys.value)); return { art: "ema", year: ys.value, v: m.cls ? m.t : "厄年ではない", bad: !!m.cls, who: `${p.y}年生まれ・${p.g === "m" ? "男性" : "女性"}（数え${m.k}歳）` }; } });
         if (shareBox) shareBox.update();
     }
     $("add").addEventListener("click", () => { people.push({ name: "", y: people[people.length - 1].y, g: "f" }); save(); draw(); });

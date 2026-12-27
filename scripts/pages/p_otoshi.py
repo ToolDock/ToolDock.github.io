@@ -170,7 +170,7 @@ SCRIPT = r'''(function () {
         $("bills").innerHTML = parts.length ? "<strong>用意するお札：</strong>" + parts.map(([n, c]) => `${n} ${c}枚`).join("・") + "（新札は早めに銀行で両替しておきましょう）" : "";
         const AVG = 24039;   /* インテージ「2026年お年玉調査」の予算の平均 */
         $("resNote").textContent = ["控えめ", "ふつう（相場）", "多め"][st] + `の金額で計算しています。全国の平均（お年玉の予算の合計 ${yen(AVG)}）より${total >= AVG ? yen(total - AVG) + "多め" : yen(AVG - total) + "少なめ"}です。`;
-        card = { k: `お年玉の合計（${kids.length}人分）`, v: yen(total), s: Object.entries(byAge).map(([n, c]) => `${n} ${c}人`).slice(0, 4) };
+        card = { art: "pochi", kids: kids.length, total, list: Object.entries(byAge).map(([n, c]) => `${n} ${c}人`).slice(0, 4) };
         shareText = `お年玉の合計は ${yen(total)}（${kids.length}人分）でした\n#お年玉 #お年玉相場`;
         if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText, { image: () => card });
         if (shareBox) shareBox.update();

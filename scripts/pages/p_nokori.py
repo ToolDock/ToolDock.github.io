@@ -165,7 +165,7 @@ SCRIPT = r'''(function () {
         $("events").innerHTML = ev.map((t) => `<li>${t}</li>`).join("");
         card = [C[0][1], C[1][1]];
         shareText = `わたしが${life}歳まで生きるとしたら、お正月はあと${C[0][1]}回、桜はあと${C[1][1]}回でした\n#人生の残り回数`;
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => shareText, { image: () => ({ k: `${$("life").value}歳まで生きるとしたら`, v: `桜はあと${card[1]}回`, s: [`お正月はあと${card[0]}回`] }) });
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => shareText, { image: () => ({ art: "sakura", life: $("life").value, n: card[1], ny: card[0] }) });
         if (shareBox) shareBox.update();
     }
     $("sex").addEventListener("change", () => { $("life").value = LIFE[$("sex").value]; calc(); });

@@ -433,7 +433,7 @@ td.num{ text-align:right; white-space:nowrap; }
         $("orbs").innerHTML = recent.map((x) => `<span class="orb ${cls(x.t)}" title="${esc(nameOf(x.t))}${x.ceil ? "・天井" : ""}">${x.ceil ? "天" : x.t === 0 ? "★" : ""}</span>`).join("");
         $("sNote").textContent = `最近${recent.length}回の結果（★${top}、天＝天井）。${T.sure === "" ? "" : "平均は、10連のおまけを入れない枚数です。"}`;
         shareText = `ガチャを${fmt(pulls)}回引いた結果\n` + T.names.map((_, i) => `${nameOf(i)}（${show100(rate(i))}）：${num[i] || 0}枚`).join("\n") + "\n#ガチャシミュレーター";
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("sNote"), () => shareText, { image: () => ({ k: `ガチャを${fmt(pulls)}回引いた結果`, v: `${nameOf(0)} ${num[0] || 0}枚`, s: T.names.map((_, i) => `${nameOf(i)} ${num[i] || 0}枚`).slice(1, 5) }) });
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("sNote"), () => shareText, { image: () => ({ art: "gacha", pulls, tiers: T.names.map((_, i) => ({ name: nameOf(i), num: num[i] || 0, rate: show100(rate(i)) })) }) });
         if (shareBox) shareBox.update();
     }
     /* 排出率などを変えたら、混ざらないように結果を0に戻す */
