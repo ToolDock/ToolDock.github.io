@@ -103,7 +103,9 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
 毎日の更新は `update-npb.yml`（GitHub Actions）。2026-10-21〜10-28 の1週間だけ GitHub から npb.jp に届かなくなったが、
 10-28 からは毎回届いている（2026-12-24 に実行の記録で確認。届いたかは「個人成績とドラフト指名選手を取得」の工程が success か skipped かで見る。
 ログの文字を探すと、スクリプトの中身の「つながらないため」に当たって間違える）。届かない日は、更新を飛ばして警告で終える。
-控え：`scripts/npb_daily.sh`（同じ工程を Claude のクラウドで動かす。予約「ToolDock プロ野球成績の毎朝更新」は止めてある。また届かなくなったときだけ動かす）。
+起動：GitHubの schedule は何時間も遅れるので、シーズン中（3/27〜3/31と4〜10月）の毎朝6:23に Claude の予約「ToolDock プロ野球の更新…」が専用セッション「ToolDock プロ野球の成績係」から `update-npb.yml` を起動する（2027年の開幕は3/26の予定。開幕日が変わる年は3月の予約の日付を直す）。オフの間は schedule だけでよい。
+米国株（update-market.yml）は Google の Apps Script（scripts/gas/market-trigger.gs）が朝6時過ぎから起動していて、遅れは無い。
+控え：`scripts/npb_daily.sh`（GitHubから npb.jp に届かなくなったときだけ、Claude のクラウドで同じ工程を動かす）。
 
 ## タイピング練習のランキング（/typing-game/）
 
