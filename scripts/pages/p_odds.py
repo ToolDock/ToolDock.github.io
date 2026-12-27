@@ -75,8 +75,9 @@ BODY = '''<div class="td-banner">
 <section id="p-pay" role="tabpanel" aria-labelledby="t-pay">
   <div class="rows" id="payRows"></div>
   <div class="quick" id="payAmt"><span class="q">金額</span></div>
-  <div class="quick" id="payOdds"><span class="q">夢を見る</span></div>
   <div class="acts"><button type="button" class="btn sub" id="payAdd">買い目を足す</button><button type="button" class="btn sub" data-clear="pay">はじめから</button></div>
+  <h2 class="wh">夢を見る：有名なレースでいうと</h2>
+  <div class="lg" id="guide"></div>
 </section>
 
 <section id="p-what" role="tabpanel" aria-labelledby="t-what" hidden>
@@ -132,6 +133,22 @@ ARTICLE = '''<h2>オッズと払戻金の計算方法</h2>
 </tbody>
 </table>
 <p>払戻金は100円あたりの金額で発表されます。「払戻金 450円」なら4.5倍という意味です。</p>
+
+<h2>万馬券・100万馬券ってどれくらい？</h2>
+<p>100円が1万円以上になるのが万馬券です。その上は払戻金に合わせて「10万馬券」「100万馬券」と呼ばれます。有名なレースでいうと、このくらいです。</p>
+<table>
+<thead><tr><th>呼び方</th><th>有名なレースの例</th><th>オッズ</th><th>100円なら</th></tr></thead>
+<tbody>
+<tr><td>約5倍</td><td>1990年 有馬記念<br>オグリキャップの単勝</td><td class="num">5.5倍</td><td class="num">550円</td></tr>
+<tr><td>約10倍</td><td>1993年 有馬記念<br>トウカイテイオーの単勝</td><td class="num">9.4倍</td><td class="num">940円</td></tr>
+<tr><td>万馬券</td><td>1991年 有馬記念<br>ダイユウサクの単勝</td><td class="num">137.9倍</td><td class="num">1万3,790円</td></tr>
+<tr><td>10万馬券</td><td>2009年 エリザベス女王杯<br>クィーンスプマンテとテイエムプリキュアの馬連</td><td class="num">1,020.3倍</td><td class="num">10万2,030円</td></tr>
+<tr><td>100万馬券</td><td>2012年 天皇賞（春）<br>ビートブラックが勝ったときの三連単</td><td class="num">14,525.2倍</td><td class="num">145万2,520円</td></tr>
+<tr><td>1000万馬券</td><td>2015年 ヴィクトリアマイル<br>ストレイトガールが勝ったときの三連単</td><td class="num">207,058.1倍</td><td class="num">2,070万5,810円</td></tr>
+<tr><td>JRA史上最高</td><td>2026年 小倉6レース<br>カシノリアーナが勝ったときの三連単</td><td class="num">583,670.6倍</td><td class="num">5,836万7,060円</td></tr>
+</tbody>
+</table>
+<p>単勝の万馬券はGIでもめったに出ません。三連単は組み合わせが多いので万馬券も珍しくなく、2023年の有馬記念は2番人気ドウデュースが勝って421.1倍（4万2,110円）でした。</p>
 
 <h2>複勝・ワイドのオッズに幅があるのはなぜ？</h2>
 <p>複勝やワイドは当たりが複数あり、どの組み合わせで決まるかによって払戻金が変わります。
@@ -202,7 +219,7 @@ ARTICLE = '''<h2>オッズと払戻金の計算方法</h2>
 FAQ = [
  ("オッズ1.0倍（元返し）とは何ですか？", "当たっても買った金額がそのまま戻るだけの状態です。利益は0円です。人気が集中した馬の複勝などで起こります。"),
  ("万馬券は何倍ですか？", "100円が1万円以上になる馬券のことで、オッズでいうと100倍以上です。10万円以上なら「10万馬券」、100万円以上なら「100万馬券」と呼ばれます。"),
- ("JRAの史上最高の払戻金はいくらですか？", "2026年1月31日の小倉6レースで出た三連単の5,836万7,060円です（100円あたり。2026年12月時点）。オッズにすると58万3,670.6倍で、当たったのは1票だけでした。"),
+ ("JRAの史上最高の払戻金はいくらですか？", "2026年1月31日の小倉6レース（3歳未勝利）で出た三連単の5,836万7,060円です（100円あたり。2026年12月時点）。1着カシノリアーナ（18番人気）、2着スッサンエア（17番人気）、3着コンフィアンサ（10番人気）の組み合わせで、当たったのは1票だけでした。"),
  ("馬連や三連単でも計算できますか？", "できます。払戻金は券種に関係なく「買った金額×オッズ」なので、単勝・馬連・ワイド・三連複・三連単のどれでも同じように入れてください。"),
  ("計算した金額と実際の払戻金が違うのはなぜですか？", "オッズは締め切りまで変わり続けるためです。確定したオッズを入れれば、実際の払戻金と同じになります。"),
  ("入れた数字はどこかに送られますか？", "送られません。計算はすべてブラウザの中で行っています。"),
@@ -213,7 +230,7 @@ def man(n):
 LEGEND = json.loads(re.search(r"const LEGEND = (\[.*?\])\.map", open(__file__, encoding="utf-8").read())[1])
 def lrow(x):
     tri = isinstance(x[2], str); o = float(x[2].split()[-1]) if tri else x[2]
-    return f'<tr><td>{x[0]}</td><td>{x[1] if "最高" not in x[1] else "（JRA史上最高）"}</td><td class="num">{"三連単 " if tri else ""}{o:,.1f}倍</td><td class="num">{man(round(o * 10) * 100)}</td></tr>'
+    return f'<tr><td>{x[0]}</td><td>{x[1]}</td><td class="num">{"三連単 " if tri else ""}{o:,.1f}倍</td><td class="num">{man(round(o * 10) * 100)}</td></tr>'
 ARTICLE = ARTICLE.replace("<!--LEGEND-->", "\n".join(map(lrow, LEGEND)))
 ARTICLE = ARTICLE.replace("<!--FAQ-->", "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in FAQ))
 LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
@@ -256,7 +273,9 @@ const span = (a, b) => a === b ? yen(a) : yen(a) + "〜" + yen(b);
 
 /* JRA発表の確定オッズ・払戻金（2026-12-27に確認）。有馬は馬番順で [馬名, 単勝, 着順] */
 const ARIMA = [["クロワデュノール", 4.0, 1], ["ダノンデサイル", 5.0, 3], ["エコロディノス", 87.5, 14], ["アドマイヤテラ", 91.0, 9], ["ファミリータイム", 46.9, 13], ["ヴェルテンベルク", 120.7, 5], ["コスモキュランダ", 65.5, 16], ["メイショウタバル", 10.8, 12], ["スティンガーグラス", 112.6, 7], ["マスカレードボール", 6.5, 10], ["レガレイラ", 5.5, 11], ["ヘデントール", 93.2, 8], ["ロブチェン", 9.7, 6], ["ジュウリョクピエロ", 24.0, 15], ["バステール", 17.8, 2], ["ゴリアット", 11.4, 4]];
-const LEGEND = [["1989年 エリザベス女王杯", "サンドピアリス", 430.6, "20番人気からの大逆転。GIの単勝では今も最高記録"], ["1990年 有馬記念", "オグリキャップ", 5.5, "引退レースを4番人気で勝利"], ["1991年 有馬記念", "ダイユウサク", 137.9, "14番人気が1番人気メジロマックイーンを破ってレコード勝ち"], ["1993年 有馬記念", "トウカイテイオー", 9.4, "364日ぶりのレースで復活の勝利"], ["2000年 スプリンターズS", "ダイタクヤマト", 257.5, "16番人気での勝利。1番人気アグネスワールドを破る大波乱"], ["2003年 天皇賞（春）", "ヒシミラクル", 16.1, "7番人気が1番人気ダイタクバートラムを破って勝利"], ["2003年 宝塚記念", "ヒシミラクル", 16.3, "6番人気。単勝に1,222万円を賭けた人がいて話題になったレース"], ["2007年 有馬記念", "マツリダゴッホ", "三連単 8008.8", "9番人気が勝ち、2着ダイワスカーレット・3着ダイワメジャー"], ["2009年 エリザベス女王杯", "クィーンスプマンテ", "三連単 15457.6", "11番人気と12番人気が1着・2着。3着が1番人気ブエナビスタ"], ["2012年 天皇賞（春）", "ビートブラック", 159.6, "14番人気が4馬身差の圧勝"], ["2014年 フェブラリーS", "コパノリッキー", 272.1, "16番人気での勝利"], ["2015年 ヴィクトリアマイル", "ストレイトガール", "三連単 207058.1", "3着に18番人気ミナレット。当時のGI史上最高の払戻金"], ["2026年 小倉6レース", "JRA史上最高の払戻金", "三連単 583670.6", "18番・17番・10番人気の組み合わせで、当たったのは1票だけ"]].map(x => ({ race: x[0], name: x[1], o: parseFloat(String(x[2]).replace(/^\D+/, "")), tri: typeof x[2] === "string", note: x[3] }));
+/* 「万馬券」などの目安になる有名なレース（JRA公式の払戻金） */
+const GUIDE = [["約5倍", "1990年 有馬記念", "オグリキャップの単勝", 5.5], ["約10倍", "1993年 有馬記念", "トウカイテイオーの単勝", 9.4], ["万馬券", "1991年 有馬記念", "ダイユウサクの単勝", 137.9], ["10万馬券", "2009年 エリザベス女王杯", "クィーンスプマンテとテイエムプリキュアの馬連", 1020.3], ["100万馬券", "2012年 天皇賞（春）", "ビートブラックが勝ったときの三連単", 14525.2], ["1000万馬券", "2015年 ヴィクトリアマイル", "ストレイトガールが勝ったときの三連単", 207058.1], ["JRA史上最高", "2026年 小倉6レース", "カシノリアーナが勝ったときの三連単", 583670.6]];
+const LEGEND = [["1989年 エリザベス女王杯", "サンドピアリス", 430.6, "20番人気からの大逆転。GIの単勝では今も最高記録"], ["1990年 有馬記念", "オグリキャップ", 5.5, "引退レースを4番人気で勝利"], ["1991年 有馬記念", "ダイユウサク", 137.9, "14番人気が1番人気メジロマックイーンを破ってレコード勝ち"], ["1993年 有馬記念", "トウカイテイオー", 9.4, "364日ぶりのレースで復活の勝利"], ["2000年 スプリンターズS", "ダイタクヤマト", 257.5, "16番人気での勝利。1番人気アグネスワールドを破る大波乱"], ["2003年 天皇賞（春）", "ヒシミラクル", 16.1, "7番人気が1番人気ダイタクバートラムを破って勝利"], ["2003年 宝塚記念", "ヒシミラクル", 16.3, "6番人気。単勝に1,222万円を賭けた人がいて話題になったレース"], ["2007年 有馬記念", "マツリダゴッホ", "三連単 8008.8", "9番人気が勝ち、2着ダイワスカーレット・3着ダイワメジャー"], ["2009年 エリザベス女王杯", "クィーンスプマンテ", "三連単 15457.6", "11番人気クィーンスプマンテと12番人気テイエムプリキュアが1着・2着。3着が1番人気ブエナビスタ"], ["2012年 天皇賞（春）", "ビートブラック", 159.6, "14番人気が4馬身差の圧勝"], ["2014年 フェブラリーS", "コパノリッキー", 272.1, "16番人気での勝利"], ["2015年 ヴィクトリアマイル", "ストレイトガール", "三連単 207058.1", "2着は12番人気ケイアイエレガント、3着は18番人気ミナレット。当時のGI史上最高の払戻金"], ["2026年 小倉6レース（3歳未勝利）", "カシノリアーナ", "三連単 583670.6", "JRA史上最高の払戻金。1着カシノリアーナ（18番人気）・2着スッサンエア（17番人気）・3着コンフィアンサ（10番人気）で、当たりは1票だけ"]].map(x => ({ race: x[0], name: x[1], o: parseFloat(String(x[2]).replace(/^\D+/, "")), tri: typeof x[2] === "string", note: x[3] }));
 
 /* 状態。同じブラウザなら続きから使える */
 const INIT = () => ({ mode: "pay", pay: [{ o: "", a: "100" }], whatAmt: "1000", what: "a10", rollAmt: "100", roll: ["", ""], splitAmt: "10000", split: ["", ""] });
@@ -435,9 +454,11 @@ function mode(m, focus) {
   calc();
 }
 TABS.forEach((k, i, a) => { $("t-" + k).onclick = () => mode(k); $("t-" + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 3 }[e.key]; if (d) mode(a[(i + d) % 4], true); }; });
+const od = o => o.toLocaleString(undefined, { minimumFractionDigits: 1 }) + "倍";
+const toBoard = () => { const t = document.querySelector(".board"); if (t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 const chip = (box, t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; $(box).append(b); };
 [["100円", 100], ["500円", 500], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("payAmt", t, () => { S.pay.forEach(r => r.a = String(v)); drawRows(); calc(); }));
-[["10倍", "10"], ["万馬券 100倍", "100"], ["100万馬券 1万倍", "10000"], ["JRA史上最高 583,670.6倍", "583670.6"]].forEach(([t, v]) => chip("payOdds", t, () => { S.pay[S.pay.length - 1].o = v; drawRows(); calc(); }));
+GUIDE.forEach(([t, r, h, o]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<span>${t}<small>${r}</small></span><i>${od(o)}</i><small>${h}</small>`; b.onclick = () => { S.pay[S.pay.length - 1].o = String(o); drawRows(); calc(); toBoard(); }; $("guide").append(b); });
 [["2.0倍を5連勝", "100", Array(5).fill("2.0")], ["2.0倍を20連勝", "100", Array(20).fill("2.0")], ["2003年 ダービー→安田記念→宝塚記念に50万円", "500000", ["2.6", "9.4", "16.3"]]].forEach(([t, a, o]) => chip("rollQuick", t, () => { S.rollAmt = a; S.roll = o.slice(); drawRows(); calc(); }));
 $("rollAmt").oninput = e => { S.rollAmt = e.target.value; calc(); };
 $("splitAmt").oninput = e => { S.splitAmt = e.target.value; calc(); };
@@ -445,10 +466,10 @@ $("payAdd").onclick = () => { S.pay.push({ o: "", a: S.pay[S.pay.length - 1].a }
 $("rollAdd").onclick = () => { S.roll.push(""); drawRows(); calc(); $("rollRows").lastChild.querySelector(".o").focus(); };
 $("splitAdd").onclick = () => { S.split.push(""); drawRows(); calc(); $("splitRows").lastChild.querySelector(".o").focus(); };
 document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { const d = INIT(), k = b.dataset.clear; S[k] = d[k]; if (k !== "pay") S[k + "Amt"] = d[k + "Amt"]; drawRows(); calc(); });
-const pickBtn = (k, html) => `<button type="button" data-k="${k}" aria-pressed="false">${html}</button>`, od = o => o.toLocaleString(undefined, { minimumFractionDigits: 1 }) + "倍";
+const pickBtn = (k, html) => `<button type="button" data-k="${k}" aria-pressed="false">${html}</button>`;
 $("arima").innerHTML = ARIMA.map((h, i) => pickBtn("a" + i, `<span>${h[0]}</span><i>${od(h[1])}</i>`)).join("");
 $("legend").innerHTML = LEGEND.map((l, i) => pickBtn("l" + i, `<span><small>${l.race}</small>${l.name}</span><i>${l.tri ? "三連単 " : ""}${od(l.o)}</i><small>${l.note}</small>`)).join("");
-document.querySelectorAll("#arima button, #legend button").forEach(b => b.onclick = () => { S.what = b.dataset.k; calc(); const t = document.querySelector(".board"); if (t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+document.querySelectorAll("#arima button, #legend button").forEach(b => b.onclick = () => { S.what = b.dataset.k; calc(); toBoard(); });
 $("whatAmt").oninput = e => { S.whatAmt = e.target.value; calc(); };
 [["100円", 100], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("whatQ", t, () => { S.whatAmt = $("whatAmt").value = String(v); calc(); }));
 $("whatAmt").value = S.whatAmt;
