@@ -116,7 +116,8 @@ SCRIPT = brush.JS + r'''
         vtext(ctx, "わたしの今年の漢字", W * 0.08, H * 0.38, H * 0.93, W * 0.065, "Yuji Syuku");
         stamp(ctx, k, W * 0.835, H * 0.86, W * 0.09);
         $("out").scrollIntoView({ behavior: "smooth", block: "start" });
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `わたしの2026年の漢字は「${cur}」でした\n#今年の漢字 #今年の漢字メーカー`);
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `わたしの2026年の漢字は「${cur}」でした\n#今年の漢字 #今年の漢字メーカー`, { image: () => cv });
+        if (shareBox) shareBox.update();
     }
     $("go").addEventListener("click", () => {
         const score = {};

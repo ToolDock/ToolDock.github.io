@@ -132,7 +132,7 @@ SCRIPT = r'''(function () {
     });
 
     /* シミュレーター：番号を6桁ランダムに作り、架空の当せん番号で照合する */
-    let shareText = "", shareBox = null;
+    let shareText = "", shareBox = null, card = null;
     function draw() {
         const n = Math.max(1, Math.min(10000000, Math.floor(Number($("n").value) || 0)));
         $("n").value = n;
@@ -173,8 +173,10 @@ SCRIPT = r'''(function () {
             ul.appendChild(li);
         });
         $("result").hidden = false;
+        card = { k: `年賀状${n.toLocaleString("ja-JP")}枚で運だめし`, v: cnt[1] ? "1等 当せん！" : cnt[2] ? "2等 当せん！" : cnt[3] ? `3等 ${cnt[3].toLocaleString("ja-JP")}枚` : "はずれ…", s: [cnt[1] ? "現金30万円" : cnt[3] ? "切手シート" : "", "お年玉付年賀はがきシミュレーター"] };
         shareText = `お年玉付年賀はがきシミュレーター：年賀状${n.toLocaleString("ja-JP")}枚 → ${best}\n#お年玉付年賀はがき #年賀状`;
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText);
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("resNote"), () => shareText, { image: () => card });
+        if (shareBox) shareBox.update();
     }
     $("draw").addEventListener("click", draw);
 

@@ -376,11 +376,11 @@ $("reset").onclick = () => {
 let shareBox = null;
 function shareText() {
   const ls = lines().slice(0, 3).map(([it, n]) => it[1] + (n > 1 ? "×" + n : "")).join("、");
-  return ls ? `💰 宝くじ${yen(budget)}が当たったら…${ls}を買って、残り${yen(left())}！${verdict()}` : `💰 宝くじ${yen(budget)}が当たったら何に使う？`;
+  return ls ? `💰 宝くじ${yen(budget)}が当たったら…${ls}を買って残り${yen(left())}！${verdict()}` : `💰 宝くじ${yen(budget)}が当たったら何に使う？`;
 }
 function share() {
   if (!window.TDShare) return;
-  if (!shareBox) shareBox = TDShare.attach($("shareBox"), shareText);
+  if (!shareBox) shareBox = TDShare.attach($("shareBox"), shareText, { image: () => lines().length ? drawReceipt() : null });
   shareBox.update();
 }
 /* 画像に使うフォントは、開いたときに読み込んでおく（保存ボタンを押してから待つと、スマホで共有の画面が開けない） */

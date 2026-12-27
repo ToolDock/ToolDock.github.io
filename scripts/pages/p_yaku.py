@@ -169,10 +169,11 @@ SCRIPT = r'''(function () {
             return `<li class="${r.cls}"><b>${who}</b>（${p.y}年・${eto(p.y)}年生まれ・${p.g === "m" ? "男性" : "女性"}）：${Y}年は数え${r.k}歳で<b>${r.t}</b>`
                 + (nx ? `<br><span class="next">次の本厄：${nx}年（数え${nx - p.y + 1}歳）</span>` : "") + "</li>";
         }).join("");
-        $("sum").textContent = n ? `${Y}年は、${people.length}人中${n}人が厄年です` : `${Y}年は、入れた人の中に厄年の人はいません`;
+        $("sum").textContent = n ? `${Y}年は、${people.length}人中${n}人が厄年です` : `${Y}年は入れた人の中に厄年の人はいません`;
         const me = judge(people[0].y, people[0].g, Y);
         shareText = `${Y}年の厄年チェック：${people[0].y}年生まれ（${people[0].g === "m" ? "男性" : "女性"}）は「${me.t}」でした\n#厄年 #厄年${Y}`;
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("res"), () => shareText);
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("res"), () => shareText, { image: () => { const p = people[0], m = judge(p.y, p.g, Number(ys.value)); return { k: `${ys.value}年の厄年チェック`, v: m.t, s: [`${p.y}年生まれ・${p.g === "m" ? "男性" : "女性"}（数え${m.k}歳）`] }; } });
+        if (shareBox) shareBox.update();
     }
     $("add").addEventListener("click", () => { people.push({ name: "", y: people[people.length - 1].y, g: "f" }); save(); draw(); });
     ys.addEventListener("change", calc);

@@ -621,7 +621,7 @@ $("copyFrom").addEventListener("click", () => {
 /* ---------- 抽せん ---------- */
 
 let shareBox = null;
-let shareText = "";
+let shareText = "", shareCard = null;
 
 function run() {
     const lot = current();
@@ -692,6 +692,7 @@ function run() {
 
     /* 共有の文章 */
     const won = tiers.map((t, i) => (hits[i] > 0 ? `${t.name}×${comma(hits[i])}` : "")).filter(Boolean);
+    shareCard = { k: `${lot.name}を${how}${comma(n)}${word}買ってみた結果`, v: `当せん金 ${yen(win)}`, s: [`買った額 ${yen(cost)}`, `収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）`, won.length ? `当せん：${won.slice(0, 3).join("、")}${won.length > 3 ? " ほか" : ""}` : ""] };
     shareText = `🎫 ${lot.name}を${how}${comma(n)}${word}（${yen(cost)}）買ってみた結果\n`
         + `当せん：${won.length ? won.join("、") : "なし"}\n`
         + `当せん金 ${yen(win)}／収支 ${signedYen(net)}（回収率 ${rateText(win / cost)}）\n`
@@ -699,7 +700,7 @@ function run() {
             : lot.id.startsWith("valentine") ? "#バレンタインジャンボ #宝くじシミュレーター" : "#宝くじシミュレーター");
     if (window.TDShare) {
         /* 結果の数字のすぐ下に出す（表の下だと、スマホでは見つけてもらえない） */
-        if (!shareBox) shareBox = TDShare.attach($("tkUrl") || $("tierNote"), () => shareText);
+        if (!shareBox) shareBox = TDShare.attach($("tkUrl") || $("tierNote"), () => shareText, { image: () => shareCard });
         shareBox.update();
     }
 }

@@ -403,19 +403,36 @@ const DOT = {"0":[8,"0 38 44 82 82 82 82 82 82 82 82 82 44 38 0 0"],"1":[8,"0 38
 const GL = {}; for (const c in DOT) { const [w, h] = DOT[c]; GL[c] = { w, r: h.split(" ").map(x => parseInt(x, 16).toString(2).padStart(w, "0")) }; }
 const wide = t => [...t].reduce((n, c) => n + (GL[c] ? GL[c].w : 8), 0);
 let raf = 0, last = null, now = "―";
-function led(text, layout) {   /* layout：粒の大きさを決める文字（数字が回っている間も大きさを変えない） */
-  const cv = $("led"), W = cv.clientWidth; if (!W) return;
-  const dpr = Math.max(2, window.devicePixelRatio || 1);
+/* g に、幅Wで text を描いて高さを返す。layout：粒の大きさを決める文字（数字が回っている間も大きさを変えない） */
+function paint(g, W, text, layout, maxCell, onSize) {
   let lines = [layout], tl = [text];
-  if (layout.includes("〜")) { const cut = x => { const k = x.indexOf("〜"); return [x.slice(0, k), x.slice(k)]; }; if (W / (wide(layout) + 4) < 3) { lines = cut(layout); tl = cut(text); } }
-  const cell = Math.min(7, Math.max(1.5, W / (Math.max(...lines.map(wide)) + 4)));
+  if (layout.includes("〜")) { const cut = x => { const k = x.indexOf("〜"); return [x.slice(0, k), x.slice(k)]; }; if (W / (wide(layout) + 4) < maxCell * .43) { lines = cut(layout); tl = cut(text); } }
+  const cell = Math.min(maxCell, Math.max(1.5, W / (Math.max(...lines.map(wide)) + 4)));
   const cols = Math.floor(W / cell), rows = lines.length * 18 + 2, off = (W - cols * cell) / 2;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(rows * cell * dpr); cv.style.height = rows * cell + "px";
+  onSize(rows * cell);
   const on = new Set();
-  tl.forEach((t, li) => { let x = Math.floor((cols - wide(t)) / 2) + (t.startsWith("〜") ? 0 : 1); for (const c of t) { const g = GL[c]; if (g) g.r.forEach((r, y) => { for (let k = 0; k < g.w; k++) if (r[k] === "1") on.add((y + 2 + li * 18) * 1000 + x + k); }); x += g ? g.w : 8; } });
-  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  tl.forEach((t, li) => { let x = Math.floor((cols - wide(t)) / 2) + (t.startsWith("〜") ? 0 : 1); for (const c of t) { const d = GL[c]; if (d) d.r.forEach((r, y) => { for (let k = 0; k < d.w; k++) if (r[k] === "1") on.add((y + 2 + li * 18) * 1000 + x + k); }); x += d ? d.w : 8; } });
   const dots = (lit, color, rad) => { g.fillStyle = color; g.beginPath(); for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (on.has(y * 1000 + x) === lit) { const cx = off + (x + .5) * cell, cy = (y + .5) * cell; g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 6.3); } g.fill(); };
   dots(false, "#29231c", cell * .3); dots(true, "#ffae1f", cell * .46);
+}
+function led(text, layout) {
+  const cv = $("led"), W = cv.clientWidth; if (!W) return;
+  const dpr = Math.max(2, window.devicePixelRatio || 1), g = cv.getContext("2d");
+  paint(g, W, text, layout, 7, h => { cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px"; g.scale(dpr, dpr); });
+}
+/* 共有する画像（1200×630）。掲示板をそのまま大きくしたもの */
+function card() {
+  const r = last; if (!r || !r.hi) return null;
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"), txt = (t, y, size, color) => { do { g.font = `400 ${size}px "DotGothic16","Noto Sans JP",sans-serif`; size -= 2; } while (g.measureText(t).width > W - 100 && size > 20); g.fillStyle = color; g.fillText(t, W / 2, y); };
+  g.fillStyle = "#101318"; g.fillRect(0, 0, W, H); g.textAlign = "center"; g.textBaseline = "middle";
+  const subs = r.s.split("</span>").map(x => x.replace(/<[^>]+>/g, "")).filter(Boolean), t = span(r.lo, r.hi);
+  txt(r.k, 66, 48, "#ffffff");
+  g.save(); paint(g, W - 80, t, t, 16, h => { g.translate(40, 285 - h / 2); }); g.restore();
+  txt(subs.slice(0, 2).join("　"), 482, 42, "#e6e9ee");
+  if (subs[2]) txt(subs[2], 534, 38, "#7CFC9A");
+  txt("オッズ計算ツール　tooldock.github.io/odds/", 594, 30, "#c9ced6");
+  return c;
 }
 function count(text) {   /* 数字がばらばらに回って、左から順に止まる */
   cancelAnimationFrame(raf);
@@ -437,8 +454,8 @@ function calc() {
   const w = r.msg || (r.bad ? "読めない数字があります。オッズは1.0倍以上、金額は100円〜1億円で入れてください。" : r.cut ? "投票券は100円単位なので、100円未満は切り捨てて計算しています。" : "");
   $("warn").textContent = w; $("warn").hidden = !w;
   dream(r); save();
-  if (window.TDShare) { if (!box) box = TDShare.attach($("shareBox"), text); box.update(); }
-  $("shareBox").hidden = !r.hi;
+  if (window.TDShare) { if (!box) box = TDShare.attach($("shareBox"), text, { image: card }); if (r.hi) box.update(); }
+  const sb = $("shareBox").nextElementSibling; if (sb && sb.classList.contains("td-share-result")) sb.style.display = r.hi ? "" : "none";
 }
 function text() {
   const r = last; if (!r || !r.hi) return "オッズ計算ツール";
@@ -473,6 +490,7 @@ document.querySelectorAll("#arima button, #legend button").forEach(b => b.onclic
 $("whatAmt").oninput = e => { S.whatAmt = e.target.value; calc(); };
 [["100円", 100], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("whatQ", t, () => { S.whatAmt = $("whatAmt").value = String(v); calc(); }));
 $("whatAmt").value = S.whatAmt;
+try { document.fonts.load('30px "DotGothic16"', "オッズ計算ツール tooldock.github.io/odds/有馬記念が勝っていたら実際は着でした本当に！"); } catch (e) {}   /* 共有の画像で使う字 */
 drawRows(); mode(TABS.includes(S.mode) ? S.mode : "pay");
 })();
 '''

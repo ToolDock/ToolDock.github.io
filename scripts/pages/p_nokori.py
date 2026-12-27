@@ -99,7 +99,7 @@ SCRIPT = r'''(function () {
         return n;
     }
     const years = (from, to, start, step) => { const out = []; for (let y = start; y <= to.getFullYear(); y += step) if (new Date(y, 6, 1) > from) out.push(y); return out; };
-    let shareBox = null, shareText = "";
+    let shareBox = null, shareText = "", card = [0, 0];
     function calc() {
         const bd = new Date($("bd").value + "T00:00:00");
         if (isNaN(bd)) return;
@@ -110,7 +110,7 @@ SCRIPT = r'''(function () {
         let age = now.getFullYear() - bd.getFullYear(); if (now < new Date(now.getFullYear(), bd.getMonth(), bd.getDate())) age--;
         const days = Math.max(0, (end - now) / 86400000), yrs = days / 365.2425;
         if (end <= now) { $("head").textContent = `${life}歳はもう過ぎています。年齢を大きくしてください`; $("cards").innerHTML = ""; $("events").innerHTML = ""; return; }
-        $("head").textContent = `${life}歳まで、あと${fmt(days)}日（約${yrs.toFixed(1)}年）`;
+        $("head").textContent = `${life}歳まであと${fmt(days)}日（約${yrs.toFixed(1)}年）`;
         const lived = (now - bd) / (end - bd);
         $("bar").style.width = (lived * 100).toFixed(1) + "%";
         $("barNote").textContent = `いま${age}歳。人生の${(lived * 100).toFixed(1)}%が過ぎました。`;
@@ -163,8 +163,10 @@ SCRIPT = r'''(function () {
             new Date(2061, 6, 28) <= end ? `2061年のハレー彗星：<b>見られる</b>（そのとき${ageAt(2061, 7, 28)}歳）` : "2061年のハレー彗星：この年齢までだと見られない…"
         ];
         $("events").innerHTML = ev.map((t) => `<li>${t}</li>`).join("");
+        card = [C[0][1], C[1][1]];
         shareText = `わたしが${life}歳まで生きるとしたら、お正月はあと${C[0][1]}回、桜はあと${C[1][1]}回でした\n#人生の残り回数`;
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => shareText);
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => shareText, { image: () => ({ k: `${$("life").value}歳まで生きるとしたら`, v: `桜はあと${card[1]}回`, s: [`お正月はあと${card[0]}回`] }) });
+        if (shareBox) shareBox.update();
     }
     $("sex").addEventListener("change", () => { $("life").value = LIFE[$("sex").value]; calc(); });
     ["bd", "life", "sleep", "phone"].forEach((id) => $(id).addEventListener("input", calc));

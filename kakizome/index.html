@@ -97,6 +97,7 @@ td.num{ text-align:right; white-space:nowrap; }
 <article class="tool-article">
 <div class="td-next" style="margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);background:#fafaf7;font-size:.95rem;line-height:1.8"><b>あわせて使いたい</b><br>・<a href="/hatsuyume/">初夢占い</a>：見た夢を選ぶと夢の意味と今年の運勢がわかる<br>・<a href="/omikuji/">おみくじ</a>：大凶から超大吉まで。縦書きのおみくじの紙を画像で保存</div>
 
+
 <h2>書き初めとは？いつやる？</h2>
 <ul>
 <li>書き初めは新しい年になって初めて筆で字を書く行事です。その年の目標や願いを書いて、上達や願いがかなうことを祈ります。</li>
@@ -183,7 +184,7 @@ td.num{ text-align:right; white-space:nowrap; }
     const IDEAS = ["初志貫徹", "日進月歩", "一期一会", "七転八起", "笑門来福", "挑戦", "飛躍", "健康第一", "夢", "希望", "努力", "平常心", "推しは尊い", "今年こそ痩せる", "早寝早起き", "合格", "感謝", "一生懸命"];
     const cv = $("cv"), ctx = cv.getContext("2d");
     IDEAS.slice(0, 10).forEach((w) => { const b = document.createElement("button"); b.type = "button"; b.textContent = w; b.addEventListener("click", () => { $("word").value = w; draw(); }); $("ideas").appendChild(b); });
-    let shareBox = null;
+    let shareBox = null, shown = false;   /* 最初の見本のときは共有を出さない */
     async function draw() {
         const word = $("word").value.trim() || "書初", name = $("name").value.trim(), grade = $("grade").value.trim(), font = $("font").value;
         await loadFonts(word + name + grade + "印");
@@ -199,11 +200,15 @@ td.num{ text-align:right; white-space:nowrap; }
         }
         if (grade) vtext(ctx, grade, W * 0.13, H * 0.52, H * 0.70, W * 0.07, font);
         if (name) { const fs = vtext(ctx, name.replace(/\s+/g, ""), W * 0.13, grade ? H * 0.71 : H * 0.6, H * 0.9, W * 0.075, font); stamp(ctx, [...name][0], W * 0.09, H * 0.915, W * 0.075); }
+        if (shown) {
+            if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `2027年の書き初めは「${$("word").value.trim()}」にしました\n#書き初め #書き初めジェネレーター`, { image: () => cv });
+            if (shareBox) shareBox.update();
+        }
+        shown = true;
     }
     ["word", "name", "grade", "font"].forEach((id) => $(id).addEventListener("input", draw));
     $("random").addEventListener("click", () => { $("word").value = IDEAS[Math.floor(Math.random() * IDEAS.length)]; draw(); });
     $("save").addEventListener("click", () => saveCanvas(cv, "kakizome.png"));
-    if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `2027年の書き初めは「${$("word").value.trim()}」にしました\n#書き初め #書き初めジェネレーター`);
     draw();
 })();
 </script>
