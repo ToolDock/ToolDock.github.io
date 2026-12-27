@@ -70,10 +70,10 @@ def main(rid, day, place, no, name, race=URL % "Race", odds=URL % "Odds"):
     top = sorted(x[2] for x in h if x[2])[:3]
     if top != [1, 2, 3]:
         sys.exit(f"同着か着順なし {top}：手で確かめる")
-    entry = {"id": rid, "name": name, "h": h, "wide": wide}
+    entry = {"id": rid, "name": name, "date": f"{day[:4]}-{day[4:6]}-{day[6:]}", "h": h, "wide": wide}
     P = OUT / "races.json"
     L = json.loads(P.read_text())
-    L = [entry] + [x for x in L if x["id"] != rid]
+    L = sorted([entry] + [x for x in L if x["id"] != rid], key=lambda x: x.get("date", ""), reverse=True)
     P.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in L) + "\n]\n")
     (OUT / f"{rid}.json").write_text(json.dumps(out, separators=(",", ":")).replace(".0,", ",").replace(".0]", "]") + "\n")
     print("wrote", rid, len(h), "頭", [x[0] for x in sorted(h, key=lambda x: x[2] or 99)[:3]])
