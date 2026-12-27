@@ -115,6 +115,13 @@ h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
 .lg button small{ grid-column:1 / -1; font-size:.8rem; font-weight:400; line-height:1.5; }
 .lg button span small{ display:block; }
 .hs button[aria-pressed="true"], .lg button[aria-pressed="true"]{ border-color:var(--c); box-shadow:inset 0 0 0 2px var(--c); background:color-mix(in srgb, var(--c) 6%, #fff); }
+.bets{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px; }
+.bets button{ min-height:42px; padding:4px 2px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; color:var(--ink); font:inherit; font-size:.92rem; font-weight:700; cursor:pointer; }
+.bets button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+.how{ margin:8px 0; font-size:.9rem; }
+#comboQ{ margin-top:8px; }
+.hs .pk{ display:inline-block; margin-right:6px; padding:0 6px; background:var(--c); color:#fff; font-size:.78rem; }
+@media (max-width:600px){ .bets{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
 @media (max-width:600px){ .hs{ grid-template-columns:1fr 1fr; } .hs button{ grid-template-columns:1fr; padding:7px 10px; font-size:.9rem; line-height:1.45; } }
 .dream{ margin:16px 0 0; border:1px solid var(--line); background:#fff; padding:12px 16px; }
 .dream h2{ margin:0 0 6px; font-size:1.02rem; border:0; padding:0; }
@@ -164,11 +171,14 @@ h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
 <section id="p-what" role="tabpanel" aria-labelledby="t-what" hidden>
   <div class="bud"><label>賭けた金額<span class="in"><input type="text" inputmode="numeric" id="whatAmt" autocomplete="off">円</span></label></div>
   <div class="quick" id="whatQ"><span class="q">金額</span></div>
-  <h2 class="wh">2026年の有馬記念、賭けた馬が勝っていたら？</h2>
+  <h2 class="wh">2026年の有馬記念、賭けた馬が来ていたら？</h2>
+  <div class="bets" id="bets" role="group" aria-label="券種"></div>
+  <p class="how" id="how"></p>
   <div class="hs" id="arima"></div>
+  <div class="quick" id="comboQ" hidden></div>
   <h2 class="wh">あの伝説のレースに賭けていたら？</h2>
   <div class="lg" id="legend"></div>
-  <p class="note">オッズと払戻金はJRAが発表した確定の値です（単勝。「三連単」と書いたものは三連単）。自分が買うことで下がるぶんは考えていません。</p>
+  <p class="note">オッズと払戻金はJRAが発表した確定の値です。自分が買うことで下がるぶんは考えていません。</p>
 </section>
 
 <section id="p-roll" role="tabpanel" aria-labelledby="t-roll" hidden>
@@ -258,7 +268,7 @@ h2.wh{ margin:18px 0 8px; font-size:1.05rem; border:0; padding:0; }
 <tr><td>2026年 小倉6レース（3歳未勝利）</td><td>カシノリアーナ</td><td class="num">三連単 583,670.6倍</td><td class="num">5億8,367万600円</td></tr>
 </tbody>
 </table></div>
-<p>オッズはJRAが発表した確定の値です。2026年の有馬記念は1番人気のクロワデュノールが勝ち、単勝は4.0倍でした。
+<p>オッズはJRAが発表した確定の値です。2026年の有馬記念は1番人気のクロワデュノールが勝ち、単勝は4.0倍でした。2着バステール・3着ダノンデサイルで、三連複は29.0倍、三連単は51.5倍です。いちばん高かった三連単の組み合わせは15万3,702倍で、100円が1,537万200円になる計算でした。
 なお、たくさん買うとオッズそのものが下がります。小倉6レースの三連単は当たりが1票だけだったので、実際に1,000円ぶん買っていたら倍率はずっと低くなっていました。</p>
 
 <h2>転がしとは</h2>
@@ -362,14 +372,25 @@ const span = (a, b) => a === b ? yen(a) : yen(a) + "〜" + yen(b);
 
 /* JRA発表の確定オッズ・払戻金（2026-12-27に確認）。有馬は馬番順で [馬名, 単勝, 着順] */
 const ARIMA = [["クロワデュノール", 4.0, 1], ["ダノンデサイル", 5.0, 3], ["エコロディノス", 87.5, 14], ["アドマイヤテラ", 91.0, 9], ["ファミリータイム", 46.9, 13], ["ヴェルテンベルク", 120.7, 5], ["コスモキュランダ", 65.5, 16], ["メイショウタバル", 10.8, 12], ["スティンガーグラス", 112.6, 7], ["マスカレードボール", 6.5, 10], ["レガレイラ", 5.5, 11], ["ヘデントール", 93.2, 8], ["ロブチェン", 9.7, 6], ["ジュウリョクピエロ", 24.0, 15], ["バステール", 17.8, 2], ["ゴリアット", 11.4, 4]];
+/* 有馬記念の券種：[名前, 選ぶ頭数, 着順どおりか]。単勝のほかのオッズは arima-2026.json（scripts/odds_arima.py が作る） */
+const BET = { tan: ["単勝", 1], uren: ["馬連", 2], utan: ["馬単", 2, 1], wide: ["ワイド", 2], fuku3: ["三連複", 3], tan3: ["三連単", 3, 1] };
+let AO = null, aoWait = null, aoErr = false;
+const combo = (n, k, ord, from = 0) => { if (!k) return [[]]; const r = []; for (let i = ord ? 0 : from; i < n; i++) for (const t of combo(n, k - 1, ord, i + 1)) if (!t.includes(i)) r.push([i, ...t]); return r; };
+function loadAO() {
+  if (AO || aoWait) return;
+  aoErr = false;
+  aoWait = fetch("/odds/arima-2026.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    const o = {}; for (const k in BET) if (d[k]) { const c = combo(d.n, BET[k][1], BET[k][2]); o[k] = { list: c, od: d[k], at: new Map(c.map((x, i) => [x.join(), i])) }; } AO = o;
+  }).catch(() => { aoErr = true; }).finally(() => { aoWait = null; if (S.mode === "what") calc(); });
+}
 /* 「万馬券」などの目安になる有名なレース（JRA公式の払戻金） */
 const GUIDE = [["約5倍", "1990年 有馬記念", "オグリキャップの単勝", 5.5], ["約10倍", "1993年 有馬記念", "トウカイテイオーの単勝", 9.4], ["万馬券", "1991年 有馬記念", "ダイユウサクの単勝", 137.9], ["10万馬券", "2009年 エリザベス女王杯", "クィーンスプマンテとテイエムプリキュアの馬連", 1020.3], ["100万馬券", "2012年 天皇賞（春）", "ビートブラックが勝ったときの三連単", 14525.2], ["1000万馬券", "2015年 ヴィクトリアマイル", "ストレイトガールが勝ったときの三連単", 207058.1], ["JRA史上最高", "2026年 小倉6レース", "カシノリアーナが勝ったときの三連単", 583670.6]];
 const LEGEND = [["1989年 エリザベス女王杯", "サンドピアリス", 430.6, "20番人気からの大逆転。GIの単勝では今も最高記録"], ["1990年 有馬記念", "オグリキャップ", 5.5, "引退レースを4番人気で勝利"], ["1991年 有馬記念", "ダイユウサク", 137.9, "14番人気が1番人気メジロマックイーンを破ってレコード勝ち"], ["1993年 有馬記念", "トウカイテイオー", 9.4, "364日ぶりのレースで復活の勝利"], ["2000年 スプリンターズS", "ダイタクヤマト", 257.5, "16番人気での勝利。1番人気アグネスワールドを破る大波乱"], ["2003年 天皇賞（春）", "ヒシミラクル", 16.1, "7番人気が1番人気ダイタクバートラムを破って勝利"], ["2003年 宝塚記念", "ヒシミラクル", 16.3, "6番人気。単勝に1,222万円を賭けた人がいて話題になったレース"], ["2007年 有馬記念", "マツリダゴッホ", "三連単 8008.8", "9番人気が勝ち、2着ダイワスカーレット・3着ダイワメジャー"], ["2009年 エリザベス女王杯", "クィーンスプマンテ", "三連単 15457.6", "11番人気クィーンスプマンテと12番人気テイエムプリキュアが1着・2着。3着が1番人気ブエナビスタ"], ["2012年 天皇賞（春）", "ビートブラック", 159.6, "14番人気が4馬身差の圧勝"], ["2014年 フェブラリーS", "コパノリッキー", 272.1, "16番人気での勝利"], ["2015年 ヴィクトリアマイル", "ストレイトガール", "三連単 207058.1", "2着は12番人気ケイアイエレガント、3着は18番人気ミナレット。当時のGI史上最高の払戻金"], ["2026年 小倉6レース（3歳未勝利）", "カシノリアーナ", "三連単 583670.6", "JRA史上最高の払戻金。1着カシノリアーナ（18番人気）・2着スッサンエア（17番人気）・3着コンフィアンサ（10番人気）で、当たりは1票だけ"]].map(x => ({ race: x[0], name: x[1], o: parseFloat(String(x[2]).replace(/^\D+/, "")), tri: typeof x[2] === "string", note: x[3] }));
 
 /* 状態。同じブラウザなら続きから使える */
-const INIT = () => ({ mode: "pay", pay: [{ o: "", a: "100" }], whatAmt: "1000", what: "a10", rollAmt: "100", roll: ["", ""], splitAmt: "10000", split: ["", ""] });
+const INIT = () => ({ mode: "pay", pay: [{ o: "", a: "100" }], whatAmt: "1000", what: "a10", bet: "tan", pk: [10], rollAmt: "100", roll: ["", ""], splitAmt: "10000", split: ["", ""] });
 const KEY = "td-odds"; let S = INIT();
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.pay) && s.pay.length && Array.isArray(s.roll) && Array.isArray(s.split)) S = Object.assign(S, s); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.pay) && s.pay.length && Array.isArray(s.roll) && Array.isArray(s.split)) S = Object.assign(S, s); if (!BET[S.bet] || !Array.isArray(S.pk) || !S.pk.every(i => ARIMA[i])) { S.bet = "tan"; S.pk = [10]; if (S.what[0] === "m") S.what = "a10"; } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* 入力欄を作る。計算のたびに作り直すとカーソルが飛ぶので、行の増減のときだけ */
@@ -418,10 +439,37 @@ function pay() {
   return Object.assign(res, { k: multi ? "いちばん高いのが当たったとき" : "当たったときの払戻金", lo: best.lo, hi: best.hi, win: best.a, prob: Math.min(prob, 1),
     s: best.lo === best.hi ? sp(`買った合計 ${yen(cost)}`, `利益 ${profit(best.hi, cost)}`, syn) : sp(`買った合計 ${yen(cost)}`, `利益 ${profit(best.lo, cost)}〜${profit(best.hi, cost)}`) });
 }
+/* 有馬記念の馬連〜三連単。上位3頭（着順）と、選んだ馬を比べる */
+const TOP3 = [1, 2, 3].map(n => ARIMA.findIndex(h => h[2] === n));
+const WIDE_PAID = { "0,14": 11.3, "0,1": 3.8, "1,14": 7.6 };   /* ワイドは幅のあるオッズなので、的中した組は発表の払戻金を使う */
+function hitOf(bet, pk) { const [, n, ord] = BET[bet]; return ord ? pk.every((x, i) => TOP3[i] === x) : pk.every(x => TOP3.slice(0, bet === "uren" ? 2 : 3).includes(x)); }
+function multi(a, res) {
+  const [name, n, ord] = BET[S.bet], pk = S.pk.slice(0, n), nm = pk.map(i => ARIMA[i][0]);
+  res.k = `有馬記念2026　${name}` + (nm.length ? "　" + nm.map((x, i) => x + (i < nm.length - 1 ? (ord ? "→" : "・") : "")).join("　") : "");
+  if (pk.length < n) return Object.assign(res, { hint: `あと${n - pk.length}頭えらんでください` });
+  if (!AO) { loadAO(); return Object.assign(res, aoErr ? { hint: "オッズを読み込めませんでした", msg: "オッズを読み込めませんでした。通信を確かめて、もう一度馬を選んでください。" } : { hint: "オッズを読み込んでいます" }); }
+  if (!a) return res;
+  const D = AO[S.bet], key = (ord ? pk : pk.slice().sort((x, y) => x - y)).join(), v = (S.bet === "wide" && WIDE_PAID[key]) || D.od[D.at.get(key)], o = [].concat(v), q = o.map(x => Math.round(x * 100) * a / 100);
+  const lo = q[0], hi = q[q.length - 1], f = x => x.toLocaleString(undefined, { minimumFractionDigits: 1 }), hit = hitOf(S.bet, pk);
+  return Object.assign(res, { lo, hi, win: a, hit, prob: Math.min(1, RATE / ((o[0] + o[o.length - 1]) / 2)), s: sp(`${name} ${o.map(f).join("〜")}倍を${yen(a)}`, `利益 ${lo === hi ? profit(hi, a) : profit(lo, a) + "〜" + profit(hi, a)}`, hit ? "本当に当たりでした！" : `実際は${TOP3.slice(0, S.bet === "uren" || S.bet === "utan" ? 2 : 3).map((i, r) => `${r + 1}着${ARIMA[i][0]}`).join(" ")}`) });
+}
+function drawBets() {
+  const [, n, ord] = BET[S.bet], on = S.what[0] !== "l", tan = S.bet === "tan";
+  document.querySelectorAll("#bets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === S.bet));
+  $("how").textContent = { tan: "1着になる馬を選びます。", uren: "1着と2着に入る2頭を選びます（順番は問いません）。", utan: "1着・2着の順に2頭を選びます。", wide: "3着までに入る2頭を選びます（順番は問いません）。", fuku3: "3着までに入る3頭を選びます（順番は問いません）。", tan3: "1着・2着・3着の順に3頭を選びます。" }[S.bet] + (tan ? "" : "馬名についている倍率は単勝です。");
+  $("comboQ").hidden = tan;
+  document.querySelectorAll("#arima button").forEach((b, i) => {
+    const q = on && !tan ? S.pk.indexOf(i) : -1;
+    b.setAttribute("aria-pressed", tan ? S.what === "a" + i : q >= 0);
+    b.firstChild.innerHTML = (q >= 0 ? `<span class="pk">${ord ? q + 1 + "着" : "選択"}</span>` : "") + ARIMA[i][0];
+  });
+  document.querySelectorAll("#legend button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.what));
+}
 function what() {
   const a = readAmt(S.whatAmt), k = S.what[0], i = Number(S.what.slice(1)), L = k === "l" ? LEGEND[i] : null, H = L ? null : ARIMA[i] || ARIMA[0];
-  document.querySelectorAll("#arima button, #legend button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.what));
+  drawBets();
   const res = { bad: a === null, cut: cutOf(S.whatAmt), cost: a || 0, k: L ? `${L.race}　${L.name}` : `有馬記念2026　${H[0]}が勝っていたら` };
+  if (k === "m") return multi(a, res);
   if (!a) return res;
   const o = L ? L.o : H[1], p = Math.round(o * 100) * a / 100;
   return Object.assign(res, { lo: p, hi: p, win: a, prob: Math.min(1, RATE / o), s: sp(`${L && L.tri ? "三連単" : "単勝"} ${o.toLocaleString(undefined, { minimumFractionDigits: 1 })}倍を${yen(a)}`, `利益 ${profit(p, a)}`, L ? "" : H[2] === 1 ? "本当に勝ちました！" : `実際は${H[2]}着でした`) });
@@ -516,7 +564,7 @@ function card() {
   const g = c.getContext("2d"), txt = (t, y, size, color) => { do { g.font = `400 ${size}px "DotGothic16","Noto Sans JP",sans-serif`; size -= 2; } while (g.measureText(t).width > W - 100 && size > 20); g.fillStyle = color; g.fillText(t, W / 2, y); };
   g.fillStyle = "#101318"; g.fillRect(0, 0, W, H); g.textAlign = "center"; g.textBaseline = "middle";
   const subs = r.s.split("</span>").map(x => x.replace(/<[^>]+>/g, "")).filter(Boolean), t = span(r.lo, r.hi);
-  txt(r.k, 66, 48, "#ffffff");
+  txt(r.k.replace(/([・→])　/g, "$1"), 66, 48, "#ffffff");
   g.save(); paint(g, W - 80, t, t, 16, h => { g.translate(40, 285 - h / 2); }); g.restore();
   txt(subs.slice(0, 2).join("　"), 482, 42, "#e6e9ee");
   if (subs[2]) txt(subs[2], 534, 38, "#7CFC9A");
@@ -539,7 +587,7 @@ function calc() {
   const r = ({ pay, what, roll, split })[S.mode](); last = r;
   $("bk").innerHTML = r.k.split("　").map(x => `<span>${x}</span>`).join("　");
   count(r.hi ? span(r.lo, r.hi) : "―");
-  $("bs").innerHTML = r.hi ? r.s : "オッズを入れると計算します";
+  $("bs").innerHTML = r.hi ? r.s : r.hint || "オッズを入れると計算します";
   const w = r.msg || (r.bad ? "読めない数字があります。オッズは1.0倍以上、金額は100円〜1億円で入れてください。" : r.cut ? "投票券は100円単位なので、100円未満は切り捨てて計算しています。" : "");
   $("warn").textContent = w; $("warn").hidden = !w;
   dream(r); save();
@@ -548,6 +596,7 @@ function calc() {
 }
 function text() {
   const r = last; if (!r || !r.hi) return "オッズ計算ツール";
+  if (S.what === "m" && S.mode === "what") { const [name, , ord] = BET[S.bet], n = S.pk.map(i => ARIMA[i][0]).join(ord ? "→" : "・"); return r.hit ? `2026年の有馬記念の${name}（${n}）は本当に的中。${yen(r.cost)}が${span(r.lo, r.hi)}！` : `2026年の有馬記念で${name}（${n}）が当たっていたら、${yen(r.cost)}が${span(r.lo, r.hi)}に！`; }
   if (S.mode === "what") { const L = S.what[0] === "l" && LEGEND[Number(S.what.slice(1))]; return L ? `${L.race}の${L.tri ? "三連単" : L.name}に${yen(r.cost)}賭けていたら${yen(r.hi)}！` : `2026年の有馬記念で${(ARIMA[Number(S.what.slice(1))] || ARIMA[0])[0]}が勝っていたら、${yen(r.cost)}が${yen(r.hi)}に！`; }
   if (S.mode === "roll") return `${yen(r.cost)}を${r.k.replace("したとき", "")}まで転がすと${span(r.lo, r.hi)}！`;
   if (S.mode === "split") return `${yen(r.cost)}を${S.split.filter(o => readOdds(o)).length}点に分けると、どれが当たっても${span(r.lo, r.hi)}！`;
@@ -573,9 +622,29 @@ $("rollAdd").onclick = () => { S.roll.push(""); drawRows(); calc(); $("rollRows"
 $("splitAdd").onclick = () => { S.split.push(""); drawRows(); calc(); $("splitRows").lastChild.querySelector(".o").focus(); };
 document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { const d = INIT(), k = b.dataset.clear; S[k] = d[k]; if (k !== "pay") S[k + "Amt"] = d[k + "Amt"]; drawRows(); calc(); });
 const pickBtn = (k, html) => `<button type="button" data-k="${k}" aria-pressed="false">${html}</button>`;
-$("arima").innerHTML = ARIMA.map((h, i) => pickBtn("a" + i, `<span>${h[0]}</span><i>${od(h[1])}</i>`)).join("");
+$("arima").innerHTML = ARIMA.map((h, i) => pickBtn("a" + i, `<span></span><i>${od(h[1])}</i>`)).join("");
 $("legend").innerHTML = LEGEND.map((l, i) => pickBtn("l" + i, `<span><small>${l.race}</small>${l.name}</span><i>${l.tri ? "三連単 " : ""}${od(l.o)}</i><small>${l.note}</small>`)).join("");
-document.querySelectorAll("#arima button, #legend button").forEach(b => b.onclick = () => { S.what = b.dataset.k; calc(); toBoard(); });
+document.querySelectorAll("#legend button").forEach(b => b.onclick = () => { S.what = b.dataset.k; calc(); toBoard(); });
+$("bets").innerHTML = Object.keys(BET).map(k => `<button type="button" data-b="${k}" aria-pressed="false">${BET[k][0]}</button>`).join("");
+document.querySelectorAll("#bets button").forEach(b => b.onclick = () => {
+  S.bet = b.dataset.b; S.pk = S.pk.slice(0, BET[S.bet][1]);
+  if (S.bet === "tan") S.what = "a" + (S.pk[0] ?? 10); else { S.what = "m"; loadAO(); }
+  calc();
+});
+/* 馬を押す：選んでいれば外す。もういっぱいなら最後の1頭と入れ替える */
+document.querySelectorAll("#arima button").forEach((b, i) => b.onclick = () => {
+  if (S.bet === "tan") { S.pk = [i]; S.what = "a" + i; calc(); toBoard(); return; }
+  const n = BET[S.bet][1], q = S.pk.indexOf(i), was = S.what === "m"; S.what = "m";
+  if (q >= 0) { if (was) S.pk.splice(q, 1); } else { if (S.pk.length >= n) S.pk.length = n - 1; S.pk.push(i); }
+  calc(); if (S.pk.length === n) toBoard();
+});
+const setPk = f => () => { if (!AO) { loadAO(); return; } S.what = "m"; S.pk = f(AO[S.bet]).slice(); calc(); toBoard(); };
+const best = up => D => { let k = 0; const v = i => [].concat(D.od[i])[0]; D.list.forEach((_, i) => { if (up ? v(i) > v(k) : v(i) < v(k)) k = i; }); return D.list[k]; };
+chip("comboQ", "実際の当たり", setPk(() => TOP3.slice(0, BET[S.bet][1])));
+chip("comboQ", "いちばん人気", setPk(best(false)));
+chip("comboQ", "いちばん高い", setPk(best(true)));
+chip("comboQ", "おまかせ", setPk(D => D.list[Math.floor(Math.random() * D.list.length)]));
+chip("comboQ", "選び直す", () => { S.what = "m"; S.pk = []; calc(); });
 $("whatAmt").oninput = e => { S.whatAmt = e.target.value; calc(); };
 [["100円", 100], ["1,000円", 1000], ["1万円", 10000], ["10万円", 100000]].forEach(([t, v]) => chip("whatQ", t, () => { S.whatAmt = $("whatAmt").value = String(v); calc(); }));
 $("whatAmt").value = S.whatAmt;
