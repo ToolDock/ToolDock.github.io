@@ -58,7 +58,7 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
   年ごとの新しいページは作らない（乱立させない）。タイトルは「発売期間・抽せん日」から始める（年末ジャンボ2026 で効いた形）
 - 毎年の更新が要るもの：
   - `/valentine-jumbo/`：いまは2026年の当せん金（takarakuji/sim.js の valentine・valentine-mini）。2027年の発表（例年1月）が出たら、当せん金・発売期間・抽せん日を差し替える
-  - `/nenmatsu-jumbo/`：12月31日の抽せん後、`nenmatsu-jumbo/results-2026.json` に当せん番号を入れて `python3 scripts/jumbo_results.py`（照合用の check.js と、ページの当せん番号の表を書く）
+  - `/nenmatsu-jumbo/`：12月31日の抽せん後（記事は12:55〜13:00ごろに出る）、`python3 scripts/jumbo_fetch.py <年> <記事のURL> <記事のURL> --write` で報道2社以上の番号を突き合わせて `nenmatsu-jumbo/results-<年>.json` に入れ、`python3 scripts/jumbo_results.py`（みずほ銀行の当せん番号案内は自動での閲覧を断っているので使わない。照合用の check.js と、ページの当せん番号の表を書く）
   - `/nenga-kuji/`：2027年1月25日の抽せん後、index.html の RESULTS に当せん番号を入れる。翌年は抽せん日・確率を次の年の分に
   - `/otoshidama/`：タイトルの年（2027）を毎年12月に更新
   - `/hatsuyume/`（12月〜1月）：タイトル・本文の年（スクリプトの Y）を毎年12月に次の年へ
