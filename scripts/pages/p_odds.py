@@ -300,6 +300,10 @@ function yen(n) {
 }
 const num = n => yen(n).slice(0, -1);
 const span = (a, b) => a === b ? yen(a) : yen(a) + "〜" + yen(b);
+/* 掲示板に出す金額：1億円以上は大きい2つの単位だけにする（億は万まで、兆は億まで。四捨五入。オッズが表示の上限のときは「以上」と合うように切り捨て） */
+const unitOf = n => n >= 1e12 ? 1e8 : n >= 1e8 ? 1e4 : 1;
+const short = r => { const f = n => { const u = unitOf(n); return (r.cap ? Math.floor(n / u) : Math.round(n / u)) * u; }; return span(f(r.lo), f(r.hi)); };
+const about = r => { const t = short(r); return t === span(r.lo, r.hi) ? t : r.cap ? t : "約" + t; };   /* 共有する文章用 */
 
 /* JRA発表の確定オッズ・払戻金（2026-12-27に確認）。*/
 /* 「もしも」のレース。過去は odds/races.json（新しい順。h は馬番順の [馬名, 単勝, 着順]）、これからは odds/schedule.json（出走馬が決まったら h に馬番順で馬名を足す） */
@@ -527,7 +531,7 @@ function card() {
   const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), txt = (t, y, size, color) => { do { g.font = `400 ${size}px "DotGothic16","Noto Sans JP",sans-serif`; size -= 2; } while (g.measureText(t).width > W - 100 && size > 20); g.fillStyle = color; g.fillText(t, W / 2, y); };
   g.fillStyle = "#101318"; g.fillRect(0, 0, W, H); g.textAlign = "center"; g.textBaseline = "middle";
-  const subs = r.s.split("</span>").map(x => x.replace(/<[^>]+>/g, "")).filter(Boolean), t = span(r.lo, r.hi);
+  const subs = r.s.split("</span>").map(x => x.replace(/<[^>]+>/g, "")).filter(x => x && !x.startsWith("正確には")), t = short(r);
   txt(r.k.replace(/([・→])　/g, "$1"), 66, 48, "#ffffff");
   g.save(); paint(g, W - 80, t, t, 16, h => { g.translate(40, 285 - h / 2); }); g.restore();
   txt(subs.slice(0, 2).join("　"), 482, 42, "#e6e9ee");
@@ -550,7 +554,8 @@ let box = null;
 function calc() {
   const r = ({ pay, what, roll, split })[S.mode](); last = r;
   $("bk").innerHTML = r.k.split("　").map(x => `<span>${x}</span>`).join("　");
-  count(r.hi ? span(r.lo, r.hi) : "―");
+  count(r.hi ? short(r) : "―");
+  if (r.hi && !r.cap && short(r) !== span(r.lo, r.hi)) { const x = `<span>正確には${span(r.lo, r.hi)}</span>`; r.s = r.s.includes("<span>利益") ? r.s.replace("<span>利益", x + "<span>利益") : r.s + x; }
   $("bs").innerHTML = r.hi ? r.s : r.hint || (S.mode === "what" && !readAmt(S.whatAmt) || S.mode === "pay" && !S.pay.some(x => readAmt(x.a)) ? "金額を入れると計算します" : "オッズを入れると計算します");
   const w = r.msg || (r.bad ? "読めない数字があります。オッズは1.0倍以上、金額は100円〜1億円で入れてください。" : r.cut ? "投票券は100円単位なので、100円未満は切り捨てて計算しています。" : "");
   $("warn").textContent = w; $("warn").hidden = !w;
@@ -560,12 +565,12 @@ function calc() {
 }
 function text() {
   const r = last; if (!r || !r.hi) return "オッズ計算ツール";
-  if (S.what === "n" && S.mode === "what") { const n = nextRace(), h = n.h && n.h[S.nh]; return `${n.name}で${h ? h + "が勝ったら" : "当たったら"}、${yen(r.cost)}が${span(r.lo, r.hi)}に！`; }
-  if (S.what === "m" && S.mode === "what") { const [name, , ord] = BET[S.bet], n = S.pk.map(i => race().h[i][0]).join(ord ? "→" : "・"); return r.hit ? `${race().name}の${name}（${n}）は本当に的中。${yen(r.cost)}が${span(r.lo, r.hi)}！` : `${race().name}で${name}（${n}）が当たっていたら、${yen(r.cost)}が${span(r.lo, r.hi)}${r.cap ? "以上" : ""}に！`; }
-  if (S.mode === "what") { const L = S.what[0] === "l" && LEGEND[Number(S.what.slice(1))]; return L ? `${L.race}の${L.tri ? "三連単" : L.name}に${yen(r.cost)}賭けていたら${yen(r.hi)}！` : `${race().name}で${(race().h[Number(S.what.slice(1))] || race().h[0])[0]}が勝っていたら、${yen(r.cost)}が${yen(r.hi)}に！`; }
-  if (S.mode === "roll") return `${yen(r.cost)}を${r.k.replace("したとき", "")}まで転がすと${span(r.lo, r.hi)}！`;
-  if (S.mode === "split") return `${yen(r.cost)}を${S.split.filter(o => readOdds(o)).length}点に分けると、どれが当たっても${span(r.lo, r.hi)}！`;
-  return `${yen(r.cost)}買って当たれば${span(r.lo, r.hi)}！`;
+  if (S.what === "n" && S.mode === "what") { const n = nextRace(), h = n.h && n.h[S.nh]; return `${n.name}で${h ? h + "が勝ったら" : "当たったら"}、${yen(r.cost)}が${about(r)}に！`; }
+  if (S.what === "m" && S.mode === "what") { const [name, , ord] = BET[S.bet], n = S.pk.map(i => race().h[i][0]).join(ord ? "→" : "・"); return r.hit ? `${race().name}の${name}（${n}）は本当に的中。${yen(r.cost)}が${about(r)}！` : `${race().name}で${name}（${n}）が当たっていたら、${yen(r.cost)}が${about(r)}${r.cap ? "以上" : ""}に！`; }
+  if (S.mode === "what") { const L = S.what[0] === "l" && LEGEND[Number(S.what.slice(1))]; return L ? `${L.race}の${L.tri ? "三連単" : L.name}に${yen(r.cost)}賭けていたら${about(r)}！` : `${race().name}で${(race().h[Number(S.what.slice(1))] || race().h[0])[0]}が勝っていたら、${yen(r.cost)}が${about(r)}に！`; }
+  if (S.mode === "roll") return `${yen(r.cost)}を${r.k.replace("したとき", "")}まで転がすと${about(r)}！`;
+  if (S.mode === "split") return `${yen(r.cost)}を${S.split.filter(o => readOdds(o)).length}点に分けると、どれが当たっても${about(r)}！`;
+  return `${yen(r.cost)}買って当たれば${about(r)}！`;
 }
 const TABS = ["pay", "what", "roll", "split"];
 function mode(m, focus) {
