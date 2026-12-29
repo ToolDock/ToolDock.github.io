@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：「もしも」の過去のG1に東京大賞典2026を追加。確定オッズで、賭けた馬が来ていたらいくらになったか分かります" },
   { date: "2026-12-27", id: "odds", kind: "update", text: "オッズ計算ツール：金額のボタンを、押すたびに足していく形に変更" },
   { date: "2026-12-27", id: "odds", kind: "update", text: "オッズ計算ツール：「もしも」で過去のG1とこれからのG1（向こう1か月）を選べるように。ホープフルS2026・中山大障害2026と、2025年 東京大賞典のディクテオン（単勝77.3倍）も追加" },
   { date: "2026-12-27", id: "odds", kind: "update", text: "オッズ計算ツール：有馬記念2026の「もしも」で、馬連・馬単・ワイド・三連複・三連単も選べるように。実際の確定オッズで払戻金がわかります" },
