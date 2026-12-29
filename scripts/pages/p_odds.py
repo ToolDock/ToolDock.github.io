@@ -300,10 +300,10 @@ function yen(n) {
 }
 const num = n => yen(n).slice(0, -1);
 const span = (a, b) => a === b ? yen(a) : yen(a) + "〜" + yen(b);
-/* 掲示板に出す金額：1億円以上は大きい2つの単位だけにする（億は万まで、兆は億まで。四捨五入。オッズが表示の上限のときは「以上」と合うように切り捨て） */
+/* 掲示板に出す金額：1億円以上は大きい2つの単位だけにする（億は万まで、兆は億まで。四捨五入） */
 const unitOf = n => n >= 1e12 ? 1e8 : n >= 1e8 ? 1e4 : 1;
-const short = r => { const f = n => { const u = unitOf(n); return (r.cap ? Math.floor(n / u) : Math.round(n / u)) * u; }; return span(f(r.lo), f(r.hi)); };
-const about = r => { const t = short(r); return t === span(r.lo, r.hi) ? t : r.cap ? t : "約" + t; };   /* 共有する文章用 */
+const short = r => { const f = n => { const u = unitOf(n); return Math.round(n / u) * u; }; return span(f(r.lo), f(r.hi)); };
+const about = r => { const t = short(r); return t === span(r.lo, r.hi) ? t : "約" + t; };   /* 共有する文章用 */
 
 /* JRA発表の確定オッズ・払戻金（2026-12-27に確認）。*/
 /* 「もしも」のレース。過去は odds/races.json（新しい順。h は馬番順の [馬名, 単勝, 着順]）、これからは odds/schedule.json（出走馬が決まったら h に馬番順で馬名を足す） */
