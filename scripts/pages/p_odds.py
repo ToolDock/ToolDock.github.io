@@ -383,7 +383,7 @@ const top3 = () => [1, 2, 3].map(n => race().h.findIndex(h => h[2] === n));
 /* ワイドは幅のあるオッズなので、的中した組は発表の払戻金（races.json の wide）を使う */
 function hitOf(bet, pk) { const TOP3 = top3();
   const [, n, ord] = BET[bet]; return ord ? pk.every((x, i) => TOP3[i] === x) : pk.every(x => TOP3.slice(0, bet === "uren" ? 2 : 3).includes(x)); }
-/* 地方競馬のオッズは表示に上限がある（馬連・馬単・ワイドは9,999.9倍、三連複・三連単は999,999.9倍）。その値は「以上」と書く */
+/* 地方競馬のオッズは表示に上限がある（馬連・馬単・ワイドは9,999.9倍、三連複・三連単は999,999.9倍）。その値は「1万倍以上」「100万倍以上」と書き、その倍率で計算する */
 const CAP = { uren: 9999.9, utan: 9999.9, wide: 9999.9, fuku3: 999999.9, tan3: 999999.9 };
 function multi(a, res) {
   const [name, n, ord] = BET[S.bet], pk = S.pk.slice(0, n), H = race().h, nm = pk.map(i => H[i][0]), TOP3 = top3(), AO = AOS[race().id];
@@ -391,10 +391,11 @@ function multi(a, res) {
   if (pk.length < n) return Object.assign(res, { hint: `あと${n - pk.length}頭えらんでください` });
   if (!AO) { loadAO(); return Object.assign(res, aoErr ? { hint: "オッズを読み込めませんでした", msg: "オッズを読み込めませんでした。通信を確かめて、もう一度馬を選んでください。" } : { hint: "オッズを読み込んでいます" }); }
   if (!a) return res;
-  const D = AO[S.bet], key = (ord ? pk : pk.slice().sort((x, y) => x - y)).join(), v = (S.bet === "wide" && race().wide[key]) || D.od[D.at.get(key)], o = [].concat(v), q = o.map(x => Math.round(x * 100) * a / 100);
+  const D = AO[S.bet], key = (ord ? pk : pk.slice().sort((x, y) => x - y)).join(), v = (S.bet === "wide" && race().wide[key]) || D.od[D.at.get(key)], o = [].concat(v), cap = o[o.length - 1] === CAP[S.bet]; if (cap) o.forEach((x, i) => { if (x === CAP[S.bet]) o[i] = Math.round(x); });
+  const q = o.map(x => Math.round(x * 100) * a / 100);
   if (!o[0]) return Object.assign(res, { hint: "この組み合わせは発売されていません" });
-  const lo = q[0], hi = q[q.length - 1], f = x => x.toLocaleString(undefined, { minimumFractionDigits: 1 }), hit = hitOf(S.bet, pk), cap = o[o.length - 1] === CAP[S.bet];
-  return Object.assign(res, { lo, hi, win: a, hit, cap, msg: cap ? `${f(CAP[S.bet])}倍はオッズの表示の上限です。実際の倍率と払戻金はこれより高くなります。` : "", prob: Math.min(1, RATE / ((o[0] + o[o.length - 1]) / 2)), s: sp(`${name} ${o.map(f).join("〜")}倍${cap ? "以上" : ""}を${yen(a)}`, `利益 ${lo === hi ? profit(hi, a) : profit(lo, a) + "〜" + profit(hi, a)}`, hit ? "本当に当たりでした！" : `実際は${TOP3.slice(0, S.bet === "uren" || S.bet === "utan" ? 2 : 3).map((i, r) => `${r + 1}着${H[i][0]}`).join(" ")}`) });
+  const lo = q[0], hi = q[q.length - 1], f = x => x.toLocaleString(undefined, { minimumFractionDigits: 1 }), hit = hitOf(S.bet, pk);
+  return Object.assign(res, { lo, hi, win: a, hit, cap, msg: cap ? `オッズの表示は${f(CAP[S.bet])}倍までなので、本当の倍率は分かりません。払戻金はこの金額以上です。` : "", prob: Math.min(1, RATE / ((o[0] + o[o.length - 1]) / 2)), s: sp(`${name} ${cap && o.length === 1 ? num(o[0]) + "倍以上" : o.map(f).join("〜") + "倍" + (cap ? "以上" : "")}を${yen(a)}`, `利益 ${lo === hi ? profit(hi, a) : profit(lo, a) + "〜" + profit(hi, a)}`, hit ? "本当に当たりでした！" : `実際は${TOP3.slice(0, S.bet === "uren" || S.bet === "utan" ? 2 : 3).map((i, r) => `${r + 1}着${H[i][0]}`).join(" ")}`) });
 }
 function drawBets() {
   const [, n, ord] = BET[S.bet], on = S.what[0] === "a" || S.what === "m", tan = S.bet === "tan";
