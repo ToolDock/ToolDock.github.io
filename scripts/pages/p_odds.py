@@ -1,7 +1,7 @@
 import sys, json, re
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from mkpage import make, BASE_CSS
-TITLE = "オッズ計算ツール｜当たったときの払戻金を計算・有馬記念2026や伝説のレースも"
+TITLE = "オッズ計算ツール｜払戻金の計算と「G1で賭けていたら？」有馬記念・東京大賞典など"
 DESC = "オッズと買った金額を入れるだけで、当たったときの払戻金がわかります。2026年の有馬記念で賭けた馬が勝っていたら？伝説の大波乱に賭けていたら？も試せます。転がし・合成オッズ・資金配分の計算にも対応。競馬・競輪・ボートレースに。"
 
 CSS = BASE_CSS + '''
