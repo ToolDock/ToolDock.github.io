@@ -2,7 +2,7 @@
 check.js（照合用）と index.html（当せん番号の表。Google も読める）に書き込む。
 
 抽せんの日にやること：
-  1. results-2026.json に、宝くじ公式サイトの発表のとおり番号を入れる（書き方は check.js の先頭の説明と同じ）
+  1. python3 scripts/jumbo_fetch.py で報道の記事から読み取って results-2026.json に入れる（2社以上で一致したときだけ書く。手で入れるときは書き方は check.js の先頭の説明と同じ）
      例：{"nenmatsu": [{"name": "1等", "prize": 700000000, "wins": [{"k": "07", "b": "103734"}]}, ...], "mini": [...]}
   2. python3 scripts/jumbo_results.py
 """
