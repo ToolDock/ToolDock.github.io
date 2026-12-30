@@ -60,7 +60,7 @@ window.SUBGROUPS = {
   ],
   "baseball": [
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
-    ["選手・成績", ["player", "saber", "hensachi", "war", "milestone", "kings"]],
+    ["選手・成績", ["player", "saber", "hensachi", "war", "milestone", "nichibei", "kings"]],
     ["ドラフト", ["draft", "geneki-draft"]]
   ],
   "blog": [
@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-30", id: "nichibei", kind: "new", text: "日米通算の歴代記録ランキングを公開。日本とメジャーの成績を足した安打・本塁打・勝利など全12部門の順位が、内訳つきで分かります" },
   { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：1億円以上の払戻金は、電光掲示板で「1億5,370万円」のように丸めて大きく表示" },
   { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：「もしも」の過去のG1に東京大賞典2026を追加。確定オッズで、賭けた馬が来ていたらいくらになったか分かります" },
   { date: "2026-12-27", id: "odds", kind: "update", text: "オッズ計算ツール：金額のボタンを、押すたびに足していく形に変更" },
@@ -1276,6 +1277,16 @@ window.TOOLS = [
     url: "/milestone/"
   },
 
+  {
+    id: "nichibei",
+    title: "日米通算 歴代記録ランキング",
+    desc: "日本とメジャーの成績を足した歴代順位。安打・本塁打・勝利・奪三振・打率・防御率など全12部門を内訳つきで。",
+    seoTitle: "日米通算 歴代記録ランキング｜安打・本塁打・勝利など全12部門（NPB+MLB）",
+    seoDesc: "日本とメジャーの成績を足した日米通算の歴代ランキング。安打・本塁打・打点・盗塁・打率・出場試合・勝利・奪三振・セーブ・ホールド・防御率・登板の12部門を内訳つきで並べました。",
+    themeColor: "#111827",
+    category: "baseball",
+    url: "/nichibei/"
+  },
   {
     id: "kings",
     title: "プロ野球 裏タイトル・逆タイトル 2026-2005",  /* 年は npb/build_kings.py がデータに合わせて書き換える */
