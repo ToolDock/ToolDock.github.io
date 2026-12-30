@@ -824,7 +824,8 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
                      "個人の敬遠の数は公開されていないため四球に含めました。")
         if kind != "p":
             notes.append("2004年以前の守備位置が確認できないため、その年のWARは出していません。" if partial else
-                         "2004年以前のWARは、主な守備位置（ウィキペディアによる）を守ったものとして計算した目安です。")
+                         "2004年以前のWARは、主な守備位置（ウィキペディアによる）を守ったものとして計算した目安です。"
+                         + ("内野のどこを守ったかまでは分からないため、内野4つの位置の平均で計算しています。" if any(r.get("pos") == "内" for r in bat) else ""))
         if any(r.get("pos") == "投" for r in bat) and show_bat:
             notes.append("投手としての打撃にはWARを付けていません。")
         if first < 1954:
