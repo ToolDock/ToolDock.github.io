@@ -25,8 +25,7 @@ import mkpage  # noqa: E402
 HIST = ROOT / "npb/data/npb_history.json"
 CAREER = json.loads((ROOT / "npb/data/mlb_career.json").read_text(encoding="utf-8"))
 Y = CAREER["year"]
-TITLE = "日米通算 歴代記録ランキング｜安打・本塁打・勝利など全12部門（NPB+MLB）"
-DESC = f"日本とメジャーの成績を足した日米通算の歴代ランキング。安打・本塁打・打点・盗塁・打率・出場試合・勝利・奪三振・セーブ・ホールド・防御率・登板の12部門を、日本とメジャーの内訳つきで並べました。{Y}年シーズン終了時点。"
+TITLE = f"日米通算安打・本塁打・勝利数ランキング【{Y}年最新】歴代の打率・奪三振・セーブも"
 
 # 部門, 表示, 単位, 投打, 項目, NPB公式のページ
 CATS = [
@@ -236,14 +235,14 @@ def main():
     link = links()
     P = lambda key, name: next(p for p in R[key] if norm(p["name"]) == norm(name))
     tab = lambda t: "".join(f'<button type="button" data-k="{k}" aria-pressed="false">{l}</button>' for k, l, _, tt, _, _ in CATS if tt == t)
-    body = f'''<div class="td-banner"><h1>日米通算 <span class="nb">歴代記録ランキング</span></h1><p>日本（NPB）とメジャー（MLB）の成績を足した全12部門。{Y}年シーズン終了時点</p></div>
+    body = f'''<div class="td-banner"><h1>日米通算 <span class="nb">安打・本塁打・</span><span class="nb">勝利数ランキング</span></h1><p>日本（NPB）とメジャー（MLB）の成績を足した全12部門。{Y}年シーズン終了時点</p></div>
 <div class="tl">打者</div><div class="tabs">{tab("bat")}</div>
 <div class="tl">投手</div><div class="tabs">{tab("pit")}</div>
 <label class="only"><input type="checkbox" id="only"> メジャー経験者だけで並べる</label>
 <p class="note"><span class="leg"></span> 色つきはメジャーでの成績を足した選手です。</p>
 <div id="cats">
 {chr(10).join(table(k, l, R[k], link) for k, l, *_ in CATS)}
-</div>'''.replace('<span class="nb">歴代', '<span style="display:inline-block">歴代')
+</div>'''
     i, a, d = P("h", "イチロー"), P("h", "張本勲"), P("hr", "大谷翔平")
     win = [p for p in R["w"] if p["m"] is not None and p["v"] >= 200]
     ow = P("w", "大谷翔平"); os_ = P("so", "大谷翔平"); g = P("gb", "イチロー"); mt = P("hr", "松井秀喜"); dv = P("so", "ダルビッシュ有"); sv = P("sv", "佐々木主浩")
@@ -269,7 +268,9 @@ def main():
 <p><strong>Q. 大谷翔平の日米通算の成績は？</strong><br>A. {Y}年シーズン終了時点で、打者として{P("h", "大谷翔平")["v"]:,}安打・{d["v"]}本塁打・{P("rbi", "大谷翔平")["v"]}打点・{P("sb", "大谷翔平")["v"]}盗塁、投手として{ow["v"]}勝・{os_["v"]:,}奪三振です。</p>
 <p><strong>Q. 現役選手が次の節目に届くのはいつですか？</strong><br>A. <a href="/milestone/">記録達成カウントダウン</a>で、2000安打や200勝まであといくつかを確認できます。</p>
 <p class="note">出典：日本の記録は<a href="https://npb.jp/bis/history/" rel="noopener" target="_blank">NPB公式の歴代最高記録</a>、メジャーの記録と、公式の一覧に載っていない選手の日本での記録はウィキペディア日本語版の各選手のページ（{Y}年シーズン終了時点の数字）です。</p>'''
-    mkpage.make("nichibei", TITLE, DESC, CSS, body, article, JS)
+    desc = (f"日米通算の歴代ランキング。安打は1位イチロー{i['v']:,}本、本塁打は大谷翔平{d['v']}本で{d['r']}位、奪三振はダルビッシュ有{dv['v']:,}個で{dv['r']}位。"
+            "打点・盗塁・打率・セーブ・ホールド・防御率なども含む全12部門を日本とメジャーの内訳つきで並べました。")
+    mkpage.make("nichibei", TITLE, desc, CSS, body, article, JS)
     return R
 
 
