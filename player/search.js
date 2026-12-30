@@ -23,7 +23,7 @@
   }
   function letter(v, dak){ var c = big(kanaOnly(v).charAt(0)); return dak ? plain(c) : c; }
 
-  var data = null, list = [], shown = PAGE;
+  var data = null, list = [], shown = PAGE, era = "";
   function reading(o, part){ return part === "sei" ? o.sei : part === "mei" ? o.mei : o.kana; }
 
   function run(){
@@ -33,7 +33,9 @@
         part = $("s-part").value, dak = $("s-dak").checked, non = $("s-non").checked,
         h = letter($("s-head").value, dak), tl = letter($("s-tail").value, dak);
     var fix = function(c){ return dak ? plain(c) : c; };
+    document.querySelectorAll(".eras button").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-era") === era); });
     list = data.filter(function(o){
+      if (era && !(era in o.era)) return false;
       // 在籍を「現役」にしたときは、いまその球団にいる選手だけ（移籍・退団した選手は除く）
       if (team && (act === "1" ? o.cur !== team : o.teams.indexOf(team) < 0)) return false;
       if (pos && o.pos !== pos) return false;
@@ -48,6 +50,11 @@
       if (non && tail(r) === "ん") return false;
       return true;
     });
+    // WAR順：年代を選んでいるときは、その年代だけのWAR
+    if ($("f-sort").value === "war") {
+      var w = function(o){ var v = era ? o.era[era] : o.war; return v == null ? -999 : v; };
+      list = list.slice().sort(function(a, b){ return w(b) - w(a); });
+    }
     shown = PAGE;
     render();
     save();
@@ -74,7 +81,8 @@
       return '<li><a href="/player/' + o.id + '/">' + esc(o.name) + '</a>' +
         (o.names.length ? '<span class="al">（' + esc(o.names.join("／")) + '）</span>' : '') +
         '<span class="kn">' + esc(r || o.kana) + (sh && last ? ' <b>' + esc(last) + '</b>' : '') + '</span>' +
-        '<span class="mt">' + esc(o.pos) + '・' + esc(o.teams.join("→")) + '・' + yrs + (o.active ? '・現役' + note(o) : '') + '</span>' +
+        '<span class="mt">' + esc(o.pos) + '・' + esc(o.teams.join("→")) + '・' + yrs + (o.active ? '・現役' + note(o) : '') +
+          (o.war != null ? '<b class="w">' + (era && o.era[era] != null ? era + '年代 WAR ' + o.era[era].toFixed(1) + '（通算 ' + o.war.toFixed(1) + '）' : 'WAR ' + o.war.toFixed(1)) + '</b>' : '') + '</span>' +
         (last && last !== "ん" ? '<button type="button" class="next" data-c="' + esc(last) + '">「' + esc(last) + '」から続ける</button>' : '') +
         '</li>';
     }).join("");
@@ -83,9 +91,10 @@
 
   function save(){
     var p = new URLSearchParams();
-    [["q","q"],["team","f-team"],["pos","f-pos"],["t","f-t"],["b","f-b"],["act","f-act"],["part","s-part"],["head","s-head"],["tail","s-tail"]].forEach(function(x){
+    [["q","q"],["team","f-team"],["pos","f-pos"],["t","f-t"],["b","f-b"],["act","f-act"],["sort","f-sort"],["part","s-part"],["head","s-head"],["tail","s-tail"]].forEach(function(x){
       var v = $(x[1]).value; if (v && !(x[0] === "part" && v === "full")) p.set(x[0], v);
     });
+    if (era) p.set("era", era);
     if ($("s-dak").checked) p.set("dak", "1");
     if ($("s-non").checked) p.set("non", "1");
     var s = p.toString();
@@ -94,15 +103,19 @@
 
   function load(){
     var p = new URLSearchParams(location.search);
-    [["q","q"],["team","f-team"],["pos","f-pos"],["t","f-t"],["b","f-b"],["act","f-act"],["part","s-part"],["head","s-head"],["tail","s-tail"]].forEach(function(x){
+    [["q","q"],["team","f-team"],["pos","f-pos"],["t","f-t"],["b","f-b"],["act","f-act"],["sort","f-sort"],["part","s-part"],["head","s-head"],["tail","s-tail"]].forEach(function(x){
       if (p.get(x[0])) $(x[1]).value = p.get(x[0]);
     });
+    era = p.get("era") || "";
     $("s-dak").checked = p.get("dak") === "1";
     $("s-non").checked = p.get("non") === "1";
   }
 
   ["q","s-head","s-tail"].forEach(function(id){ $(id).addEventListener("input", run); });
-  ["f-team","f-pos","f-t","f-b","f-act","s-part","s-dak","s-non"].forEach(function(id){ $(id).addEventListener("change", run); });
+  ["f-team","f-pos","f-t","f-b","f-act","f-sort","s-part","s-dak","s-non"].forEach(function(id){ $(id).addEventListener("change", run); });
+  document.querySelectorAll(".eras button").forEach(function(x){
+    x.addEventListener("click", function(){ era = x.getAttribute("data-era"); run(); });
+  });
   $("more").addEventListener("click", function(){ shown += PAGE * 2; render(); });
   $("results").addEventListener("click", function(e){
     var btn = e.target.closest("button.next");
@@ -117,6 +130,7 @@
     var c = {}; d.cols.forEach(function(k, i){ c[k] = i; });
     data = d.rows.map(function(r){
       var o = {}; d.cols.forEach(function(k){ o[k] = r[c[k]]; });
+      o.era = {}; o.eras.forEach(function(x){ o.era[x[0]] = x[1]; });
       o.key = norm([o.name, o.kana, o.names.join(" "), o.school].join(" "));
       return o;
     });
@@ -156,9 +170,9 @@
       S.attach($("q"), { items: function(){ return sugg; }, limit: 15 });
     });
     var teams = {};
-    data.forEach(function(o){ o.teams.forEach(function(t){ teams[t] = 1; }); });
+    data.forEach(function(o){ o.teams.forEach(function(t){ teams[t] = Math.max(teams[t] || 0, o.last); }); });
     var order = ["巨人","阪神","DeNA","横浜","広島","中日","ヤクルト","ソフトバンク","日本ハム","ロッテ","西武","楽天","オリックス"];
-    Object.keys(teams).sort(function(a, b){ return (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99; }).forEach(function(t){
+    Object.keys(teams).sort(function(a, b){ return (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99 || teams[b] - teams[a]; }).forEach(function(t){
       var op = document.createElement("option"); op.textContent = t; $("f-team").appendChild(op);
     });
     load();
