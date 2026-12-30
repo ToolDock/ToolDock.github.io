@@ -171,16 +171,22 @@ def refresh_symbol(symbol):
     最終セッションだけを使う。前日比の基準は meta.previousClose（＝取引所の
     正式な前セッション終値）を採用する。
     """
-    result = fetch_chart(symbol, "5d", "5m")
-    meta = result["meta"]
-    offset = meta.get("gmtoffset") or 0
-
-    rows = []
-    for stamp, value in _series(result):
-        session = datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
-        rows.append((symbol, session, stamp, value))
+    # 5分足だけが空で返る日がある（2026-12-30 の GC=F）。そのときは同じ期間を粗い足で取る
+    for interval in ("5m", "15m", "60m"):
+        result = fetch_chart(symbol, "5d", interval)
+        meta = result["meta"]
+        offset = meta.get("gmtoffset") or 0
+        rows = []
+        for stamp, value in _series(result):
+            session = datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
+            rows.append((symbol, session, stamp, value))
+        if rows:
+            if interval != "5m":
+                print(f"  {symbol}: 5分足が空のため {interval} で取得")
+            break
+        time.sleep(1)
     if not rows:
-        raise RuntimeError(f"{symbol}: 5分足が空")
+        raise RuntimeError(f"{symbol}: 5分足・15分足・60分足がどれも空")
 
     latest_session = rows[-1][1]
     price = meta.get("regularMarketPrice")
