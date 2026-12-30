@@ -297,61 +297,77 @@ def team_text(teams):
     return "・".join(teams)
 
 
-def bat_table(rows, show_saber=True):
+MLB_TR = " class='mlb'"
+
+
+def total_rows(total, rows, mlb):
+    """表のいちばん下の合計。メジャー経験者は 日本通算 → メジャー通算 → 日米通算 の3行"""
+    if not mlb:
+        return total("通算", rows, True)
+    return (total("日本通算", rows, True) if rows else "") + total("メジャー通算", mlb, False) + total("日米通算", rows + list(mlb), False)
+
+
+def bat_table(rows, show_saber=True, mlb=()):
     head = ("<tr><th>年度</th><th class='tm'>球団</th><th>守</th><th>試合</th><th>打席</th><th>打数</th><th>得点</th>"
             "<th>安打</th><th>二塁打</th><th>三塁打</th><th>本塁打</th><th>打点</th><th>盗塁</th><th>盗塁死</th>"
             "<th>犠打</th><th>犠飛</th><th>四球</th><th>死球</th><th>三振</th><th>併殺打</th>"
             "<th>打率</th><th>出塁率</th><th>長打率</th><th>OPS</th>"
             + ("<th>wOBA</th><th>wRC+</th><th class='war'>WAR</th>" if show_saber else "") + "</tr>")
     body = []
-    for r in rows:
+    for r in sorted(rows + list(mlb), key=lambda r: r["y"]):
         avg, obp, slg, ops = bat_rates(r)
         calc = r["src"] == "calc"
         body.append(
-            f"<tr><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td><td>{esc(r.get('pos') or '')}</td>"
-            + "".join(f"<td>{r[k]}</td>" for k in ("g", "pa", "ab", "r", "h", "d2", "d3", "hr", "rbi", "sb", "cs",
+            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td><td>{esc(r.get('pos') or '')}</td>"
+            + "".join(f"<td>{r.get(k, '―')}</td>" for k in ("g", "pa", "ab", "r", "h", "d2", "d3", "hr", "rbi", "sb", "cs",
                                                    "sh", "sf", "bb", "hbp", "so", "gdp"))
             + f"<td>{f3(avg)}</td><td>{f3(obp)}</td><td>{f3(slg)}</td><td>{f3(ops)}</td>"
             + ((f"<td>{f3(r['woba'])}</td><td>{r['wrcp'] if r['wrcp'] is not None else '―'}</td>"
                 f"<td class='war'>{f1(r['war'])}</td>" if calc else "<td>―</td><td>―</td><td class='war'>―</td>")
                if show_saber else "") + "</tr>")
-    t = totals(rows, BAT_KEYS)
-    avg, obp, slg, ops = bat_rates(t)
     war = sum(r["war"] or 0 for r in rows if r["src"] == "calc")
-    foot = (f"<tr class='total'><th colspan='3'>通算（{len(rows)}年）</th>"
-            + "".join(f"<td>{t[k]}</td>" for k in ("g", "pa", "ab", "r", "h", "d2", "d3", "hr", "rbi", "sb", "cs",
+
+    def total(label, part, npb):
+        t = totals(part, BAT_KEYS)
+        avg, obp, slg, ops = bat_rates(t)
+        return (f"<tr class='total'><th colspan='3'>{label}（{len({r['y'] for r in part})}年）</th>"
+            + "".join(f"<td>{t[k] if npb or k != 'gdp' else '―'}</td>" for k in ("g", "pa", "ab", "r", "h", "d2", "d3", "hr", "rbi", "sb", "cs",
                                                    "sh", "sf", "bb", "hbp", "so", "gdp"))
             + f"<td>{f3(avg)}</td><td>{f3(obp)}</td><td>{f3(slg)}</td><td>{f3(ops)}</td>"
-            + (f"<td>―</td><td>―</td><td class='war'>{f1(war)}</td>" if show_saber else "") + "</tr>")
+            + (f"<td>―</td><td>―</td><td class='war'>{f1(war) if npb else '―'}</td>" if show_saber else "") + "</tr>")
+    foot = total_rows(total, rows, mlb)
     return (f"<div class='tbl-wrap'><table class='stats'><thead>{head}</thead>"
             f"<tbody>{''.join(body)}</tbody><tfoot>{foot}</tfoot></table></div>")
 
 
-def pit_table(rows):
+def pit_table(rows, mlb=()):
     head = ("<tr><th>年度</th><th class='tm'>球団</th><th>登板</th><th>勝利</th><th>敗北</th><th>セーブ</th>"
             "<th>ホールド</th><th>完投</th><th>投球回</th><th>被安打</th><th>被本塁打</th><th>与四球</th>"
             "<th>与死球</th><th>奪三振</th><th>失点</th><th>自責点</th><th>防御率</th><th>WHIP</th><th>奪三振率</th>"
             "<th>FIP</th><th class='war'>WAR</th></tr>")
     body = []
-    for r in rows:
+    for r in sorted(rows + list(mlb), key=lambda r: r["y"]):
         era, whip, k9 = pit_rates(r)
         calc = r["src"] == "calc"
         body.append(
-            f"<tr><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td>"
+            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td>"
             + "".join(f"<td>{r[k]}</td>" for k in ("g", "w", "l", "sv", "hld", "cg"))
             + f"<td>{ip_text(r['outs'])}</td>"
             + "".join(f"<td>{r[k]}</td>" for k in ("ha", "hr", "bb", "hbp", "so", "ra", "er"))
             + f"<td>{f2(era)}</td><td>{f2(whip)}</td><td>{f2(k9)}</td>"
             + (f"<td>{f2(r['fip'])}</td><td class='war'>{f1(r['war'])}</td>" if calc else "<td>―</td><td class='war'>―</td>")
             + "</tr>")
-    t = totals(rows, PIT_KEYS)
-    era, whip, k9 = pit_rates(t)
     war = sum(r["war"] or 0 for r in rows if r["src"] == "calc")
-    foot = (f"<tr class='total'><th colspan='2'>通算（{len(rows)}年）</th>"
+
+    def total(label, part, npb):
+        t = totals(part, PIT_KEYS)
+        era, whip, k9 = pit_rates(t)
+        return (f"<tr class='total'><th colspan='2'>{label}（{len({r['y'] for r in part})}年）</th>"
             + "".join(f"<td>{t[k]}</td>" for k in ("g", "w", "l", "sv", "hld", "cg"))
             + f"<td>{ip_text(t['outs'])}</td>"
             + "".join(f"<td>{t[k]}</td>" for k in ("ha", "hr", "bb", "hbp", "so", "ra", "er"))
-            + f"<td>{f2(era)}</td><td>{f2(whip)}</td><td>{f2(k9)}</td><td>―</td><td class='war'>{f1(war)}</td></tr>")
+            + f"<td>{f2(era)}</td><td>{f2(whip)}</td><td>{f2(k9)}</td><td>―</td><td class='war'>{f1(war) if npb else '―'}</td></tr>")
+    foot = total_rows(total, rows, mlb)
     return (f"<div class='tbl-wrap'><table class='stats'><thead>{head}</thead>"
             f"<tbody>{''.join(body)}</tbody><tfoot>{foot}</tfoot></table></div>")
 
@@ -711,54 +727,48 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
              else f"{name}の成績・WAR・{metric}｜年度別成績と通算（{team_now}）")
     desc = (f"{title_txt}。" if title_txt else "") + recent + (f"{name}（{team_now}）の{first}〜{last}年の年度別成績と通算成績。{summary}。"
             f"wOBA・wRC+・FIPなどのセイバー指標と簡易WAR（{war_note or '通算'}{f1(war)}）も年ごとに掲載。")
-    mlb_desc = px.mlb_section(name, kind, bat, pit)
-    if mlb_desc:
-        desc = desc.replace(f"{summary}。", f"{summary}。{mlb_desc[3]}", 1)
-        cards = [("日本での通算", v) if k == "通算" else (k, v) for k, v in cards]
+    mlb = px.mlb_info(name, kind, bat, pit)
+    if mlb:
+        desc = desc.replace(f"{summary}。", f"{summary}。{mlb['short']}", 1)
+        dl.append(("メジャー", esc(mlb["spans"])))
     status = f"成績は{as_of_text}{'' if final else '時点'}までの一軍公式戦です。"
-    body = [f'<p class="stamp">{esc(status)}</p>',
-            '<div class="cards">' + "".join(f'<div class="card"><div class="k">{esc(k)}</div><div class="v">{num_unit(v)}</div></div>'
-                                            for k, v in cards) + "</div>",
-            '<h2>プロフィール</h2><dl class="prof">'
-            + "".join(f"<dt>{esc(k)}</dt><dd>{v if k in ('ドラフト', '登録名・旧名', '在籍') else esc(v)}</dd>" for k, v in dl)
-            + "</dl>"]
-    if title_html:
-        body.insert(2, title_html)
+    card_row = lambda cs: "".join(f'<div class="card"><div class="k">{esc(k)}</div><div class="v">{num_unit(v)}</div></div>' for k, v in cs)
     story_html, _ = career_story(name, kind, bat if show_bat or kind != "p" else [], pit, picks, prof, person, titles,
                                  war, first, last, cur, cur_year, summary)
     # まとめの文に偏差値でいちばん突出していたシーズンを足す
-    _, dev_text = px.devs_section(name, kind, devs)
+    dev_html, dev_text = px.devs_section(name, kind, devs)
     if dev_text:
         story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
-    mlb = px.mlb_section(name, kind, bat, pit)
+    mbat = mpit = []
     if mlb:
         story_html = (story_html.replace("一軍での最後の出場は", "日本での最後の一軍出場は").replace("最後の一軍出場となった", "日本で最後の一軍出場となった")
-                      .replace("</p></div>", esc(mlb[2]) + "</p></div>", 1) + mlb[0])
-    body.insert(2, story_html)
-    fr_html = px.fielding_section(fld_ranks) if kind != "p" else ""
-    if fr_html:
-        body.insert(3, fr_html)
-    if kind != "p" and uzr_html:
-        body.insert(4 if fr_html else 3, uzr_html)
-    # ほかのサイトに無い情報：偏差値・通算記録の節目・FA権の目安
+                      .replace("</p></div>", esc(mlb["story"]) + "</p></div>", 1))
+        mbat, mpit = mlb["bat"], mlb["pit"]
     active = bool(cur) if cur_year else last >= (latest or last)
-    dev_html, _ = px.devs_section(name, kind, devs)
-    ms_html = px.milestones_section(kind, bat if show_bat or kind != "p" else [], pit, t_bat, t_pit, active, latest or last)
-    fa_html = px.fa_section(name, kind, bat, pit, prof, picks, active and not (cur and cur[1]),
-                            is_foreign_style(person["name"]), cur_year)
-    for extra_html in (dev_html, ms_html, fa_html):
-        if extra_html:
-            body.append(extra_html)
-    if trend:
-        body.append(trend)
-    if pit:
-        body.append(f"<h2>投手成績（年度別）</h2>{pit_table(pit)}")
-    if show_bat:
-        body.append(f"<h2>打撃成績（年度別）</h2>{bat_table(bat)}")
+    # 並び（2026-12-30 持ち主）：数字 → プロフィール → タイトル・まとめ → 年度別 → 推移・偏差値・節目・FA → 守備
     if mlb:
-        body.append(mlb[1])
-    if fld:
-        body.append(f"<h2>守備成績（年度別）</h2>{fld_table(fld)}")
+        cards = [("日本での通算" if k == "通算" else k, v) for k, v in cards]
+    pit_html = (f"<h2>投手成績（年度別）</h2>{pit_table(pit, mpit)}" if pit or mpit else "")
+    bat_html = f"<h2>打撃成績（年度別）</h2>{bat_table(bat, mlb=mbat)}" if show_bat or mbat else ""
+    body = [f'<p class="stamp">{esc(status)}</p>',
+            f'<div class="cards">{card_row(cards)}</div>',
+            f'<div class="cards nichibei">{card_row(mlb["cards"])}</div>' if mlb else "",
+            '<h2>プロフィール</h2><dl class="prof">'
+            + "".join(f"<dt>{esc(k)}</dt><dd>{v if k in ('ドラフト', '登録名・旧名', '在籍', 'メジャー') else esc(v)}</dd>" for k, v in dl)
+            + "</dl>",
+            title_html, story_html,
+            pit_html + bat_html if kind == "p" else bat_html + pit_html,
+            mlb["note"] if mlb else "",
+            trend,
+            # ほかのサイトに無い情報：偏差値・通算記録の節目・FA権の目安
+            dev_html,
+            px.milestones_section(kind, bat if show_bat or kind != "p" else [], pit, t_bat, t_pit, active, latest or last),
+            px.fa_section(name, kind, bat, pit, prof, picks, active and not (cur and cur[1]),
+                          is_foreign_style(person["name"]), cur_year),
+            px.fielding_section(fld_ranks) if kind != "p" else "",
+            f"<h2>守備成績（年度別）</h2>{fld_table(fld)}" if fld else "",
+            uzr_html if kind != "p" else ""]
+    body = [x for x in body if x]
     notes = ["簡易WARは打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、"
              "守備の上手さ（UZR）や球場の補正は入っていません（<a href=\"/war/\">計算方法</a>）。"]
     if fld:
@@ -1306,8 +1316,7 @@ h2.list-head{ margin-top:34px; }
     .card:nth-child(3){ border-left:0; }
     .card:nth-child(n+3){ border-top:1px solid var(--line); }
     .card .v{ font-size:22px; }
-    dl.prof{ grid-template-columns:1fr; gap:0 0; }
-    dl.prof dd{ margin-bottom:6px; }
+    dl.prof{ gap:4px 12px; }
 }
 """
 
