@@ -83,7 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
-  { date: "2026-12-30", id: "player", kind: "update", text: "選手ページに、メジャーリーグでの年度別成績と日米通算成績を追加（大谷翔平・ダルビッシュ有など66人）" },
+  { date: "2026-12-30", id: "player", kind: "update", text: "選手ページの並びを見直し、メジャー経験者66人は日本とメジャーの年度別成績を1つの表にまとめて日米通算も表示" },
   { date: "2026-12-30", id: "pythagorean", kind: "update", text: "ピタゴラス勝率・手取り計算のページ名を、中身が分かりやすいものに変更" },
   { date: "2026-12-30", id: "nichibei", kind: "new", text: "日米通算の安打・本塁打・勝利数などのランキングを公開。日本とメジャーの成績を足した安打・本塁打・勝利など全12部門の順位が、内訳つきで分かります" },
   { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：1億円以上の払戻金は、電光掲示板で「1億5,370万円」のように丸めて大きく表示" },
