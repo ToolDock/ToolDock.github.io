@@ -6,14 +6,14 @@
 
 <!-- このファイルは npb/template_pythagorean.html から npb/build_pythagorean.py が生成する。
      pythagorean/index.html を直接書き換えても、次の自動更新で消える -->
-<title>プロ野球 運ランキング｜12球団の運の良さを得失点で計算（ピタゴラス勝率）【2026年・毎日更新】 - ToolDock</title>
+<title>ピタゴラス勝率ランキング2026｜プロ野球12球団の運の良さを得失点で計算【毎日更新】 - ToolDock</title>
 <meta name="description" content="プロ野球12球団のどこが運で勝っているかを、得点と失点から計算するピタゴラス勝率で毎日更新。2026年はセ・リーグはヤクルト（+5.4勝）が最も運が良く、中日（−8.4勝）が最も運が悪い。パ・リーグはオリックス（+8.8勝）が最も運が良く、ソフトバンク（−6.2勝）が最も運が悪い。2005年以降の歴代の運ランキングと、ピタゴラス勝率の計算機もあります。">
 <link rel="canonical" href="https://tooldock.github.io/pythagorean/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolDock">
-<meta property="og:title" content="プロ野球 運ランキング｜12球団の運の良さを得失点で計算（ピタゴラス勝率）【毎日更新】 | ToolDock">
+<meta property="og:title" content="ピタゴラス勝率ランキング2026｜プロ野球12球団の運の良さを得失点で計算【毎日更新】 | ToolDock">
 <meta property="og:description" content="プロ野球12球団のどこが運で勝っているかを、得点と失点から計算するピタゴラス勝率で毎日更新。「実力どおりなら何勝か」と実際の勝ち数の差を運として並べ、2005年以降の歴代の運が良かった・悪かった球団と、ピタゴラス勝率の計算機も載せています。">
 <meta property="og:url" content="https://tooldock.github.io/pythagorean/">
 <meta property="og:image" content="https://tooldock.github.io/ogp/pythagorean.png">
@@ -146,20 +146,20 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
-<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=baseball">野球</a> <span class="bc-sep">›</span> <span>プロ野球 運ランキング（ピタゴラス勝率）</span></nav>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "野球", "item": "https://tooldock.github.io/category/?cat=baseball"}, {"@type": "ListItem", "position": 3, "name": "プロ野球 運ランキング（ピタゴラス勝率）", "item": "https://tooldock.github.io/pythagorean/"}]}</script>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=baseball">野球</a> <span class="bc-sep">›</span> <span>ピタゴラス勝率ランキング（プロ野球の運）</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "野球", "item": "https://tooldock.github.io/category/?cat=baseball"}, {"@type": "ListItem", "position": 3, "name": "ピタゴラス勝率ランキング（プロ野球の運）", "item": "https://tooldock.github.io/pythagorean/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="page-wrapper">
 
 <div class="td-banner">
-    <h1>プロ野球 運ランキング（ピタゴラス勝率）</h1>
+    <h1>ピタゴラス勝率ランキング<span class="nb">（プロ野球の運）</span></h1>
     <p>得点と失点から「実力どおりなら何勝か」を計算し、実際の勝ち数との差で、どの球団が運で勝っているかを並べます</p>
 </div>
 
 <div class="container">
 
-<p class="stamp"><span>成績：<strong>2026年（シーズン終了）</strong></span><span>最終更新：2026年12月30日 6:50</span></p>
+<p class="stamp"><span>成績：<strong>2026年（シーズン終了）</strong></span><span>最終更新：2026年12月30日 19:48</span></p>
 <p class="lead">「運」は、実際の勝ち数から得点と失点で見込まれる勝ち数（ピタゴラス勝率 × 勝敗の数）を引いたものです。プラスなら得失点の割に勝てている（接戦に強い・運が良い）、マイナスなら得失点の割に負けている球団です。</p>
 
 <div class="bar-ctl">
