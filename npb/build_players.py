@@ -293,6 +293,11 @@ def kind_of(bat, pit):
 
 # ---------------------------------------------------------------- 表示
 
+def team_cell(r):
+    """年度別の表の球団。メジャーで1年に何球団もいた年は、列が広がらないよう縦に並べる"""
+    return "<br>".join(esc(t) for t in r["teams"]) if r["src"] == "mlb" else esc(team_text(r["teams"]))
+
+
 def team_text(teams):
     return "・".join(teams)
 
@@ -318,7 +323,7 @@ def bat_table(rows, show_saber=True, mlb=()):
         avg, obp, slg, ops = bat_rates(r)
         calc = r["src"] == "calc"
         body.append(
-            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td><td>{esc(r.get('pos') or '')}</td>"
+            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{team_cell(r)}</td><td>{esc(r.get('pos') or '')}</td>"
             + "".join(f"<td>{r.get(k, '―')}</td>" for k in ("g", "pa", "ab", "r", "h", "d2", "d3", "hr", "rbi", "sb", "cs",
                                                    "sh", "sf", "bb", "hbp", "so", "gdp"))
             + f"<td>{f3(avg)}</td><td>{f3(obp)}</td><td>{f3(slg)}</td><td>{f3(ops)}</td>"
@@ -350,7 +355,7 @@ def pit_table(rows, mlb=()):
         era, whip, k9 = pit_rates(r)
         calc = r["src"] == "calc"
         body.append(
-            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{esc(team_text(r['teams']))}</td>"
+            f"<tr{MLB_TR if r['src'] == 'mlb' else ''}><td>{r['y']}</td><td class='tm'>{team_cell(r)}</td>"
             + "".join(f"<td>{r[k]}</td>" for k in ("g", "w", "l", "sv", "hld", "cg"))
             + f"<td>{ip_text(r['outs'])}</td>"
             + "".join(f"<td>{r[k]}</td>" for k in ("ha", "hr", "bb", "hbp", "so", "ra", "er"))
