@@ -164,6 +164,27 @@ def _series(result):
     return [(t, c) for t, c in zip(stamps, closes) if c is not None]
 
 
+def _quote_from_daily(symbol):
+    """日中の足がどれも空のとき（2026-12-30 の GC=F）、日足の終値から価格と前日比だけを作る。
+    グラフは空になるが、タイルは出せる（load_tile）。まだ続いている翌日の取引（先物は夕方から翌日分）は使わない"""
+    result = fetch_chart(symbol, "1mo", "1d")
+    offset = result["meta"].get("gmtoffset") or 0
+    today = datetime.fromtimestamp(time.time() - 5 * 3600, timezone.utc).date().isoformat()      # ニューヨーク（冬時間）の日付
+    rows = [(datetime.fromtimestamp(t + offset, timezone.utc).date().isoformat(), t, v) for t, v in _series(result)]
+    rows = [r for r in rows if r[0] <= today]
+    if len(rows) < 2:
+        raise RuntimeError(f"{symbol}: 日中の足も日足も空")
+    (_, _, prev), (session, stamp, price) = rows[-2:]
+    conn = get_connection()
+    conn.execute("INSERT OR REPLACE INTO market_quote "
+                 "(symbol, session, price, prev_close, market_time, tz_offset, fetched_at) VALUES (?,?,?,?,?,?,?)",
+                 (symbol, session, price, prev, stamp, offset, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+    conn.commit()
+    conn.close()
+    print(f"  {symbol}: 日中の足が空のため、日足の終値を使用（{session} {price}）")
+    return 0, session
+
+
 def refresh_symbol(symbol):
     """直近5営業日の5分足と、最新のクオートを1リクエストで取得・保存。
 
@@ -186,7 +207,7 @@ def refresh_symbol(symbol):
             break
         time.sleep(1)
     if not rows:
-        raise RuntimeError(f"{symbol}: 5分足・15分足・60分足がどれも空")
+        return _quote_from_daily(symbol)
 
     latest_session = rows[-1][1]
     price = meta.get("regularMarketPrice")
