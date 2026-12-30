@@ -83,7 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
-  { date: "2026-12-30", id: "milestone", kind: "update", text: "記録達成カウントダウン・ピタゴラス勝率・手取り計算のページ名を、中身が分かりやすいものに変更" },
+  { date: "2026-12-30", id: "pythagorean", kind: "update", text: "ピタゴラス勝率・手取り計算のページ名を、中身が分かりやすいものに変更" },
   { date: "2026-12-30", id: "nichibei", kind: "new", text: "日米通算の安打・本塁打・勝利数などのランキングを公開。日本とメジャーの成績を足した安打・本塁打・勝利など全12部門の順位が、内訳つきで分かります" },
   { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：1億円以上の払戻金は、電光掲示板で「1億5,370万円」のように丸めて大きく表示" },
   { date: "2026-12-29", id: "odds", kind: "update", text: "オッズ計算ツール：「もしも」の過去のG1に東京大賞典2026を追加。確定オッズで、賭けた馬が来ていたらいくらになったか分かります" },
@@ -1269,9 +1269,9 @@ window.TOOLS = [
 
   {
     id: "milestone",
-    title: "2000本安打に近い選手・記録達成カウントダウン",
+    title: "プロ野球 記録達成カウントダウン",
     desc: "2000本安打・200勝・250セーブ（名球会）や300本塁打など、現役選手の節目の記録まであと何本かを毎日更新します。",
-    seoTitle: "2000本安打に近い選手【2027年】あと何本？200勝・250セーブの達成予想も",
+    seoTitle: "2000本安打・200勝・250セーブに近い選手【2027年】あと何本？本塁打・奪三振など全10部門",
     seoDesc: "プロ野球の現役選手が、2000本安打・200勝・250セーブ（名球会）や300本塁打・1500奪三振などの節目の記録まであと何本かを毎日更新。デビューからの通算（名球会の記録は日米通算）と、今のペースでいつ届くかの見込みを出しています。",
     themeColor: "#111827",
     category: "baseball",
