@@ -107,6 +107,8 @@ h2.list-head{ margin-top:34px; }
     dl.prof dd{ margin-bottom:6px; }
 }
 
+table.nichibei tbody th, table.nichibei tfoot th{ text-align:left; }
+@media (max-width:600px){ table.stats.nichibei th, table.stats.nichibei td{ padding:7px 4px; } table.stats.nichibei thead th{ font-size:0.7rem; } }
 table.stats.dev td b{ font-size:0.95rem; }
 table.stats.dev td small{ display:block; font-size:0.7rem; font-weight:400; }
 table.stats.dev td.hi b{ color:var(--accent); }

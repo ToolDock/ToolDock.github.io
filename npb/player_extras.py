@@ -398,6 +398,8 @@ def fa_section(name, kind, bat, pit, prof, picks, active, foreign, cur_year):
 
 
 CSS = """
+table.nichibei tbody th, table.nichibei tfoot th{ text-align:left; }
+@media (max-width:600px){ table.stats.nichibei th, table.stats.nichibei td{ padding:7px 4px; } table.stats.nichibei thead th{ font-size:0.7rem; } }
 table.stats.dev td b{ font-size:0.95rem; }
 table.stats.dev td small{ display:block; font-size:0.7rem; font-weight:400; }
 table.stats.dev td.hi b{ color:var(--accent); }
@@ -427,3 +429,113 @@ p.uzr-l{ margin:8px 0 0; font-size:var(--fs-s); }
 .uzr-out i{ font-style:normal; font-size:20px; line-height:44px; }
 p.uzr-t{ margin:4px 0 0; min-height:1.6em; font-size:var(--fs-s); font-variant-numeric:tabular-nums; }
 """
+
+
+# ---------------------------------------------------------------- メジャーリーグでの成績と日米通算
+MLB = {}
+
+
+def load_mlb(data_dir: Path):
+    """npb/mlb_wiki.py が作った年度別成績。{名前（異体字をそろえたもの）: {"bat": [...], "pit": [...]}}"""
+    f = Path(data_dir) / "mlb_seasons.json"
+    if f.exists():
+        MLB.update({_mlb_key(k): v for k, v in json.loads(f.read_text(encoding="utf-8"))["players"].items()})
+
+
+def _mlb_key(name):
+    return re.sub(r"[\s　]", "", name).translate(str.maketrans("髙﨑藪", "高崎薮"))
+
+
+def _sum(rows, keys):
+    return {k: sum(r.get(k) or 0 for r in rows) for k in keys}
+
+
+_B = "g pa ab r h d2 d3 hr rbi sb cs sh sf bb hbp so".split()
+_P = "g cg w l sv hld outs ha hr bb hbp so ra er".split()
+
+
+def _rate(x):
+    return "-" if x is None else f"{x:.3f}".lstrip("0") if x < 1 else f"{x:.3f}"
+
+
+def _bat_rates(t):
+    if not t["ab"]:
+        return None, None, None, None
+    den = t["ab"] + t["bb"] + t["hbp"] + t["sf"]
+    obp = (t["h"] + t["bb"] + t["hbp"]) / den
+    slg = (t["h"] + t["d2"] + 2 * t["d3"] + 3 * t["hr"]) / t["ab"]
+    return t["h"] / t["ab"], obp, slg, obp + slg
+
+
+def _ip(o):
+    return f"{o // 3}" + (f".{o % 3}" if o % 3 else "")
+
+
+def _pit_rates(t):
+    if not t["outs"]:
+        return "-", "-", "-"
+    return tuple(f"{x:.2f}" for x in (t["er"] * 27 / t["outs"], (t["ha"] + t["bb"]) * 3 / t["outs"], t["so"] * 27 / t["outs"]))
+
+
+def _bat_cells(t):
+    return [t[k] for k in _B] + [_rate(x) for x in _bat_rates(t)]
+
+
+def _pit_cells(t):
+    return [t["g"], t["w"], t["l"], t["sv"], t["hld"], t["cg"], _ip(t["outs"])] + [t[k] for k in ("ha", "hr", "bb", "hbp", "so", "ra", "er")] + list(_pit_rates(t))
+
+
+_BH = "試合 打席 打数 得点 安打 二塁打 三塁打 本塁打 打点 盗塁 盗塁死 犠打 犠飛 四球 死球 三振 打率 出塁率 長打率 OPS".split()
+_PH = "登板 勝利 敗北 セーブ ホールド 完投 投球回 被安打 被本塁打 与四球 与死球 奪三振 失点 自責点 防御率 WHIP 奪三振率".split()
+
+
+def mlb_section(name, kind, bat, pit):
+    """→ (日米通算の表, 年度別の表, まとめに足す文, 説明文に足す文)。メジャー経験が無ければ None"""
+    v = MLB.get(_mlb_key(name))
+    if not v:
+        return None
+    sums, years, texts, short = [], [], [], ""
+    order = ("pit", "bat") if kind == "p" else ("bat", "pit")
+    for t in order:
+        m = v.get(t)
+        if not m:
+            continue
+        keys, cells, head, npb = (_B, _bat_cells, _BH, bat) if t == "bat" else (_P, _pit_cells, _PH, pit)
+        a, b = _sum(npb, keys), _sum(m, keys)
+        c = {k: a[k] + b[k] for k in keys}
+        word = "打撃" if t == "bat" else "投手"
+        td = lambda x: "".join(f"<td>{y}</td>" for y in cells(x))
+        th = "".join(f"<th>{h}</th>" for h in head)
+        # 日米通算：よく見る項目だけの小さい表
+        if t == "bat":
+            sh = ["試合", "安打", "本塁打", "打点", "盗塁", "打率", "OPS"]
+            pick = lambda x: [f"{x['g']:,}", f"{x['h']:,}", x["hr"], f"{x['rbi']:,}", x["sb"], _rate(_bat_rates(x)[0]), _rate(_bat_rates(x)[3])]
+        else:
+            ex = [(h, k) for h, k in (("S", "sv"), ("H", "hld")) if c[k] >= 10]      # セーブ・ホールドは多い投手だけ（スマホで1画面に収める）
+            sh = ["登板", "勝敗", "防御率", "奪三振"] + [h for h, _ in ex]
+            pick = lambda x: [x["g"], f"{x['w']}勝{x['l']}敗", _pit_rates(x)[0], f"{x['so']:,}"] + [x[k] for _, k in ex]
+        row = lambda lab, x, cl="": f'<tr{cl}><th>{lab}</th>' + "".join(f"<td>{y}</td>" for y in pick(x)) + "</tr>"
+        sums.append((f"<p><b>{word}</b></p>" if len([k for k in order if v.get(k)]) > 1 else "")
+                    + "<div class='tbl-wrap'><table class='stats nichibei'><thead><tr><th></th>" + "".join(f"<th>{h}</th>" for h in sh) + "</tr></thead><tbody>"
+                    + row("日本", a) + row("メジャー", b) + "</tbody><tfoot>" + row("日米通算", c, " class='total'") + "</tfoot></table></div>")
+        body = "".join(f"<tr><td>{r['y']}</td><td class='tm'>{'・'.join(r['teams'])}</td>{td(r)}</tr>" for r in m)
+        years.append(f"<h2>メジャーリーグでの{word}成績（年度別）</h2><div class='tbl-wrap'><table class='stats'><thead><tr><th>年度</th><th class='tm'>球団</th>{th}</tr></thead>"
+                     f"<tbody>{body}</tbody><tfoot><tr class='total'><th colspan='2'>メジャー通算（{len(m)}年）</th>{td(b)}</tr></tfoot></table></div>")
+        if t == "bat":
+            st = lambda x: f"{x['h']}安打{x['hr']}本塁打{x['rbi']}打点"
+            texts.append((f"{b['g']}試合で{st(b)}、打率{_rate(_bat_rates(b)[0])}", st(c)))
+        else:
+            hs = lambda x: "".join(f"{x[k]}{u}" for k, u in (("sv", "セーブ"), ("hld", "ホールド")) if x[k])
+            st = lambda x: f"{x['w']}勝{x['l']}敗{hs(x)}{x['so']}奪三振"
+            texts.append((f"{b['g']}登板で{st(b)}、防御率{_pit_rates(b)[0]}", st(c)))
+    allr = sorted((r for L in v.values() for r in L), key=lambda r: r["y"])
+    tm = list(dict.fromkeys(x for r in allr for x in r["teams"]))
+    f, l = allr[0]["y"], allr[-1]["y"]
+    lab = ("投手としては", "打者としては") if order[0] == "pit" else ("打者としては", "投手としては")
+    many = len(texts) > 1
+    story = (f"メジャーリーグでは{f}〜{l}年に" if f != l else f"メジャーリーグでは{f}年に") + "・".join(tm[:4]) + ("など" if len(tm) > 4 else "") + "でプレーし、"
+    story += "、".join((lab[i] if many else "") + x[0] for i, x in enumerate(texts)) + "を記録した。"
+    story += "日米通算は" + "と".join(x[1] for x in texts) + "。"
+    note = ('<p class="note">・日米通算は、日本の一軍公式戦とメジャーのレギュラーシーズンの成績を足した参考の数字です。率は合計から計算し直しています。歴代の順位は<a href="/nichibei/">日米通算ランキング</a>で見られます。</p>')
+    src = '<p class="note">・メジャーの成績はウィキペディア日本語版の年度別成績によります。複数の球団に在籍した年は合計です。簡易WARには入っていません。</p>'
+    return "<h2>日米通算成績</h2>" + "".join(sums) + note, "".join(years) + src, story, "日米通算は" + "と".join(x[1] for x in texts) + "。"
