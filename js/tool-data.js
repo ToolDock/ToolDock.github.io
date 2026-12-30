@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-30", id: "player", kind: "update", text: "選手ページに2004年以前の選手約4,700人を追加。1936年からの全7,653人の年度別成績とWARが見られ、年代別の一覧とWARランキングもできました" },
   { date: "2026-12-30", id: "player", kind: "update", text: "選手ページの並びを見直し、メジャー経験者66人は日本とメジャーの年度別成績を1つの表にまとめて日米通算も表示" },
   { date: "2026-12-30", id: "pythagorean", kind: "update", text: "ピタゴラス勝率・手取り計算のページ名を、中身が分かりやすいものに変更" },
   { date: "2026-12-30", id: "nichibei", kind: "new", text: "日米通算の安打・本塁打・勝利数などのランキングを公開。日本とメジャーの成績を足した安打・本塁打・勝利など全12部門の順位が、内訳つきで分かります" },
@@ -1259,10 +1260,10 @@ window.TOOLS = [
 
   {
     id: "player",
-    title: "プロ野球 選手一覧・選手検索",
-    desc: "2005年以降に一軍に出場した選手を、名前・出身校・球団・ポジションや、しりとりで探せます。選手ごとに年度別成績・通算成績と簡易WARをまとめています。",
-    seoTitle: "プロ野球 選手一覧・選手検索｜年度別成績とWAR、しりとり検索も【2005年〜】",
-    seoDesc: "2005年以降に一軍に出場したプロ野球選手の、年度別成績・通算成績とセイバー指標（wOBA・wRC+・FIP・簡易WAR）、ドラフトの指名、登録名の変遷を選手ごとにまとめたページの一覧です。",
+    title: "プロ野球 歴代選手一覧・選手検索",
+    desc: "1936年からのプロ野球選手7,653人の年度別成績・通算成績とWAR。年代・球団・ポジション・WAR順やしりとりで探せます。",
+    seoTitle: "プロ野球 歴代選手一覧・選手検索｜全7,653人の年度別成績とWAR【1936〜2026年】",
+    seoDesc: "1936年から2026年までのプロ野球選手7,653人の、年度別成績・通算成績とセイバー指標（wOBA・wRC+・FIP・簡易WAR）を選手ごとにまとめたページの一覧です。年代・球団・ポジション・WAR順やしりとりで探せます。",
     themeColor: "#111827",
     category: "baseball",
     url: "/player/"

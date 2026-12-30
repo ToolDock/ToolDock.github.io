@@ -29,7 +29,18 @@ def league_of(year, team):
 def rows(p, kind):
     """1人分の行を {y, teams, 数…} に。同じ年の2球団は2行のまま"""
     keys, src = (BAT, p["b"]) if kind == "bat" else (PIT, p["t"])
-    return [dict(zip(keys, r[2:]), y=r[0], teams=[r[1]]) for r in src]
+    out = []
+    for r in src:
+        d = dict(zip(keys, r[2:]), y=int(str(r[0])[:4]), teams=[r[1]])
+        if isinstance(r[0], str):          # 1936〜1938年は春と秋の2季制（「1937春」）
+            d["yl"] = r[0]
+        out.append(d)
+    return out
+
+
+def when(r):
+    """リーグ平均や試合数を引く鍵。2季制の年は季ごと"""
+    return r.get("yl") or r["y"]
 
 
 def is_pitcher_year(b, p):
@@ -47,16 +58,16 @@ def constants(old, profiles):
     for bs, ps in people:
         pg = defaultdict(int)
         for r in ps:
-            k = (r["y"], league_of(r["y"], r["teams"][0]))
+            k = (when(r), league_of(r["y"], r["teams"][0]))
             for c in PIT:
                 pit[k][c] += r[c]
-            pg[r["y"]] += r["g"]
+            pg[when(r)] += r["g"]
         for r in bs:
-            k = (r["y"], league_of(r["y"], r["teams"][0]))
+            k = (when(r), league_of(r["y"], r["teams"][0]))
             runs[k] += r["r"]
             if len(r["teams"]) == 1:
-                games[(r["y"], r["teams"][0])] = max(games[(r["y"], r["teams"][0])], r["g"])
-            if not is_pitcher_year(r, {"g": pg[r["y"]]} if pg[r["y"]] else None):
+                games[(when(r), r["teams"][0])] = max(games[(when(r), r["teams"][0])], r["g"])
+            if not is_pitcher_year(r, {"g": pg[when(r)]} if pg[when(r)] else None):
                 for c in BAT:
                     bat[k][c] += r[c]
     jp = {"pa": "打席", "ab": "打数", "r": "得点", "h": "安打", "d2": "二塁打", "d3": "三塁打", "hr": "本塁打", "bb": "四球", "hbp": "死球",
@@ -64,13 +75,23 @@ def constants(old, profiles):
     out = {}
     for k, b in bat.items():
         t = pit[k]
-        if not t["outs"] or b["pa"] < 1000:
+        if not t["outs"] or b["pa"] < 500:
             continue
         B = {jp[c]: b[c] for c in jp}
         B["故意四"] = 0
         out[k] = league_constants(B, runs[k], {"ip": t["outs"] / 3, "ra": t["ra"], "er": t["er"], "hr": t["hr"], "bb": t["bb"],
                                                "ibb": 0, "hbp": t["hbp"], "so": t["so"]})
     return out, games
+
+
+INFIELD = "内野手"          # 内野のどこか分からない選手は、内野4つの守備位置の補正の平均にする
+POS_ADJ = dict(POS_ADJ, **{INFIELD: sum(POS_ADJ[p] for p in ("一塁手", "二塁手", "三塁手", "遊撃手")) / 4})
+POS_SHORT = dict(POS_SHORT, **{INFIELD: "内"})
+
+
+def pos_at(pos, year):
+    """守備位置：文字（ずっと同じ）か、{"1979": "二塁手", …}（年ごと）と "*"（それ以外の年）"""
+    return pos.get(str(year), pos.get("*")) if isinstance(pos, dict) else pos
 
 
 def bat_calc(r, L, games, pos):
@@ -106,31 +127,31 @@ def merge(rs, keys):
     """同じ年の2球団を1行に（表は今の選手ページと同じく年ごと）"""
     out = {}
     for r in rs:
-        m = out.get(r["y"])
+        m = out.get(when(r))
         if not m:
-            out[r["y"]] = dict(r, teams=list(r["teams"]))
+            out[when(r)] = dict(r, teams=list(r["teams"]))
             continue
         for k in keys:
             m[k] += r[k]
         for t in r["teams"]:
             if t not in m["teams"]:
                 m["teams"].append(t)
-    return [out[y] for y in sorted(out)]
+    return sorted(out.values(), key=lambda r: (r["y"], str(r.get("yl", "")).endswith("秋")))
 
 
 def seasons(p, consts, games, pos):
     """1人分 → (打撃の年度別, 投球の年度別)。選手ページの行と同じ形"""
     ps = merge(rows(p, "pit"), PIT)
-    pg = {r["y"]: r for r in ps}
+    pg = {when(r): r for r in ps}
     bat, pit = [], []
     for r in merge(rows(p, "bat"), BAT):
-        L = consts.get((r["y"], league_of(r["y"], r["teams"][-1])))
-        pitcher = is_pitcher_year(r, pg.get(r["y"]))
-        c = bat_calc(r, L, games.get((r["y"], r["teams"][-1]), 130), None if pitcher else pos)
-        short = "投" if pitcher else POS_SHORT.get(pos, "")
+        L = consts.get((when(r), league_of(r["y"], r["teams"][-1])))
+        pitcher = is_pitcher_year(r, pg.get(when(r)))
+        c = bat_calc(r, L, games.get((when(r), r["teams"][-1]), 130), None if pitcher else pos_at(pos, r["y"]))
+        short = "投" if pitcher else POS_SHORT.get(pos_at(pos, r["y"]), "")
         bat.append(dict(r, src="calc", pos=short, **c))
     for r in ps:
-        pit.append(dict(r, src="calc", **pit_calc(r, consts.get((r["y"], league_of(r["y"], r["teams"][-1]))))))
+        pit.append(dict(r, src="calc", **pit_calc(r, consts.get((when(r), league_of(r["y"], r["teams"][-1]))))))
     return bat, pit
 
 

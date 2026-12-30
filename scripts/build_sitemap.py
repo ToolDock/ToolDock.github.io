@@ -94,10 +94,13 @@ def render(urls, mods):
 
 def main(argv):
     files = page_files()
-    urls = pages(files)
+    # 出場がごく少ない昔の選手のページは載せない（player/built.json の thin。サイトの中からは見られる）
+    built = Path("player/built.json")
+    thin = {f"{SITE}/player/{p}/" for p in json.loads(built.read_text(encoding="utf-8")).get("thin", [])} if built.exists() else set()
+    urls = [u for u in pages(files) if u not in thin]
     mods = lastmods(files)
     xml = render(urls, mods)
-    tool_urls = [u for u in urls if not re.match(re.escape(SITE) + r"/player/[^/]+/", u)]
+    tool_urls = [u for u in urls if not re.match(re.escape(SITE) + r"/player/(?!\d{4}s/)[^/]+/", u)]
     tools_xml = render(tool_urls, mods)
     if "--check" in argv:
         old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
