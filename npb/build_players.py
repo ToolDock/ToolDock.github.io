@@ -711,6 +711,10 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
              else f"{name}の成績・WAR・{metric}｜年度別成績と通算（{team_now}）")
     desc = (f"{title_txt}。" if title_txt else "") + recent + (f"{name}（{team_now}）の{first}〜{last}年の年度別成績と通算成績。{summary}。"
             f"wOBA・wRC+・FIPなどのセイバー指標と簡易WAR（{war_note or '通算'}{f1(war)}）も年ごとに掲載。")
+    mlb_desc = px.mlb_section(name, kind, bat, pit)
+    if mlb_desc:
+        desc = desc.replace(f"{summary}。", f"{summary}。{mlb_desc[3]}", 1)
+        cards = [("日本での通算", v) if k == "通算" else (k, v) for k, v in cards]
     status = f"成績は{as_of_text}{'' if final else '時点'}までの一軍公式戦です。"
     body = [f'<p class="stamp">{esc(status)}</p>',
             '<div class="cards">' + "".join(f'<div class="card"><div class="k">{esc(k)}</div><div class="v">{num_unit(v)}</div></div>'
@@ -726,6 +730,10 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
     _, dev_text = px.devs_section(name, kind, devs)
     if dev_text:
         story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
+    mlb = px.mlb_section(name, kind, bat, pit)
+    if mlb:
+        story_html = (story_html.replace("一軍での最後の出場は", "日本での最後の一軍出場は").replace("最後の一軍出場となった", "日本で最後の一軍出場となった")
+                      .replace("</p></div>", esc(mlb[2]) + "</p></div>", 1) + mlb[0])
     body.insert(2, story_html)
     fr_html = px.fielding_section(fld_ranks) if kind != "p" else ""
     if fr_html:
@@ -747,6 +755,8 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         body.append(f"<h2>投手成績（年度別）</h2>{pit_table(pit)}")
     if show_bat:
         body.append(f"<h2>打撃成績（年度別）</h2>{bat_table(bat)}")
+    if mlb:
+        body.append(mlb[1])
     if fld:
         body.append(f"<h2>守備成績（年度別）</h2>{fld_table(fld)}")
     notes = ["簡易WARは打撃・盗塁・守備位置・代替水準（投手はFIP）から計算したもので、"
@@ -1333,6 +1343,7 @@ def main(argv=None):
     people, by_pid, picks, profiles, stores, last_season, fielding = load(data, league)
     titles = load_titles(data, people)
     devs = px.load_devs(data, league)
+    px.load_mlb(data)
     team_games = {}
     for f in data.glob("season_*.json"):
         st = json.loads(f.read_text(encoding="utf-8"))
