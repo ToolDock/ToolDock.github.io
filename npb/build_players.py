@@ -345,7 +345,7 @@ def bat_table(rows, show_saber=True, mlb=()):
             "<th>安打</th><th>二塁打</th><th>三塁打</th><th>本塁打</th><th>打点</th><th>盗塁</th><th>盗塁死</th>"
             "<th>犠打</th><th>犠飛</th><th>四球</th><th>死球</th><th>三振</th><th>併殺打</th>"
             "<th>打率</th><th>出塁率</th><th>長打率</th><th>OPS</th>"
-            + ("<th>wOBA</th><th>wRC+</th><th class='war'>WAR</th>" if show_saber else "") + "</tr>")
+            + ("<th>wOBA</th><th>wRC+</th><th class='war'>WAR" + ("（日本のみ）" if mlb else "") + "</th>" if show_saber else "") + "</tr>")
     body = []
     for r in sorted(rows + list(mlb), key=lambda r: (r["y"], str(r.get("yl", "")).endswith("秋"))):
         avg, obp, slg, ops = bat_rates(r)
@@ -379,7 +379,7 @@ def pit_table(rows, mlb=()):
     head = ("<tr><th>年度</th><th class='tm'>球団</th><th>登板</th><th>勝利</th><th>敗北</th><th>セーブ</th>"
             "<th>ホールド</th><th>完投</th><th>投球回</th><th>被安打</th><th>被本塁打</th><th>与四球</th>"
             "<th>与死球</th><th>奪三振</th><th>失点</th><th>自責点</th><th>防御率</th><th>WHIP</th><th>奪三振率</th>"
-            "<th>FIP</th><th class='war'>WAR</th></tr>")
+            "<th>FIP</th><th class='war'>WAR" + ("（日本のみ）" if mlb else "") + "</th></tr>")
     body = []
     for r in sorted(rows + list(mlb), key=lambda r: (r["y"], str(r.get("yl", "")).endswith("秋"))):
         era, whip, k9 = pit_rates(r)
@@ -685,7 +685,8 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
     first, last = years[0], years[-1]
     since = partial and last >= 2005        # 2005年以降の分だけのWAR
     no_war = partial and last < 2005         # WARが1年も出せない
-    war_label = "簡易WAR（2005年〜）" if since else "簡易WAR"
+    in_mlb = px.has_mlb(name)                # メジャー経験者は、WARが日本の分だけであることを必ず書く
+    war_label = ("簡易WAR（日本・2005年〜）" if in_mlb else "簡易WAR（2005年〜）") if since else "簡易WAR（日本のみ）" if in_mlb else "簡易WAR"
     war_txt = "―" if no_war else f1(war)
 
     # 見出しのカード
@@ -702,7 +703,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
                  ("打率 / OPS", f"{f3(avg)} / {f3(ops)}"), (war_label, war_txt)]
         summary = (f"通算{t_bat['g']}試合{t_bat['h']}安打{t_bat['hr']}本塁打{t_bat['rbi']}打点"
                    f"{t_bat['sb']}盗塁、打率{f3(avg)}、OPS{f3(ops)}")
-    war_note = "2005年以降" if since else ""
+    war_note = ("日本での2005年以降" if in_mlb else "2005年以降") if since else "日本での通算" if in_mlb else ""
 
     prof = (profile or {}).get("profile", {})
     dl = []
@@ -788,7 +789,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         story_html = story_html.replace("</p></div>", esc(dev_text) + "</p></div>", 1)
     mbat = mpit = []
     if mlb:
-        story_html = (story_html.replace("一軍での最後の出場は", "日本での最後の一軍出場は").replace("最後の一軍出場となった", "日本で最後の一軍出場となった")
+        story_html = (story_html.replace("で簡易WARは", "で日本での簡易WARは").replace("一軍での最後の出場は", "日本での最後の一軍出場は").replace("最後の一軍出場となった", "日本で最後の一軍出場となった")
                       .replace("</p></div>", esc(mlb["story"]) + "</p></div>", 1))
         mbat, mpit = mlb["bat"], mlb["pit"]
     active = bool(cur) if cur_year else last >= (latest or last)
@@ -927,14 +928,15 @@ def kana_parts(kana):
 def search_data(entries, latest):
     """選手一覧の検索用（/player/players.json）。cur はいま在籍している球団（退団・引退していれば空）、ik はいま育成契約か"""
     cols = ["id", "name", "kana", "sei", "mei", "names", "teams", "first", "last", "pos", "hand", "school", "active", "cur",
-            "ik", "war", "eras"]
+            "ik", "war", "eras", "mlb"]
     rows = []
     for e in sorted(entries, key=lambda e: (sort_kana(e["kana"]) or "ん", e["name"])):
         sei, mei = kana_parts(e["kana"])
         active = bool(e["cur"]) if e["cur"] is not None else e["last"] == latest
         rows.append([e["pid"], disp(e["name"]), clean_kana(e["kana"]), sei, mei, e["names"], e["teams"],
                      e["first"], e["last"], e["pos"], e["hand"], e["school"], 1 if active else 0, e["cur"] or "",
-                     1 if e.get("ik") else 0, e["war"], [[y, w] for y, w in sorted(e["eras"].items())]])
+                     1 if e.get("ik") else 0, e["war"], [[y, w] for y, w in sorted(e["eras"].items())],
+                     1 if px.has_mlb(e["name"]) else 0])
     return json.dumps({"latest": latest, "cols": cols, "rows": rows}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
@@ -1001,7 +1003,7 @@ def era_page(y, entries, latest):
             if e["eras"][y] != last:
                 rk, last = i, e["eras"][y]
             out.append(f'<tr><td>{rk}</td><td class="tm"><a href="/player/{e["pid"]}/">{esc(disp(e["name"]))}</a></td>'
-                       f'<td class="war">{e["eras"][y]:.1f}</td><td>{e["war"] if e["war"] is not None else "―"}</td>'
+                       f'<td class="war">{e["eras"][y]:.1f}</td><td>{e["war"] if e["war"] is not None else "―"}{"※" if px.has_mlb(e["name"]) else ""}</td>'
                        f'<td class="tm">{esc("→".join(e["teams"][:4]))}</td><td class="tm">{e["first"]}〜{e["last"]}</td></tr>')
         return (f'<h2>{lab}の{title} WARランキング</h2><div class="tbl-wrap"><table class="stats"><thead><tr><th>順位</th><th class="tm">選手</th>'
                 f'<th>{lab.replace("年代以前", "年代まで")}のWAR</th><th>通算WAR</th><th class="tm">球団</th><th class="tm">出場した年</th></tr></thead><tbody>{"".join(out)}</tbody></table></div>')
@@ -1011,7 +1013,7 @@ def era_page(y, entries, latest):
     nav, parts = kana_sections(es)
     body = (f'<p class="lead">{lab}にプロ野球の一軍公式戦に出場した{len(es):,}人の一覧です。{lab}の成績だけで計算した簡易WARの上位{ERA_TOP}人と、50音順の全員を並べています。</p>'
             + era_nav(eras, y) + bat + pit
-            + '<p class="note">・WARは簡易WARで、守備の上手さや球場の補正は入っていません。2004年以前は主な守備位置をもとにした目安です（<a href="/war/">計算方法</a>）。'
+            + '<p class="note">・※はメジャーリーグでもプレーした選手です。WARは日本での成績だけで計算しています。<br>・WARは簡易WARで、守備の上手さや球場の補正は入っていません。2004年以前は主な守備位置をもとにした目安です（<a href="/war/">計算方法</a>）。'
               '<br>・守備位置を確認できない野手は、WARを出していないため順位に入っていません。</p>'
             + f'<h2 class="list-head">{lab}の全選手（50音順）</h2>' + nav + parts.replace("<h2 id", "<h3 id").replace("</h2><ul", "</h3><ul")
             + '<p class="links"><a href="/player/">選手一覧・選手検索</a></p>')
@@ -1132,7 +1134,7 @@ SEARCH_JS = r"""// 選手一覧の検索（npb/build_players.py が書き出す�
         (o.names.length ? '<span class="al">（' + esc(o.names.join("／")) + '）</span>' : '') +
         '<span class="kn">' + esc(r || o.kana) + (sh && last ? ' <b>' + esc(last) + '</b>' : '') + '</span>' +
         '<span class="mt">' + esc(o.pos) + '・' + esc(o.teams.join("→")) + '・' + yrs + (o.active ? '・現役' + note(o) : '') +
-          (o.war != null ? '<b class="w">' + (era && o.era[era] != null ? era + '年代 WAR ' + o.era[era].toFixed(1) + '（通算 ' + o.war.toFixed(1) + '）' : 'WAR ' + o.war.toFixed(1)) + '</b>' : '') + '</span>' +
+          (o.war != null ? '<b class="w">' + (era && o.era[era] != null ? era + '年代 WAR ' + o.era[era].toFixed(1) + '（通算 ' + o.war.toFixed(1) + '）' : 'WAR ' + o.war.toFixed(1)) + (o.mlb ? '※日本のみ' : '') + '</b>' : '') + '</span>' +
         (last && last !== "ん" ? '<button type="button" class="next" data-c="' + esc(last) + '">「' + esc(last) + '」から続ける</button>' : '') +
         '</li>';
     }).join("");

@@ -82,7 +82,7 @@
         (o.names.length ? '<span class="al">（' + esc(o.names.join("／")) + '）</span>' : '') +
         '<span class="kn">' + esc(r || o.kana) + (sh && last ? ' <b>' + esc(last) + '</b>' : '') + '</span>' +
         '<span class="mt">' + esc(o.pos) + '・' + esc(o.teams.join("→")) + '・' + yrs + (o.active ? '・現役' + note(o) : '') +
-          (o.war != null ? '<b class="w">' + (era && o.era[era] != null ? era + '年代 WAR ' + o.era[era].toFixed(1) + '（通算 ' + o.war.toFixed(1) + '）' : 'WAR ' + o.war.toFixed(1)) + '</b>' : '') + '</span>' +
+          (o.war != null ? '<b class="w">' + (era && o.era[era] != null ? era + '年代 WAR ' + o.era[era].toFixed(1) + '（通算 ' + o.war.toFixed(1) + '）' : 'WAR ' + o.war.toFixed(1)) + (o.mlb ? '※日本のみ' : '') + '</b>' : '') + '</span>' +
         (last && last !== "ん" ? '<button type="button" class="next" data-c="' + esc(last) + '">「' + esc(last) + '」から続ける</button>' : '') +
         '</li>';
     }).join("");

@@ -447,6 +447,10 @@ def _mlb_key(name):
     return re.sub(r"[\s　]", "", name).translate(str.maketrans("髙﨑藪", "高崎薮"))
 
 
+def has_mlb(name):
+    return _mlb_key(name) in MLB
+
+
 def _rate(x):
     return "-" if x is None else f"{x:.3f}".lstrip("0") if x < 1 else f"{x:.3f}"
 
@@ -498,5 +502,5 @@ def mlb_info(name, kind, bat, pit):
     story += "、".join(({"pit": "投手としては", "bat": "打者としては"}[t] if many else "") + x[0] for t, x in zip(order, texts)) + "を記録した。"
     short = "日米通算は" + "と".join(x[1] for x in texts) + "。"
     note = ('<p class="note">・色つきの行がメジャーでの成績です。日米通算は日本の一軍公式戦とメジャーのレギュラーシーズンを足した参考の数字で、率は合計から計算し直しています'
-            '（<a href="/nichibei/">日米通算ランキング</a>）。<br>・メジャーの成績はウィキペディア日本語版の年度別成績によります。併殺打とセイバー指標は日本の分だけです。</p>')
+            '（<a href="/nichibei/">日米通算ランキング</a>）。<br>・メジャーの成績はウィキペディア日本語版の年度別成績によります。併殺打とwOBA・wRC+・FIP・WARは日本での成績の分だけです。</p>')
     return dict(rows, cards=cards, spans=spans, story=story + short, short=short, note=note)
