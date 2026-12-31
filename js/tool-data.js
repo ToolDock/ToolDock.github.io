@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-31", id: "saber", kind: "update", text: "セイバーメトリクス ランキングが1936年からの全シーズンに対応。歴代の1シーズンと通算のWAR・wRC+・FIPランキングも見られます" },
   { date: "2026-12-30", id: "player", kind: "update", text: "選手ページに2004年以前の選手約4,700人を追加。1936年からの全7,653人の年度別成績とWARが見られ、年代別の一覧とWARランキングもできました" },
   { date: "2026-12-30", id: "player", kind: "update", text: "選手ページの並びを見直し、メジャー経験者66人は日本とメジャーの年度別成績を1つの表にまとめて日米通算も表示" },
   { date: "2026-12-30", id: "pythagorean", kind: "update", text: "ピタゴラス勝率・手取り計算のページ名を、中身が分かりやすいものに変更" },
@@ -1210,7 +1211,7 @@ window.TOOLS = [
     title: "プロ野球 セイバーメトリクス ランキング",
     desc: "全選手のwOBA・wRC+・FIP・K−BB%・簡易WARを毎日計算。リーグ・球団・守備位置で絞り込んで並べ替えられます。",
     seoTitle: "プロ野球 セイバーメトリクス ランキング｜wRC+・wOBA・FIP・WAR【毎日更新】",
-    seoDesc: "プロ野球の全選手のwOBA・wRC+・FIP・K−BB%・簡易WARを毎日自動で計算し、リーグ・球団・守備位置・規定到達で絞り込んで並べ替えられるランキングです。2005年以降の各シーズンに対応しています。",
+    seoDesc: "プロ野球の全選手のwOBA・wRC+・FIP・K−BB%・簡易WARを毎日自動で計算し、リーグ・球団・守備位置・規定到達で絞り込んで並べ替えられるランキングです。1936年以降の全シーズンと、歴代の1シーズン・通算の順位に対応しています。",
     themeColor: "#111827",
     category: "baseball",
     url: "/saber/"

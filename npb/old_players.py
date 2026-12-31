@@ -52,7 +52,7 @@ def constants(old, profiles):
     """→ {(年, リーグ): 平均値}, {(年, 球団): 試合数}"""
     bat = defaultdict(lambda: defaultdict(int))
     pit = defaultdict(lambda: defaultdict(int))
-    runs, games = defaultdict(int), defaultdict(int)
+    runs, games, wl = defaultdict(int), defaultdict(int), defaultdict(int)
     people = [(rows(p, "bat"), rows(p, "pit")) for p in old.values()]
     people += [([r for r in p.get("bat", []) if r["y"] < 2005], [r for r in p.get("pit", []) if r["y"] < 2005]) for p in profiles.values()]
     for bs, ps in people:
@@ -62,6 +62,8 @@ def constants(old, profiles):
             for c in PIT:
                 pit[k][c] += r[c]
             pg[when(r)] += r["g"]
+            if len(r["teams"]) == 1:
+                wl[(when(r), r["teams"][0])] += r["w"] + r["l"]
         for r in bs:
             k = (when(r), league_of(r["y"], r["teams"][0]))
             runs[k] += r["r"]
@@ -81,7 +83,14 @@ def constants(old, profiles):
         B["故意四"] = 0
         out[k] = league_constants(B, runs[k], {"ip": t["outs"] / 3, "ra": t["ra"], "er": t["er"], "hr": t["hr"], "bb": t["bb"],
                                                "ibb": 0, "hbp": t["hbp"], "so": t["so"]})
-    return out, games
+    # 球団の試合数：いちばん多く出た選手の試合数と、勝敗の合計の大きいほう。
+    # 1963年からは同じリーグの球団は同じ試合数なので、その最大にそろえる
+    tg = {k: max(games.get(k, 0), wl.get(k, 0)) for k in set(games) | set(wl)}
+    top = defaultdict(int)
+    for (w, t), g in tg.items():
+        if isinstance(w, int) and w >= 1963:
+            top[(w, league_of(w, t))] = max(top[(w, league_of(w, t))], g)
+    return out, {(w, t): top.get((w, league_of(int(str(w)[:4]), t)), g) for (w, t), g in tg.items()}
 
 
 INFIELD = "内野手"          # 内野のどこか分からない選手は、内野4つの守備位置の補正の平均にする
