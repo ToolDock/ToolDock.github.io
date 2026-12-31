@@ -112,7 +112,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
     <div class="filters">
         <label>成績<select id="f-key"></select></label>
         <label>年度<select id="f-year"><option value="">歴代（{{FIRST}}〜{{LATEST}}年）</option>{{YEAR_OPTIONS}}</select></label>
-        <label>リーグ<select id="f-lg"><option value="">両リーグ</option><option value="central">セ・リーグ</option><option value="pacific">パ・リーグ</option></select></label>
+        <label>リーグ<select id="f-lg"><option value="">両リーグ</option><option value="central">セ・リーグ</option><option value="pacific">パ・リーグ</option><option value="one">1リーグ時代（1949年まで）</option></select></label>
         <label>球団<select id="f-team"><option value="">全球団</option></select></label>
         <label>選手名<input id="f-name" type="search" placeholder="例：中村剛也"></label>
     </div>
@@ -122,7 +122,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <div class="tbl-wrap"><table id="board"><thead></thead><tbody></tbody></table></div>
 <button type="button" class="more" id="more" hidden>もっと見る</button>
 
-<h2>20年で最も突出した成績（歴代の偏差値トップ10）</h2>
+<h2>1936年から{{LATEST}}年までで最も突出した成績（歴代の偏差値トップ10）</h2>
 <div class="lg-grid">
 {{ALL_TIME}}
 </div>
@@ -155,6 +155,7 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
 <ul>
 <li><strong>比べる相手</strong>：同じ年・同じリーグで、規定打席（所属球団の試合数×3.1）または規定投球回（試合数×1.0）に到達した選手</li>
 <li><strong>小さいほうが良い成績</strong>（防御率・WHIP）：向きを逆にして、高いほど良いにそろえています</li>
+<li><strong>昔のシーズン</strong>：1949年までは1リーグ制なので、全球団の規定到達者と比べます。1936年から1938年は春と秋を別のシーズンとして数えます。規定打席と規定投球回は今の基準でそろえているため、当時の規定とは違う年があります</li>
 <li><strong>球団で絞ったとき</strong>：1つの球団の規定到達者は数人しかいないため、球団の中だけで偏差値を出すと数字が意味を持ちません。リーグ内の偏差値のままその球団の選手だけを並べます</li>
 <li><strong>シーズン途中の移籍</strong>：2球団の成績を合わせて1人として数えます</li>
 </ul>
@@ -195,7 +196,7 @@ A. 球団の規定到達者は数人しかいないため球団の中だけの�
 <script>
 "use strict";
 var PAGE = 50;
-var LG = { central: "セ", pacific: "パ" };
+var LG = { central: "セ", pacific: "パ", one: "1リーグ" };
 var data = null;
 var state = { kind: "bat", shown: PAGE };
 function $(id){ return document.getElementById(id); }
@@ -247,11 +248,11 @@ function render(){
         if (o.id) nm = '<a href="/player/' + o.id + '/">' + nm + "</a>";
         var dv = o["d_" + k], w = Math.max(0, Math.min(100, (dv - 30) / 60 * 100));
         return "<tr><td class=\"rk\">" + (i + 1) + "</td><td class=\"pl\"><span class=\"nm\">" + nm + "</span><span class=\"tm\">"
-            + esc(o.teams.join("・")) + "<span class=\"yr\">・" + o.year + "年</span></span></td><td class=\"hide-sp\">" + o.year + "年（" + LG[o.lg] + "）</td><td>" + fmt(o[k], d)
+            + esc(o.teams.join("・")) + "<span class=\"yr\">・" + (o.yl || o.year + "年") + "</span></span></td><td class=\"hide-sp\">" + (o.yl || o.year + "年") + "（" + LG[o.lg] + "）</td><td>" + fmt(o[k], d)
             + "</td><td class=\"hide-sp\">" + fmt(o["m_" + k], d || 1) + "</td><td class=\"key\">" + dv.toFixed(1)
             + "<span class=\"bar\"><i style=\"width:" + w.toFixed(0) + "%\"></i></span></td><td>" + o["r_" + k] + "位<span class=\"hide-sp\">／" + o["n"] + "人</span></td></tr>";
     }).join("");
-    var label = (y ? y + "年" : "歴代") + (lg ? "・" + (lg === "central" ? "セ・リーグ" : "パ・リーグ") : "") + (tm ? "・" + tm : "");
+    var label = (y ? y + "年" : "歴代") + (lg ? "・" + ({ central: "セ・リーグ", pacific: "パ・リーグ", one: "1リーグ時代" })[lg] : "") + (tm ? "・" + tm : "");
     $("count").textContent = label + "の" + m[1] + "の偏差値：" + list.length + "件" + (list.length > state.shown ? "（上位" + state.shown + "件を表示）" : "");
     $("more").hidden = list.length <= state.shown;
     writeUrl();

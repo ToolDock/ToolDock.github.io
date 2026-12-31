@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-LG_NAME = {"central": "セ・リーグ", "pacific": "パ・リーグ"}
+LG_NAME = {"central": "セ・リーグ", "pacific": "パ・リーグ", "one": "1リーグ"}
 BAT_SHOW = [("avg", "打率", 3), ("hr", "本塁打", 0), ("rbi", "打点", 0), ("sb", "盗塁", 0), ("ops", "OPS", 3)]
 PIT_SHOW = [("era", "防御率", 2), ("so", "奪三振", 0), ("w", "勝利", 0), ("whip", "WHIP", 2)]
 
@@ -48,7 +48,7 @@ def load_devs(data_dir: Path, league):
         st = json.loads(f.read_text(encoding="utf-8"))
         if str(st["year"]) in league:
             stores[st["year"]] = st
-    bat, pit = bh.collect(stores, league, people, set())
+    bat, pit = bh.collect(stores, league, people, set(), data_dir)
     out = {}
     for kind, rows in (("b", bat), ("p", pit)):
         for r in rows:
@@ -80,7 +80,7 @@ def devs_section(name, kind, dv):
                 continue
             cls = ' class="hi"' if v >= 70 else ""
             cells.append(f'<td{cls}><b>{v:.1f}</b><small>{fmt(r[k], d)}・{r["r_" + k]}位</small></td>')
-        body.append(f'<tr><td>{r["year"]}</td><td class="tm">{esc("・".join(r["teams"]))}</td>{"".join(cells)}</tr>')
+        body.append(f'<tr><td>{r.get("yl") or r["year"]}</td><td class="tm">{esc("・".join(r["teams"]))}</td>{"".join(cells)}</tr>')
     v, r, k, label, d = best
     lg = LG_NAME[r["lg"]]
     unit = "規定投球回" if kind == "p" else "規定打席"

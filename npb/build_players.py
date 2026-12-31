@@ -300,7 +300,7 @@ def bat_rates(t):
 
 def pit_rates(t):
     ip = t["outs"] / 3
-    era = 9 * t["er"] / ip if ip else None
+    era = 9 * t["er"] / (op.era_ip(t.get("y"), t["outs"]) or ip) if ip else None
     whip = (t["ha"] + t["bb"]) / ip if ip else None
     k9 = 9 * t["so"] / ip if ip else None
     return era, whip, k9
@@ -547,7 +547,7 @@ def _row_avg(r):
 
 
 def _row_era(r):
-    return 9 * r["er"] / (r["outs"] / 3) if r.get("outs") else None
+    return 9 * r["er"] / (op.era_ip(r.get("y"), r["outs"]) or r["outs"] / 3) if r.get("outs") else None
 
 
 def _pit_line(r):
@@ -982,7 +982,7 @@ def index_page(entries, latest):
             + '<h2 class="list-head">年代別の選手一覧とWARランキング</h2>' + era_nav(eras)
             + f'<h2 class="list-head">2005年以降に出場した選手（50音順・{len(recent):,}人）</h2>' + nav + parts
             + '<script src="/player/search.js" defer></script>')
-    return page(f"プロ野球 歴代選手一覧・選手検索｜全{len(entries):,}人の年度別成績とWAR【1936〜{latest}年】",
+    return page(f"プロ野球 歴代選手一覧・選手検索｜全{len(entries):,}人の年度別成績とWAR【1936-{latest}】",
                 f"1936年から{latest}年までのプロ野球の選手{len(entries):,}人の、年度別成績・通算成績とセイバー指標（wOBA・wRC+・FIP・簡易WAR）を選手ごとにまとめたページの一覧です。年代・球団・ポジション・WAR順やしりとりで探せます。",
                 "/player/", "プロ野球 歴代選手一覧", body)
 
