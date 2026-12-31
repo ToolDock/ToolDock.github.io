@@ -101,6 +101,7 @@ https://tooldock.github.io/zeikin-calendar/
 https://tooldock.github.io/blog/baystars-2027/
 https://tooldock.github.io/blog/eikan-ikusei/
 https://tooldock.github.io/blog/eikan-kansuto/
+https://tooldock.github.io/blog/eikan-rironchi-1/
 https://tooldock.github.io/blog/fe-goukaku/
 https://tooldock.github.io/draft/2005/
 https://tooldock.github.io/draft/2006/

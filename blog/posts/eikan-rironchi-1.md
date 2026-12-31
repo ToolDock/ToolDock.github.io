@@ -5,7 +5,6 @@ description: パワプロ2026-2027の栄冠ナインで、ダイヤのAコラボ
 image: /blog/img/eikan-rironchi-1/96.jpg
 series: 栄冠ナイン 野手の理論値に挑戦
 no: 1
-draft: true
 ---
 買っちった。
 
