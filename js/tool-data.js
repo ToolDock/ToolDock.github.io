@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-31", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ2026とミニの当せん番号を全等級載せました。買った券の番号を入れると当たりを確かめられます" },
   { date: "2026-12-31", id: "hensachi", kind: "update", text: "偏差値ランキングと裏タイトルを、1936年までさかのぼって見られるようにしました" },
   { date: "2026-12-31", id: "saber", kind: "update", text: "セイバーメトリクス ランキングが1936年からの全シーズンに対応。歴代の1シーズンと通算のWAR・wRC+・FIPランキングも見られます" },
   { date: "2026-12-30", id: "player", kind: "update", text: "選手ページに2004年以前の選手約4,700人を追加。1936年からの全7,653人の年度別成績とWARが見られ、年代別の一覧とWARランキングもできました" },
