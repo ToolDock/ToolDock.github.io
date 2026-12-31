@@ -83,6 +83,7 @@ window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "
 window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
 
 window.UPDATES = [
+  { date: "2026-12-31", id: "blog", kind: "new", text: "ブログ5本目「【栄冠ナイン】御幸一也で野手の理論値に挑戦 1年目」（金特本5冊でスタート、五打席の回し方、特能のリセマラ、夏春連覇）" },
   { date: "2026-12-31", id: "nenmatsu-jumbo", kind: "update", text: "年末ジャンボ2026とミニの当せん番号を全等級載せました。買った券の番号を入れると当たりを確かめられます" },
   { date: "2026-12-31", id: "hensachi", kind: "update", text: "偏差値ランキングと裏タイトルを、1936年までさかのぼって見られるようにしました" },
   { date: "2026-12-31", id: "saber", kind: "update", text: "セイバーメトリクス ランキングが1936年からの全シーズンに対応。歴代の1シーズンと通算のWAR・wRC+・FIPランキングも見られます" },
