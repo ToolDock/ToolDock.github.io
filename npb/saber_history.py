@@ -41,7 +41,7 @@ def bat_rates(b):
 
 def pit_rates(p):
     ip = p["outs"] / 3
-    return {"ip": r(ip, 1), "era": r(div(9 * p["er"], ip), 2), "whip": r(div(p["ha"] + p["bb"], ip), 2), "kp": r(div(p["so"], p["bf"]), 3),
+    return {"ip": r(ip, 1), "era": r(div(9 * p["er"], op.era_ip(p.get("y"), p["outs"])), 2), "whip": r(div(p["ha"] + p["bb"], ip), 2), "kp": r(div(p["so"], p["bf"]), 3),
             "bbp": r(div(p["bb"], p["bf"]), 3), "kbb": r(div(p["so"] - p["bb"], p["bf"]), 3), "hr9": r(div(9 * p["hr"], ip), 2)}
 
 
@@ -49,6 +49,13 @@ def hands(text):
     f = lambda s: "S" if "両" in s else "L" if "左" in s else "R"
     t, _, b = (text or "").partition("投")
     return f(t), f(b)
+
+
+def rule_games(w, lg, G):
+    """規定打席・規定投球回に使う試合数。引き分け再試合があった年のセは、実際の試合数ではなく予定の試合数"""
+    if lg == "central" and isinstance(w, int) and 1990 <= w <= 2000:
+        return min(G, 130 if w <= 1996 else 135)
+    return G
 
 
 def old_seasons(data, people, has_page):
@@ -79,13 +86,13 @@ def old_seasons(data, people, has_page):
             c = op.bat_calc(x, L, G or 130, None if pitcher else at)
             wraa = (c["woba"] - L["woba"]) / op.WOBA_SCALE * x["pa"] if c["woba"] is not None and L else None
             out[w][0].append({**base(x), **{k: x[k] for k in op.BAT}, **bat_rates(x), **c, "pos": "投" if pitcher else op.POS_SHORT.get(at, "―"), "hand": bh,
-                              "qual": x["pa"] >= G * 3.1 > 0, "wraa": r(wraa, 1), "wsb": None, "posr": None, "repl": None})
+                              "qual": x["pa"] >= rule_games(w, op.league_of(x["y"], t), G) * 3.1 > 0, "wraa": r(wraa, 1), "wsb": None, "posr": None, "repl": None})
         for x in ps:
             if not x["outs"]:
                 continue
             w, t = op.when(x), x["teams"][-1]
             G = games.get((w, t), 0)
-            row = {**base(x), **{k: x[k] for k in op.PIT}, **pit_rates(x), **op.pit_calc(x, consts.get((w, op.league_of(x["y"], t)))), "hand": th, "qual": x["outs"] / 3 >= G > 0}
+            row = {**base(x), **{k: x[k] for k in op.PIT}, **pit_rates(x), **op.pit_calc(x, consts.get((w, op.league_of(x["y"], t)))), "hand": th, "qual": x["outs"] / 3 >= rule_games(w, op.league_of(x["y"], t), G) > 0}
             row["sv"] = x["sv"] if x["y"] >= 1974 else None
             row["hld"] = None
             out[w][1].append(row)

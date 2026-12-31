@@ -27,7 +27,7 @@ from people import People  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template_hensachi.html"
-LG_NAME = {"central": "セ", "pacific": "パ"}
+LG_NAME = {"central": "セ", "pacific": "パ", "one": "1リーグ"}
 
 # (キー, 表示名, 小数の桁, 1=大きいほど良い / -1=小さいほど良い)
 BAT = [("hr", "本塁打", 0, 1), ("avg", "打率", 3, 1), ("rbi", "打点", 0, 1), ("h", "安打", 0, 1),
@@ -70,9 +70,24 @@ def short_name(name):
     return name.replace("\u3000", " ")
 
 
-def collect(stores, league, people, has_page):
+def collect(stores, league, people, has_page, data=None):
+    """data（npb/data）を渡すと、2004年以前の全年も入れる（npb/saber_history.py）"""
     links = people.link_all({y: season_rows(st) for y, st in stores.items()}) if people else {}
     bat_rows, pit_rows = [], []
+    if data:
+        import saber_history as sh
+        for w, batters, pitchers in sh.old_seasons(data, people, has_page):
+            y = int(str(w)[:4])
+            more = {"year": y, **({} if isinstance(w, int) else {"yl": w})}      # 1936〜1938年は春と秋で別々に比べる
+            for p in pitchers:
+                p["k9"] = round(9 * p["so"] / (p["outs"] / 3), 2)
+            for lg in ("one", "central", "pacific"):
+                b = [dict(x, **more) for x in batters if x["lg"] == lg and x["qual"]]
+                p = [dict(x, **more) for x in pitchers if x["lg"] == lg and x["qual"]]
+                dev_table(b, BAT)
+                dev_table(p, PIT)
+                bat_rows += b
+                pit_rows += p
     for y, st in sorted(stores.items()):
         batters, pitchers = compute_season(st, league[str(y)], links.get(y))
         if people:
@@ -92,7 +107,7 @@ def collect(stores, league, people, has_page):
 
 
 def pack(rows, metrics, extra):
-    cols = ["year", "lg", "name", "teams", "id"] + extra
+    cols = ["year", "yl", "lg", "name", "teams", "id"] + extra
     for key, *_ in metrics:
         cols += [key, "d_" + key, "r_" + key, "m_" + key]
     cols.append("n")
@@ -118,7 +133,7 @@ def name_html(r):
     if r.get("id"):
         nm = f'<a href="/player/{r["id"]}/">{nm}</a>'
     return (f'<span class="nm">{nm}</span><span class="tm">{html.escape("・".join(r["teams"]))}'
-            f'<span class="yr">・{r["year"]}年</span></span>')
+            f'<span class="yr">・{r.get("yl") or str(r["year"]) + "年"}</span></span>')
 
 
 def all_time_table(rows, key, label, d, n=10):
@@ -127,7 +142,7 @@ def all_time_table(rows, key, label, d, n=10):
     for i, r in enumerate(top, 1):
         body.append(
             f'<tr><td class="rk">{i}</td><td class="pl">{name_html(r)}</td>'
-            f'<td class="hide-sp">{r["year"]}年（{LG_NAME[r["lg"]]}）</td><td>{fmt(r[key], d)}</td>'
+            f'<td class="hide-sp">{r.get("yl") or str(r["year"]) + "年"}（{LG_NAME[r["lg"]]}）</td><td>{fmt(r[key], d)}</td>'
             f'<td class="hide-sp">{fmt(r["m_" + key], d if d else 1)}</td><td class="key">{r["d_" + key]:.1f}</td>'
             f'<td>{r["r_" + key]}位<span class="hide-sp">／{r["n"]}人</span></td></tr>')
     return (f'<h3>{label}の偏差値 歴代トップ10</h3>\n<div class="tbl-wrap"><table class="lead"><thead><tr>'
@@ -203,8 +218,8 @@ def main(argv=None):
     built = out.parent / "player" / "built.json"
     has_page = set(json.loads(built.read_text(encoding="utf-8"))["pids"]) if built.exists() else set()
 
-    bat_rows, pit_rows = collect(stores, league, people, has_page)
-    years = sorted(stores)
+    bat_rows, pit_rows = collect(stores, league, people, has_page, args.data)
+    years = sorted({r["year"] for r in bat_rows} | set(stores))
     st = stores[years[-1]]
     data = {"years": years, "as_of": st.get("as_of"), "final": bool(st.get("final")),
             "bat": pack(bat_rows, BAT, ["pos", "pa"]), "pit": pack(pit_rows, PIT, ["role", "ip"])}

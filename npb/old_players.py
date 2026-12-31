@@ -48,6 +48,11 @@ def is_pitcher_year(b, p):
     return bool(p) and p["g"] * 2 >= b["g"]
 
 
+def era_ip(y, outs):
+    """防御率に使う投球回。1964〜1982年は、3分の1・3分の2回の端数を四捨五入していた（公式の年度別成績の上位10人と一致するのを確認済み）"""
+    return (outs + 1) // 3 if isinstance(y, int) and 1964 <= y <= 1982 else outs / 3
+
+
 def constants(old, profiles):
     """→ {(年, リーグ): 平均値}, {(年, 球団): 試合数}"""
     bat = defaultdict(lambda: defaultdict(int))
