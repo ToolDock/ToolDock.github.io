@@ -16,6 +16,7 @@
     | 表 | の | 行 |     （1行目が見出し。2行目の |---| は無くてもよい）
     **太字**、[リンク](/eikan-kintoku/)、!!赤字!!（注意点）、**!!太い赤字!!**（特に大事な注意）
     ![画像の説明](/blog/img/xxx.jpg "画像の下に出す文")
+    ![a](/x/a.jpg "説明") ![b](/x/b.jpg "説明") …   ← 1行に説明つきの写真を並べると、2列の段組みになる（押すと大きく見られる。奇数なら最後の1枚は中央）
     ![a](/x/a.webp) ![b](/x/b.webp) …   ← 1行に画像を並べると、小さく横に並ぶ（カードの一覧など）
     [[広告]]               ← その場所に必ず広告を1つ置く（例題の答えを、広告をはさんで問題から離すときなど）
     [[楽天:0]]             ← 楽天の商品を本文のその場所に置く。番号は js/affiliate.js でこの記事に並べた順（0から）
@@ -68,6 +69,10 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .table-scroll{ overflow-x:auto; }
 .blog-body .cards{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 1.7em; }
 .blog-body .cards img{ width:84px; height:auto; }
+.blog-body .photos{ display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; margin:2em 0; }
+.blog-body .photos figure{ margin:0; min-width:0; }
+.blog-body .photos figcaption{ font-size:12px; margin-top:6px; line-height:1.5; }
+.blog-body .photos figure:last-child:nth-child(odd){ grid-column:1/-1; width:calc(50% - 6px); margin:0 auto; }
 .blog-body.tool-article td:first-child, .blog-body.tool-article th:first-child{ white-space:nowrap; }
 .blog-body.tool-article td:not(:first-child), .blog-body.tool-article th:not(:first-child){ text-align:center; white-space:nowrap; }
 @media (max-width:600px){ .blog-body.tool-article table{ font-size:14px; } .blog-body.tool-article th, .blog-body.tool-article td{ padding:8px 6px; } }
@@ -139,6 +144,13 @@ def to_html(md):
             flush()
             n = len(m.group(1))
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
+            i += 1; continue
+        caps = re.findall(r'!\[([^\]]*)\]\((\S+?)\s+"([^"]*)"\)', ln)
+        if len(caps) >= 2:
+            flush()
+            out.append('<div class="photos">' + "".join(
+                f'<figure><a href="{esc(src)}"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"></a><figcaption>{inline(cap)}</figcaption></figure>'
+                for alt, src, cap in caps) + "</div>")
             i += 1; continue
         imgs = re.findall(r'!\[([^\]]*)\]\((\S+?)\)', ln)
         if len(imgs) >= 2 and re.fullmatch(r'(\s*!\[[^\]]*\]\(\S+?\)\s*)+', ln):
