@@ -57,6 +57,10 @@ body{ margin:0; color:#222; font-family:"Noto Sans JP","Hiragino Kaku Gothic Pro
 .table-scroll{ overflow-x:auto; }
 .blog-body .cards{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 1.7em; }
 .blog-body .cards img{ width:84px; height:auto; }
+.blog-body .photos{ display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; margin:2em 0; }
+.blog-body .photos figure{ margin:0; min-width:0; }
+.blog-body .photos figcaption{ font-size:12px; margin-top:6px; line-height:1.5; }
+.blog-body .photos figure:last-child:nth-child(odd){ grid-column:1/-1; width:calc(50% - 6px); margin:0 auto; }
 .blog-body.tool-article td:first-child, .blog-body.tool-article th:first-child{ white-space:nowrap; }
 .blog-body.tool-article td:not(:first-child), .blog-body.tool-article th:not(:first-child){ text-align:center; white-space:nowrap; }
 @media (max-width:600px){ .blog-body.tool-article table{ font-size:14px; } .blog-body.tool-article th, .blog-body.tool-article td{ padding:8px 6px; } }
@@ -118,15 +122,17 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>ダイヤのAコラボの御幸一也を獲得し、兎田ぺこらに改名しました。最初から「大番狂わせ」「球界の頭脳」「ストライク送球」の金特3個を持っている捕手で、☆330からのスタートです。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/04.jpg" alt="兎田ぺこらの入学時の能力。ミート52、パワー56、走力41、肩力59、守備力52、捕球63" loading="lazy" decoding="async"><figcaption>入学時（☆330）</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/01.jpg"><img src="/blog/img/eikan-rironchi-1/01.jpg" alt="御幸一也の入学時の能力" loading="lazy" decoding="async"></a><figcaption>改名前。御幸一也</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/04.jpg"><img src="/blog/img/eikan-rironchi-1/04.jpg" alt="兎田ぺこらの入学時の能力。ミート52、パワー56、走力41、肩力59、守備力52、捕球63" loading="lazy" decoding="async"></a><figcaption>改名後。兎田ぺこら（☆330）</figcaption></figure></div>
 
 <p>同じコラボの投手、本郷正宗も宝鐘マリンに改名してエース候補にしています。ただしメインはぺこーらで、マリン船長は理論値を目指しません。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/02.jpg"><img src="/blog/img/eikan-rironchi-1/02.jpg" alt="本郷正宗の入学時の能力" loading="lazy" decoding="async"></a><figcaption>改名前。本郷正宗</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/03.jpg"><img src="/blog/img/eikan-rironchi-1/03.jpg" alt="宝鐘マリンの入学時の能力" loading="lazy" decoding="async"></a><figcaption>改名後。宝鐘マリン（☆300）</figcaption></figure></div>
 
 <h3>金特本を5冊読ませる</h3>
 
 <p>ためておいた金特本を5冊使いました。「一球入魂」「高球必打」「内角必打」「ストレートキラー」「ヒートアップ」です。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/07.jpg" alt="金特本を5冊使ったあとの能力。☆440" loading="lazy" decoding="async"><figcaption>金特本5冊のあと（☆440）。これで金特8個</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/06.jpg"><img src="/blog/img/eikan-rironchi-1/06.jpg" alt="アイテムリストに並ぶ金特本" loading="lazy" decoding="async"></a><figcaption>ためておいた金特本</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/07.jpg"><img src="/blog/img/eikan-rironchi-1/07.jpg" alt="金特本を5冊使ったあとの能力。☆440" loading="lazy" decoding="async"></a><figcaption>5冊使ったあと（☆440）。これで金特8個</figcaption></figure></div>
 
 <p>まだ試合に出ていないのに金特が8個あります。</p>
 
@@ -134,9 +140,13 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>考え方は<a href="/blog/eikan-ikusei/">カンスト育成理論</a>のとおりで、性格は「ごくふつう」、練習は「万能」です。</p>
 
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/05.jpg"><img src="/blog/img/eikan-rironchi-1/05.jpg" alt="兎田ぺこらのプロフィール。性格はごくふつう" loading="lazy" decoding="async"></a><figcaption>性格は「ごくふつう」、学力はA</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/09.jpg"><img src="/blog/img/eikan-rironchi-1/09.jpg" alt="練習指示で万能を選んでいる画面" loading="lazy" decoding="async"></a><figcaption>練習は「万能」</figcaption></figure></div>
+
 <h3>1番固定で五打席回す</h3>
 
 <p>打順は1番に固定して、すべての試合で注目選手に選びます。指示の経験値は五打席まで入るので、毎試合五打席を回すのが目標です。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/08.jpg"><img src="/blog/img/eikan-rironchi-1/08.jpg" alt="打順の設定。1番は兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>1番キャッチャー、兎田ぺこら</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/10.jpg"><img src="/blog/img/eikan-rironchi-1/10.jpg" alt="注目選手に兎田ぺこらを選んでいる画面" loading="lazy" decoding="async"></a><figcaption>注目選手は毎試合ぺこーら</figcaption></figure></div>
 
 <figure><img src="/blog/img/eikan-rironchi-1/11.jpg" alt="打席に立つ兎田ぺこら。1年生" loading="lazy" decoding="async"></figure>
 
@@ -164,18 +174,15 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>特訓マスは、ぺこーらが特能を取るまでリセマラします。6月上旬に「フレーミング◎」、6月24日には「威圧感」が付きました。早くも金特9個目です。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/17.jpg" alt="兎田ぺこらは威圧感（野手）になった" loading="lazy" decoding="async"><figcaption>6月24日の特訓マス。金特9個目</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/14.jpg"><img src="/blog/img/eikan-rironchi-1/14.jpg" alt="6月上旬の兎田ぺこら。☆449" loading="lazy" decoding="async"></a><figcaption>6月上旬（☆449）</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/15.jpg"><img src="/blog/img/eikan-rironchi-1/15.jpg" alt="成長レポート。兎田ぺこらはフレーミング◎になった" loading="lazy" decoding="async"></a><figcaption>フレーミング◎を獲得</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/16.jpg"><img src="/blog/img/eikan-rironchi-1/16.jpg" alt="兎田ぺこらは見事にモノにしたようだ！" loading="lazy" decoding="async"></a><figcaption>見事にモノにしたようだ！</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/17.jpg"><img src="/blog/img/eikan-rironchi-1/17.jpg" alt="兎田ぺこらは威圧感（野手）になった" loading="lazy" decoding="async"></a><figcaption>威圧感。金特9個目</figcaption></figure></div>
 
 <p>7月15日に夏の甲子園出場が決まり、そのあとの特訓マスと合宿でもリセマラを続けて4つ取りました。</p>
 
-<ul>
-<li>7月19日の特訓マス：ケガしにくさB</li>
-<li>7月26日の合宿：いぶし銀</li>
-<li>7月28日の合宿：帳尻合わせ</li>
-<li>7月30日の合宿：ダメ押し</li>
-</ul>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/19.jpg"><img src="/blog/img/eikan-rironchi-1/19.jpg" alt="夏の甲子園大会への出場が決定した" loading="lazy" decoding="async"></a><figcaption>7月15日、夏の甲子園へ</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/20.jpg"><img src="/blog/img/eikan-rironchi-1/20.jpg" alt="兎田ぺこらはケガしにくさBになった" loading="lazy" decoding="async"></a><figcaption>7月19日の特訓マス。ケガしにくさB</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/21.jpg"><img src="/blog/img/eikan-rironchi-1/21.jpg" alt="兎田ぺこらはいぶし銀になった" loading="lazy" decoding="async"></a><figcaption>7月26日の合宿。いぶし銀</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/22.jpg"><img src="/blog/img/eikan-rironchi-1/22.jpg" alt="兎田ぺこらは帳尻合わせになった" loading="lazy" decoding="async"></a><figcaption>7月28日の合宿。帳尻合わせ</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/23.jpg"><img src="/blog/img/eikan-rironchi-1/23.jpg" alt="兎田ぺこらはダメ押しになった" loading="lazy" decoding="async"></a><figcaption>7月30日の合宿。ダメ押し</figcaption></figure></div>
 
-<p>8月2日の抽選会の日にもバックアップを取り、甲子園出場祝いの品をリセマラします。今回は「クロスキャノンの本」が出ました。投手の金特なので、マリン船長にあげます。</p>
+<p>8月2日の抽選会の日にもバックアップを取り、甲子園出場祝いの品をリセマラします。今回は「クロスキャノンの本」が出ました。投手の金特なので、マリン船長にあげます。大会の途中には、ショップで「精密機械の本」も手に入れました。これもマリン船長行きです。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/24.jpg"><img src="/blog/img/eikan-rironchi-1/24.jpg" alt="8月2日の抽選会の日の画面" loading="lazy" decoding="async"></a><figcaption>8月2日、ここでバックアップ</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/25.jpg"><img src="/blog/img/eikan-rironchi-1/25.jpg" alt="クロスキャノンの本を入手した" loading="lazy" decoding="async"></a><figcaption>祝いの品でクロスキャノンの本</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/34.jpg"><img src="/blog/img/eikan-rironchi-1/34.jpg" alt="ショップの精密機械の本。戦績6000" loading="lazy" decoding="async"></a><figcaption>ショップで精密機械の本</figcaption></figure></div>
 
 <p>甲子園の前の能力はこうなりました。赤い数字は、ひとつ前の画像からの増分です。</p>
 
@@ -185,9 +192,9 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>甲子園はもらえる経験値が大きいので、確実に五打席回します。甲子園にはコールドがありません。</p>
 
-<p>初戦で甲子園初ホームランが出ました。</p>
+<p>初戦で甲子園初ホームランが出ました。1試合でミート・パワー・走力・守備力が伸びて、甲子園での成長は段違いです。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/27.jpg" alt="兎田ぺこらの2ランホームラン。飛距離120m" loading="lazy" decoding="async"><figcaption>甲子園初ホームラン</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/27.jpg"><img src="/blog/img/eikan-rironchi-1/27.jpg" alt="兎田ぺこらの2ランホームラン。飛距離120m" loading="lazy" decoding="async"></a><figcaption>甲子園初ホームラン</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/29.jpg"><img src="/blog/img/eikan-rironchi-1/29.jpg" alt="成長レポート。ミート60から61、パワー61から62、走力53から54、守備力54から56" loading="lazy" decoding="async"></a><figcaption>初戦のあとの成長</figcaption></figure></div>
 
 <p>守備でランナーが出たら「ゲッツーシフト」を選びます。守備をした野手に守備の経験値が入るからです。</p>
 
@@ -201,41 +208,51 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>そこで9回表ツーアウトからぺこーらをマウンドに上げ、敬遠で同点にしました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/30.jpg" alt="守備交代の画面。ピッチャー兎田ぺこら、キャッチャー渡辺俊介" loading="lazy" decoding="async"><figcaption>ピッチャー兎田ぺこら、キャッチャー渡辺俊介</figcaption></figure>
-
-<figure><img src="/blog/img/eikan-rironchi-1/31.jpg" alt="9回裏、先頭打者は兎田ぺこら。スコアは6対6" loading="lazy" decoding="async"><figcaption>9回裏、先頭でぺこーらの五打席目</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/30.jpg"><img src="/blog/img/eikan-rironchi-1/30.jpg" alt="守備交代の画面。ピッチャー兎田ぺこら、キャッチャー渡辺俊介" loading="lazy" decoding="async"></a><figcaption>ピッチャー兎田ぺこら、キャッチャー渡辺俊介</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/31.jpg"><img src="/blog/img/eikan-rironchi-1/31.jpg" alt="9回裏、先頭打者は兎田ぺこら。スコアは6対6" loading="lazy" decoding="async"></a><figcaption>9回裏、先頭で五打席目</figcaption></figure></div>
 
 <p>サヨナラHRを打ってくれたら完璧でしたが、単打でした。試合は延長10回、押し出し四球であっさり終了しました。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/32.jpg"><img src="/blog/img/eikan-rironchi-1/32.jpg" alt="兎田ぺこらのこの試合の打席結果" loading="lazy" decoding="async"></a><figcaption>五打席目は左安</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/33.jpg"><img src="/blog/img/eikan-rironchi-1/33.jpg" alt="延長10回、9対8でサヨナラ勝ち" loading="lazy" decoding="async"></a><figcaption>延長10回、9-8でサヨナラ</figcaption></figure></div>
 
 <h3>準決勝：逆転3ラン</h3>
 
 <p>準決勝はぺこーらが2発です。4回のソロと、6回には逆方向への逆転3ラン。14-5で勝ちました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/36.jpg" alt="兎田ぺこらの逆転3ランホームラン。飛距離133m" loading="lazy" decoding="async"><figcaption>逆方向への逆転3ラン</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/35.jpg"><img src="/blog/img/eikan-rironchi-1/35.jpg" alt="雨雲の下で打つ兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>打った瞬間</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/36.jpg"><img src="/blog/img/eikan-rironchi-1/36.jpg" alt="兎田ぺこらの逆転3ランホームラン。飛距離133m" loading="lazy" decoding="async"></a><figcaption>逆方向への逆転3ラン。133m</figcaption></figure></div>
 
 <p>試合のあと「流し打ち」と「逆境○」も付きました。きｔらあ！！！</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/37.jpg"><img src="/blog/img/eikan-rironchi-1/37.jpg" alt="準決勝の試合結果。兎田ぺこらが4回ソロと6回3ラン" loading="lazy" decoding="async"></a><figcaption>準決勝の結果</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/38.jpg"><img src="/blog/img/eikan-rironchi-1/38.jpg" alt="成長レポート。流し打ちと逆境○になった" loading="lazy" decoding="async"></a><figcaption>流し打ちと逆境○</figcaption></figure></div>
 
 <h3>決勝：自作自演のサヨナラ</h3>
 
 <p>決勝も5回と7回にソロを2発打ちました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/39.jpg" alt="兎田ぺこらのホームラン。飛距離128m" loading="lazy" decoding="async"></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/39.jpg"><img src="/blog/img/eikan-rironchi-1/39.jpg" alt="兎田ぺこらのホームラン。飛距離128m" loading="lazy" decoding="async"></a><figcaption>128mの一発</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/40.jpg"><img src="/blog/img/eikan-rironchi-1/40.jpg" alt="ボールをとらえた兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>とらえた瞬間</figcaption></figure></div>
 
 <p>が、またも四打席しか回りません。ということで、またもぺこーらの登板です。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/41.jpg" alt="マウンドに立つ兎田ぺこら" loading="lazy" decoding="async"><figcaption>決勝でも登板</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/41.jpg"><img src="/blog/img/eikan-rironchi-1/41.jpg" alt="マウンドに立つ兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>決勝でも登板</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/42.jpg"><img src="/blog/img/eikan-rironchi-1/42.jpg" alt="9回表に追いつかれて5対5" loading="lazy" decoding="async"></a><figcaption>追いつかれて5-5</figcaption></figure></div>
 
 <p>5-2のリードを同点にされ、9回裏に無事五打席目が回りました。結果はぺこーらのサヨナラタイムリー！ 肝心の打った瞬間は撮り忘れました...🙄</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/43.jpg"><img src="/blog/img/eikan-rironchi-1/43.jpg" alt="9回裏、打席の兎田ぺこら。春夏連覇なるか！？" loading="lazy" decoding="async"></a><figcaption>9回裏、五打席目</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/45.jpg"><img src="/blog/img/eikan-rironchi-1/45.jpg" alt="夏の甲子園決勝の試合結果。6対5でサヨナラ勝ち" loading="lazy" decoding="async"></a><figcaption>6-5のサヨナラ勝ち</figcaption></figure></div>
 
 <figure><img src="/blog/img/eikan-rironchi-1/44.jpg" alt="全国制覇おめでとう！夏の甲子園優勝" loading="lazy" decoding="async"><figcaption>夏の甲子園、優勝</figcaption></figure>
 
 <p>自作自演がKONAMIにバレたか、サヨナラ男は貰えず。</p>
+
+<p>大会のあとの育成方針は、引き続き「打撃力重視タイプ」を選びました。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/46.jpg"><img src="/blog/img/eikan-rironchi-1/46.jpg" alt="決勝のあとの成長レポート。ミート66、パワー67、走力61" loading="lazy" decoding="async"></a><figcaption>決勝のあとの成長</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/47.jpg"><img src="/blog/img/eikan-rironchi-1/47.jpg" alt="育成方針で打撃力重視タイプを選んでいる画面" loading="lazy" decoding="async"></a><figcaption>育成方針は打撃力重視</figcaption></figure></div>
 
 <h2>国際大会：MVPまで28回</h2>
 
 <p>8月27日、ぺこーらが高校日本代表の候補に選ばれました。国際大会のMVPは全能力+7に金特まで付いてくるので、取れるまでリセマラします。</p>
 
 <p>ところが、うちにはエースの渡辺俊介（☆999）がいます。なかなかMVPを明け渡してくれません。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/49.jpg"><img src="/blog/img/eikan-rironchi-1/49.jpg" alt="兎田ぺこらくんが高校日本代表候補に選ばれました" loading="lazy" decoding="async"></a><figcaption>代表候補に選ばれた</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/48.jpg"><img src="/blog/img/eikan-rironchi-1/48.jpg" alt="渡辺俊介先輩は大会MVPを獲得したそうです" loading="lazy" decoding="async"></a><figcaption>MVPは渡辺俊介</figcaption></figure></div>
 
 <figure><img src="/blog/img/eikan-rironchi-1/50.jpg" alt="渡辺俊介先輩は主に先発投手として出場し、大会MVPを獲得したそうです" loading="lazy" decoding="async"><figcaption>また渡辺俊介</figcaption></figure>
 
@@ -257,7 +274,7 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>ミートとパワーがBになり、信頼度が上がって「センター返し」のレベル7もよく出るようになったので、ホームランを量産しはじめました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/60.jpg" alt="先頭打者ホームラン。飛距離117m" loading="lazy" decoding="async"><figcaption>先頭打者ホームラン</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/60.jpg"><img src="/blog/img/eikan-rironchi-1/60.jpg" alt="先頭打者ホームラン。飛距離117m" loading="lazy" decoding="async"></a><figcaption>先頭打者弾、117m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/61.jpg"><img src="/blog/img/eikan-rironchi-1/61.jpg" alt="2ランホームラン。飛距離101m" loading="lazy" decoding="async"></a><figcaption>2ラン、101m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/62.jpg"><img src="/blog/img/eikan-rironchi-1/62.jpg" alt="ホームランの兎田ぺこら。飛距離148m" loading="lazy" decoding="async"></a><figcaption>148m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/64.jpg"><img src="/blog/img/eikan-rironchi-1/64.jpg" alt="ホームラン。飛距離121m" loading="lazy" decoding="async"></a><figcaption>121m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/65.jpg"><img src="/blog/img/eikan-rironchi-1/65.jpg" alt="スタンドに入る打球" loading="lazy" decoding="async"></a><figcaption>入った！</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/63.jpg"><img src="/blog/img/eikan-rironchi-1/63.jpg" alt="15対3で勝利した宝鐘マリン" loading="lazy" decoding="async"></a><figcaption>15-3で勝利。写真はマリン船長</figcaption></figure></div>
 
 <p>渡辺俊介が引退し、エースはマリン船長に代わりました。</p>
 
@@ -265,17 +282,15 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>神宮でもホームラン量産です。初戦に2発打ちました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/67.jpg" alt="兎田ぺこらの3ランホームラン。飛距離124m" loading="lazy" decoding="async"><figcaption>初戦の3ラン</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/66.jpg"><img src="/blog/img/eikan-rironchi-1/66.jpg" alt="神宮で打った兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>神宮の1発目</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/67.jpg"><img src="/blog/img/eikan-rironchi-1/67.jpg" alt="兎田ぺこらの3ランホームラン。飛距離124m" loading="lazy" decoding="async"></a><figcaption>2発目は3ラン、124m</figcaption></figure></div>
 
 <p>準決勝は2点を追う9回に、起死回生の同点2ラン。御幸のフォームはフォロースルーがカッコいいですねぇ。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/68.jpg" alt="雨雲の下、打ったあとの兎田ぺこらのフォロースルー" loading="lazy" decoding="async"><figcaption>このフォロースルー</figcaption></figure>
-
-<figure><img src="/blog/img/eikan-rironchi-1/69.jpg" alt="同点2ランで8対8。飛距離133m" loading="lazy" decoding="async"><figcaption>9回に追いつく同点2ラン</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/68.jpg"><img src="/blog/img/eikan-rironchi-1/68.jpg" alt="雨雲の下、打ったあとの兎田ぺこらのフォロースルー" loading="lazy" decoding="async"></a><figcaption>このフォロースルー</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/69.jpg"><img src="/blog/img/eikan-rironchi-1/69.jpg" alt="同点2ランで8対8。飛距離133m" loading="lazy" decoding="async"></a><figcaption>9回に追いつく同点2ラン</figcaption></figure></div>
 
 <p>決勝は6安打3本塁打の大暴れで、14-5で優勝です。最後の1本は満塁ホームランでした。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/74.jpg" alt="神宮大会決勝の試合結果。本塁打は兎田ぺこらが4回ソロ、5回ソロ、8回満塁" loading="lazy" decoding="async"><figcaption>ぺこーらは4回・5回・8回に3発</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/70.jpg"><img src="/blog/img/eikan-rironchi-1/70.jpg" alt="ホームラン。飛距離144m" loading="lazy" decoding="async"></a><figcaption>4回ソロ、144m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/71.jpg"><img src="/blog/img/eikan-rironchi-1/71.jpg" alt="ホームラン。飛距離145m" loading="lazy" decoding="async"></a><figcaption>5回ソロ、145m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/72.jpg"><img src="/blog/img/eikan-rironchi-1/72.jpg" alt="満塁ホームラン" loading="lazy" decoding="async"></a><figcaption>8回は満塁弾</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/74.jpg"><img src="/blog/img/eikan-rironchi-1/74.jpg" alt="神宮大会決勝の試合結果。本塁打は兎田ぺこらが4回ソロ、5回ソロ、8回満塁" loading="lazy" decoding="async"></a><figcaption>決勝の結果</figcaption></figure></div>
 
 <p>胴上げ投手は全試合を完投したマリン船長です。金特のおかげか能力の割に抑えています。</p>
 
@@ -289,19 +304,19 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>ここからは道中の特訓マスと合宿で、特能をたくさん獲得しました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/77.jpg" alt="兎田ぺこらはケガしにくさAになった" loading="lazy" decoding="async"><figcaption>12月の合宿</figcaption></figure>
-
 <p>12月の合宿で「固め打ち」「ケガしにくさA」「マルチ弾」の3つです。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/76.jpg"><img src="/blog/img/eikan-rironchi-1/76.jpg" alt="成長レポート。兎田ぺこらは固め打ちになった" loading="lazy" decoding="async"></a><figcaption>固め打ち</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/77.jpg"><img src="/blog/img/eikan-rironchi-1/77.jpg" alt="兎田ぺこらはケガしにくさAになった" loading="lazy" decoding="async"></a><figcaption>ケガしにくさA</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/78.jpg"><img src="/blog/img/eikan-rironchi-1/78.jpg" alt="兎田ぺこらはマルチ弾になった" loading="lazy" decoding="async"></a><figcaption>マルチ弾</figcaption></figure></div>
 
 <p>12月24日には、クリスマスプレゼントとして特訓が行われるイベントがあります。これは出るまでリセマラしました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/80.jpg" alt="一足早いクリスマスプレゼントとして特訓を行うことにした" loading="lazy" decoding="async"><figcaption>12月24日のイベント</figcaption></figure>
-
 <p>出ると、手持ちの練習カードが強くなり、特訓マスが2つ増えます。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/81.jpg" alt="練習カードのレベルが上がり、特訓マスが2つ増えた画面" loading="lazy" decoding="async"><figcaption>前日はレベル1のカードばかりでした</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/79.jpg"><img src="/blog/img/eikan-rironchi-1/79.jpg" alt="12月23日。練習カードはレベル1ばかり" loading="lazy" decoding="async"></a><figcaption>前日はレベル1のカードばかり</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/80.jpg"><img src="/blog/img/eikan-rironchi-1/80.jpg" alt="一足早いクリスマスプレゼントとして特訓を行うことにした" loading="lazy" decoding="async"></a><figcaption>12月24日のイベント</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/81.jpg"><img src="/blog/img/eikan-rironchi-1/81.jpg" alt="練習カードのレベルが上がり、特訓マスが2つ増えた画面" loading="lazy" decoding="async"></a><figcaption>カードが強くなり特訓マスも出現</figcaption></figure></div>
 
 <p>増えた特訓マスで「調子安定」と「対左投手B」、そのあとの特訓マスでも「プルヒッター」と「チャンスメーカー」を取りました。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/82.jpg"><img src="/blog/img/eikan-rironchi-1/82.jpg" alt="兎田ぺこらは調子安定（野手）になった" loading="lazy" decoding="async"></a><figcaption>12月25日、調子安定</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/83.jpg"><img src="/blog/img/eikan-rironchi-1/83.jpg" alt="兎田ぺこらは対左投手Bになった" loading="lazy" decoding="async"></a><figcaption>12月27日、対左投手B</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/84.jpg"><img src="/blog/img/eikan-rironchi-1/84.jpg" alt="兎田ぺこらはプルヒッターになった" loading="lazy" decoding="async"></a><figcaption>1月31日、プルヒッター</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/85.jpg"><img src="/blog/img/eikan-rironchi-1/85.jpg" alt="兎田ぺこらはチャンスメーカーになった" loading="lazy" decoding="async"></a><figcaption>3月14日、チャンスメーカー</figcaption></figure></div>
 
 <figure><img src="/blog/img/eikan-rironchi-1/90.jpg" alt="冬を越えた能力。ミート80、パワー81、走力75、肩力72、守備力74、捕球79" loading="lazy" decoding="async"><figcaption>冬を越えて、いざ春の甲子園へ（☆792）</figcaption></figure>
 
@@ -309,33 +324,25 @@ nav.breadcrumb{ max-width:680px; margin:0 auto; padding:14px 20px 0; box-sizing:
 
 <p>初戦からいきなり4ホーマーです。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/86.jpg" alt="雨の甲子園でホームランを打った兎田ぺこら" loading="lazy" decoding="async"><figcaption>1発目</figcaption></figure>
-
-<figure><img src="/blog/img/eikan-rironchi-1/87.jpg" alt="打球を見送る兎田ぺこら。バットが宙に舞っている" loading="lazy" decoding="async"><figcaption>2発目</figcaption></figure>
-
-<figure><img src="/blog/img/eikan-rironchi-1/88.jpg" alt="兎田ぺこらのホームラン。飛距離130m" loading="lazy" decoding="async"><figcaption>3発目は130m</figcaption></figure>
-
-<figure><img src="/blog/img/eikan-rironchi-1/89.jpg" alt="ホームインする兎田ぺこら。飛距離136m" loading="lazy" decoding="async"><figcaption>4発目は136m</figcaption></figure>
-
-<p>大会の途中、アイテムショップでは金特本もゲットしました。</p>
-
-<figure><img src="/blog/img/eikan-rironchi-1/91.jpg" alt="アイテムショップの大番狂わせの本。戦績6000" loading="lazy" decoding="async"><figcaption>大番狂わせの本</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/86.jpg"><img src="/blog/img/eikan-rironchi-1/86.jpg" alt="雨の甲子園でホームランを打った兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>1発目</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/87.jpg"><img src="/blog/img/eikan-rironchi-1/87.jpg" alt="打球を見送る兎田ぺこら。バットが宙に舞っている" loading="lazy" decoding="async"></a><figcaption>2発目</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/88.jpg"><img src="/blog/img/eikan-rironchi-1/88.jpg" alt="兎田ぺこらのホームラン。飛距離130m" loading="lazy" decoding="async"></a><figcaption>3発目は130m</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/89.jpg"><img src="/blog/img/eikan-rironchi-1/89.jpg" alt="ホームインする兎田ぺこら。飛距離136m" loading="lazy" decoding="async"></a><figcaption>4発目は136m</figcaption></figure></div>
 
 <p>初戦のあとはなかなか1発が出ませんでしたが、五打席は回せているので問題ありません。準決勝で久しぶりの1発が出て、決勝でも1発を放ちました。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/94.jpg" alt="兎田ぺこらのホームラン。飛距離129m" loading="lazy" decoding="async"><figcaption>決勝の1発</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/92.jpg"><img src="/blog/img/eikan-rironchi-1/92.jpg" alt="準決勝で打った兎田ぺこら" loading="lazy" decoding="async"></a><figcaption>準決勝の1発</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/94.jpg"><img src="/blog/img/eikan-rironchi-1/94.jpg" alt="兎田ぺこらのホームラン。飛距離129m" loading="lazy" decoding="async"></a><figcaption>決勝の1発、129m</figcaption></figure></div>
+
+<p>大会の途中、アイテムショップでは金特本もゲットしました。</p>
+
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/91.jpg"><img src="/blog/img/eikan-rironchi-1/91.jpg" alt="アイテムショップの大番狂わせの本。戦績6000" loading="lazy" decoding="async"></a><figcaption>大番狂わせの本</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/93.jpg"><img src="/blog/img/eikan-rironchi-1/93.jpg" alt="甲子園大会決勝、14日目" loading="lazy" decoding="async"></a><figcaption>そして決勝へ</figcaption></figure></div>
 
 <h3>決勝は、まさかの幕切れ</h3>
 
 <p>決勝は8-6でリードした9回表に、逆転満塁ホームランを被弾する大ピンチに陥りました。8-10です。</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/95.jpg" alt="打席の兎田ぺこら。夏春連覇なるか！？" loading="lazy" decoding="async"><figcaption>夏春連覇なるか！？</figcaption></figure>
-
 <p>それでも裏に追いつき、サヨナラのチャンスでぺこーらの打席。まさかのパスボールで決着がつきました。</p>
 
 <p>本当はサヨナラ男目当てで、打って決めて欲しかったです...</p>
 
-<figure><img src="/blog/img/eikan-rironchi-1/97.jpg" alt="春の甲子園決勝の試合結果。11対10でサヨナラ勝ち" loading="lazy" decoding="async"><figcaption>11-10のサヨナラ勝ち</figcaption></figure>
+<div class="photos"><figure><a href="/blog/img/eikan-rironchi-1/95.jpg"><img src="/blog/img/eikan-rironchi-1/95.jpg" alt="打席の兎田ぺこら。夏春連覇なるか！？" loading="lazy" decoding="async"></a><figcaption>夏春連覇なるか！？</figcaption></figure><figure><a href="/blog/img/eikan-rironchi-1/97.jpg"><img src="/blog/img/eikan-rironchi-1/97.jpg" alt="春の甲子園決勝の試合結果。11対10でサヨナラ勝ち" loading="lazy" decoding="async"></a><figcaption>11-10のサヨナラ勝ち</figcaption></figure></div>
 
 <figure><img src="/blog/img/eikan-rironchi-1/96.jpg" alt="全国制覇おめでとう！春の甲子園優勝" loading="lazy" decoding="async"><figcaption>夏春連覇！</figcaption></figure>
 
