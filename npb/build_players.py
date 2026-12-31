@@ -262,7 +262,7 @@ def seasons_of(pid, by_pid, profile):
         pitcher = op.is_pitcher_year(r, opit.get(r["y"]))
         k = (r["y"], op.league_of(r["y"], r["teams"][-1]))
         bat.append(dict(r, src="calc", pos="投" if pitcher else op.POS_SHORT.get(op.pos_at(pos, r["y"]), ""),
-                        **op.bat_calc(r, OLD["consts"].get(k), OLD["games"].get((r["y"], r["teams"][-1]), 135), None if pitcher else op.pos_at(pos, r["y"]))))
+                        **op.bat_calc(r, OLD["consts"].get(k), OLD["games"].get((r["y"], r["teams"][-1]), 130), None if pitcher else op.pos_at(pos, r["y"]))))
     for r in opit.values():
         k = (r["y"], op.league_of(r["y"], r["teams"][-1]))
         pit.append(dict(r, src="calc", **op.pit_calc(r, OLD["consts"].get(k))))
@@ -831,7 +831,7 @@ def render_player(pid, person, display_name, seen, bat, pit, picks, profile, as_
         if any(r.get("pos") == "投" for r in bat) and show_bat:
             notes.append("投手としての打撃にはWARを付けていません。")
         if first < 1954:
-            notes.append("1953年以前の犠飛と1941年以前の盗塁刺・三振などは記録が無く、0になっています。" if first < 1942 else "1953年以前の犠飛は記録が無く、0になっています。")
+            notes.append("1953年以前の犠飛と1941年以前の盗塁刺は記録が無く、0になっています。" if first < 1942 else "1953年以前の犠飛は記録が無く、0になっています。")
     notes.append("複数の球団に在籍した年はその年の合計です。守備位置は最も多く守った位置です。")
     body.append('<p class="note">' + "<br>".join("・" + n for n in notes) + "</p>")
     body.append(related)

@@ -92,6 +92,8 @@ td.pl .tm, .lead .tm{ display:block; font-size:0.72rem; color:var(--ink-mute); }
 td.c{ text-align:center; }
 td.key{ font-weight:800; color:var(--ink-strong); }
 tbody tr:hover td{ background:var(--tint); }
+.board .pl .tm{ white-space:normal; width:max-content; max-width:11em; }
+.board th.c{ text-align:center; }
 .more{ display:block; margin:10px auto 0; font:inherit; font-size:0.9rem; padding:8px 18px; border:1px solid var(--line);
        border-radius:var(--r-ctl); background:var(--surface); color:var(--ink-sub); cursor:pointer; }
 
@@ -139,17 +141,18 @@ footer.disclaimer{ margin-top:22px; font-size:0.82rem; color:var(--ink-mute); }
         <label>シーズン<select id="f-year">{{YEAR_OPTIONS}}</select></label>
         <label>リーグ<select id="f-lg"><option value="">両リーグ</option><option value="central">セ・リーグ</option><option value="pacific">パ・リーグ</option></select></label>
         <label>球団<select id="f-team"><option value="">全球団</option></select></label>
-        <label class="b-only">守備位置<select id="f-pos"><option value="">すべて</option><option>捕</option><option>一</option><option>二</option><option>三</option><option>遊</option><option>外</option><option>指</option></select></label>
+        <label class="b-only">守備位置<select id="f-pos"><option value="">すべて</option><option>捕</option><option>一</option><option>二</option><option>三</option><option>遊</option><option>外</option><option>内</option><option>指</option><option>投</option></select></label>
         <label class="b-only">打席<select id="f-bhand"><option value="">すべて</option><option value="R">右打ち</option><option value="L">左打ち</option><option value="S">両打ち</option></select></label>
         <label class="p-only">起用（推定）<select id="f-role"><option value="">すべて</option><option>先発</option><option>救援</option></select></label>
         <label class="p-only">投げ<select id="f-phand"><option value="">すべて</option><option value="R">右投げ</option><option value="L">左投げ</option></select></label>
         <label class="b-only">最低打席<input id="f-minpa" type="number" min="0" step="10" placeholder="0"></label>
         <label class="p-only">最低投球回<input id="f-minip" type="number" min="0" step="5" placeholder="0"></label>
         <label>選手名<input id="f-name" type="search" placeholder="例：佐藤"></label>
-        <label class="check"><input id="f-qual" type="checkbox" checked>規定到達のみ</label>
+        <label class="check"><input id="f-qual" type="checkbox" checked><span id="f-qual-l">規定到達のみ</span></label>
     </div>
 </div>
 
+<p class="note" id="hist-note" hidden></p>
 <div class="count-row"><p class="count" id="count">読み込み中…</p><p class="scroll-hint" id="scroll-hint">表は横にスクロールできます →</p></div>
 <div class="tbl-wrap"><table class="board" id="board"><thead></thead><tbody></tbody></table></div>
 <button type="button" class="more" id="more" hidden>もっと見る</button>
@@ -217,8 +220,15 @@ wRC+ ＝（wRAA ÷ 打席 ＋ リーグの1打席あたり得点）÷ リーグ�
 ・投手の先発・救援は1登板あたりの投球回（3回以上なら先発）で推定しています。<br>
 ・シーズン途中で移籍した選手は名前でまとめて1人として集計しています。</p>
 
+<h3>2004年以前と歴代ランキングについて</h3>
+<p>2004年以前も、NPB公式の個人年度別成績から当時の全選手の合計を出し、その年・そのリーグの平均と比べて計算しています。</p>
+<p class="note">・野手のWARは、主な守備位置（ウィキペディアによる）を守ったものとして計算した目安です。守備位置を確認できない選手と、投手の打撃にはWARを付けていません。<br>
+・個人の敬遠の数が公開されていないため、2004年以前は敬遠を四球に含めています。1953年以前は犠飛、1941年以前は盗塁刺の記録がありません。<br>
+・1949年までは1リーグ制で、1936〜1938年は春と秋に分かれています。戦前や1950年前後は投手1人の投球回が今よりずっと多く、投手のWARは大きく出ます。<br>
+・「歴代の通算」のwOBA・wRC+・FIPは、各年の値を打席や投球回で重みをつけて平均したものです。メジャーなど海外での成績は入っていません。</p>
+
 <h3>規定到達について</h3>
-<p>規定打席は「所属球団の試合数×3.1」、規定投球回は「所属球団の試合数×1.0」です。シーズン中はその時点での試合数で判定しています。</p>
+<p>規定打席は「所属球団の試合数×3.1」、規定投球回は「所属球団の試合数×1.0」です。シーズン中はその時点での試合数で判定しています。昔の年も今と同じ基準で判定しているため、当時の規定とは違うことがあります。「歴代の通算」では4000打席以上・2000投球回以上を対象にしています。</p>
 
 <h2>よくある質問</h2>
 <p><strong>Q. wRC+とは何ですか？</strong><br>
@@ -226,7 +236,7 @@ A. 打者が打席でどれだけ得点を生んだかをリーグ平均を100�
 <p><strong>Q. いつ更新されますか？</strong><br>
 A. 毎日0時ごろと7時ごろ（日本時間）に、NPB公式の個人成績を取得して計算し直しています。</p>
 <p><strong>Q. 過去の年も見られますか？</strong><br>
-A. 2005年以降の各シーズンを選べます。リーグ平均もその年の値で計算しているので、打高・投低の年の違いを補正した比較ができます。</p>
+A. 1936年以降の全シーズンを選べます。「歴代の1シーズン」と「歴代の通算」を選ぶと、年代をこえた順位も見られます。リーグ平均もその年の値で計算しているので、打高・投低の年の違いを補正した比較ができます。</p>
 <p><strong>Q. 公開されているWARと数字が違います。</strong><br>
 A. 守備（UZR）や球場の補正を入れていない簡易版のためです。守備の評価が大きい選手ほど差が出ます。<a href="/war/">WAR計算ツール</a>で守備の値を入れて計算し直せます。</p>
 
@@ -242,7 +252,7 @@ A. 守備（UZR）や球場の補正を入れていない簡易版のためで�
     { "@type": "Question", "name": "いつ更新されますか？",
       "acceptedAnswer": { "@type": "Answer", "text": "毎日0時ごろと7時ごろ（日本時間）に、NPB公式の個人成績を取得して計算し直しています。" } },
     { "@type": "Question", "name": "過去の年も見られますか？",
-      "acceptedAnswer": { "@type": "Answer", "text": "2005年以降の各シーズンを選べます。リーグ平均もその年の値で計算しているので、打高・投低の年の違いを補正した比較ができます。" } },
+      "acceptedAnswer": { "@type": "Answer", "text": "1936年以降の全シーズンを選べます。「歴代の1シーズン」と「歴代の通算」を選ぶと、年代をこえた順位も見られます。リーグ平均もその年の値で計算しているので、打高・投低の年の違いを補正した比較ができます。" } },
     { "@type": "Question", "name": "公開されているWARと数字が違います。",
       "acceptedAnswer": { "@type": "Answer", "text": "守備（UZR）や球場の補正を入れていない簡易版のためです。守備の評価が大きい選手ほど差が出ます。WAR計算ツールで守備の値を入れて計算し直せます。" } }
   ]
@@ -326,11 +336,33 @@ function filtered(){
     });
 }
 
+/* 歴代の一覧（1シーズン・通算）か */
+function hist(){ return data.year === "season" || data.year === "career"; }
+
+function notes(){
+    var y = parseInt(data.year, 10), t = "";
+    var one = y < 1950, car = data.year === "career";
+    $("f-lg").disabled = one || car;
+    if (one || car) $("f-lg").value = "";
+    $("f-qual-l").textContent = car ? "4000打席・2000回以上のみ" : "規定到達のみ";
+    if (data.year === "season") t = "1936年から" + data.last + "年までの、規定に到達した全シーズンの順位です。";
+    else if (car) t = "1936年から" + data.last + "年までの日本での通算です。1000打席・300投球回以上の選手が対象です。メジャーなど海外での成績は入っていません。";
+    else if (y < 2005) t = "野手のWARは、主な守備位置をもとにした目安です。守備位置を確認できない選手は「―」になります。" + (one ? "この年は1リーグ制です。" : "");
+    $("hist-note").textContent = t;
+    $("hist-note").hidden = !t;
+}
+
 function render(){
     if (!data) return;
     var cols = state.kind === "bat" ? BAT_COLS : PIT_COLS;
     var list = filtered();
     var key = state.sort, asc = state.asc;
+    // スマホと歴代の一覧では、並べ替えている列を選手名のすぐ横に出す（右端に隠れて見えないため）
+    var near = null;
+    if (hist() || window.innerWidth <= 600){
+        near = cols.filter(function(c){ return c[0] === key; })[0] || null;
+        cols = cols.filter(function(c){ return c !== near; });
+    }
     list.sort(function(a, b){
         var x = a[key], y = b[key];
         if (x === null || x === undefined) return 1;
@@ -344,12 +376,13 @@ function render(){
         head += '<th data-key="' + c[0] + '" class="' + (c[0] === key ? "sorted" + (asc ? " asc" : "") : "") + '">' + c[1] + '</th>';
     });
     head += '</tr>';
+    head = head.replace('<th class="pl">選手</th>', '<th class="pl">選手</th>' + (near ? '<th data-key="' + near[0] + '" class="sorted' + (asc ? " asc" : "") + '">' + near[1] + '</th>' : '') + (hist() ? '<th class="c">年</th>' : ''));
     $("board").tHead.innerHTML = head;
 
     var html = "";
     list.slice(0, state.shown).forEach(function(o, i){
         html += '<tr><td class="rk">' + (i + 1) + '</td>'
-             + '<td class="pl"><span class="nm">' + (o.id ? '<a href="/player/' + o.id + '/">' : '') + esc(o.name.replace(/　/g, " ")) + (o.id ? '</a>' : '') + '</span><span class="tm">' + esc(o.teams.join("→")) + '</span></td>';
+             + '<td class="pl"><span class="nm">' + (o.id ? '<a href="/player/' + o.id + '/">' : '') + esc(o.name.replace(/　/g, " ")) + (o.id ? '</a>' : '') + '</span><span class="tm">' + esc(o.teams.join("→")) + '</span></td>' + (near ? '<td class="key">' + fmt(o[near[0]], near[2]) + '</td>' : '') + (hist() ? '<td class="c">' + o.y + '</td>' : '');
         if (state.kind === "bat"){
             html += '<td class="c">' + o.pos + '</td><td class="c">' + ({ R:"右", L:"左", S:"両" })[o.hand] + '</td>';
         } else {
@@ -361,7 +394,7 @@ function render(){
         html += '</tr>';
     });
     $("board").tBodies[0].innerHTML = html || '<tr><td colspan="30" class="c">条件に合う選手がいません</td></tr>';
-    $("count").textContent = list.length + "人" + (list.length > state.shown ? "（上位" + state.shown + "人を表示）" : "");
+    $("count").textContent = list.length.toLocaleString() + (data.year === "season" ? "件" : "人") + (list.length > state.shown ? "（上位" + state.shown + (data.year === "season" ? "件" : "人") + "を表示）" : "");
     $("more").hidden = list.length <= state.shown;
     updateScrollHint();
     saveUrl();
@@ -394,9 +427,10 @@ function fillTeams(){
 function load(year){
     var go = function(d){
         data = d;
-        var s = d.final ? d.year + "年 最終成績"
+        var s = hist() ? d.label + "（" + d.last + "年まで）" : d.label ? d.label + " 最終成績" : d.final ? d.year + "年 最終成績"
             : (d.as_of ? d.as_of.split("-").map(Number).reduce(function(acc, v, i){ return acc + v + ["年", "月", "日"][i]; }, "") + "終了時点" : d.year + "年");
         $("stamp").textContent = s;
+        notes();
         fillTeams();
         state.shown = PAGE;
         render();
@@ -425,6 +459,10 @@ function readUrl(){
     var q = new URLSearchParams(location.search);
     if (q.get("k") === "pit") setKind("pit", true);
     FIELDS.forEach(function(id){ var v = q.get(id.slice(2)); if (v !== null) $(id).value = v; });
+    if (!$("f-year").value){          // 1936〜1938年は春と秋に分かれている。知らない年なら最新の年
+        $("f-year").value = q.get("year") + "f";
+        if (!$("f-year").value) $("f-year").value = "{{YEAR}}";
+    }
     if (q.get("all")) $("f-qual").checked = false;
     var s = q.get("s");
     if (s){ state.sort = s.replace(/\.a$/, ""); state.asc = /\.a$/.test(s); }

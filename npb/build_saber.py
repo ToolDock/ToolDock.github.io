@@ -252,7 +252,7 @@ def name_cell(row):
             f'<span class="tm">{html.escape("・".join(row["teams"]))}</span>')
 
 
-def render(year, as_of, final, batters, pitchers, years):
+def render(year, as_of, final, batters, pitchers, years, old=()):
     blocks, summary = [], []
     for key, label in (("central", "セ・リーグ"), ("pacific", "パ・リーグ")):
         bq = sorted([b for b in batters if b["lg"] == key and b["qual"]], key=lambda b: -b["wrcp"])
@@ -278,10 +278,15 @@ def render(year, as_of, final, batters, pitchers, years):
         stamp = f"{year}年 最終成績"
     desc = (f"【{stamp}】" + "。".join(summary) + "。"
             "プロ野球の全選手のwOBA・wRC+・FIP・K−BB%・簡易WARを毎日自動で計算し、"
-            "リーグ・球団・守備位置・規定到達で絞り込んで並べ替えられます。2005年以降の各シーズンに対応。")
+            "リーグ・球団・守備位置・規定到達で絞り込んで並べ替えられます。1936年以降の各シーズンと歴代ランキングに対応。")
     tpl = TEMPLATE.read_text(encoding="utf-8")
-    opts = "".join(f'<option value="{y}">{y}年{"（シーズン中）" if y == year and not final else ""}</option>'
-                   for y in sorted(years, reverse=True))
+    items = [(str(y), f"{y}年{'（シーズン中）' if y == year and not final else ''}") for y in sorted(years, reverse=True)] + list(reversed(old))
+    groups = {}
+    for v, lab in items:
+        d = int(v[:4]) // 10 * 10
+        groups.setdefault("1940年代以前" if d <= 1940 else f"{d}年代", []).append(f'<option value="{v}"{" selected" if v == str(year) else ""}>{lab}</option>')
+    opts = ('<optgroup label="歴代"><option value="season">歴代の1シーズン</option><option value="career">歴代の通算</option></optgroup>'
+            + "".join(f'<optgroup label="{g}">{"".join(o)}</optgroup>' for g, o in groups.items()))
     return (tpl.replace("{{DESCRIPTION}}", html.escape(desc, quote=True))
                .replace("{{STAMP}}", html.escape(stamp))
                .replace("{{YEAR}}", str(year))
@@ -303,6 +308,14 @@ def pack(year, st, batters, pitchers):
             "bcols": bcols, "bat": [[b[c] for c in bcols] for b in batters],
             "pcols": pcols, "pit": [[p[c] for c in pcols] for p in pitchers]}
 
+
+
+def pack_history(name, last, batters, pitchers):
+    """歴代の一覧。年の列（y）を足し、画面に出さない内訳は省く"""
+    bcols = ["name", "y", "teams", "lg", "pos", "hand", "g", "pa", "hr", "rbi", "sb", "avg", "obp", "slg", "ops", "woba", "wrcp", "iso", "babip", "kp", "bbp", "war", "qual", "id"]
+    pcols = ["name", "y", "teams", "lg", "role", "hand", "g", "w", "l", "sv", "hld", "ip", "era", "fip", "whip", "kp", "bbp", "kbb", "hr9", "war", "qual", "id"]
+    return {"year": name, "label": "歴代の1シーズン" if name == "season" else "歴代の通算", "last": last, "final": True,
+            "bcols": bcols, "bat": [[b[c] for c in bcols] for b in batters], "pcols": pcols, "pit": [[p[c] for c in pcols] for p in pitchers]}
 
 
 def apply_names(people, batters, pitchers):
@@ -356,8 +369,19 @@ def main(argv=None):
         years.append(y)
         latest = (y, st, batters, pitchers)
 
+    # 2004年以前の各年と、歴代（1シーズン・通算）
+    import saber_history as sh
+    write = lambda name, obj: (out / "data" / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    old = sh.old_seasons(args.data, people, has_page)
+    for w, bs, ps in old:
+        write(sh.slug(w), dict(pack(int(str(w)[:4]), {"final": True}, bs, ps), label=f"{w}年" if isinstance(w, int) else f"{w[:4]}年{w[4:]}"))
+    done = old + [(y, b, p) for y, st, b, p in seasons if st.get("final")]
+    for name, bs, ps in (("season", [dict(x, y=str(w)) for w, b, _ in done for x in b if x["qual"]], [dict(x, y=str(w)) for w, _, p in done for x in p if x["qual"]]),
+                         ("career", *sh.career(done))):
+        write(name, pack_history(name, done[-1][0], bs, ps))
+
     y, st, batters, pitchers = latest
-    page = render(y, st.get("as_of"), st.get("final"), batters, pitchers, years)
+    page = render(y, st.get("as_of"), st.get("final"), batters, pitchers, years, [(sh.slug(w), f"{w}年" if isinstance(w, int) else f"{w[:4]}年{w[4:]}") for w, _, _ in old])
     (out / "index.html").write_text(page, encoding="utf-8")
     print(f"saber: {years[0]}〜{years[-1]}年、最新 {y}年 打者{len(batters)} 投手{len(pitchers)}")
     return 0
