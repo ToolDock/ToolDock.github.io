@@ -16,7 +16,7 @@
     | 表 | の | 行 |     （1行目が見出し。2行目の |---| は無くてもよい）
     **太字**、[リンク](/eikan-kintoku/)、!!赤字!!（注意点）、**!!太い赤字!!**（特に大事な注意）
     ![画像の説明](/blog/img/xxx.jpg "画像の下に出す文")
-    ![a](/x/a.jpg "説明") ![b](/x/b.jpg "説明") …   ← 1行に説明つきの写真を並べると、2列の段組みになる（押すと大きく見られる。奇数なら最後の1枚は中央）
+    ![a](/x/a.jpg "説明") ![b](/x/b.jpg "説明") …   ← 1行に説明つきの写真を並べると、2列の段組みになる（押すと大きく見られる。奇数なら最後の1枚は中央。説明を "" にすると出ない）
     ![a](/x/a.webp) ![b](/x/b.webp) …   ← 1行に画像を並べると、小さく横に並ぶ（カードの一覧など）
     [[広告]]               ← その場所に必ず広告を1つ置く（例題の答えを、広告をはさんで問題から離すときなど）
     [[楽天:0]]             ← 楽天の商品を本文のその場所に置く。番号は js/affiliate.js でこの記事に並べた順（0から）
@@ -150,7 +150,7 @@ def to_html(md):
         if len(caps) >= 2:
             flush()
             out.append('<div class="photos">' + "".join(
-                f'<figure><a href="{esc(src)}"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"></a><figcaption>{inline(cap)}</figcaption></figure>'
+                f'<figure><a href="{esc(src)}"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"></a>' + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>"
                 for alt, src, cap in caps) + "</div>")
             i += 1; continue
         imgs = re.findall(r'!\[([^\]]*)\]\((\S+?)\)', ln)
