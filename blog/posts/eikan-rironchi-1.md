@@ -205,9 +205,13 @@ no: 1
 
 初戦からいきなり4ホーマーです。
 
-![兎田ぺこらのホームラン。飛距離130m](/blog/img/eikan-rironchi-1/88.jpg "雨の中の130m")
+![雨の甲子園でホームランを打った兎田ぺこら](/blog/img/eikan-rironchi-1/86.jpg "1発目")
 
-![ホームインする兎田ぺこら。飛距離136m](/blog/img/eikan-rironchi-1/89.jpg "こちらは136m")
+![打球を見送る兎田ぺこら。バットが宙に舞っている](/blog/img/eikan-rironchi-1/87.jpg "2発目")
+
+![兎田ぺこらのホームラン。飛距離130m](/blog/img/eikan-rironchi-1/88.jpg "3発目は130m")
+
+![ホームインする兎田ぺこら。飛距離136m](/blog/img/eikan-rironchi-1/89.jpg "4発目は136m")
 
 大会の途中、アイテムショップでは金特本もゲットしました。
 
