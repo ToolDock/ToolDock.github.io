@@ -74,9 +74,9 @@ window.SUBGROUPS = {
    1件は1行で書く（build_index.py が1行ずつ読む） */
 /* 人気ランキング。Search Console の「検索結果のパフォーマンス」→「ページ」の、クリック数の多い順に id を並べる。
    POPULAR_ALL は「12か月」、POPULAR_MONTH は「28日間」の順。トップには両方とも8件。右レールは通算5件と、今月のうち通算5件に入らないもの（最近の注目）
-   （scripts/build_index.py・js/sidebar.js）。入れ替えたら python3 scripts/build_index.py。最終更新 2026-12-04（通算は12か月、今月は2026年11月） */
-window.POPULAR_ALL = ["kintoku", "nenmatsu-jumbo", "takarakuji", "shippo", "nouryoku", "satei", "crystal", "genkoyosi", "mylife-start", "eikan-kintoku"];
-window.POPULAR_MONTH = ["nenmatsu-jumbo", "takarakuji", "kintoku", "nouryoku", "shippo", "satei", "mylife-start", "nouryoku-pitcher", "genkoyosi", "crystal", "eikan-kintoku", "i_roulette", "saber", "prospi"];
+   （scripts/build_index.py・js/sidebar.js）。入れ替えたら python3 scripts/build_index.py。最終更新 2027-01-01（通算は2026年5月のはじめから全部、今月は2026年12月） */
+window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "satei", "crystal", "mylife-start", "genkoyosi", "i_roulette"];
+window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
 /* 管理人のおすすめ。人気とは関係なく、持ち主がふだん使っているツールを並べた順に出す
    （トップの「管理人のおすすめ」。通算ランキングに出ているものは自動で除く。右レールには出さない）。入れ替えたら python3 scripts/build_index.py */
