@@ -32,7 +32,15 @@ https://tooldock.github.io/i_roulette/
 https://tooldock.github.io/img2pdf/
 https://tooldock.github.io/insubunkai/
 https://tooldock.github.io/kakizome/
+https://tooldock.github.io/kaomoji-ayamaru/
+https://tooldock.github.io/kaomoji-naku/
+https://tooldock.github.io/kaomoji-nemui/
+https://tooldock.github.io/kaomoji-odoroku/
 https://tooldock.github.io/kaomoji-okoru/
+https://tooldock.github.io/kaomoji-tereru/
+https://tooldock.github.io/kaomoji-warau/
+https://tooldock.github.io/kaomoji-yorokobu/
+https://tooldock.github.io/kaomoji/
 https://tooldock.github.io/kings/
 https://tooldock.github.io/kintoku-list/
 https://tooldock.github.io/kintoku/
