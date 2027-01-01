@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>照れる・好きの顔文字 (*´ω｀*) と絵文字 🥰💕｜押すだけでコピー - ToolDock</title>
+<meta name="description" content="照れる顔文字と、好きを伝える顔文字・絵文字をまとめました。(*´ω｀*) (//∇//) (*/ω＼*) から、ハグ (づ｡◕‿‿◕｡)づ、ちゅー ( ˘ ³˘)♥ まで、押すだけでコピーできます。自分で作るメーカーとガチャつき。">
+<link rel="canonical" href="https://tooldock.github.io/kaomoji-tereru/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "kaomoji-tereru"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.jump{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.jump a{ padding:7px 12px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); text-decoration:none; font-size:.9rem; font-weight:700; }
+#q{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.lv{ margin:20px 0 0; scroll-margin-top:70px; }
+.lv h2, #recent h2, .mk h2{ font-size:1.12rem; margin:0 0 2px; padding:0 0 0 10px; border:0; border-left:5px solid var(--lc, var(--c)); background:none; line-height:1.5; }
+.lv p.d{ margin:0 0 8px; font-size:.88rem; color:#5c6470; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+button.k{ min-height:46px; max-width:100%; padding:8px 13px; border:1px solid var(--line-input); border-radius:10px; background:#fff; color:#1b1f24; font:inherit; font-size:1.06rem; line-height:1.35; cursor:pointer; overflow-wrap:anywhere; }
+button.k:hover{ border-color:var(--c); } button.k:active{ background:color-mix(in srgb, var(--c) 14%, #fff); }
+.more{ display:block; margin:10px 0 0; padding:9px 16px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+.emo button.k{ font-size:1.7rem; min-width:58px; padding:6px 8px 5px; line-height:1.2; }
+.emo button.k small{ display:block; font-size:.72rem; line-height:1.3; color:#3f4752; }
+#recent{ margin:14px 0 0; } #hit{ margin-top:14px; }
+.mk{ margin:26px 0 0; padding:16px; border:2px solid var(--c); border-radius:10px; scroll-margin-top:70px; }
+#made{ margin:12px 0; padding:18px 8px; background:#fff; border:1px solid var(--line); text-align:center; font-size:clamp(1.5rem, 7vw, 2.4rem); line-height:1.4; overflow-wrap:anywhere; }
+.mkb{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .mkb .btn{ padding:13px 6px; }
+.prow{ margin:12px 0 0; } .pn{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.ps{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; }
+.ps button{ flex:none; min-width:46px; min-height:42px; padding:4px 10px; border:1px solid var(--line-input); border-radius:8px; background:#fff; color:#1b1f24; font:inherit; font-size:1rem; white-space:pre; cursor:pointer; }
+.ps button[aria-pressed="true"]{ border-color:var(--c); background:var(--c); color:#fff; }
+#toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); z-index:9999; max-width:88vw; padding:11px 18px; border-radius:10px; background:#1b1f24; color:#fff; font-weight:700; text-align:center; overflow-wrap:anywhere; }
+.hoka{ margin-top:24px; } .hoka b{ display:block; margin-bottom:8px; }
+.tool-article td.f{ white-space:nowrap; font-size:1.05rem; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1><span class="nb">照れる・好きの</span><span class="nb">顔文字と絵文字</span></h1>
+    <p>押すだけでコピーできます。ちょっと照れるから大好きまで、順に並んでいます。</p>
+</div>
+<nav class="jump" aria-label="ページの中の移動"><a href="#lv1">ちょっと照れる</a><a href="#lv2">はずかしい・もじもじ</a><a href="#lv3">好き・ときめく</a><a href="#lv4">ハグ・ちゅー</a><a href="#emo">絵文字</a><a href="#tsukuru">作る・ガチャ</a></nav>
+<input type="search" id="q" placeholder="言葉や記号で探す（てれ、ちゅ、♡ など）" aria-label="顔文字を探す" autocomplete="off">
+<section id="recent" hidden><h2>最近コピーしたもの</h2><div class="chips" id="recentList" style="margin-top:8px"></div></section>
+<section id="hit" hidden><p class="note" id="hitNote"></p><div class="chips" id="hitList"></div><button type="button" class="more" id="hitMore" hidden>もっと見る</button></section>
+<div id="levels">
+<section class="lv" id="lv1" data-lv="1" style="--lc:#f08a9b"><h2>ちょっと照れる</h2><p class="d">ほめられたとき、うれしくて照れるとき。</p>
+<div class="chips"><button type="button" class="k">(*´ω｀*)</button><button type="button" class="k">(*´∀｀*)</button><button type="button" class="k">(〃ω〃)</button><button type="button" class="k">(*ﾉωﾉ)</button><button type="button" class="k">(´,,•ω•,,｀)</button><button type="button" class="k">(⸝⸝⸝´꒳`⸝⸝⸝)</button><button type="button" class="k">(〃▽〃)</button><button type="button" class="k">(*ﾟ∀ﾟ*)</button><button type="button" class="k">(n´ω`n)</button><button type="button" class="k">(〃´∪｀〃)ゞ</button><button type="button" class="k">(*´σｰ｀)ｴﾍﾍ</button><button type="button" class="k">(∀｀*ゞ)ｴﾍﾍ</button><button type="button" class="k">(*^_^*)</button><button type="button" class="k">ｴﾍﾍ(*´ｪ｀*)</button></div></section>
+<section class="lv" id="lv2" data-lv="2" style="--lc:#e0607e"><h2>はずかしい・もじもじ</h2><p class="d">顔をかくしたくなるとき。</p>
+<div class="chips"><button type="button" class="k">(//∇//)</button><button type="button" class="k">(*/ω＼*)</button><button type="button" class="k">(/ω＼)</button><button type="button" class="k">(*/□＼*)</button><button type="button" class="k">(///ω///)</button><button type="button" class="k">(⁄ ⁄•⁄ω⁄•⁄ ⁄)</button><button type="button" class="k">(/∀＼*)ｷｬ</button><button type="button" class="k">(*ﾉ∀ﾉ)ｲﾔﾝ</button><button type="button" class="k">(っ´ω｀c)</button><button type="button" class="k">(*ﾉ▽ﾉ)</button><button type="button" class="k">(つω⊂*)</button><button type="button" class="k">(´ω`*)ﾓｼﾞﾓｼﾞ</button><button type="button" class="k">(๑•﹏•)</button><button type="button" class="k">|ωﾟ*)ﾁﾗｯ</button></div></section>
+<section class="lv" id="lv3" data-lv="3" style="--lc:#d8326a"><h2>好き・ときめく</h2><p class="d">好きな気持ちを伝えるとき。</p>
+<div class="chips"><button type="button" class="k">(♡´▽`♡)</button><button type="button" class="k">(♥ω♥*)</button><button type="button" class="k">(´ε｀ )♡</button><button type="button" class="k">(*´³`*)♡</button><button type="button" class="k">(灬ºωº灬)♡</button><button type="button" class="k">( ˶&#x27;ᵕ&#x27;˶)♡</button><button type="button" class="k">(●´ω｀●)♡</button><button type="button" class="k">(ﾉ)`ω´(ヾ)</button><button type="button" class="k">♡(ӦｖӦ｡)</button><button type="button" class="k">(*˘︶˘*).｡.:*♡</button><button type="button" class="k">(´∀｀)♡</button><button type="button" class="k">ｽｷ♡(´˘`๑)</button><button type="button" class="k">(｡♡‿♡｡)</button><button type="button" class="k">(๑♡⌓♡๑)</button><button type="button" class="k">ｷｭﾝ(*´Д｀*)</button><button type="button" class="k">(｡･ω･｡)ﾉ♡</button></div></section>
+<section class="lv" id="lv4" data-lv="4" style="--lc:#a8277f"><h2>ハグ・ちゅー</h2><p class="d">恋人や仲のよい相手に。</p>
+<div class="chips"><button type="button" class="k">(づ｡◕‿‿◕｡)づ</button><button type="button" class="k">(っ´▽｀)っ</button><button type="button" class="k">⊂(・ヮ・)⊃</button><button type="button" class="k">(つ≧▽≦)つ</button><button type="button" class="k">(っ˘з(˘⌣˘ )</button><button type="button" class="k">( ˘ ³˘)♥</button><button type="button" class="k">(*￣3￣)╭♡</button><button type="button" class="k">(´ε｀*)ﾁｭｯ</button><button type="button" class="k">(*＾3＾)/~♡</button><button type="button" class="k">(っ・∀・)っ</button><button type="button" class="k">ヾ(･ω･*)ﾅﾃﾞﾅﾃﾞ</button><button type="button" class="k">(´･ω･)ﾉ(._.`)</button><button type="button" class="k">(人´з`)♡</button><button type="button" class="k">(∩˃o˂∩)♡</button><button type="button" class="k">ｷﾞｭｰ(っ´∀`c)</button></div></section>
+<section class="lv" id="motto" data-lv="0"><h2>もっとたくさん見る</h2><p class="d">よく使われている順です。</p>
+<div class="chips"><button type="button" class="k">(*´∀｀)</button><button type="button" class="k">(•ө•)♡</button><button type="button" class="k">٩(♡ε♡ )۶</button><button type="button" class="k">(ﾉ´∀｀*)</button><button type="button" class="k">❤(ӦｖӦ｡)</button><button type="button" class="k">(ㆁωㆁ*)</button><button type="button" class="k">(๑•́ ₃ •̀๑)</button><button type="button" class="k">(；ﾟДﾟ)</button><button type="button" class="k">(*´Д｀)</button><button type="button" class="k">（。-＿-。）</button><button type="button" class="k">（*＾3＾）/～☆</button><button type="button" class="k">⊂(◉‿◉)つ</button><button type="button" class="k">(*&#x27;ω&#x27;*)</button><button type="button" class="k">(｡&gt;﹏&lt;｡)</button><button type="button" class="k">(*&gt;_&lt;*)ﾉ</button><button type="button" class="k">(´ ε ` )♡</button><button type="button" class="k">v(･∀･*)</button><button type="button" class="k">（○゜ε＾○）</button><button type="button" class="k">(づ￣ ³￣)づ</button><button type="button" class="k">(￣ε￣＠)</button><button type="button" class="k">(￣Д￣；；</button><button type="button" class="k">(‘ε’)</button><button type="button" class="k">(*^.^*)</button><button type="button" class="k">(ღ˘⌣˘ღ)</button></div><button type="button" class="more">もっと見る（全部で2,036個）</button></section>
+<section class="lv emo" id="emo"><h2>照れる・好きの絵文字</h2><p class="d">下の言葉は、ふだんの使われ方です。</p><div class="chips"><button type="button" class="k" data-t="☺️">☺️<small>照れ笑い</small></button><button type="button" class="k" data-t="😊">😊<small>にっこり</small></button><button type="button" class="k" data-t="😳">😳<small>どきっ</small></button><button type="button" class="k" data-t="🥰">🥰<small>大好き</small></button><button type="button" class="k" data-t="😍">😍<small>目がハート</small></button><button type="button" class="k" data-t="😘">😘<small>投げキス</small></button><button type="button" class="k" data-t="😚">😚<small>ちゅっ</small></button><button type="button" class="k" data-t="😙">😙<small>軽くキス</small></button><button type="button" class="k" data-t="🤗">🤗<small>ハグ</small></button><button type="button" class="k" data-t="🫶">🫶<small>手でハート</small></button><button type="button" class="k" data-t="🫣">🫣<small>はずかしい</small></button><button type="button" class="k" data-t="🤭">🤭<small>うふふ</small></button><button type="button" class="k" data-t="🙈">🙈<small>見ないで</small></button><button type="button" class="k" data-t="😻">😻<small>ハート猫</small></button><button type="button" class="k" data-t="🥺">🥺<small>うるうる</small></button><button type="button" class="k" data-t="🫠">🫠<small>とける</small></button><button type="button" class="k" data-t="❤️">❤️<small>ハート</small></button><button type="button" class="k" data-t="🩷">🩷<small>ピンクのハート</small></button><button type="button" class="k" data-t="💕">💕<small>ハート2つ</small></button><button type="button" class="k" data-t="💞">💞<small>回るハート</small></button><button type="button" class="k" data-t="💓">💓<small>どきどき</small></button><button type="button" class="k" data-t="💗">💗<small>大きくなるハート</small></button><button type="button" class="k" data-t="💖">💖<small>きらきらハート</small></button><button type="button" class="k" data-t="💘">💘<small>恋の矢</small></button><button type="button" class="k" data-t="💝">💝<small>贈りもの</small></button><button type="button" class="k" data-t="💌">💌<small>ラブレター</small></button><button type="button" class="k" data-t="💋">💋<small>キスマーク</small></button><button type="button" class="k" data-t="🌹">🌹<small>バラ</small></button><button type="button" class="k" data-t="👉👈">👉👈<small>もじもじ</small></button><button type="button" class="k" data-t="💍">💍<small>指輪</small></button></div></section>
+<section class="lv" id="kumi"><h2>絵文字の組み合わせ</h2><p class="d">2つ3つ並べると、気持ちがはっきり伝わります。</p><div class="chips"><button type="button" class="k">🥰💕</button><button type="button" class="k">😍💖</button><button type="button" class="k">😳💓</button><button type="button" class="k">👉👈</button><button type="button" class="k">🥺👉👈</button><button type="button" class="k">🫶💗</button><button type="button" class="k">😘💋</button><button type="button" class="k">🙈💦</button><button type="button" class="k">☺️🌸</button><button type="button" class="k">💌💕</button><button type="button" class="k">🌹💍</button><button type="button" class="k">😻💘</button><button type="button" class="k">🤗💞</button><button type="button" class="k">💗💗💗</button><button type="button" class="k">🫠💕</button><button type="button" class="k">❤️‍🔥</button></div></section>
+<section class="lv" id="kigou"><h2>ハートとほっぺの記号</h2><p class="d">色の付かないハートは、顔文字と並べても大きさがそろいます。</p><div class="chips"><button type="button" class="k">♡</button><button type="button" class="k">♥</button><button type="button" class="k">❤</button><button type="button" class="k">❥</button><button type="button" class="k">❣</button><button type="button" class="k">ღ</button><button type="button" class="k">ꕤ</button><button type="button" class="k">ෆ</button><button type="button" class="k">𓂃</button><button type="button" class="k">///</button><button type="button" class="k">〃</button><button type="button" class="k">*</button><button type="button" class="k">๑</button><button type="button" class="k">✿</button><button type="button" class="k">❀</button><button type="button" class="k">･*:.｡.</button><button type="button" class="k">ﾃﾚ</button><button type="button" class="k">ｴﾍﾍ</button><button type="button" class="k">ﾎﾟｯ</button><button type="button" class="k">ｷｭﾝ</button><button type="button" class="k">ﾁｭｯ</button><button type="button" class="k">ｽｷ</button><button type="button" class="k">ｷﾞｭｰ</button></div></section>
+</div>
+<section class="mk" id="tsukuru"><h2>照れる・好きの顔文字を作る</h2>
+<div id="made" aria-live="polite"></div>
+<div class="mkb"><button type="button" class="btn sub" id="gacha">ガチャを回す</button><button type="button" class="btn" id="copyMade">コピー</button></div>
+<div id="parts"></div></section>
+<nav class="hoka" aria-label="ほかの気持ち"><b>ほかの気持ちの顔文字</b><div class="jump"><a href="/kaomoji-okoru/">怒り (# ﾟДﾟ)</a><a href="/kaomoji-naku/">泣く (´；ω；｀)</a><a href="/kaomoji-warau/">笑う (≧▽≦)</a><a href="/kaomoji-yorokobu/">喜ぶ ヽ(´▽｀)ノ</a><a href="/kaomoji-odoroku/">驚く Σ(ﾟДﾟ)</a><a href="/kaomoji-ayamaru/">謝る・お願い m(_ _)m</a><a href="/kaomoji-nemui/">疲れた・眠い (´-ω-｀)</a><a href="/kaomoji/">顔文字メーカー</a></div></nav>
+<div id="toast" role="status" hidden></div>
+</div>
+
+<article class="tool-article">
+<h2>誤解されやすいハートと照れ顔</h2>
+<p>ハートの絵文字は、種類や色で受け取り方が変わります。</p>
+<div class="table-scroll"><table><thead><tr><th>文字</th><th>気をつけること</th></tr></thead><tbody>
+<tr><td class="f">❤️</td><td>赤いハートはいちばん真剣な愛情に見えます。友だちには🩷や💕のほうが軽く伝わります</td></tr>
+<tr><td class="f">💘</td><td>矢のささったハートは「恋に落ちた」の意味です。お礼のつもりで使うと驚かれるかもしれません</td></tr>
+<tr><td class="f">😘</td><td>投げキスの顔です。友だちとの冗談なら通じますが、知り合ったばかりの人には避けましょう</td></tr>
+<tr><td class="f">😳</td><td>「照れる」よりも「びっくりして赤くなった」に近い顔です。やさしく照れるなら☺️や🥰が合います</td></tr>
+<tr><td class="f">👉👈</td><td>指をつんつん合わせる、もじもじした姿です。お願いごとの前によく使われます</td></tr>
+<tr><td class="f">🫠</td><td>「とけるほど好き」にも「恥ずかしくて消えたい」「暑い」にも使われます</td></tr>
+</tbody></table></div>
+<h2>照れる顔文字の作り方</h2>
+<ul>
+<li><strong>ほおを赤くする</strong>：「*」「〃」「//」「⸝⸝」を目の横に置くと、赤くなったほおに見えます。照れ顔でいちばん大事な部品です</li>
+<li><strong>顔をかくす</strong>：「(/ω＼)」のように「/」と「＼」を目の所に置くと、両手で顔をおおった姿になります</li>
+<li><strong>口</strong>：「ω」はもじもじ、「ε」「3」「з」はちゅーの口です</li>
+<li><strong>ハグの手</strong>：「づ」「っ」「つ」を同じ向きに2つ並べると、両手を前に出した形になります</li>
+</ul>
+<h2>よくある質問</h2>
+<p><strong>Q. 友だちに送っても誤解されない「好き」はどれですか？</strong><br>
+A. (*´ω｀*) や (｡･ω･｡)ﾉ♡ のような軽いものが安心です。ちゅーやハグは相手を選びましょう。</p>
+<p><strong>Q. 色の付かないハートはありますか？</strong><br>
+A. ♡ と ♥ は昔からある文字です。絵文字に変わってしまう端末もありますが、♡ はほとんどの場合そのまま出ます。</p>
+<p><strong>Q. コピーした顔文字はどこで使えますか？</strong><br>
+A. LINE・X・Instagram・メールなど、文字を入力できる所ならどこでも貼り付けられます。</p>
+<p><strong>Q. 四角や空白になる顔文字があるのはなぜですか？</strong><br>
+A. 見る人の端末に、その文字の形が入っていないからです。外国の文字を使った顔文字に多いので、相手に送るなら昔からある形を選ぶと安心です。</p>
+<h2>このページの顔文字について</h2>
+<p class="note">「もっと見る」で出る顔文字は、次の公開データから選び、気持ちや強さで分け直したものです。Kaomoji data from <a href="https://fontvibe.ai/tools/kaomoji" rel="nofollow">FontVibe</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a>)／Mozc（Copyright 2010-2018, Google Inc. BSD 3-Clause License）</p>
+</article>
+
+<script>
+"use strict";
+window.KAO = {"mood": "tereru", "parts": {"me": {"name": "目", "list": [["´", "｀"], ["•", "•"], ["♡", "♡"], ["˘", "˘"], ["º", "º"], [">", "\u003c"], ["・", "・"], ["/", "＼"], ["≧", "≦"], ["◕", "◕"], ["^", "^"], ["♥", "♥"], ["ᵕ", "ᵕ"], ["˃", "˂"], ["‘", "’"]]}, "kuchi": {"name": "口", "list": ["ω", "∀", "▽", "ε", "3", "‿", "∇", "з", "꒳", "_", "ᴗ", "﹏", "□", "ェ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.1, "list": [["*", "*"], ["〃", "〃"], ["//", "//"], ["⸝⸝", "⸝⸝"], ["๑", "๑"], ["灬", "灬"], ["｡", "｡"], ["*", ""], ["", "*"], ["✿", ""], ["", ""]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["づ", "づ"], ["っ", "っ"], ["っ", "c"], ["ヾ", "ﾉ"], ["", "ゞ"], ["⊂", "⊃"], ["ლ", "ლ"], ["", "ﾉ∩"], ["♡", ""], ["n", "n"], ["つ", "⊂"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "♡", "♥", "ﾃﾚ", "ｴﾍﾍ", "ｷｭﾝ", "ｽｷ", "ﾁｭｯ", "ｷｬ", "ﾎﾟｯ", "💕", "🌸", ".｡.:*♡"]}}};
+</script>
+
+<script src="/kaomoji/kao.js?v=2"></script>
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

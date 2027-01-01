@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>顔文字メーカー｜目・口・手を選んで自分だけの顔文字を作る - ToolDock</title>
+<meta name="description" content="目・口・ほっぺ・手を選ぶだけで、自分だけの顔文字が作れるメーカー。気持ちを選んで回すガチャつき。笑う・泣く・怒る・照れるなどの顔文字一覧と、すべての絵文字・飾りの記号も、押すだけでコピーできます。">
+<link rel="canonical" href="https://tooldock.github.io/kaomoji/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "kaomoji"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.jump{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.jump a{ padding:7px 12px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); text-decoration:none; font-size:.9rem; font-weight:700; }
+#q{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.lv{ margin:20px 0 0; scroll-margin-top:70px; }
+.lv h2, #recent h2, .mk h2{ font-size:1.12rem; margin:0 0 2px; padding:0 0 0 10px; border:0; border-left:5px solid var(--lc, var(--c)); background:none; line-height:1.5; }
+.lv p.d{ margin:0 0 8px; font-size:.88rem; color:#5c6470; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+button.k{ min-height:46px; max-width:100%; padding:8px 13px; border:1px solid var(--line-input); border-radius:10px; background:#fff; color:#1b1f24; font:inherit; font-size:1.06rem; line-height:1.35; cursor:pointer; overflow-wrap:anywhere; }
+button.k:hover{ border-color:var(--c); } button.k:active{ background:color-mix(in srgb, var(--c) 14%, #fff); }
+.more{ display:block; margin:10px 0 0; padding:9px 16px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+.emo button.k{ font-size:1.7rem; min-width:58px; padding:6px 8px 5px; line-height:1.2; }
+.emo button.k small{ display:block; font-size:.72rem; line-height:1.3; color:#3f4752; }
+#recent{ margin:14px 0 0; } #hit{ margin-top:14px; }
+.mk{ margin:26px 0 0; padding:16px; border:2px solid var(--c); border-radius:10px; scroll-margin-top:70px; }
+#made{ margin:12px 0; padding:18px 8px; background:#fff; border:1px solid var(--line); text-align:center; font-size:clamp(1.5rem, 7vw, 2.4rem); line-height:1.4; overflow-wrap:anywhere; }
+.mkb{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .mkb .btn{ padding:13px 6px; }
+.prow{ margin:12px 0 0; } .pn{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.ps{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; }
+.ps button{ flex:none; min-width:46px; min-height:42px; padding:4px 10px; border:1px solid var(--line-input); border-radius:8px; background:#fff; color:#1b1f24; font:inherit; font-size:1rem; white-space:pre; cursor:pointer; }
+.ps button[aria-pressed="true"]{ border-color:var(--c); background:var(--c); color:#fff; }
+#toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); z-index:9999; max-width:88vw; padding:11px 18px; border-radius:10px; background:#1b1f24; color:#fff; font-weight:700; text-align:center; overflow-wrap:anywhere; }
+.hoka{ margin-top:24px; } .hoka b{ display:block; margin-bottom:8px; }
+.tool-article td.f{ white-space:nowrap; font-size:1.05rem; }
+
+.seg{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.seg button{ padding:8px 12px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+.seg button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:8px; }
+.cards a{ display:block; padding:11px 14px; border:1px solid var(--line-input); border-radius:10px; background:#fff; color:var(--ink); text-decoration:none; }
+.cards b{ display:block; } .cards span{ font-size:.95rem; color:#3f4752; }
+#eq, #kq{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.emo2 button.k{ font-size:1.6rem; min-width:54px; padding:5px 8px; }
+.skin{ font-size:.9rem; } .note{ margin:6px 0; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1>顔文字メーカー</h1>
+    <p>目・口・手を選ぶだけで、自分だけの顔文字が作れます。できた顔文字は押すだけでコピーできます。</p>
+</div>
+<section class="mk" id="tsukuru" style="margin-top:0"><h2>顔文字を作る</h2>
+<div class="seg" id="moods" role="group" aria-label="気持ち"><button type="button" data-m="mix" aria-pressed="true">ぜんぶ</button><button type="button" data-m="okoru" aria-pressed="false">怒り</button><button type="button" data-m="naku" aria-pressed="false">泣く</button><button type="button" data-m="warau" aria-pressed="false">笑う</button><button type="button" data-m="yorokobu" aria-pressed="false">喜ぶ</button><button type="button" data-m="odoroku" aria-pressed="false">驚く</button><button type="button" data-m="ayamaru" aria-pressed="false">謝る・お願い</button><button type="button" data-m="tereru" aria-pressed="false">照れる・好き</button><button type="button" data-m="nemui" aria-pressed="false">疲れた・眠い</button></div>
+<div id="made" aria-live="polite"></div>
+<div class="mkb"><button type="button" class="btn sub" id="gacha">ガチャを回す</button><button type="button" class="btn" id="copyMade">コピー</button></div>
+<div id="parts"></div></section>
+<section id="recent" hidden><h2>最近コピーしたもの</h2><div class="chips" id="recentList" style="margin-top:8px"></div></section>
+<section class="lv" id="kimochi"><h2>気持ちで探す</h2><p class="d">顔文字と絵文字を、気持ちの強さの順に並べたページです。</p><div class="cards"><a href="/kaomoji-okoru/"><b>怒り</b><span>(# ﾟДﾟ)　😡💢</span></a><a href="/kaomoji-naku/"><b>泣く</b><span>(´；ω；｀)　😭💧</span></a><a href="/kaomoji-warau/"><b>笑う</b><span>(≧▽≦)　😂🤣</span></a><a href="/kaomoji-yorokobu/"><b>喜ぶ</b><span>ヽ(´▽｀)ノ　🎉😆</span></a><a href="/kaomoji-odoroku/"><b>驚く</b><span>Σ(ﾟДﾟ)　😲❗</span></a><a href="/kaomoji-ayamaru/"><b>謝る・お願い</b><span>m(_ _)m　🙏</span></a><a href="/kaomoji-tereru/"><b>照れる・好き</b><span>(*´ω｀*)　🥰💕</span></a><a href="/kaomoji-nemui/"><b>疲れた・眠い</b><span>(´-ω-｀)　😴💤</span></a></div></section>
+<section class="lv" id="hokano"><h2>ほかの顔文字</h2><p class="d">全部で66,772個あります。見たい種類を押してください。</p>
+<div class="seg" id="kCats" role="group" aria-label="顔文字の種類"><button type="button" data-m="aisatsu" aria-pressed="false">あいさつ</button><button type="button" data-m="ouen" aria-pressed="false">応援・なぐさめ</button><button type="button" data-m="komaru" aria-pressed="false">困る・しらける</button><button type="button" data-m="doya" aria-pressed="false">得意げ・ウインク</button><button type="button" data-m="kowai" aria-pressed="false">こわい</button><button type="button" data-m="doubutsu" aria-pressed="false">動物</button><button type="button" data-m="taberu" aria-pressed="false">食べる・飲む</button><button type="button" data-m="ongaku" aria-pressed="false">音楽</button><button type="button" data-m="kaku" aria-pressed="false">書く</button><button type="button" data-m="kakureru" aria-pressed="false">かくれる・走る</button><button type="button" data-m="tatakau" aria-pressed="false">たたかう</button><button type="button" data-m="kirakira" aria-pressed="false">きらきら</button><button type="button" data-m="hoka" aria-pressed="false">そのほか</button></div>
+<input type="search" id="kq" placeholder="この中から探す" aria-label="この種類の顔文字を探す" autocomplete="off" hidden><p class="note" id="kNote"></p><div class="chips" id="kList"></div><button type="button" class="more" id="kMore" hidden>もっと見る</button></section>
+<section class="lv emo2" id="emoji"><h2>絵文字と記号をぜんぶ見る</h2><p class="d">絵文字1,914種類と、キーボードでは出しにくい記号625個です。</p>
+<input type="search" id="eq" placeholder="言葉で探す（ねこ、お茶、ハート、矢印 など）" aria-label="絵文字を探す" autocomplete="off">
+<div class="seg" id="eCats" role="group" aria-label="絵文字の種類"><button type="button" data-g="Smileys & Emotion" aria-pressed="false">顔・気持ち</button><button type="button" data-g="People & Body" aria-pressed="false">人・手</button><button type="button" data-g="Animals & Nature" aria-pressed="false">動物・自然</button><button type="button" data-g="Food & Drink" aria-pressed="false">食べ物</button><button type="button" data-g="Activities" aria-pressed="false">遊び・行事</button><button type="button" data-g="Travel & Places" aria-pressed="false">乗り物・場所</button><button type="button" data-g="Objects" aria-pressed="false">物</button><button type="button" data-g="Symbols" aria-pressed="false">マーク</button><button type="button" data-g="Flags" aria-pressed="false">旗</button><button type="button" data-g="kigou" aria-pressed="false">飾りの記号</button></div>
+<label class="skin"><input type="checkbox" id="skin"> 肌の色違いも出す</label><p class="note" id="eNote"></p><div class="chips" id="eList"></div><button type="button" class="more" id="eMore" hidden>もっと見る</button></section>
+<div id="toast" role="status" hidden></div>
+</div>
+
+<article class="tool-article">
+<h2>顔文字の作り方</h2>
+<p>顔文字は「輪かくの中に、目・口・目を並べる」のが基本の形です。そこへほっぺや手を足すと、気持ちがはっきりします。</p>
+<div class="table-scroll"><table><thead><tr><th>部品</th><th>気持ちの変わり方</th></tr></thead><tbody>
+<tr><td>目</td><td>^ ^ は笑顔、｀ ´ は怒り、´ ｀ は困り顔や泣き顔、ﾟ ﾟ は驚き、- - は眠い顔になります。｀と´は左右を入れかえるだけで、怒りと悲しみが入れかわります</td></tr>
+<tr><td>口</td><td>ω はおだやか、▽ と ∀ は大きく笑う口、Д はさけぶ口、へ はすねた口、﹏ はふるえる口です</td></tr>
+<tr><td>ほっぺ・しるし</td><td>* や 〃 は照れ、; は汗や涙、# や ╬ は怒りマークです</td></tr>
+<tr><td>手</td><td>ヽ ﾉ と ＼ ／ はバンザイ、٩ و はガッツポーズ、づ づ はハグ、m m はお辞儀です</td></tr>
+<tr><td>うしろ</td><td>zzz は寝息、=3 はため息、┻━┻ はちゃぶ台、☆彡 は流れ星です</td></tr>
+</tbody></table></div>
+<h2>特別な文字の入力のしかた</h2>
+<p>よく使う部品は、ひらがなを変換するだけでも出せます。出てこないものは上の「記号」から押してコピーしてください。</p>
+<div class="table-scroll"><table><thead><tr><th>文字</th><th>読み</th></tr></thead><tbody>
+<tr><td>ω　Σ　ε　σ</td><td>おめが　しぐま　いぷしろん　しぐま</td></tr>
+<tr><td>Д　д</td><td>でー</td></tr>
+<tr><td>∀　∇</td><td>すべて　なぶら</td></tr>
+<tr><td>▽　△　☆　♪</td><td>さんかく　さんかく　ほし　おんぷ</td></tr>
+<tr><td>（´・ω・｀）</td><td>「かおもじ」や「しょぼーん」で、できあがった顔が出る端末もあります</td></tr>
+</tbody></table></div>
+<p class="note">変換の候補に出るかどうかは、お使いの端末や文字入力アプリによって違います。</p>
+<h2>よくある質問</h2>
+<p><strong>Q. 作った顔文字はほかの人と同じになりますか？</strong><br>
+A. 部品の組み合わせは何百万通りもあるので、同じものができることはめったにありません。作った顔文字は自由に使えます。</p>
+<p><strong>Q. 絵文字が四角になるのはなぜですか？</strong><br>
+A. 新しくできた絵文字に、お使いの端末がまだ対応していないためです。端末を更新すると見えるようになることがあります。</p>
+<p><strong>Q. 作った顔文字を保存できますか？</strong><br>
+A. コピーした顔文字は「最近コピーしたもの」に12個まで残ります。よく使うものは、スマホの辞書に登録しておくと便利です。</p>
+<h2>このページの顔文字について</h2>
+<p class="note">「もっと見る」で出る顔文字は、次の公開データから選び、気持ちや強さで分け直したものです。Kaomoji data from <a href="https://fontvibe.ai/tools/kaomoji" rel="nofollow">FontVibe</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a>)／Mozc（Copyright 2010-2018, Google Inc. BSD 3-Clause License）</p>
+</article>
+
+<script>
+"use strict";
+window.KAO = {"parts": {"me": {"name": "目", "list": [["｀", "´"], ["ಠ", "ಠ"], ["▼", "▼"], ["눈", "눈"], ["ò", "ó"], ["•̀", "•́"], ["◣", "◢"], ["≧", "≦"], ["＞", "＜"], ["￣", "￣"], ["ﾟ", "ﾟ"], ["¬", "¬"], ["－", "－"], ["°", "°"], ["◥", "◤"], ["Φ", "Φ"], ["；", "；"], ["T", "T"], ["´；", "；｀"], ["´・", "・｀"], ["ಥ", "ಥ"], ["╥", "╥"], ["´", "｀"], ["｡•́", "•̀｡"], [">", "\u003c"], ["ó", "ò"], ["┳", "┳"], ["இ", "இ"], ["○", "○"], ["ﾟ´", "｀ﾟ"], ["^", "^"], ["＾", "＾"], ["•", "•"], ["◕", "◕"], ["◠", "◠"], ["⌒", "⌒"], ["˃", "˂"], ["・", "・"], ["≖", "≖"], ["˃̵", "˂̵"], ["ˊ", "ˋ"], ["♡", "♡"], ["☆", "☆"], ["O", "O"], ["⊙", "⊙"], ["◎", "◎"], ["꒪", "꒪"], ["Д", "Д"], ["º", "º"], ["_", "_"], ["-", "-"], ["._", "_."], ["ᴗ", "ᴗ"], ["˘", "˘"], ["/", "＼"], ["♥", "♥"], ["ᵕ", "ᵕ"], ["‘", "’"], ["´-", "-｀"], ["=", "="], ["×", "×"], ["+", "+"], ["‐", "‐"], ["ーー", "ーー"], ["◡", "◡"], ["o", "o"]]}, "kuchi": {"name": "口", "list": ["Д", "皿", "益", "へ", "ω", "ε", "^", "□", "_", "д", "o", "△", "3", "︿", "ヘ", "ㅂ", "∀", "﹏", "ˍ", "◇", "ェ", "▽", "∇", "‿", "ᴗ", "ー", "ｰ", "艸", "ᗜ", "ヮ", "ワ", "ロ", "ㅁ", "A", "0", "人", ".", "ㅅ", "∩", "ˬ", "з", "꒳", "ο", "。", "～", "O"]}, "hoho": {"name": "ほっぺ・汗・怒りマーク", "nashi": 0.35, "list": [["", ""], ["#", ""], ["╬", ""], ["", "メ"], ["💢", ""], ["ꐦ", ""], ["*", "*"], ["；", ""], ["○", "○"], ["๑", "๑"], ["", "〆"], ["#", "#"], ["*", ""], ["", "*"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["", "；"], ["", "lll"], ["|||", ""], ["´", "`"], ["//", "//"], ["⸝⸝", "⸝⸝"], ["灬", "灬"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ﾉ"], ["٩", "۶"], ["", "ﾉ"], ["ლ", "ლ"], ["щ", "щ"], ["ψ", "ψ"], ["Σ", ""], ["", "凸"], ["", "و"], ["(ﾉ", "ﾉ"], ["ｏ", "ｏ"], ["", "σ"], ["ヽ", "ノ"], ["っ", "c"], ["｡ﾟ", "ﾟ｡"], ["･ﾟ･", "･ﾟ･"], ["つ", "⊂"], ["", "ゞ"], ["∩", "∩"], ["", "b"], ["＼", "／"], ["ヾ", "ﾉ"], ["", "v"], ["ꉂ", ""], ["σ", ""], ["٩", "و"], ["o", "o"], ["└", "┘"], ["⸜", "⸝"], ["((o", "o))"], ["∑", ""], ["Σ", "ﾉ)ﾉ"], ["w", "w"], ["(((", ")))"], ["", "ﾉﾉ"], ["「", ""], ["ヾ", "ﾉﾞ"], ["m", "m"], ["\u003c", ">"], ["", "人"], ["ヘ", "ヘ"], ["シ", "シ"], ["_", "_"], ["人", ""], ["づ", "づ"], ["っ", "っ"], ["⊂", "⊃"], ["", "ﾉ∩"], ["♡", ""], ["n", "n"], ["つ", ""], ["(ヽ", ""], ["", "旦"], ["｡", ""]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", " ┻━┻", "彡┻━┻", "︵ ┻━┻", "ﾌﾟﾝﾌﾟﾝ", "ﾑｷｰ", "ｺﾞﾙｧ", "ﾑｶｯ", "ﾌﾝｯ", "ﾌﾞｰﾌﾞｰ", "ﾁｯ", "!!", "💢", "💨", "🔥", "=3", "ｼｸｼｸ", "ｳｯ", "ｸﾞｽﾝ", "ｳﾜｰﾝ", "ﾎﾛﾘ", "💧", "💦", "･ﾟ･｡", "…", "。゜゜", "ｼｮﾎﾞｰﾝ", "ﾆｺｯ", "ｱﾊﾊ", "ｴﾍﾍ", "ｳﾌﾌ", "♪", "☆", "ﾉ彡☆", "✨", "www", "笑", "ﾆﾔﾘ", "😂", "✧", "━!!", "ﾔｯﾀｰ", "ﾜｰｲ", "ﾊﾞﾝｻﾞｲ", "ﾜｸﾜｸ", "🎉", "☆彡", "ﾊﾟﾁﾊﾟﾁ", "!?", "━━!!", "ｶﾞｰﾝ", "ｴｯ", "ﾏｼﾞ!?", "ﾋﾞｸｯ", "ｷﾞｮｯ", "❗", "💥", "ｵｵｫ", "ﾍﾟｺ", "ﾍﾟｺｯ", "ｺﾞﾒﾝ", "ｽﾐﾏｾﾝ", "ｵﾈｶﾞｲ", "ﾖﾛｼｸ", "ｱﾘｶﾞﾄ", "🙏", "))", "⁾⁾", "♡", "♥", "ﾃﾚ", "ｷｭﾝ", "ｽｷ", "ﾁｭｯ", "ｷｬ", "ﾎﾟｯ", "💕", "🌸", ".｡.:*♡", "zzz", "Zzz", ".｡oＯ", "ｽﾔｧ", "ﾊｧ…", "ﾌｩ", "ﾈﾑｲ", "ｵﾔｽﾐ", "ｵﾂｶﾚ", "💤", "旦~~", "ﾊﾟﾀｯ"]}}, "all": {"okoru": {"me": {"name": "目", "list": [["｀", "´"], ["ಠ", "ಠ"], ["▼", "▼"], ["눈", "눈"], ["ò", "ó"], ["•̀", "•́"], ["◣", "◢"], ["≧", "≦"], ["＞", "＜"], ["￣", "￣"], ["ﾟ", "ﾟ"], ["¬", "¬"], ["－", "－"], ["°", "°"], ["◥", "◤"], ["Φ", "Φ"]]}, "kuchi": {"name": "口", "list": ["Д", "皿", "益", "へ", "ω", "ε", "^", "□", "_", "д", "o", "△", "3", "︿", "ヘ", "ㅂ", "∀"]}, "hoho": {"name": "怒りマーク・ほっぺ", "nashi": 0.25, "list": [["", ""], ["#", ""], ["╬", ""], ["", "メ"], ["💢", ""], ["ꐦ", ""], ["*", "*"], ["；", ""], ["○", "○"], ["๑", "๑"], ["", "〆"], ["#", "#"]]}, "rin": {"name": "輪かく", "nashi": 0.6, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"]]}, "te": {"name": "手", "nashi": 0.25, "list": [["", ""], ["ヽ", "ﾉ"], ["٩", "۶"], ["", "ﾉ"], ["ლ", "ლ"], ["щ", "щ"], ["ψ", "ψ"], ["Σ", ""], ["", "凸"], ["", "و"], ["(ﾉ", "ﾉ"], ["ｏ", "ｏ"], ["", "σ"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", " ┻━┻", "彡┻━┻", "︵ ┻━┻", "ﾌﾟﾝﾌﾟﾝ", "ﾑｷｰ", "ｺﾞﾙｧ", "ﾑｶｯ", "ﾌﾝｯ", "ﾌﾞｰﾌﾞｰ", "ﾁｯ", "!!", "💢", "💨", "🔥", "=3"]}}, "naku": {"me": {"name": "目", "list": [["；", "；"], ["T", "T"], ["´；", "；｀"], ["´・", "・｀"], ["ಥ", "ಥ"], ["╥", "╥"], ["´", "｀"], ["｡•́", "•̀｡"], [">", "\u003c"], ["ó", "ò"], ["┳", "┳"], ["இ", "இ"], ["○", "○"], ["ﾟ´", "｀ﾟ"]]}, "kuchi": {"name": "口", "list": ["ω", "_", "Д", "﹏", "∀", "o", "д", "□", "︿", "ˍ", "◇", "ェ", "ヘ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ノ"], ["っ", "c"], ["", "ﾉ"], ["｡ﾟ", "ﾟ｡"], ["･ﾟ･", "･ﾟ･"], ["つ", "⊂"], ["", "ゞ"], ["∩", "∩"], ["", "b"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "ｼｸｼｸ", "ｳｯ", "ｸﾞｽﾝ", "ｳﾜｰﾝ", "ﾎﾛﾘ", "💧", "💦", "･ﾟ･｡", "…", "。゜゜", "ｼｮﾎﾞｰﾝ"]}}, "warau": {"me": {"name": "目", "list": [["^", "^"], ["≧", "≦"], ["´", "｀"], ["＾", "＾"], [">", "\u003c"], ["ﾟ", "ﾟ"], ["￣", "￣"], ["•", "•"], ["◕", "◕"], ["◠", "◠"], ["⌒", "⌒"], ["˃", "˂"], ["・", "・"], ["≖", "≖"], ["°", "°"]]}, "kuchi": {"name": "口", "list": ["▽", "∀", "ω", "o", "_", "∇", "‿", "ᴗ", "ー", "◇", "ｰ", "艸", "3"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ノ"], ["＼", "／"], ["", "ﾉ"], ["ヾ", "ﾉ"], ["", "v"], ["٩", "۶"], ["", "b"], ["ꉂ", ""], ["σ", ""], ["", "ゞ"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "ﾆｺｯ", "ｱﾊﾊ", "ｴﾍﾍ", "ｳﾌﾌ", "♪", "☆", "ﾉ彡☆", "✨", "www", "笑", "ﾆﾔﾘ", "😂"]}}, "yorokobu": {"me": {"name": "目", "list": [["´", "｀"], ["≧", "≦"], ["^", "^"], ["ﾟ", "ﾟ"], [">", "\u003c"], ["˃̵", "˂̵"], ["•̀", "•́"], ["ˊ", "ˋ"], ["♡", "♡"], ["◕", "◕"], ["⌒", "⌒"], ["＾", "＾"], ["・", "・"], ["☆", "☆"]]}, "kuchi": {"name": "口", "list": ["▽", "∀", "ω", "o", "ᗜ", "ㅂ", "ᴗ", "ヮ", "∇", "◇", "ε", "ワ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ノ"], ["＼", "／"], ["٩", "و"], ["ヾ", "ﾉ"], ["(ﾉ", "ﾉ"], ["o", "o"], ["", "و"], ["└", "┘"], ["", "b"], ["∩", "∩"], ["⸜", "⸝"], ["((o", "o))"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "♪", "☆", "✧", "━!!", "ﾔｯﾀｰ", "ﾜｰｲ", "ﾊﾞﾝｻﾞｲ", "ﾜｸﾜｸ", "🎉", "✨", "☆彡", "ﾊﾟﾁﾊﾟﾁ"]}}, "odoroku": {"me": {"name": "目", "list": [["ﾟ", "ﾟ"], ["・", "・"], ["￣", "￣"], ["°", "°"], ["O", "O"], ["⊙", "⊙"], ["◎", "◎"], [">", "\u003c"], ["´", "｀"], ["꒪", "꒪"], ["T", "T"], ["Д", "Д"], ["○", "○"], ["º", "º"]]}, "kuchi": {"name": "口", "list": ["Д", "□", "o", "д", "ロ", "ㅁ", "ω", "∀", "_", "A", "◇", "0", "ェ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["", "；"], ["；", ""], ["", "lll"], ["|||", ""], ["*", "*"], ["｡", "｡"], ["๑", "๑"], ["´", "`"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["Σ", ""], ["∑", ""], ["Σ", "ﾉ)ﾉ"], ["ヽ", "ﾉ"], ["w", "w"], ["(((", ")))"], ["", "ﾉ"], ["", "ﾉﾉ"], ["「", ""], ["ヾ", "ﾉﾞ"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "!!", "!?", "━━!!", "ｶﾞｰﾝ", "ｴｯ", "ﾏｼﾞ!?", "ﾋﾞｸｯ", "ｷﾞｮｯ", "❗", "💥", "ｵｵｫ"]}}, "ayamaru": {"me": {"name": "目", "list": [["_", "_"], [">", "\u003c"], ["´", "｀"], ["-", "-"], ["・", "・"], ["T", "T"], ["≧", "≦"], ["；", "；"], ["^", "^"], ["._", "_."], ["´・", "・｀"], ["ᴗ", "ᴗ"]]}, "kuchi": {"name": "口", "list": ["人", "_", "ω", ".", "∀", "ー", "Д", "ㅅ", "∩", "∇", "ˬ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["m", "m"], ["\u003c", ">"], ["", "人"], ["", "ゞ"], ["ヘ", "ヘ"], ["o", "o"], ["シ", "シ"], ["_", "_"], ["人", ""]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "ﾍﾟｺ", "ﾍﾟｺｯ", "ｺﾞﾒﾝ", "ｽﾐﾏｾﾝ", "ｵﾈｶﾞｲ", "ﾖﾛｼｸ", "ｱﾘｶﾞﾄ", "💦", "🙏", "))", "⁾⁾"]}}, "tereru": {"me": {"name": "目", "list": [["´", "｀"], ["•", "•"], ["♡", "♡"], ["˘", "˘"], ["º", "º"], [">", "\u003c"], ["・", "・"], ["/", "＼"], ["≧", "≦"], ["◕", "◕"], ["^", "^"], ["♥", "♥"], ["ᵕ", "ᵕ"], ["˃", "˂"], ["‘", "’"]]}, "kuchi": {"name": "口", "list": ["ω", "∀", "▽", "ε", "3", "‿", "∇", "з", "꒳", "_", "ᴗ", "﹏", "□", "ェ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.1, "list": [["*", "*"], ["〃", "〃"], ["//", "//"], ["⸝⸝", "⸝⸝"], ["๑", "๑"], ["灬", "灬"], ["｡", "｡"], ["*", ""], ["", "*"], ["✿", ""], ["", ""]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["づ", "づ"], ["っ", "っ"], ["っ", "c"], ["ヾ", "ﾉ"], ["", "ゞ"], ["⊂", "⊃"], ["ლ", "ლ"], ["", "ﾉ∩"], ["♡", ""], ["n", "n"], ["つ", "⊂"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "♡", "♥", "ﾃﾚ", "ｴﾍﾍ", "ｷｭﾝ", "ｽｷ", "ﾁｭｯ", "ｷｬ", "ﾎﾟｯ", "💕", "🌸", ".｡.:*♡"]}}, "nemui": {"me": {"name": "目", "list": [["-", "-"], ["´-", "-｀"], ["´", "｀"], ["˘", "˘"], ["=", "="], ["×", "×"], ["+", "+"], ["_", "_"], ["‐", "‐"], ["ーー", "ーー"], ["・", "・"], ["ᴗ", "ᴗ"], ["◡", "◡"], ["o", "o"]]}, "kuchi": {"name": "口", "list": ["ω", "_", "Д", "ο", "。", "﹏", "д", "3", "ε", "ˬ", "～", "O", "ェ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["", "ﾉ"], ["つ", ""], ["(ヽ", ""], ["", "旦"], ["ヾ", "ﾉﾞ"], ["_", "_"], ["m", "m"], ["｡", ""], ["⊂", "⊃"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "zzz", "Zzz", ".｡oＯ", "ｽﾔｧ", "ﾊｧ…", "ﾌｩ", "=3", "ﾈﾑｲ", "ｵﾔｽﾐ", "ｵﾂｶﾚ", "💤", "旦~~", "ﾊﾟﾀｯ"]}}, "mix": {"me": {"name": "目", "list": [["｀", "´"], ["ಠ", "ಠ"], ["▼", "▼"], ["눈", "눈"], ["ò", "ó"], ["•̀", "•́"], ["◣", "◢"], ["≧", "≦"], ["＞", "＜"], ["￣", "￣"], ["ﾟ", "ﾟ"], ["¬", "¬"], ["－", "－"], ["°", "°"], ["◥", "◤"], ["Φ", "Φ"], ["；", "；"], ["T", "T"], ["´；", "；｀"], ["´・", "・｀"], ["ಥ", "ಥ"], ["╥", "╥"], ["´", "｀"], ["｡•́", "•̀｡"], [">", "\u003c"], ["ó", "ò"], ["┳", "┳"], ["இ", "இ"], ["○", "○"], ["ﾟ´", "｀ﾟ"], ["^", "^"], ["＾", "＾"], ["•", "•"], ["◕", "◕"], ["◠", "◠"], ["⌒", "⌒"], ["˃", "˂"], ["・", "・"], ["≖", "≖"], ["˃̵", "˂̵"], ["ˊ", "ˋ"], ["♡", "♡"], ["☆", "☆"], ["O", "O"], ["⊙", "⊙"], ["◎", "◎"], ["꒪", "꒪"], ["Д", "Д"], ["º", "º"], ["_", "_"], ["-", "-"], ["._", "_."], ["ᴗ", "ᴗ"], ["˘", "˘"], ["/", "＼"], ["♥", "♥"], ["ᵕ", "ᵕ"], ["‘", "’"], ["´-", "-｀"], ["=", "="], ["×", "×"], ["+", "+"], ["‐", "‐"], ["ーー", "ーー"], ["◡", "◡"], ["o", "o"]]}, "kuchi": {"name": "口", "list": ["Д", "皿", "益", "へ", "ω", "ε", "^", "□", "_", "д", "o", "△", "3", "︿", "ヘ", "ㅂ", "∀", "﹏", "ˍ", "◇", "ェ", "▽", "∇", "‿", "ᴗ", "ー", "ｰ", "艸", "ᗜ", "ヮ", "ワ", "ロ", "ㅁ", "A", "0", "人", ".", "ㅅ", "∩", "ˬ", "з", "꒳", "ο", "。", "～", "O"]}, "hoho": {"name": "ほっぺ・汗・怒りマーク", "nashi": 0.35, "list": [["", ""], ["#", ""], ["╬", ""], ["", "メ"], ["💢", ""], ["ꐦ", ""], ["*", "*"], ["；", ""], ["○", "○"], ["๑", "๑"], ["", "〆"], ["#", "#"], ["*", ""], ["", "*"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["", "；"], ["", "lll"], ["|||", ""], ["´", "`"], ["//", "//"], ["⸝⸝", "⸝⸝"], ["灬", "灬"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ﾉ"], ["٩", "۶"], ["", "ﾉ"], ["ლ", "ლ"], ["щ", "щ"], ["ψ", "ψ"], ["Σ", ""], ["", "凸"], ["", "و"], ["(ﾉ", "ﾉ"], ["ｏ", "ｏ"], ["", "σ"], ["ヽ", "ノ"], ["っ", "c"], ["｡ﾟ", "ﾟ｡"], ["･ﾟ･", "･ﾟ･"], ["つ", "⊂"], ["", "ゞ"], ["∩", "∩"], ["", "b"], ["＼", "／"], ["ヾ", "ﾉ"], ["", "v"], ["ꉂ", ""], ["σ", ""], ["٩", "و"], ["o", "o"], ["└", "┘"], ["⸜", "⸝"], ["((o", "o))"], ["∑", ""], ["Σ", "ﾉ)ﾉ"], ["w", "w"], ["(((", ")))"], ["", "ﾉﾉ"], ["「", ""], ["ヾ", "ﾉﾞ"], ["m", "m"], ["\u003c", ">"], ["", "人"], ["ヘ", "ヘ"], ["シ", "シ"], ["_", "_"], ["人", ""], ["づ", "づ"], ["っ", "っ"], ["⊂", "⊃"], ["", "ﾉ∩"], ["♡", ""], ["n", "n"], ["つ", ""], ["(ヽ", ""], ["", "旦"], ["｡", ""]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", " ┻━┻", "彡┻━┻", "︵ ┻━┻", "ﾌﾟﾝﾌﾟﾝ", "ﾑｷｰ", "ｺﾞﾙｧ", "ﾑｶｯ", "ﾌﾝｯ", "ﾌﾞｰﾌﾞｰ", "ﾁｯ", "!!", "💢", "💨", "🔥", "=3", "ｼｸｼｸ", "ｳｯ", "ｸﾞｽﾝ", "ｳﾜｰﾝ", "ﾎﾛﾘ", "💧", "💦", "･ﾟ･｡", "…", "。゜゜", "ｼｮﾎﾞｰﾝ", "ﾆｺｯ", "ｱﾊﾊ", "ｴﾍﾍ", "ｳﾌﾌ", "♪", "☆", "ﾉ彡☆", "✨", "www", "笑", "ﾆﾔﾘ", "😂", "✧", "━!!", "ﾔｯﾀｰ", "ﾜｰｲ", "ﾊﾞﾝｻﾞｲ", "ﾜｸﾜｸ", "🎉", "☆彡", "ﾊﾟﾁﾊﾟﾁ", "!?", "━━!!", "ｶﾞｰﾝ", "ｴｯ", "ﾏｼﾞ!?", "ﾋﾞｸｯ", "ｷﾞｮｯ", "❗", "💥", "ｵｵｫ", "ﾍﾟｺ", "ﾍﾟｺｯ", "ｺﾞﾒﾝ", "ｽﾐﾏｾﾝ", "ｵﾈｶﾞｲ", "ﾖﾛｼｸ", "ｱﾘｶﾞﾄ", "🙏", "))", "⁾⁾", "♡", "♥", "ﾃﾚ", "ｷｭﾝ", "ｽｷ", "ﾁｭｯ", "ｷｬ", "ﾎﾟｯ", "💕", "🌸", ".｡.:*♡", "zzz", "Zzz", ".｡oＯ", "ｽﾔｧ", "ﾊｧ…", "ﾌｩ", "ﾈﾑｲ", "ｵﾔｽﾐ", "ｵﾂｶﾚ", "💤", "旦~~", "ﾊﾟﾀｯ"]}}}};
+</script>
+
+<script src="/kaomoji/kao.js?v=2"></script>
+<script src="/kaomoji/all.js?v=2"></script>
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>

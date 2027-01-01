@@ -18,6 +18,7 @@
 | p_hatsuyume.py | /hatsuyume/ |
 | p_huffman.py | /huffman/ |
 | p_kaki.py | /kakizome/ |
+| p_kaomoji.py・kaomoji_moods.py | /kaomoji/ と /kaomoji-okoru/ など気持ち別の8ページ（一覧のデータは scripts/kaomoji/collect.py が作る） |
 | p_kanji.py | /kotoshi-kanji/ |
 | p_klist.py | （直接は動かさない。p_tokunou.py が中身を読み込んで使う） |
 | p_loto.py | /loto7/ /loto6/ /numbers/ /bingo5/ |

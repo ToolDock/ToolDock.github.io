@@ -139,6 +139,14 @@ def main(src):
     have = {k[0] for k in K}
     for name, chars in KAZARI:
         K += [[c, name, name] for c in chars if c not in have and not have.add(c)]
+    # 飾りに使う記号を先に、お金の記号や句読点はあとに
+    order = {c: i for i, c in enumerate("".join(ch for _, ch in KAZARI))}
+    K.sort(key=lambda k: order.get(k[0], 9999))
+    # ひらがなでも探せるように、漢字の読みを足す（yomi.json は janome で作ったもの）
+    yomi = json.loads((Path(__file__).parent / "yomi.json").read_text())
+    for r in E + K:
+        y = [yomi[w] for w in dict.fromkeys(f"{r[1]} {r[2]}".split()) if w in yomi]
+        r[2] = " ".join([r[2], *dict.fromkeys(y)]).strip()
     (OUT / "emoji.json").write_text(json.dumps(E, ensure_ascii=False, separators=(",", ":")))
     (OUT / "kigou.json").write_text(json.dumps(K, ensure_ascii=False, separators=(",", ":")))
     print("顔文字", sum(n.values()), dict(sorted(n.items(), key=lambda x: -x[1]))); print("外した", dict(drop)); print("絵文字", len(E), "色違い込み", len(E) + sum(len(x[5]) for x in E), "名前が日本語でない", miss[:20], "記号", len(K))

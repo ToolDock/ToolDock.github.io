@@ -39,7 +39,7 @@
   const load = () => data || (data = fetch(`/kaomoji/data/${KAO.mood}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { data = null; throw e; }));
   document.querySelectorAll(".lv").forEach((box) => {
     const btn = box.querySelector(".more"), list = box.querySelector(".chips"); if (!btn) return;
-    const lv = +box.dataset.lv, shown = new Set([...list.children].map((c) => norm(c.textContent)));
+    const lv = +box.dataset.lv, shown = new Set([...document.querySelectorAll("#levels .k")].map((c) => norm(c.textContent)));
     let rest = null;
     btn.addEventListener("click", async () => {
       btn.disabled = true;
@@ -52,6 +52,7 @@
     });
   });
   let hits = [], n = 0;
+  if ($("q")) {
   const showHits = () => { $("hitList").append(...hits.splice(0, STEP).map((r) => chip(r[0]))); $("hitMore").hidden = !hits.length; };
   $("q").addEventListener("input", async () => {
     const q = norm($("q").value), me = ++n; $("hit").hidden = !q; $("levels").hidden = !!q; if (!q) return;
@@ -62,9 +63,11 @@
     } catch (e) { $("hitNote").textContent = "読み込めませんでした"; }
   });
   $("hitMore").addEventListener("click", showHits);
+  }
 
   /* --- メーカーとガチャ --- */
-  const P = KAO.parts, sel = {}, pick = (a) => a[Math.floor(Math.random() * a.length)];
+  let P = {}, sel = {};
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const build = (s) => {
     const [l, r] = s.rin, [el, er] = s.me, [hl, hr] = s.te, c = s.hoho;
     return hl + l + (c[0] || "") + el + s.kuchi + er + (c[1] || "") + r + hr + s.ato;
@@ -73,20 +76,26 @@
     $("made").textContent = build(sel);
     document.querySelectorAll("#parts button").forEach((b) => b.setAttribute("aria-pressed", String(P[b.dataset.p].list[b.dataset.i] === sel[b.dataset.p])));
   };
-  for (const [k, v] of Object.entries(P)) {
-    sel[k] = v.list[0];
-    const row = document.createElement("div"); row.className = "prow"; row.innerHTML = `<span class="pn">${v.name}</span><div class="ps"></div>`;
-    v.list.forEach((x, i) => {
-      const b = document.createElement("button"); b.type = "button"; b.dataset.p = k; b.dataset.i = i;
-      b.textContent = (Array.isArray(x) ? x.join(k === "me" ? " " : "　") : x).trim() || "なし";
-      b.addEventListener("click", () => { sel[k] = x; draw(); }); row.lastChild.append(b);
-    });
-    $("parts").append(row);
+  function setParts(parts) {
+    P = parts; sel = {}; $("parts").replaceChildren();
+    for (const [k, v] of Object.entries(P)) {
+      sel[k] = v.list[0];
+      const row = document.createElement("div"); row.className = "prow"; row.innerHTML = `<span class="pn">${v.name}</span><div class="ps"></div>`;
+      v.list.forEach((x, i) => {
+        const b = document.createElement("button"); b.type = "button"; b.dataset.p = k; b.dataset.i = i;
+        b.textContent = (Array.isArray(x) ? x.join(k === "me" ? " " : "　") : x).trim() || "なし";
+        b.addEventListener("click", () => { sel[k] = x; draw(); }); row.lastChild.append(b);
+      });
+      $("parts").append(row);
+    }
+    draw();
   }
-  $("gacha").addEventListener("click", () => {
+  function gacha() {
     for (const [k, v] of Object.entries(P)) sel[k] = Math.random() < (v.nashi || 0) ? v.list[0] : pick(v.list);
     draw(); $("made").animate?.([{ transform: "scale(.8)" }, { transform: "scale(1)" }], 160);
-  });
+  }
+  $("gacha").addEventListener("click", gacha);
   $("copyMade").addEventListener("click", () => copy($("made").textContent));
-  draw();
+  setParts(KAO.parts);
+  window.TDKao = { chip, norm, setParts, gacha, STEP };
 })();
