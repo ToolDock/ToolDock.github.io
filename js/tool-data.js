@@ -79,11 +79,8 @@ window.SUBGROUPS = {
 window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "satei", "crystal", "mylife-start", "genkoyosi", "i_roulette"];
 window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
-/* 管理人のおすすめ。人気とは関係なく、持ち主がふだん使っているツールを並べた順に出す
-   （トップの「管理人のおすすめ」。通算ランキングに出ているものは自動で除く。右レールには出さない）。入れ替えたら python3 scripts/build_index.py */
-window.RECOMMENDED = ["nouryoku", "nouryoku-pitcher", "order", "counter", "us-market", "fukuri", "standings", "circuit"];
-
 window.UPDATES = [
+  { date: "2027-01-01", id: "mytools", kind: "new", text: "よく使うページを☆で登録すると、どのページからでも右上の「★ マイツール」で開けます" },
   { date: "2027-01-01", id: "tedori", kind: "update", text: "税金のページ（手取り早見表・年収の壁・締め切りカレンダー・副業の申告）を2027年向けに更新しました" },
   { date: "2027-01-01", id: "kaomoji", kind: "new", text: "顔文字メーカーと、気持ち別の顔文字・絵文字8ページ（怒り・泣く・笑う・喜ぶ・驚く・謝る・照れる・疲れた）を公開しました。押すだけでコピーできます" },
   { date: "2027-01-01", id: "blog", kind: "new", text: "ブログ6本目「サイト運営記#1」（2026年12月のクリック数と収益、サイトを始めてからAdSenseに合格して支払いに届くまでの年代記）" },

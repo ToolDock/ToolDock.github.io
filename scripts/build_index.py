@@ -115,6 +115,7 @@ def render_updates(tools):
     """「最近の更新」。日付・種類・ツール名（リンク）・ひとこと。同じツールの更新は1行にまとめる"""
     by_id = {t["id"]: t for t in tools}
     by_id["blog"] = {"id": "blog", "title": "管理人のブログ", "url": "/blog/"}  # ブログはツールの一覧に出さない（hidden）が、お知らせには出す
+    by_id["mytools"] = {"id": "mytools", "title": "マイツール", "url": "/#mytools"}   # サイト全体の機能
     rows = []
     for u in group_updates([u for u in parse_updates() if u["id"] in by_id]):
         t = by_id[u["id"]]
@@ -176,6 +177,12 @@ def render(categories, tools):
                        f'{html.escape(label)}<span>{n}</span></a>')
     out.append("  </nav>")
 
+    # マイツール。中身は見る人が登録したもので、js/mytools.js が入れる
+    out += ['  <section class="cat" id="mytools">', "  <h2>マイツール</h2>",
+            '  <p class="mt-empty">よく使うツールを登録すると、ここに並びます。どのページでも右上の「★ マイツール」から開けます。</p>',
+            '  <ul class="tool-grid" hidden></ul>',
+            '  <button type="button" class="mt-add">☆ ツールを選ぶ</button>', "  </section>"]
+
     out.extend(render_updates(tools))
 
     by_id = {t["id"]: t for t in tools}
@@ -195,8 +202,6 @@ def render(categories, tools):
     ranked_all = pick("POPULAR_ALL", POPULAR)
     grid("popular", "人気ランキング（通算）", ranked_all, True)
     grid("popular-month", "今月の人気ランキング", pick("POPULAR_MONTH", POPULAR), True)
-    # 管理人のおすすめは、通算ランキングに出ているものを除く（同じツールが2回並ばないように）
-    grid("recommended", "管理人のおすすめ", [t for t in pick("RECOMMENDED") if t not in ranked_all], False)
 
     for key, label in categories:
         items = [t for t in tools if t["category"] == key]
