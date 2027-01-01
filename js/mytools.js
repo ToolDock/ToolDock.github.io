@@ -68,9 +68,9 @@
     const last = nav.querySelector("span:last-child:not(.bc-sep)");
     const links = nav.querySelectorAll("a");
     if (!last || !last.textContent.trim() || links.length < 2) return null;
-    const s = links[links.length - 1].textContent.trim().slice(0, 60), t = last.textContent.trim().slice(0, 80);
+    const s = links[links.length - 1].textContent.trim().slice(0, 60), name = last.textContent.trim().slice(0, 80);
     /* 「2021年」だけでは何のページか分からないので、上のページの名前を付ける */
-    return /^[\d年度代\-〜]+$/.test(t) ? { u: path, t: `${s} ${t}` } : { u: path, t, s };
+    return /^[\d年度代\-〜]+$/.test(name) ? { u: path, t: `${s} ${name}` } : { u: path, t: name, s };
   }
 
   /* ---- 部品 ---- */
