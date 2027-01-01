@@ -3,8 +3,8 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(_
 from mkpage import make
 import brush
 
-TITLE = "今年の漢字メーカー2026｜6つの質問であなたの今年の漢字を診断して筆文字の画像に"
-DESC = "6つの質問に答えるだけで、あなたの2026年を表す「今年の漢字」を診断し、筆で書いたような画像にする無料ツール。自分で選んだ漢字を書くこともできます。今年の漢字の発表日や、これまでの今年の漢字の一覧もまとめています。"
+TITLE = "今年の漢字メーカー｜6つの質問で診断、あなたの今年の漢字を筆文字の画像に"
+DESC = "6つの質問に答えるだけで、あなたの今年を表す「今年の漢字」を診断し、筆で書いたような画像にする無料ツール。自分で選んだ漢字を書くこともできます。今年の漢字の発表日や、これまでの今年の漢字の一覧もまとめています。"
 
 KANJI = {
     "楽": "楽しいことがたくさんあった1年。好きなことを思いきり楽しめました。",
@@ -52,8 +52,8 @@ for i, (q, opts) in enumerate(Q):
         f'<label><input type="radio" name="q{i}" value="{k}">{t}</label>' for t, k in opts) + '</div></div>\n'
 
 BODY = f'''<div class="td-banner">
-    <h1>今年の漢字メーカー2026</h1>
-    <p>6つの質問に答えるとあなたの2026年を表す「今年の漢字」を診断して、筆で書いたような画像にします。自分で選んだ漢字を書くこともできます。</p>
+    <h1>今年の漢字メーカー</h1>
+    <p>6つの質問に答えるとあなたの今年を表す「今年の漢字」を診断して、筆で書いたような画像にします。自分で選んだ漢字を書くこともできます。</p>
 </div>
 
 <div class="f" id="qs">
@@ -116,7 +116,7 @@ SCRIPT = brush.JS + r'''
         vtext(ctx, "わたしの今年の漢字", W * 0.08, H * 0.38, H * 0.93, W * 0.065, "Yuji Syuku");
         stamp(ctx, k, W * 0.835, H * 0.86, W * 0.09);
         $("out").scrollIntoView({ behavior: "smooth", block: "start" });
-        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `わたしの2026年の漢字は「${cur}」でした\n#今年の漢字 #今年の漢字メーカー`, { image: () => cv });
+        if (window.TDShare && !shareBox) shareBox = TDShare.attach($("share"), () => `わたしの今年の漢字は「${cur}」でした\n#今年の漢字 #今年の漢字メーカー`, { image: () => cv });
         if (shareBox) shareBox.update();
     }
     $("go").addEventListener("click", () => {
@@ -132,12 +132,12 @@ SCRIPT = brush.JS + r'''
         const max = Math.max(...Object.values(score));
         const top = Object.keys(score).filter((k) => score[k] === max);
         const k = top[Math.floor(Math.random() * top.length)];
-        render(k, `あなたの2026年の漢字は「${k}」。${KANJI[k]}`);
+        render(k, `あなたの今年の漢字は「${k}」。${KANJI[k]}`);
     });
     $("ownGo").addEventListener("click", () => {
         const k = [...$("own").value.trim()][0];
         if (!k) return;
-        render(k, `あなたが選んだ2026年の漢字は「${k}」。`);
+        render(k, `あなたが選んだ今年の漢字は「${k}」。`);
     });
     $("save").addEventListener("click", () => saveCanvas(cv, "kotoshi-no-kanji.png"));
 })();'''

@@ -25,7 +25,7 @@ import mkpage  # noqa: E402
 HIST = ROOT / "npb/data/npb_history.json"
 CAREER = json.loads((ROOT / "npb/data/mlb_career.json").read_text(encoding="utf-8"))
 Y = CAREER["year"]
-TITLE = f"日米通算安打・本塁打・勝利数ランキング【{Y}年最新】歴代の打率・奪三振・セーブも"
+TITLE = f"日米通算安打・本塁打・勝利数ランキング【{Y}年シーズン終了時点】歴代の打率・奪三振・セーブも"
 
 # 部門, 表示, 単位, 投打, 項目, NPB公式のページ
 CATS = [
