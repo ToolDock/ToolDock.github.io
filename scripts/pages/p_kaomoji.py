@@ -3,6 +3,7 @@ import html, json, os, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mkpage import make
+from kaomoji_moods import MOODS, qa
 
 CSS = '''
 .jump{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
@@ -26,20 +27,30 @@ button.k:hover{ border-color:var(--c); } button.k:active{ background:color-mix(i
 .ps button{ flex:none; min-width:46px; min-height:42px; padding:4px 10px; border:1px solid var(--line-input); border-radius:8px; background:#fff; color:#1b1f24; font:inherit; font-size:1rem; white-space:pre; cursor:pointer; }
 .ps button[aria-pressed="true"]{ border-color:var(--c); background:var(--c); color:#fff; }
 #toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); z-index:9999; max-width:88vw; padding:11px 18px; border-radius:10px; background:#1b1f24; color:#fff; font-weight:700; text-align:center; overflow-wrap:anywhere; }
+.hoka{ margin-top:24px; } .hoka b{ display:block; margin-bottom:8px; }
 .tool-article td.f{ white-space:nowrap; font-size:1.05rem; }
 '''
+CREDIT = '''
+<h2>このページの顔文字について</h2>
+<p class="note">「もっと見る」で出る顔文字は、次の公開データから選び、気持ちや強さで分け直したものです。Kaomoji data from <a href="https://fontvibe.ai/tools/kaomoji" rel="nofollow">FontVibe</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a>)／Mozc（Copyright 2010-2018, Google Inc. BSD 3-Clause License）</p>'''
 e = html.escape
 chips = lambda L: "".join(f'<button type="button" class="k">{e(x)}</button>' for x in L)
 
 
 def page(c):
     data = json.loads(Path("kaomoji/data", c["mood"] + ".json").read_text())
-    lv = ""
+    lv, tsuyosa = "", c["mood"] == "okoru"
     for i, (name, color, desc, L) in enumerate(c["levels"], 1):
-        assert len(set(L)) == len(L), name
-        n = sum(r[2] == i for r in data)
+        assert len(set(L)) == len(L), (name, [x for x in L if L.count(x) > 1])
+        n = sum(r[2] == i for r in data) if tsuyosa else 0
         lv += f'''<section class="lv" id="lv{i}" data-lv="{i}" style="--lc:{color}"><h2>{name}</h2><p class="d">{desc}</p>
-<div class="chips">{chips(L)}</div><button type="button" class="more">もっと見る（全部で{n:,}個）</button></section>
+<div class="chips">{chips(L)}</div>{f'<button type="button" class="more">もっと見る（全部で{n:,}個）</button>' if n else ""}</section>
+'''
+    if not tsuyosa:
+        seen = {x.replace(" ", "") for l in c["levels"] for x in l[3]}
+        L = [r[0] for r in data if not r[1] and r[0].replace(" ", "") not in seen][:24]
+        lv += f'''<section class="lv" id="motto" data-lv="0"><h2>もっとたくさん見る</h2><p class="d">よく使われている順です。</p>
+<div class="chips">{chips(L)}</div><button type="button" class="more">もっと見る（全部で{len(data):,}個）</button></section>
 '''
     emo = "".join(f'<button type="button" class="k" data-t="{x}">{x}<small>{n}</small></button>' for x, n in c["emoji"])
     jump = "".join(f'<a href="#lv{i}">{l[0]}</a>' for i, l in enumerate(c["levels"], 1)) + '<a href="#emo">絵文字</a><a href="#tsukuru">作る・ガチャ</a>'
@@ -60,15 +71,14 @@ def page(c):
 <div id="made" aria-live="polite"></div>
 <div class="mkb"><button type="button" class="btn sub" id="gacha">ガチャを回す</button><button type="button" class="btn" id="copyMade">コピー</button></div>
 <div id="parts"></div></section>
+<nav class="hoka" aria-label="ほかの気持ち"><b>ほかの気持ちの顔文字</b><div class="jump">{"".join(f'<a href="/{i}/">{e(t)}</a>' for i, t in NAV if i != c["id"])}</div></nav>
 <div id="toast" role="status" hidden></div>'''
-    art = c["article"] + '''
-<h2>このページの顔文字について</h2>
-<p class="note">「もっと見る」で出る顔文字は、次の公開データから選び、気持ちや強さで分け直したものです。Kaomoji data from <a href="https://fontvibe.ai/tools/kaomoji" rel="nofollow">FontVibe</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a>)／Mozc（Copyright 2010-2018, Google Inc. BSD 3-Clause License）</p>'''
+    art = c["article"] + CREDIT
     kao = json.dumps({"mood": c["mood"], "parts": c["parts"]}, ensure_ascii=False).replace("<", "\\u003c")
     make(c["id"], c["title"], c["desc"], CSS, body, art, f"window.KAO = {kao};", pre_script="")
     p = Path(c["id"], "index.html"); s = p.read_text()
     a = '<div id="related-tools">'; assert s.count(a) == 1
-    p.write_text(s.replace(a, '<script src="/kaomoji/kao.js"></script>\n' + a))
+    p.write_text(s.replace(a, f'<script src="/kaomoji/kao.js?v={V}"></script>\n' + a))
 
 
 OKORU = {
@@ -129,5 +139,94 @@ A. 受け取った人の端末に、その文字の形が入っていないか�
 A. 「ぷんぷん」の ٩(๑`^´๑)۶ や (○｀ε´○)ﾌﾟﾝﾌﾟﾝ がおすすめです。絵文字なら😤💨がやわらかく見えます。</p>
 ''',
 }
+
+
+def iriguchi():
+    """/kaomoji/（顔文字メーカーと、絵文字・記号のぜんぶ）"""
+    L = [OKORU] + MOODS
+    allp = {c["mood"]: c["parts"] for c in L}
+    mix = {}
+    for k in ("me", "kuchi", "hoho", "rin", "te", "ato"):
+        out = []
+        for c in L:
+            out += [x for x in c["parts"][k]["list"] if x not in out]
+        mix[k] = {**WARAU["parts"][k], "list": out}
+    mix["hoho"]["name"] = "ほっぺ・汗・怒りマーク"
+    allp["mix"] = mix
+    n = {f.stem: len(json.loads(f.read_text())) for f in Path("kaomoji/data").glob("*.json")}
+    kao = sum(v for k, v in n.items() if k not in ("emoji", "kigou"))
+    moods = '<button type="button" data-m="mix" aria-pressed="true">ぜんぶ</button>' + "".join(f'<button type="button" data-m="{c["mood"]}" aria-pressed="false">{c["word"]}</button>' for c in L)
+    cats = "".join(f'<button type="button" data-m="{k}" aria-pressed="false">{t}</button>' for k, t in HOKA)
+    ecats = "".join(f'<button type="button" data-g="{g}" aria-pressed="false">{t}</button>' for g, t in EGROUP)
+    cards = "".join(f'<a href="/{c["id"]}/"><b>{c["word"]}</b><span>{e("　".join(c["rei"]))}</span></a>' for c in L)
+    body = f'''<div class="td-banner">
+    <h1>顔文字メーカー</h1>
+    <p>目・口・手を選ぶだけで、自分だけの顔文字が作れます。できた顔文字は押すだけでコピーできます。</p>
+</div>
+<section class="mk" id="tsukuru" style="margin-top:0"><h2>顔文字を作る</h2>
+<div class="seg" id="moods" role="group" aria-label="気持ち">{moods}</div>
+<div id="made" aria-live="polite"></div>
+<div class="mkb"><button type="button" class="btn sub" id="gacha">ガチャを回す</button><button type="button" class="btn" id="copyMade">コピー</button></div>
+<div id="parts"></div></section>
+<section id="recent" hidden><h2>最近コピーしたもの</h2><div class="chips" id="recentList" style="margin-top:8px"></div></section>
+<section class="lv" id="kimochi"><h2>気持ちで探す</h2><p class="d">顔文字と絵文字を、気持ちの強さの順に並べたページです。</p><div class="cards">{cards}</div></section>
+<section class="lv" id="hokano"><h2>ほかの顔文字</h2><p class="d">全部で{kao:,}個あります。見たい種類を押してください。</p>
+<div class="seg" id="kCats" role="group" aria-label="顔文字の種類">{cats}</div>
+<input type="search" id="kq" placeholder="この中から探す" aria-label="この種類の顔文字を探す" autocomplete="off" hidden><p class="note" id="kNote"></p><div class="chips" id="kList"></div><button type="button" class="more" id="kMore" hidden>もっと見る</button></section>
+<section class="lv emo2" id="emoji"><h2>絵文字と記号をぜんぶ見る</h2><p class="d">絵文字{n["emoji"]:,}種類と、キーボードでは出しにくい記号{n["kigou"]:,}個です。</p>
+<input type="search" id="eq" placeholder="言葉で探す（ねこ、お茶、ハート、矢印 など）" aria-label="絵文字を探す" autocomplete="off">
+<div class="seg" id="eCats" role="group" aria-label="絵文字の種類">{ecats}</div>
+<label class="skin"><input type="checkbox" id="skin"> 肌の色違いも出す</label><p class="note" id="eNote"></p><div class="chips" id="eList"></div><button type="button" class="more" id="eMore" hidden>もっと見る</button></section>
+<div id="toast" role="status" hidden></div>'''
+    art = '''<h2>顔文字の作り方</h2>
+<p>顔文字は「輪かくの中に、目・口・目を並べる」のが基本の形です。そこへほっぺや手を足すと、気持ちがはっきりします。</p>
+<table><thead><tr><th>部品</th><th>気持ちの変わり方</th></tr></thead><tbody>
+<tr><td>目</td><td>^ ^ は笑顔、｀ ´ は怒り、´ ｀ は困り顔や泣き顔、ﾟ ﾟ は驚き、- - は眠い顔になります。｀と´は左右を入れかえるだけで、怒りと悲しみが入れかわります</td></tr>
+<tr><td>口</td><td>ω はおだやか、▽ と ∀ は大きく笑う口、Д はさけぶ口、へ はすねた口、﹏ はふるえる口です</td></tr>
+<tr><td>ほっぺ・しるし</td><td>* や 〃 は照れ、; は汗や涙、# や ╬ は怒りマークです</td></tr>
+<tr><td>手</td><td>ヽ ﾉ と ＼ ／ はバンザイ、٩ و はガッツポーズ、づ づ はハグ、m m はお辞儀です</td></tr>
+<tr><td>うしろ</td><td>zzz は寝息、=3 はため息、┻━┻ はちゃぶ台、☆彡 は流れ星です</td></tr>
+</tbody></table>
+<h2>特別な文字の入力のしかた</h2>
+<p>よく使う部品は、ひらがなを変換するだけでも出せます。出てこないものは上の「記号」から押してコピーしてください。</p>
+<table><thead><tr><th>文字</th><th>読み</th></tr></thead><tbody>
+<tr><td>ω　Σ　ε　σ</td><td>おめが　しぐま　いぷしろん　しぐま</td></tr>
+<tr><td>Д　д</td><td>でー</td></tr>
+<tr><td>∀　∇</td><td>すべて　なぶら</td></tr>
+<tr><td>▽　△　☆　♪</td><td>さんかく　さんかく　ほし　おんぷ</td></tr>
+<tr><td>（´・ω・｀）</td><td>「かおもじ」や「しょぼーん」で、できあがった顔が出る端末もあります</td></tr>
+</tbody></table>
+<p class="note">変換の候補に出るかどうかは、お使いの端末や文字入力アプリによって違います。</p>
+''' + qa(("作った顔文字はほかの人と同じになりますか？", "部品の組み合わせは何百万通りもあるので、同じものができることはめったにありません。作った顔文字は自由に使えます。"), ("絵文字が四角になるのはなぜですか？", "新しくできた絵文字に、お使いの端末がまだ対応していないためです。端末を更新すると見えるようになることがあります。"), ("作った顔文字を保存できますか？", "コピーした顔文字は「最近コピーしたもの」に12個まで残ります。よく使うものは、スマホの辞書に登録しておくと便利です。")) + CREDIT
+    data = json.dumps({"parts": mix, "all": allp}, ensure_ascii=False).replace("<", "\\u003c")
+    make("kaomoji", ITITLE, IDESC, CSS + ICSS, body, art, f"window.KAO = {data};")
+    p = Path("kaomoji/index.html"); s = p.read_text()
+    a = '<div id="related-tools">'; assert s.count(a) == 1
+    p.write_text(s.replace(a, f'<script src="/kaomoji/kao.js?v={V}"></script>\n<script src="/kaomoji/all.js?v={V}"></script>\n' + a))
+
+
+V = 2   # kao.js・all.js を直したら上げる
+ITITLE = "顔文字メーカー｜目・口・手を選んで自分だけの顔文字を作る"
+IDESC = "目・口・ほっぺ・手を選ぶだけで、自分だけの顔文字が作れるメーカー。気持ちを選んで回すガチャつき。笑う・泣く・怒る・照れるなどの顔文字一覧と、すべての絵文字・飾りの記号も、押すだけでコピーできます。"
+ICSS = '''
+.seg{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.seg button{ padding:8px 12px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+.seg button[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:8px; }
+.cards a{ display:block; padding:11px 14px; border:1px solid var(--line-input); border-radius:10px; background:#fff; color:var(--ink); text-decoration:none; }
+.cards b{ display:block; } .cards span{ font-size:.95rem; color:#3f4752; }
+#eq, #kq{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.emo2 button.k{ font-size:1.6rem; min-width:54px; padding:5px 8px; }
+.skin{ font-size:.9rem; } .note{ margin:6px 0; }
+'''
+HOKA = [("aisatsu", "あいさつ"), ("ouen", "応援・なぐさめ"), ("komaru", "困る・しらける"), ("doya", "得意げ・ウインク"), ("kowai", "こわい"), ("doubutsu", "動物"), ("taberu", "食べる・飲む"), ("ongaku", "音楽"), ("kaku", "書く"), ("kakureru", "かくれる・走る"), ("tatakau", "たたかう"), ("kirakira", "きらきら"), ("hoka", "そのほか")]
+EGROUP = [("Smileys & Emotion", "顔・気持ち"), ("People & Body", "人・手"), ("Animals & Nature", "動物・自然"), ("Food & Drink", "食べ物"), ("Activities", "遊び・行事"), ("Travel & Places", "乗り物・場所"), ("Objects", "物"), ("Symbols", "マーク"), ("Flags", "旗"), ("kigou", "飾りの記号")]
+for c, r in zip([OKORU] + MOODS, [["(# ﾟДﾟ)", "😡💢"], ["(´；ω；｀)", "😭💧"], ["(≧▽≦)", "😂🤣"], ["ヽ(´▽｀)ノ", "🎉😆"], ["Σ(ﾟДﾟ)", "😲❗"], ["m(_ _)m", "🙏"], ["(*´ω｀*)", "🥰💕"], ["(´-ω-｀)", "😴💤"]]):
+    c["rei"] = r
+WARAU = next(c for c in MOODS if c["mood"] == "warau")
+NAV = [("kaomoji-okoru", "怒り (# ﾟДﾟ)"), ("kaomoji-naku", "泣く (´；ω；｀)"), ("kaomoji-warau", "笑う (≧▽≦)"), ("kaomoji-yorokobu", "喜ぶ ヽ(´▽｀)ノ"), ("kaomoji-odoroku", "驚く Σ(ﾟДﾟ)"),
+       ("kaomoji-ayamaru", "謝る・お願い m(_ _)m"), ("kaomoji-tereru", "照れる・好き (*´ω｀*)"), ("kaomoji-nemui", "疲れた・眠い (´-ω-｀)"), ("kaomoji", "顔文字メーカー")]
 if __name__ == "__main__":
-    page(OKORU)
+    for c in [OKORU] + MOODS:
+        page(c)
+    iriguchi()

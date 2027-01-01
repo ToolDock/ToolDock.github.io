@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>泣く顔文字 (´；ω；｀) と絵文字 😭💧｜押すだけでコピー - ToolDock</title>
+<meta name="description" content="泣く顔文字と絵文字を、しょんぼりから大泣きまで順にまとめました。(´・ω・｀) (´；ω；｀) ｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡ (T_T) orz など、押すだけでコピーできます。うれし泣きや、泣き顔を自分で作るメーカーとガチャつき。">
+<link rel="canonical" href="https://tooldock.github.io/kaomoji-naku/">
+
+<!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="泣く顔文字 (´；ω；｀) と絵文字 😭💧｜押すだけでコピー | ToolDock">
+<meta property="og:description" content="泣く顔文字と絵文字を、しょんぼりから大泣きまで順にまとめました。(´・ω・｀) (´；ω；｀) ｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡ (T_T) orz など、押すだけでコピーできます。うれし泣きや、泣き顔を自分で作るメーカーとガチャつき。">
+<meta property="og:url" content="https://tooldock.github.io/kaomoji-naku/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/kaomoji-naku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /OGP -->
+<script> const CURRENT_TOOL = "kaomoji-naku"; </script>
+<script src="/js/tool-data.js"></script>
+<script src="/js/head.js"></script>
+<script src="/js/analytics.js"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8349615939902537" crossorigin="anonymous"></script>
+
+
+<style>
+body{ margin:0; padding:20px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+.container{ max-width:900px; margin:0 auto; background:var(--surface); --pad:28px; padding:var(--pad); border:1px solid var(--line); }
+.container + .container{ margin-top:16px; }
+[hidden]{ display:none !important; }
+.f label, .f .label{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.f input[type="number"], .f input[type="text"], .f select, .f textarea{ font:inherit; font-size:16px; padding:7px 9px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; box-sizing:border-box; }
+.btn{ padding:10px 22px; border:0; border-radius:var(--r-ctl); background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.sub{ background:#fff; color:var(--ink); border:1px solid var(--line-input); }
+.quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.quick button{ padding:4px 10px; border:1px solid var(--line-input); border-radius:99px; background:#fff; font:inherit; font-size:.85rem; cursor:pointer; }
+.result{ margin:18px 0 0; padding:16px; border:2px solid var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); }
+.big{ font-size:1.6rem; font-weight:800; margin:2px 0 6px; line-height:1.4; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
+.stat{ background:#fff; border:1px solid var(--line); padding:8px 10px; }
+.stat .k{ display:block; font-size:.8rem; font-weight:700; color:#5c6470; }
+.stat .v{ display:block; font-size:1.25rem; font-weight:800; }
+.note{ font-size:.85rem; color:#5c6470; }
+.table-scroll{ overflow-x:auto; }
+.tool-article table, table.plain{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 14px; }
+.tool-article th, .tool-article td, table.plain th, table.plain td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+.tool-article th, table.plain th{ background:var(--surface-2, #f4f4f2); }
+td.num{ text-align:right; white-space:nowrap; }
+@media (max-width:600px){ body{ padding:12px; } .container{ --pad:16px; } .big{ font-size:1.3rem; } }
+
+.jump{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.jump a{ padding:7px 12px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); text-decoration:none; font-size:.9rem; font-weight:700; }
+#q{ width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line-input); border-radius:var(--r-ctl); background:#fff; }
+.lv{ margin:20px 0 0; scroll-margin-top:70px; }
+.lv h2, #recent h2, .mk h2{ font-size:1.12rem; margin:0 0 2px; padding:0 0 0 10px; border:0; border-left:5px solid var(--lc, var(--c)); background:none; line-height:1.5; }
+.lv p.d{ margin:0 0 8px; font-size:.88rem; color:#5c6470; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+button.k{ min-height:46px; max-width:100%; padding:8px 13px; border:1px solid var(--line-input); border-radius:10px; background:#fff; color:#1b1f24; font:inherit; font-size:1.06rem; line-height:1.35; cursor:pointer; overflow-wrap:anywhere; }
+button.k:hover{ border-color:var(--c); } button.k:active{ background:color-mix(in srgb, var(--c) 14%, #fff); }
+.more{ display:block; margin:10px 0 0; padding:9px 16px; border:1px solid var(--line-input); border-radius:99px; background:#fff; color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+.emo button.k{ font-size:1.7rem; min-width:58px; padding:6px 8px 5px; line-height:1.2; }
+.emo button.k small{ display:block; font-size:.72rem; line-height:1.3; color:#3f4752; }
+#recent{ margin:14px 0 0; } #hit{ margin-top:14px; }
+.mk{ margin:26px 0 0; padding:16px; border:2px solid var(--c); border-radius:10px; scroll-margin-top:70px; }
+#made{ margin:12px 0; padding:18px 8px; background:#fff; border:1px solid var(--line); text-align:center; font-size:clamp(1.5rem, 7vw, 2.4rem); line-height:1.4; overflow-wrap:anywhere; }
+.mkb{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .mkb .btn{ padding:13px 6px; }
+.prow{ margin:12px 0 0; } .pn{ display:block; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+.ps{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; }
+.ps button{ flex:none; min-width:46px; min-height:42px; padding:4px 10px; border:1px solid var(--line-input); border-radius:8px; background:#fff; color:#1b1f24; font:inherit; font-size:1rem; white-space:pre; cursor:pointer; }
+.ps button[aria-pressed="true"]{ border-color:var(--c); background:var(--c); color:#fff; }
+#toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); z-index:9999; max-width:88vw; padding:11px 18px; border-radius:10px; background:#1b1f24; color:#fff; font-weight:700; text-align:center; overflow-wrap:anywhere; }
+.hoka{ margin-top:24px; } .hoka b{ display:block; margin-bottom:8px; }
+.tool-article td.f{ white-space:nowrap; font-size:1.05rem; }
+
+</style>
+</head>
+
+<body>
+<!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=work">業務</a> <span class="bc-sep">›</span> <span>泣く顔文字・絵文字</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "業務", "item": "https://tooldock.github.io/category/?cat=work"}, {"@type": "ListItem", "position": 3, "name": "泣く顔文字・絵文字", "item": "https://tooldock.github.io/kaomoji-naku/"}]}</script>
+<!-- /BREADCRUMB -->
+
+<div class="container">
+<div class="td-banner">
+    <h1><span class="nb">泣く顔文字と絵文字</span></h1>
+    <p>押すだけでコピーできます。上から順に、涙が多くなっていきます。</p>
+</div>
+<nav class="jump" aria-label="ページの中の移動"><a href="#lv1">しょんぼり</a><a href="#lv2">うるうる</a><a href="#lv3">しくしく</a><a href="#lv4">大泣き</a><a href="#lv5">がっくり・うれし泣き</a><a href="#emo">絵文字</a><a href="#tsukuru">作る・ガチャ</a></nav>
+<input type="search" id="q" placeholder="言葉や記号で探す（しくしく、うわーん、T など）" aria-label="顔文字を探す" autocomplete="off">
+<section id="recent" hidden><h2>最近コピーしたもの</h2><div class="chips" id="recentList" style="margin-top:8px"></div></section>
+<section id="hit" hidden><p class="note" id="hitNote"></p><div class="chips" id="hitList"></div><button type="button" class="more" id="hitMore" hidden>もっと見る</button></section>
+<div id="levels">
+<section class="lv" id="lv1" data-lv="1" style="--lc:#7a8fa8"><h2>しょんぼり</h2><p class="d">泣くほどではないけれど、落ちこんでいるとき。</p>
+<div class="chips"><button type="button" class="k">(´・ω・｀)</button><button type="button" class="k">(´-ω-｀)</button><button type="button" class="k">(´ . .̫ . `)</button><button type="button" class="k">(´·_·`)</button><button type="button" class="k">(｡•́︿•̀｡)</button><button type="button" class="k">(◞‸◟)</button><button type="button" class="k">(._.)</button><button type="button" class="k">(´･_･`)</button><button type="button" class="k">(´ー｀)</button><button type="button" class="k">( ´･ω･)</button><button type="button" class="k">(∩´﹏`∩)</button><button type="button" class="k">(。-_-。)</button><button type="button" class="k">(´・ω・｀)ｼｮﾎﾞｰﾝ</button><button type="button" class="k">|ω・｀)</button></div></section>
+<section class="lv" id="lv2" data-lv="2" style="--lc:#3f8fd0"><h2>うるうる</h2><p class="d">泣きそうなとき、心を動かされたとき。</p>
+<div class="chips"><button type="button" class="k">(；ω；)</button><button type="button" class="k">(´；ω；｀)</button><button type="button" class="k">(；_；)</button><button type="button" class="k">(っ◞‸◟c)</button><button type="button" class="k">(｡ŏ﹏ŏ)</button><button type="button" class="k">(ᵕ̣̣̣̣̣̣﹏ᵕ̣̣̣̣̣̣)</button><button type="button" class="k">( ；∀；)</button><button type="button" class="k">( ´•̥̥̥ω•̥̥̥` )</button><button type="button" class="k">(｡•́ - •̀｡)</button><button type="button" class="k">(ó﹏ò｡)</button><button type="button" class="k">(´；ω；｀)ｳｯ</button><button type="button" class="k">(；；)</button><button type="button" class="k">( •̥ ˍ •̥ )</button><button type="button" class="k">(TωT)</button></div></section>
+<section class="lv" id="lv3" data-lv="3" style="--lc:#2468b8"><h2>しくしく</h2><p class="d">涙がこぼれているとき。</p>
+<div class="chips"><button type="button" class="k">(T_T)</button><button type="button" class="k">(ToT)</button><button type="button" class="k">(ノ_&lt;。)</button><button type="button" class="k">(ﾉД`)</button><button type="button" class="k">(ノД`)・゜・。</button><button type="button" class="k">(;_;)</button><button type="button" class="k">(つд⊂)</button><button type="button" class="k">(´Д⊂ヽ</button><button type="button" class="k">(╥﹏╥)</button><button type="button" class="k">(ಥ﹏ಥ)</button><button type="button" class="k">(っ˘̩╭╮˘̩)っ</button><button type="button" class="k">(TдT)</button><button type="button" class="k">(ﾉД`)ｼｸｼｸ</button><button type="button" class="k">( p_q)</button></div></section>
+<section class="lv" id="lv4" data-lv="4" style="--lc:#173f8a"><h2>大泣き</h2><p class="d">がまんできずに声をあげて泣くとき。</p>
+<div class="chips"><button type="button" class="k">｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡</button><button type="button" class="k">｡･ﾟ･(ﾉД`)･ﾟ･｡</button><button type="button" class="k">。゜(゜´Д｀゜)゜。</button><button type="button" class="k">ヽ(;▽;)ノ</button><button type="button" class="k">。･ﾟﾟ･(&gt;д&lt;)･ﾟﾟ･。</button><button type="button" class="k">｡ﾟ(ﾟ´ω`ﾟ)ﾟ｡</button><button type="button" class="k">(｡&gt;﹏&lt;｡)</button><button type="button" class="k">ヽ(´□｀。)ﾉ</button><button type="button" class="k">。:ﾟ(｡ﾉω＼｡)ﾟ･｡</button><button type="button" class="k">(இ﹏இ`｡)</button><button type="button" class="k">･ﾟ･(｡&gt;ω&lt;｡)･ﾟ･</button><button type="button" class="k">ｳﾜｧｧ-----｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡</button><button type="button" class="k">(┳◇┳)</button><button type="button" class="k">(；Д；)</button></div></section>
+<section class="lv" id="lv5" data-lv="5" style="--lc:#6b4fa0"><h2>がっくり・うれし泣き</h2><p class="d">ひざをつくほどのショックと、うれしくて泣くとき。</p>
+<div class="chips"><button type="button" class="k">orz</button><button type="button" class="k">OTZ</button><button type="button" class="k">_|￣|○</button><button type="button" class="k">○|￣|＿</button><button type="button" class="k">＿ﾉ乙(､ﾝ､)_</button><button type="button" class="k">_(:3 」∠)_</button><button type="button" class="k">(´；ω；`)b</button><button type="button" class="k">(ﾉ∀｀)ﾅｲﾀ</button><button type="button" class="k">(*´∀｀*)ﾎﾛﾘ</button><button type="button" class="k">(´；∀；｀)</button><button type="button" class="k">｡ﾟ( ﾟ^∀^ﾟ)ﾟ｡</button><button type="button" class="k">ヽ(;∀;)ノ</button></div></section>
+<section class="lv" id="motto" data-lv="0"><h2>もっとたくさん見る</h2><p class="d">よく使われている順です。</p>
+<div class="chips"><button type="button" class="k">(¯―¯٥)</button><button type="button" class="k">(´ー`)</button><button type="button" class="k">(/_;)</button><button type="button" class="k">(´°̥̥̥̥̥̥̥̥ω°̥̥̥̥̥̥̥̥｀)</button><button type="button" class="k">(;_;)/~~~</button><button type="button" class="k">(:_;)</button><button type="button" class="k">(;_:)</button><button type="button" class="k">(;_;</button><button type="button" class="k">｡･ﾟ･(ﾉ∀`)･ﾟ･｡</button><button type="button" class="k">(;O;)</button><button type="button" class="k">(TT)</button><button type="button" class="k">(๑´•.̫ • `๑)</button><button type="button" class="k">(＞﹏＜)</button><button type="button" class="k">(´-ω-`)</button><button type="button" class="k">(+o+)</button><button type="button" class="k">ヽ(´д｀;)ノ</button><button type="button" class="k">(ｉДｉ)</button><button type="button" class="k">( ・_;)( ;_;)( ；_；)（＞0＜）ワーン</button><button type="button" class="k">(´ι _`)</button><button type="button" class="k">(´ﾟдﾟ`)</button><button type="button" class="k">(ノ_・。)</button><button type="button" class="k">(º﹃º)</button><button type="button" class="k">（・_；）</button><button type="button" class="k">（；_・）</button></div><button type="button" class="more">もっと見る（全部で3,100個）</button></section>
+<section class="lv emo" id="emo"><h2>泣くの絵文字</h2><p class="d">下の言葉は、ふだんの使われ方です。</p><div class="chips"><button type="button" class="k" data-t="😢">😢<small>涙ぽろり</small></button><button type="button" class="k" data-t="😭">😭<small>大泣き</small></button><button type="button" class="k" data-t="🥺">🥺<small>うるうる</small></button><button type="button" class="k" data-t="🥹">🥹<small>涙をこらえる</small></button><button type="button" class="k" data-t="😿">😿<small>泣き猫</small></button><button type="button" class="k" data-t="😥">😥<small>ほっと半泣き</small></button><button type="button" class="k" data-t="😞">😞<small>がっかり</small></button><button type="button" class="k" data-t="😔">😔<small>しょんぼり</small></button><button type="button" class="k" data-t="😟">😟<small>心配</small></button><button type="button" class="k" data-t="🙁">🙁<small>かなしい</small></button><button type="button" class="k" data-t="☹️">☹️<small>とても悲しい</small></button><button type="button" class="k" data-t="😣">😣<small>がまん</small></button><button type="button" class="k" data-t="😖">😖<small>つらい</small></button><button type="button" class="k" data-t="😫">😫<small>もうだめ</small></button><button type="button" class="k" data-t="😩">😩<small>へとへと</small></button><button type="button" class="k" data-t="🥲">🥲<small>笑って泣く</small></button><button type="button" class="k" data-t="😂">😂<small>泣き笑い</small></button><button type="button" class="k" data-t="💧">💧<small>しずく</small></button><button type="button" class="k" data-t="💦">💦<small>あせ・涙</small></button><button type="button" class="k" data-t="🫗">🫗<small>こぼれる</small></button><button type="button" class="k" data-t="💔">💔<small>失恋</small></button><button type="button" class="k" data-t="🌧️">🌧️<small>雨</small></button><button type="button" class="k" data-t="☔">☔<small>どしゃ降り</small></button><button type="button" class="k" data-t="🧻">🧻<small>ティッシュがわり</small></button><button type="button" class="k" data-t="🥀">🥀<small>しおれる</small></button></div></section>
+<section class="lv" id="kumi"><h2>絵文字の組み合わせ</h2><p class="d">2つ3つ並べると、気持ちがはっきり伝わります。</p><div class="chips"><button type="button" class="k">😭💦</button><button type="button" class="k">😢💧</button><button type="button" class="k">🥺💧</button><button type="button" class="k">😭😭😭</button><button type="button" class="k">😭🙏</button><button type="button" class="k">😢💔</button><button type="button" class="k">😿💧</button><button type="button" class="k">🥹💕</button><button type="button" class="k">😭👏</button><button type="button" class="k">😂💦</button><button type="button" class="k">🌧️😢🌧️</button><button type="button" class="k">😭➡️🍫➡️😊</button><button type="button" class="k">💔😭💔</button><button type="button" class="k">🥲👍</button><button type="button" class="k">😢🧻</button><button type="button" class="k">😭🎉</button></div></section>
+<section class="lv" id="kigou"><h2>涙に使う記号と言葉</h2><p class="d">顔文字の前やうしろに足すと、涙が増えて見えます。</p><div class="chips"><button type="button" class="k">；</button><button type="button" class="k">；；</button><button type="button" class="k">T</button><button type="button" class="k">TT</button><button type="button" class="k">。゜゜</button><button type="button" class="k">･ﾟ･｡</button><button type="button" class="k">ﾟ｡</button><button type="button" class="k">💧</button><button type="button" class="k">💦</button><button type="button" class="k">･:*:･ﾟ</button><button type="button" class="k">(泣)</button><button type="button" class="k">(涙)</button><button type="button" class="k">ｼｸｼｸ</button><button type="button" class="k">ｸﾞｽﾝ</button><button type="button" class="k">ﾎﾛﾘ</button><button type="button" class="k">ｳﾙｳﾙ</button><button type="button" class="k">ｳﾜｰﾝ</button><button type="button" class="k">ｼｮﾎﾞｰﾝ</button></div></section>
+</div>
+<section class="mk" id="tsukuru"><h2>泣くの顔文字を作る</h2>
+<div id="made" aria-live="polite"></div>
+<div class="mkb"><button type="button" class="btn sub" id="gacha">ガチャを回す</button><button type="button" class="btn" id="copyMade">コピー</button></div>
+<div id="parts"></div></section>
+<nav class="hoka" aria-label="ほかの気持ち"><b>ほかの気持ちの顔文字</b><div class="jump"><a href="/kaomoji-okoru/">怒り (# ﾟДﾟ)</a><a href="/kaomoji-warau/">笑う (≧▽≦)</a><a href="/kaomoji-yorokobu/">喜ぶ ヽ(´▽｀)ノ</a><a href="/kaomoji-odoroku/">驚く Σ(ﾟДﾟ)</a><a href="/kaomoji-ayamaru/">謝る・お願い m(_ _)m</a><a href="/kaomoji-tereru/">照れる・好き (*´ω｀*)</a><a href="/kaomoji-nemui/">疲れた・眠い (´-ω-｀)</a><a href="/kaomoji/">顔文字メーカー</a></div></nav>
+<div id="toast" role="status" hidden></div>
+</div>
+
+<article class="tool-article">
+<h2>誤解されやすい涙の絵文字と顔文字</h2>
+<p>泣き顔は「悲しい」だけでなく「うれしい」「笑いすぎた」にも使われます。</p>
+<div class="table-scroll"><table><thead><tr><th>文字</th><th>気をつけること</th></tr></thead><tbody>
+<tr><td class="f">😭</td><td>大泣きの顔ですが、英語圏の若い人のあいだでは「笑いすぎて涙が出る」「好きすぎる」の意味でもよく使われます</td></tr>
+<tr><td class="f">😂</td><td>笑いすぎて涙が出ている顔です。悲しい話への返事に使うと、笑っているように見えます</td></tr>
+<tr><td class="f">😪</td><td>涙に見えますが鼻ちょうちんで、「眠い」の絵文字です。悲しいときは😢を選んでください</td></tr>
+<tr><td class="f">🥲</td><td>笑いながら涙をこぼす顔です。「うれしいけど複雑」「笑うしかない」ときに向いています</td></tr>
+<tr><td class="f">😥</td><td>汗にも涙にも見えます。文字コードでの名前は「悲しいけれどほっとした顔」です</td></tr>
+<tr><td class="f">orz</td><td>ひざと手をついてうなだれた人の形です。「o」が頭、「r」が腕と体、「z」が足にあたります</td></tr>
+</tbody></table></div>
+<h2>泣く顔文字の作り方</h2>
+<ul>
+<li><strong>涙の目</strong>：「；」「T」「ಥ」は、目から下へ涙が流れて見える文字です。「；」がいちばんやわらかい泣き方になります</li>
+<li><strong>まゆ毛</strong>：「´」を左に、「｀」を右に置くと、まゆ毛が下がって困った顔になります。逆にすると怒った顔になるので注意してください</li>
+<li><strong>口</strong>：「ω」はこらえる口、「﹏」はふるえる口、「Д」は大声で泣く口です</li>
+<li><strong>飛び散る涙</strong>：「｡ﾟ」と「ﾟ｡」で顔をはさむと、涙が飛び散る大泣きになります</li>
+</ul>
+<h2>よくある質問</h2>
+<p><strong>Q. うれし泣きにはどれがいいですか？</strong><br>
+A. 笑った口の (´；∀；｀) や ヽ(;∀;)ノ が向いています。絵文字なら🥹や🥲が「うれしくて涙が出そう」に見えます。</p>
+<p><strong>Q. (´・ω・｀) は何と読みますか？</strong><br>
+A. 「しょぼーん」と呼ばれ、しょんぼりした気持ちを表す昔からの顔文字です。</p>
+<p><strong>Q. コピーした顔文字はどこで使えますか？</strong><br>
+A. LINE・X・Instagram・メールなど、文字を入力できる所ならどこでも貼り付けられます。</p>
+<p><strong>Q. 四角や空白になる顔文字があるのはなぜですか？</strong><br>
+A. 見る人の端末に、その文字の形が入っていないからです。外国の文字を使った顔文字に多いので、相手に送るなら昔からある形を選ぶと安心です。</p>
+<h2>このページの顔文字について</h2>
+<p class="note">「もっと見る」で出る顔文字は、次の公開データから選び、気持ちや強さで分け直したものです。Kaomoji data from <a href="https://fontvibe.ai/tools/kaomoji" rel="nofollow">FontVibe</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a>)／Mozc（Copyright 2010-2018, Google Inc. BSD 3-Clause License）</p>
+</article>
+
+<script>
+"use strict";
+window.KAO = {"mood": "naku", "parts": {"me": {"name": "目", "list": [["；", "；"], ["T", "T"], ["´；", "；｀"], ["´・", "・｀"], ["ಥ", "ಥ"], ["╥", "╥"], ["´", "｀"], ["｡•́", "•̀｡"], [">", "\u003c"], ["ó", "ò"], ["┳", "┳"], ["இ", "இ"], ["○", "○"], ["ﾟ´", "｀ﾟ"]]}, "kuchi": {"name": "口", "list": ["ω", "_", "Д", "﹏", "∀", "o", "д", "□", "︿", "ˍ", "◇", "ェ", "ヘ"]}, "hoho": {"name": "ほっぺ・汗", "nashi": 0.35, "list": [["", ""], ["*", "*"], ["*", ""], ["", "*"], ["๑", "๑"], ["〃", "〃"], ["｡", "｡"], ["✿", ""], ["；", ""], ["", "；"], ["○", "○"]]}, "rin": {"name": "輪かく", "nashi": 0.65, "list": [["(", ")"], ["（", "）"], ["ʕ", "ʔ"], ["[", "]"], ["|", "|"], ["\u003c(", ")>"], ["༼", "༽"], ["川", "川"], ["꒰", "꒱"]]}, "te": {"name": "手", "nashi": 0.3, "list": [["", ""], ["ヽ", "ノ"], ["っ", "c"], ["", "ﾉ"], ["｡ﾟ", "ﾟ｡"], ["･ﾟ･", "･ﾟ･"], ["つ", "⊂"], ["", "ゞ"], ["∩", "∩"], ["", "b"]]}, "ato": {"name": "うしろに足す", "nashi": 0.45, "list": ["", "ｼｸｼｸ", "ｳｯ", "ｸﾞｽﾝ", "ｳﾜｰﾝ", "ﾎﾛﾘ", "💧", "💦", "･ﾟ･｡", "…", "。゜゜", "ｼｮﾎﾞｰﾝ"]}}};
+</script>
+
+<script src="/kaomoji/kao.js?v=2"></script>
+<div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/todolist/" class="related-tool-card"><h3>Todoリスト</h3><p>期限と優先度をつけてやることを管理できるTodoリスト。登録不要で使えます。</p></a>
+<a href="/genkoyosi/" class="related-tool-card"><h3>原稿用紙エディタ（Web原稿用紙）</h3><p>原稿用紙のマスに直接書けるエディタ。縦書き・横書きに対応し、字下げや句読点の処理は自動。印刷のほか、PDF・画像で保存もできます。</p></a>
+<a href="/timer/" class="related-tool-card"><h3>Webタイマー・ストップウォッチ</h3><p>1分・3分・5分などをワンタッチで測れるタイマーとストップウォッチ。</p></a>
+<a href="/makejson/" class="related-tool-card"><h3>JSON成形・圧縮ツール</h3><p>JSONの整形・圧縮・検証ができるツール。エラー箇所も分かります。</p></a>
+<a href="/mosaic/" class="related-tool-card"><h3>画像モザイク加工（なぞって隠す）</h3><p>写真やスクリーンショットの隠したい所を、なぞるだけでモザイク・ぼかし・塗りつぶしに。画像はサーバーに送りません。</p></a>
+<a href="/img2pdf/" class="related-tool-card"><h3>画像をPDFに変換（JPEG・PNG・HEIC）</h3><p>JPEG・PNG・HEIC（iPhoneの写真）を1つのPDFにまとめる。並べ替え・回転・用紙と画質を選べ、画像はサーバーに送りません。</p></a>
+<a href="/pdf2img/" class="related-tool-card"><h3>PDFを画像に変換（JPEG・PNG）</h3><p>PDFをページごとにJPEG・PNGの画像に。解像度を選べ、全ページをzipでまとめて保存。PDFはサーバーに送りません。</p></a>
+<a href="/seiki/" class="related-tool-card"><h3>正規表現テスター</h3><p>正規表現（Regex）のマッチ箇所をリアルタイムでハイライト表示して確認できるツール。</p></a>
+<a href="/qr/" class="related-tool-card"><h3>QRコード作成ツール</h3><p>URL・Wi-Fi・メール・電話・連絡先などのQRコードを作成。PNGとSVGで保存できます。</p></a>
+<a href="/kaomoji/" class="related-tool-card"><h3>顔文字メーカー</h3><p>目・口・手を選んで自分だけの顔文字を作れます。ガチャ、気持ち別の一覧、絵文字と記号もぜんぶ。</p></a>
+<a href="/kaomoji-warau/" class="related-tool-card"><h3>笑う顔文字・絵文字</h3><p>にっこりから大爆笑、にやりまで、笑う顔文字と絵文字を順番に。押すだけでコピー。</p></a>
+<a href="/kaomoji-yorokobu/" class="related-tool-card"><h3>喜ぶ顔文字・絵文字</h3><p>うれしい・やったー・バンザイ・お祝いの顔文字と絵文字を順番に。押すだけでコピー。</p></a>
+<a href="/kaomoji-odoroku/" class="related-tool-card"><h3>驚く顔文字・絵文字</h3><p>えっ？からびっくり仰天、ガーンまで、驚く顔文字と絵文字を順番に。押すだけでコピー。</p></a>
+<a href="/kaomoji-ayamaru/" class="related-tool-card"><h3>謝る・お願いの顔文字・絵文字</h3><p>ごめんね・土下座・お願い・お礼のお辞儀の顔文字と絵文字。押すだけでコピー。</p></a>
+<a href="/kaomoji-tereru/" class="related-tool-card"><h3>照れる・好きの顔文字・絵文字</h3><p>てれてれ・もじもじ・大好き・ハグの顔文字と絵文字。押すだけでコピー。</p></a>
+<a href="/kaomoji-nemui/" class="related-tool-card"><h3>疲れた・眠い顔文字・絵文字</h3><p>疲れた・力つきた・眠い・おやすみ・お疲れさまの顔文字と絵文字。押すだけでコピー。</p></a>
+<a href="/kaomoji-okoru/" class="related-tool-card"><h3>怒りの顔文字・絵文字</h3><p>ちょっとムッから激怒・ちゃぶ台返しまで、怒りの顔文字と絵文字を強さ順に。押すだけでコピー。</p></a>
+<a href="/counter/" class="related-tool-card"><h3>文字数カウント</h3><p>原稿用紙換算・全角半角の内訳・X(Twitter)の文字数まで数えられる文字数カウンター。</p></a>
+<a href="/ai-checker/" class="related-tool-card"><h3>『AIっぽさ』チェッカー</h3><p>AIで書いた文章のAIっぽさを％で表示。AIっぽい言い回し・文末の繰り返し・読点の多さなどに印を付け、直し方を示します。</p></a>
+</div>
+</section>
+<!-- /RELATED --></div>
+<script src="/js/related.js"></script>
+
+</body>
+</html>
