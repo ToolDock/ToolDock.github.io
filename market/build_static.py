@@ -376,10 +376,12 @@ def sentiment_payload(fg, vix):
 # ── 組み立て ────────────────────────────────────────────────
 def build_payload(today=None):
     today = today or date.today()
-    this_year, last_year = today.year, today.year - 1
-
     # 円建てS&P500。去年ぶんもドローダウンの比較用に要る
-    series, spx_source = um.yen_spx_series(date(last_year, 1, 1))
+    series, spx_source = um.yen_spx_series(date(today.year - 2, 1, 1))
+    # 「年初来」の年は、今日の日付ではなくデータの日付で決める。元日から最初の取引が終わるまでは
+    # 新しい年のデータが1日も無く、更新が止まっていた（2027-01-01）。1日だけでは線が引けないので、2日たまったら年を替える
+    this_year = series[-2][0].year if len(series) >= 2 else today.year
+    last_year = this_year - 1
     stats = um.ytd_stats(series, this_year)
     fg = um.load_fear_greed()
 
