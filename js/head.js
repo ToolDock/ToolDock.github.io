@@ -446,14 +446,14 @@ document.addEventListener("DOMContentLoaded", () => {
    番号を変えるとブラウザは別のURLとして扱うので、
    期限を待たずに新しい版を取りに行く。
 
-   番号が効くのは、下の7本だけ。
+   番号が効くのは、下の一覧のファイルだけ。
    HTMLから直に読んでいる analytics.js / tool-data.js / related.js と、
    head.js 自身には効かない。そちらは従来どおり最大10分かかる
    （全HTMLを書き換えることになるので、割に合わない）
 ========================= */
 
 {
-  const PARTS_VERSION = 60;
+  const PARTS_VERSION = 61;
 
   const parts = [
     "/js/sidebar.js",
@@ -462,7 +462,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "/js/header.js",
     "/js/footer.js",
     "/js/share.js",
-    "/js/suggest.js"
+    "/js/suggest.js",
+    "/js/mytools.js"
   ];
 
   for (const src of parts) {
