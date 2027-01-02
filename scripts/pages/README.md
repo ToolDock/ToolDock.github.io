@@ -31,6 +31,7 @@
 | p_nenga.py | /nenga-kuji/ |
 | p_nobi.py | /mylife-nobi/ |
 | p_nokori.py | /nokori/ |
+| p_kuji.py | /draft-kuji/（画像は scripts/kuji/ で作る） |
 | p_odds.py | /odds/ |
 | p_otoshi.py | /otoshidama/ |
 | p_tanabata.py | /eikan-tanabata/ |

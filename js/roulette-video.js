@@ -5,9 +5,11 @@
    MP4 を作れないブラウザでは、GIFアニメにする。
 
    rec = { path: [[秒, 角度], …], paint(ctx, 角度), indexAt(角度), name, color, title, sound, tick }
+   ルーレット以外（/draft-kuji/）は rec = { size: [幅, 高さ], total: 秒, draw(ctx, 秒), file } を渡す（音なし）。
    make(rec, 進み具合を受け取る関数) → { blob, name, kind: "video" | "gif" } */
 
-const W = 720, H = 880, FPS = 30;
+let W = 720, H = 880;
+const FPS = 30;
 const LEAD = 8, HOLD = 2.2;                 /* 回っているところは最後の8秒だけ使い、結果を2.2秒見せる */
 const RATE = 48000;
 const FONT = "'Noto Sans JP','Hiragino Sans',sans-serif";
@@ -47,6 +49,7 @@ function lines(c, text, room) {
 
 function drawFrame(c, rec, tl, t) {
     c.setTransform(1, 0, 0, 1, 0, 0);
+    if (rec.draw) return rec.draw(c, Math.min(t, tl.total));
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
 
     /* 盤面（400×400で描くものを、640×640に） */
@@ -163,7 +166,7 @@ async function makeVideo(rec, tl, cfg, progress, useSound) {
         if (aud) await aud.flush();
         if (bad) throw bad;
         mux.finalize();
-        return { blob: new Blob([target.buffer], { type: "video/mp4" }), name: "roulette.mp4", kind: "video", sound: !!ac };
+        return { blob: new Blob([target.buffer], { type: "video/mp4" }), name: (rec.file || "roulette") + ".mp4", kind: "video", sound: !!ac };
     } finally {
         for (const x of [enc, aud]) if (x && x.state !== "closed") x.close();
     }
@@ -184,12 +187,13 @@ async function makeGif(rec, tl, progress) {
         if (i % 3 === 0) { progress(i / n); await pause(0); }
     }
     gif.finish();
-    return { blob: new Blob([gif.bytes()], { type: "image/gif" }), name: "roulette.gif", kind: "gif", sound: false };
+    return { blob: new Blob([gif.bytes()], { type: "image/gif" }), name: (rec.file || "roulette") + ".gif", kind: "gif", sound: false };
 }
 
 export async function make(rec, progress, codecs) {
-    const tl = timeline(rec);
-    if (document.fonts) await document.fonts.load(`800 40px ${FONT}`, rec.title + rec.name + "結果ToolDock").catch(() => { });
+    [W, H] = rec.size || [720, 880];
+    const tl = rec.draw ? { spin: rec.total - HOLD, total: rec.total } : timeline(rec);
+    if (document.fonts && !rec.draw) await document.fonts.load(`800 40px ${FONT}`, rec.title + rec.name + "結果ToolDock").catch(() => { });
     const cfg = await videoConfig(codecs || ["avc1.640028", "avc1.4d0028", "avc1.42e01f", "avc1.42001f"]);
     if (cfg) {
         try { return await makeVideo(rec, tl, cfg, progress, rec.sound); }
