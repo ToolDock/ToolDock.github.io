@@ -118,6 +118,14 @@ SNSとGoogleが最初に読むHTMLに、OGP・パンくず・「同じカテゴ�
 - 見る人がよく使うページを登録し、どのページでもヘッダー右の「★ マイツール」から開ける。中身は `js/mytools.js`、登録はそのブラウザの localStorage（`td-mytools`、`{u: URL}` の並び。選手の個別ページ・ブログの記事なども登録できる）
 - 直したら `js/head.js` の `PARTS_VERSION` と、head.js の無い4ページ（トップ・about・contact・privacy）の `mytools.js?v=` を上げる。ツールのURLを変えると登録が切れるので、変えるときは読みかえを足す
 
+## ドラフト抽選シミュレーター（/draft-kuji/、2027-01 作った）
+
+- ページは `scripts/pages/p_kuji.py`。箱・封筒・紙の画像はBlenderで作ったもの（`scripts/kuji/`：scene.py が場面、hanko.js が当たりの文字、render.sh が全部を撮る手順。撮ったあと webp にして `draft-kuji/img/` へ）
+- 「みんなでくじ引き」の自由な文字は白紙の画像に重ねて描く。紙の角度とカメラの位置は scene.py と同じ数字をページにも書いてあるので、scene.py を変えたら両方直す
+- 文字は白の明朝体（Shippori Mincho B1）だけ。赤・黄・太い縁取りは使わない（持ち主）
+- 動画は `js/roulette-video.js` をルーレットと共用（直したら両方で確かめる）
+- 検索が集まるのは10月のドラフト会議の前後。見送った案：過去の競合の再現・順位予想メーカー
+
 ## お知らせ（最近の更新）
 
 ツールを公開したり、目に見えるアップデート・不具合の修正をしたりしたら、`js/tool-data.js` の

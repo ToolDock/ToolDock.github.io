@@ -9,6 +9,7 @@ https://tooldock.github.io/contact/
 https://tooldock.github.io/counter/
 https://tooldock.github.io/crystal-banno/
 https://tooldock.github.io/crystal/
+https://tooldock.github.io/draft-kuji/
 https://tooldock.github.io/draft/
 https://tooldock.github.io/ehou/
 https://tooldock.github.io/eikan-kintoku-hon/
