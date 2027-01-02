@@ -9,15 +9,15 @@ T = [("阪神", "阪神", "#ffe100", "#111"), ("DeNA", "横浜DeNA", "#0068b7", 
 CSS = '''
 .lb{ display:block; font-weight:700; margin:16px 0 6px; } .lb:first-of-type{ margin-top:0; }
 .teams{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-.teams button{ min-height:46px; padding:4px 2px; border:2px solid #c9c6bd; border-radius:6px; background:#fff; color:#1c1d1f; font:inherit; font-size:.86rem; font-weight:700; line-height:1.2; cursor:pointer; }
+.teams button{ min-height:46px; padding:4px 0; white-space:nowrap; letter-spacing:-.02em; border:2px solid #c9c6bd; border-radius:6px; background:#fff; color:#1c1d1f; font:inherit; font-size:clamp(.68rem, 3.2vw, .9rem); font-weight:700; line-height:1.2; cursor:pointer; }
 .teams button[aria-pressed="true"]{ background:var(--tc); color:var(--tt); border-color:var(--tc); }
 .teams button:disabled{ opacity:.28; cursor:default; }
 .pl{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .pl input{ width:100%; }
 .start{ display:block; width:100%; margin:18px 0 0; padding:16px; border:0; border-radius:8px; background:#0c1b45; color:#fff; font:inherit; font-size:1.15rem; font-weight:700; cursor:pointer; }
 .snd{ display:flex; gap:8px; align-items:center; margin:12px 0 0; font-weight:700; }
 #rec{ margin:14px 0 0; }
-.ph{ width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:50% 56%; display:block; margin:0 0 16px; }
-dialog#st{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
+.ph{ width:100%; height:auto; aspect-ratio:1/1; max-height:60vh; object-fit:cover; object-position:50% 48%; display:block; margin:0 0 16px; }
+dialog#st{ font-family:"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
 .fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
 .fr > canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -27,12 +27,15 @@ dialog#st::backdrop{ background:#05070f; }
 #pile.mine button{ cursor:pointer; } #pile.mine button:hover img, #pile.mine button:focus-visible img{ filter:brightness(1.08) drop-shadow(0 0 10px #ffe9a8); } #pile button:focus-visible{ outline:0; }
 #pile button.gone{ opacity:0; pointer-events:none; }
 .sb{ position:absolute; left:0; right:0; bottom:0; padding:80px 18px calc(30px + env(safe-area-inset-bottom)); background:linear-gradient(#03060f00, #03060fd9 50%); text-align:center; pointer-events:none; }
-#say{ margin:0; min-height:3em; display:flex; align-items:center; justify-content:center; font-size:clamp(1.15rem, 5.2vw, 1.5rem); font-weight:700; line-height:1.5; text-shadow:0 0 4px #000, 0 2px 6px #000; word-break:keep-all; overflow-wrap:anywhere; }
-#hint{ margin:8px 0 0; min-height:1.5em; font-size:.9rem; color:#dbe4f7; }
-#big{ position:absolute; left:0; right:0; top:11%; text-align:center; font-size:clamp(2.2rem, 11.5vw, 3.6rem); font-weight:900; letter-spacing:.03em; text-shadow:0 0 3px #000, 0 4px 14px #000; pointer-events:none; }
-#big.win{ color:#e01525; text-shadow:0 0 1px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 18px #000; }
+#say{ margin:0; min-height:3em; display:flex; align-items:center; justify-content:center; font-size:clamp(1.15rem, 5.1vw, 1.5rem); font-weight:800; line-height:1.7; letter-spacing:.06em; text-shadow:0 1px 8px #000c; word-break:keep-all; overflow-wrap:anywhere; }
+#hint{ margin:8px 0 0; min-height:1.5em; font-size:.92rem; letter-spacing:.06em; color:#fff; opacity:.82; }
+#big{ position:absolute; left:0; right:0; top:10%; text-align:center; color:#fff; font-size:clamp(2.3rem, 12vw, 3.9rem); font-weight:800; line-height:1.2; letter-spacing:.16em; text-indent:.16em; white-space:nowrap; text-shadow:0 2px 24px #000a; pointer-events:none; }
+#big.on{ animation:ukabu 1.4s cubic-bezier(.2,.7,.2,1) both; }
+#big::before, #big::after{ content:""; display:block; width:0; height:1px; margin:0 auto; background:linear-gradient(90deg, #fff0, #fffc, #fff0); } #big.on::before, #big.on::after{ width:72%; } #big.on::before{ margin-bottom:.32em; } #big.on::after{ margin-top:.32em; }
+@keyframes ukabu{ from{ opacity:0; letter-spacing:.5em; text-indent:.5em; filter:blur(8px); } to{ opacity:1; filter:none; } }
+@media (prefers-reduced-motion:reduce){ #big.on{ animation:none; } }
 .ac{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px auto 0; max-width:420px; pointer-events:auto; } .ac[hidden]{ display:none; }
-.ac button{ padding:14px 6px; border:0; border-radius:8px; background:#fff; color:#0c1b45; font:inherit; font-weight:700; cursor:pointer; } .ac button:first-child{ background:#ffe14a; }
+.ac button{ padding:14px 6px; border:0; border-radius:8px; background:#fff; color:#0b1738; font:inherit; font-weight:800; letter-spacing:.08em; cursor:pointer; } .ac button{ border:1px solid #fff; border-radius:2px; } .ac button + button{ background:#0000; color:#fff; }
 #quit{ position:absolute; right:10px; top:calc(8px + env(safe-area-inset-top)); z-index:3; width:44px; height:44px; border:0; border-radius:50%; background:#0008; color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; }
 @media (max-width:360px){ .teams{ grid-template-columns:repeat(3,1fr); } }
 '''
@@ -161,7 +164,7 @@ async function play() {
   $("hint").textContent = "紙を横になぞって、開いてください";
   await pull(op, alive); if (!alive()) return;
   $("hint").textContent = ""; $("say").textContent = "";
-  $("big").textContent = hit ? "交渉権確定" : "ハズレ"; $("big").className = hit ? "win" : "";
+  $("big").textContent = hit ? "交渉権確定" : "ハズレ"; $("big").className = "on";
   if (navigator.vibrate) navigator.vibrate(hit ? [60, 60, 160] : 30);
   const r = S.rec[S.me] || [0, 0]; r[hit ? 0 : 1]++; S.rec[S.me] = r; keep(); form();
   last = { hit, winner, n, img: op[OPEN - 1] };
@@ -195,16 +198,17 @@ $("img").onclick = async () => {
   if (!last) return; const { hit, winner, n, img } = last, W = 1080, H = 1350, k = document.createElement("canvas"); k.width = W; k.height = H; const g = k.getContext("2d");
   const s = W / 600; g.drawImage(img, 0, -(1170 * s - H) * .5, W, 1170 * s);
   let gr = g.createLinearGradient(0, H * .62, 0, H); gr.addColorStop(0, "#03060f00"); gr.addColorStop(.45, "#03060fe0"); g.fillStyle = gr; g.fillRect(0, H * .6, W, H * .4);
-  const F = '"Noto Sans JP", "Hiragino Sans", sans-serif'; g.textAlign = "center"; g.lineJoin = "round";
-  const tx = (t, y, z, col, line, lw) => { do { g.font = `900 ${z}px ${F}`; z -= 2; } while (g.measureText(t).width > W - 90 && z > 20); if (lw) { g.strokeStyle = line; g.lineWidth = lw; g.strokeText(t, W / 2, y); } g.fillStyle = col; g.fillText(t, W / 2, y); };
-  const nm = $("pn").value.trim(), sc = $("ps").value.trim();
-  tx(nm ? `${nm}${sc ? "（" + sc + "）" : ""}　${n}球団競合` : `${n}球団競合の抽選`, 92, 46, "#fff", "#000a", 10);
-  tx(hit ? "交渉権確定" : "ハズレ", 236, 140, hit ? "#e8202a" : "#fff", hit ? "#fff" : "#000c", 22);
-  tx(`抽選の結果、交渉権は${T[winner][1]}が獲得致しました`, H - 190, 44, "#fff"); const r = S.rec[S.me];
-  tx(`${T[S.me][0]}のくじ　通算${r[0]}勝${r[1]}敗`, H - 116, 38, "#ffe14a"); tx("tooldock.github.io/draft-kuji/", H - 46, 28, "#b9c4dd");
+  const F = '"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif', nm = $("pn").value.trim(), sc = $("ps").value.trim(), r = S.rec[S.me];
+  const head = hit ? "交渉権確定" : "ハズレ", L1 = nm ? `${nm}${sc ? "　" + sc : ""}` : "", L2 = `${n}球団競合`, L3 = "抽選の結果、", L4 = `交渉権は${T[winner][1]}が獲得致しました`, L5 = `${T[S.me][0]}のくじ　通算${r[0]}勝${r[1]}敗`;
+  try { await Promise.race([document.fonts.load(`800 60px "Shippori Mincho B1"`, head + L1 + L2 + L3 + L4 + L5), wait(4000)]); } catch (e) { /* 端末の明朝体で描く */ }
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.shadowColor = "#000a"; g.shadowBlur = 24;
+  const tx = (t, y, z, sp, al = 1) => { g.globalAlpha = al; do { g.font = `800 ${z}px ${F}`; if ("letterSpacing" in g) g.letterSpacing = z * sp + "px"; z -= 2; } while (g.measureText(t).width > W - 110 && z > 20); g.fillText(t, W / 2 + z * sp / 2, y); g.globalAlpha = 1; };
+  const ln = (y) => { const q = g.createLinearGradient(160, 0, W - 160, 0); q.addColorStop(0, "#fff0"); q.addColorStop(.5, "#fffd"); q.addColorStop(1, "#fff0"); g.fillStyle = q; g.fillRect(160, y, W - 320, 2); g.fillStyle = "#fff"; };
+  tx(L1 ? L1 + "　" + L2 : L2, 92, 40, .08, .92); ln(128); tx(head, 272, 128, .16); ln(322);
+  tx(L3, H - 262, 42, .1); tx(L4, H - 196, 46, .06); tx(L5, H - 112, 34, .1, .85); tx("tooldock.github.io/draft-kuji/", H - 48, 26, .06, .6);
   k.toBlob((b) => TDSave.save([{ blob: b, name: "draft-kuji.png" }]), "image/png");
 };
 '''
 if __name__ == "__main__":
     import json
-    make("draft-kuji", TITLE, DESC, CSS, BODY, ARTICLE, SCRIPT.replace("__T__", json.dumps([[a, b] for a, b, *_ in T], ensure_ascii=False)), pre_script='\n<script src="/js/save-file.js"></script>')
+    make("draft-kuji", TITLE, DESC, CSS, BODY, ARTICLE, SCRIPT.replace("__T__", json.dumps([[a, b] for a, b, *_ in T], ensure_ascii=False)), head_extra='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap">', pre_script='\n<script src="/js/save-file.js"></script>')
