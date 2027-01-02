@@ -71,7 +71,7 @@ if which=='box':
     area((-.9,-1.1,1.6),(0,0,.2),.5,42,(1,.95,.88));area((1.1,.3,1.0),(0,0,.2),.4,26,(.75,.85,1));area((0,.9,.7),(0,0,.2),.6,18,(.5,.65,1))
     cam((.34,-1.5,.72),(0,0,.17),62,2.2)
 
-def cam2():cam((.0,-.20,.64),(0,.004,0),43,9)
+def cam2():cam((.0,-.20,.64),(0,.004,0),35,9)
 def light2():
     world((.02,.025,.05),.5);area((-.45,.5,.75),(0,0,0),.28,9,(1,.95,.88));area((.6,-.2,.5),(0,0,0),.5,3.2,(.7,.82,1))
 import os
@@ -83,31 +83,31 @@ if which.startswith('seq'):
     A=[176,170,160,147,132,116,100,84,68,52,38,26,16,9]
     for k,a in enumerate(A):
         if kind=='l' and a>=100 and False: continue
-        t=1-a/180;ob=sheet(.28,.2,pm,0,(.07*(1-t)*1.0,0,.002),(0,0,.03),.0005,60,math.radians(a))
+        t=1-a/180;ob=sheet(.28,.17,pm,0,(.07*(1-t)*1.0,0,.002),(0,0,.03),.0005,60,math.radians(a))
         S.render.filepath=f"{out}{k:02d}.png";bpy.ops.render.render(write_still=True);bpy.data.objects.remove(ob)
     sys.exit()
 if which=='take':
     cl=cloth((.012,.03,.12));box('t',(0,0,-.03),(3,3,.06),cl,0);light2();cam2();pe=paper('env');pp=paper('pp',None,(.95,.94,.91))
-    w,h=.156,.222
+    w,h=.156,.19
     box('bk',(0,-.01,.0006),(w,h,.0006),pe,.0002);box('fr',(0,-.01,.0044),(w,h,.0006),pe,.0002)
     for x in(-1,1):box('sd',(x*(w/2-.0004),-.01,.0025),(.0008,h,.0042),pe,0)
     box('bt',(0,-.01-h/2+.0004,.0025),(w,.0008,.0042),pe,0)
-    for k,(fl,sl) in enumerate([(0,0),(60,0),(125,0),(178,0),(178,.05),(178,.11),(178,.17)]):
+    for k,(fl,sl) in enumerate([(0,0),(60,0),(125,0),(178,0),(178,.05),(178,.11),(178,.15)]):
         y0=-.01+h/2;L=.052;a=math.radians(fl);V=[(-w/2,y0,.005),(w/2,y0,.005),(w/2-.02,y0-L*math.cos(a),.0052+L*math.sin(a)),(-w/2+.02,y0-L*math.cos(a),.0052+L*math.sin(a))]
         if fl>170:V=[(x,y,max(z*0+.0012,.0012)) for x,y,z in V]
         me=bpy.data.meshes.new('f');me.from_pydata(V,[],[(0,1,2,3)]);f=bpy.data.objects.new('f',me);S.collection.objects.link(f);f.data.materials.append(pe);d=f.modifiers.new('t','SOLIDIFY');d.thickness=.0005
-        q=box('p',(0,-.012+sl,.0026),(.14,.2,.0014),pp,.0004)
+        q=box('p',(0,-.012+sl,.0026),(.14,.17,.0014),pp,.0004)
         S.render.filepath=f"{out}{k:02d}.png";bpy.ops.render.render(write_still=True);bpy.data.objects.remove(f);bpy.data.objects.remove(q)
     sys.exit()
 if which=='inside':
-    world((.25,.3,.42),.7);fl,_=mat('fl',(.82,.84,.88),.35);box('f',(0,0,-.01),(.37,.37,.02),fl,0);ac,_=mat('ac',(.55,.66,.85),.3)
-    for x in(-1,1):box('w',(x*.19,0,.17),(.01,.38,.34),ac,0);box('w',(0,x*.19,.17),(.38,.01,.34),ac,0)
-    area((-.3,.4,.9),(0,0,0),.4,11,(1,.96,.9));area((.5,-.3,.7),(0,0,0),.5,5,(.75,.85,1));cam((0,-.02,1.0),(0,0,0),62)
+    world((.25,.3,.42),.7);fl,_=mat('fl',(.82,.84,.88),.35);box('f',(0,0,-.01),(.40,.80,.02),fl,0);ac,_=mat('ac',(.55,.66,.85),.3)
+    for x in(-1,1):box('w',(x*.205,0,.17),(.01,.82,.34),ac,0);box('w',(0,x*.405,.17),(.42,.01,.34),ac,0)
+    area((-.3,.4,.9),(0,0,0),.4,11,(1,.96,.9));area((.5,-.3,.7),(0,0,0),.5,5,(.75,.85,1));cam((0,-.02,1.0),(0,0,0),46)
 if which=='spr':
     world((.25,.3,.42),.7);S.render.film_transparent=True;S.render.image_settings.color_mode='RGBA'
     bpy.ops.mesh.primitive_plane_add(size=2);bpy.context.object.is_shadow_catcher=True
-    pe=paper('env');box('e',(0,0,.003),(.156,.222,.003),pe,.001)
-    me=bpy.data.meshes.new('f');me.from_pydata([(-.0775,.1105,0),(.0775,.1105,0),(.058,.058,.0009),(-.058,.058,.0009)],[],[(0,1,2,3)]);f=bpy.data.objects.new('f',me);S.collection.objects.link(f);f.data.materials.append(pe);f.location=(0,0,.0047);d=f.modifiers.new('t','SOLIDIFY');d.thickness=.0006
+    pe=paper('env');box('e',(0,0,.003),(.156,.19,.003),pe,.001)
+    me=bpy.data.meshes.new('f');me.from_pydata([(-.0775,.0945,0),(.0775,.0945,0),(.058,.047,.0009),(-.058,.047,.0009)],[],[(0,1,2,3)]);f=bpy.data.objects.new('f',me);S.collection.objects.link(f);f.data.materials.append(pe);f.location=(0,0,.0047);d=f.modifiers.new('t','SOLIDIFY');d.thickness=.0006
     area((-.3,.4,.9),(0,0,0),.4,11,(1,.96,.9));area((.5,-.3,.7),(0,0,0),.5,5,(.75,.85,1));cam((0,-.02,1.0),(0,0,0),95)
 if which in('env','half','win','lose'):
     world((.02,.025,.05),.5);cl=cloth((.012,.03,.12));box('t',(0,0,-.03),(3,3,.06),cl,0)

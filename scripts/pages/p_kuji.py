@@ -19,10 +19,10 @@ CSS = '''
 .ph{ width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 62%; display:block; margin:0 0 16px; }
 dialog#st{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
-.fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 66.7dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
+.fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
 .fr > canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #pile{ position:absolute; inset:0; } #pile[hidden]{ display:none; }
-#pile button{ position:absolute; width:34%; aspect-ratio:420/570; padding:0; border:0; background:none; cursor:default; transition:transform .5s ease-in, opacity .5s ease-in; }
+#pile button{ position:absolute; width:34%; aspect-ratio:420/520; padding:0; border:0; background:none; cursor:default; transition:transform .5s ease-in, opacity .5s ease-in; }
 #pile img{ width:100%; height:100%; display:block; -webkit-user-drag:none; }
 #pile.mine button{ cursor:pointer; } #pile.mine button:hover img, #pile.mine button:focus-visible img{ filter:brightness(1.08) drop-shadow(0 0 10px #ffe9a8); } #pile button:focus-visible{ outline:0; }
 #pile button.gone{ opacity:0; pointer-events:none; }
@@ -30,7 +30,7 @@ dialog#st::backdrop{ background:#05070f; }
 #say{ margin:0; min-height:3em; display:flex; align-items:center; justify-content:center; font-size:clamp(1.15rem, 5.2vw, 1.5rem); font-weight:700; line-height:1.5; text-shadow:0 0 4px #000, 0 2px 6px #000; }
 #hint{ margin:8px 0 0; min-height:1.5em; font-size:.9rem; color:#dbe4f7; }
 #big{ position:absolute; left:0; right:0; top:11%; text-align:center; font-size:clamp(2.2rem, 11.5vw, 3.6rem); font-weight:900; letter-spacing:.03em; text-shadow:0 0 3px #000, 0 4px 14px #000; pointer-events:none; }
-#big.win{ color:#ff3b3b; text-shadow:0 0 1px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 18px #000; }
+#big.win{ color:#e01525; text-shadow:0 0 1px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 18px #000; }
 .ac{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px auto 0; max-width:420px; pointer-events:auto; } .ac[hidden]{ display:none; }
 .ac button{ padding:14px 6px; border:0; border-radius:8px; background:#fff; color:#0c1b45; font:inherit; font-weight:700; cursor:pointer; } .ac button:first-child{ background:#ffe14a; }
 #quit{ position:absolute; right:10px; top:calc(8px + env(safe-area-inset-top)); z-index:3; width:44px; height:44px; border:0; border-radius:50%; background:#0008; color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; }
@@ -41,7 +41,7 @@ BODY = f'''<div class="td-banner">
     <h1>ドラフト抽選<span class="nb">シミュレーター</span></h1>
     <p>1位指名が重なったときの、あの抽選を引けます。封筒を選び、自分の指で紙を開いてください。</p>
 </div>
-<img class="ph" src="/draft-kuji/img/box.webp" alt="封筒が入った半透明の抽選箱" width="600" height="900">
+<img class="ph" src="/draft-kuji/img/box.webp" alt="封筒が入った半透明の抽選箱" width="600" height="1170">
 <span class="lb">あなたの球団</span><div class="teams" id="me">{btn()}</div>
 <span class="lb">競合する球団（いくつでも）</span><div class="teams" id="vs">{btn()}</div>
 <span class="lb">指名する選手（空欄でも引けます）</span>
@@ -49,7 +49,7 @@ BODY = f'''<div class="td-banner">
 <label class="snd"><input type="checkbox" id="snd" checked> 司会の声を出す</label>
 <button type="button" class="start" id="go">抽選を始める</button>
 <div class="stats" id="rec"></div>
-<dialog id="st" aria-label="抽選"><div class="fr" id="fr"><canvas id="cv" width="600" height="900"></canvas><div id="pile" hidden></div><div id="big" aria-live="assertive"></div>
+<dialog id="st" aria-label="抽選"><div class="fr" id="fr"><canvas id="cv" width="600" height="1170"></canvas><div id="pile" hidden></div><div id="big" aria-live="assertive"></div>
 <div class="sb"><p id="say" aria-live="polite"></p><p id="hint"></p><div class="ac" id="ac" hidden><button type="button" id="again">もう一度引く</button><button type="button" id="img">画像で見せる</button></div></div></div><button type="button" id="quit" aria-label="やめる">×</button></dialog>'''
 P = "".join(f"<tr><td>{n}球団</td><td>{100/n:.1f}%</td><td>{100*(1-1/n)**3:.1f}%</td></tr>" for n in range(2, 9))
 ARTICLE = f'''<h2>抽選の流れ</h2>
@@ -97,7 +97,7 @@ const cache = {};
 const load = (n) => cache[n] || (cache[n] = new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete cache[n]; ng(new Error(n)); }; i.src = IMG + n + ".webp"; }));
 const seq = (p, n) => Promise.all([...Array(n)].map((_, i) => load(p + String(i).padStart(2, "0"))));
 const c = $("cv").getContext("2d");
-const show = (i, a = 1) => { c.globalAlpha = a; c.drawImage(i, 0, 0, 600, 900); c.globalAlpha = 1; };
+const show = (i, a = 1) => { c.globalAlpha = a; c.drawImage(i, 0, 0, 600, 1170); c.globalAlpha = 1; };
 async function fade(i, ms = 350) { const t0 = performance.now(); for (;;) { const t = Math.min(1, (performance.now() - t0) / ms); show(i, t < 1 ? .25 : 1); if (t >= 1) return; await new Promise(requestAnimationFrame); } }
 
 /* 司会 */
@@ -191,7 +191,7 @@ $("st").addEventListener("close", () => { run++; if (window.speechSynthesis) spe
 
 $("img").onclick = async () => {
   if (!last) return; const { hit, winner, n, img } = last, W = 1080, H = 1350, k = document.createElement("canvas"); k.width = W; k.height = H; const g = k.getContext("2d");
-  const s = W / 600; g.drawImage(img, 0, -(900 * s - H) * .55, W, 900 * s);
+  const s = W / 600; g.drawImage(img, 0, -(1170 * s - H) * .5, W, 1170 * s);
   let gr = g.createLinearGradient(0, H * .62, 0, H); gr.addColorStop(0, "#03060f00"); gr.addColorStop(.45, "#03060fe0"); g.fillStyle = gr; g.fillRect(0, H * .6, W, H * .4);
   const F = '"Noto Sans JP", "Hiragino Sans", sans-serif'; g.textAlign = "center"; g.lineJoin = "round";
   const tx = (t, y, z, col, line, lw) => { do { g.font = `900 ${z}px ${F}`; z -= 2; } while (g.measureText(t).width > W - 90 && z > 20); if (lw) { g.strokeStyle = line; g.lineWidth = lw; g.strokeText(t, W / 2, y); } g.fillStyle = col; g.fillText(t, W / 2, y); };
