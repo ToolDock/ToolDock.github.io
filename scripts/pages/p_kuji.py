@@ -21,7 +21,7 @@ CSS = '''
 #names{ width:100%; min-height:9.5em; line-height:1.7; } #word{ width:100%; }
 .chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; } .chips button{ min-height:40px; padding:4px 14px; border:1px solid #b9b5aa; border-radius:20px; background:#fff; color:#1c1d1f; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
 #pA[hidden], #pB[hidden]{ display:none; }
-.ph{ width:100%; height:auto; aspect-ratio:1/1; max-height:60vh; object-fit:cover; object-position:50% 48%; display:block; margin:0 0 16px; }
+.ph{ width:100%; height:auto; aspect-ratio:4/5; max-height:60vh; object-fit:cover; object-position:50% 57%; display:block; margin:0 0 16px; }
 dialog#st{ font-family:"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
 .fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
@@ -91,7 +91,7 @@ A. はずれた球団だけで、もう一度1位の選手を指名します。�
 A. お使いのブラウザの中だけに残ります。入力した名前もサーバーには送信しません。「みんなでくじ引き」の結果は成績に数えません。</p>
 <p class="note">ファンが作った遊びのページで、日本野球機構や各球団とは関係ありません。画像はすべて3DCGです。</p>'''
 SCRIPT = r'''const T = __T__, $ = (i) => document.getElementById(i), IMG = "/draft-kuji/img/", KEY = "td-draft-kuji";
-const TAKE = 7, OPEN = 14, FLY = 12;
+const TAKE = 7, OPEN = 14, FLY = 7;
 let S = { me: 1, vs: [2, 0], rec: {}, mode: "draft", names: "", word: "" };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) { /* 保存できない設定 */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 同上 */ } };
@@ -212,7 +212,7 @@ async function play() {
     const [bx, fly, hole, blur] = await Promise.all([load("box"), seq("f", FLY), load("hole"), load("sprb"), load("spr"), load("t00")]); if (!alive()) return;
     show(bx); take = seq("t", TAKE); take.catch(() => {});
     await wait(800); if (!alive()) return;
-    for (const i of fly) { show(i); await wait(75); if (!alive()) return; }
+    for (const i of fly) { show(i); await wait(100); if (!alive()) return; }
     $("pile").replaceChildren(...pos.map((q, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${i + 1}通目の封筒`); place(b, q); b.innerHTML = `<img src="${IMG}spr.webp" alt="" draggable="false">`; return b; }));
     redraw = () => { show(hole); haze(c, blur, pos.filter((_, i) => left.includes(i))); };
     for (let i = 0; i < 6; i++) { c.globalAlpha = .4; c.drawImage(hole, 0, 0, 600, 1170); c.globalAlpha = 1; await wait(25); if (!alive()) return; }

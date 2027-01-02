@@ -80,6 +80,7 @@ window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "sh
 window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
 window.UPDATES = [
+  { date: "2027-01-02", id: "draft-kuji", text: "ドラフト抽選の箱を実物に近い透明な箱に変え、上の穴から封筒を引き抜けるようにしました" },
   { date: "2027-01-02", id: "draft-kuji", kind: "new", text: "ドラフト抽選シミュレーターを公開しました。封筒を選んで紙を開き、交渉権確定をねらえます。友だちの名前でのくじ引きや動画の送信もできます" },
   { date: "2027-01-01", id: "blog", kind: "new", text: "ブログ7本目「暇なベイスターズファンが5年後のベイスターズをロマン盛り盛りで語る」（2032年の妄想スタメンと投手陣、村田監督の胴上げ）" },
   { date: "2027-01-01", id: "mytools", kind: "new", text: "よく使うページを☆で登録すると、どのページからでも右上の「★ マイツール」で開けます" },

@@ -1,0 +1,6 @@
+// 新しく撮った画像を webp に。ぼかした封筒も作る
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const A=process.env.S+'/bl/'+(process.env.D||'fr2')+'/',O='/home/user/ToolDock.github.io/draft-kuji/img/';const b=await chromium.launch();const p=await b.newPage();let t=0;
+const put=(f,u)=>{const B=Buffer.from(u.split(',')[1],'base64');t+=B.length;fs.writeFileSync(O+f,B)};
+for(const f of fs.readdirSync(A).filter(f=>/png$/.test(f)))put(f.replace('.png','.webp'),await p.evaluate(async d=>{const i=new Image();i.src=d;await i.decode();const c=document.createElement('canvas');c.width=600;c.height=1170;c.getContext('2d').drawImage(i,0,0,600,1170);return c.toDataURL('image/webp',.9)},'data:image/png;base64,'+fs.readFileSync(A+f).toString('base64')));
+put('sprb.webp',await p.evaluate(async d=>{const i=new Image();i.src=d;await i.decode();const c=document.createElement('canvas');c.width=i.width*1.6/2;c.height=i.height*1.6/2;const g=c.getContext('2d');g.filter='blur(9px)';g.drawImage(i,c.width*.1875,c.height*.1875,i.width/2,i.height/2);return c.toDataURL('image/webp',.9)},'data:image/webp;base64,'+fs.readFileSync(O+'spr.webp').toString('base64')));
+console.log(Math.round(t/1024)+'KB');await b.close()})()

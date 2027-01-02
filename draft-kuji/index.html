@@ -9,6 +9,16 @@
 <link rel="canonical" href="https://tooldock.github.io/draft-kuji/">
 
 <!-- OGP: scripts/static_ogp.py が書く（SNSはJavaScriptを動かさないため）。手で書き換えない -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDock">
+<meta property="og:title" content="ドラフト抽選シミュレーター｜競合1位のくじを引いて交渉権確定をねらう | ToolDock">
+<meta property="og:description" content="プロ野球ドラフト会議の1位抽選を体験できる無料シミュレーター。ひいき球団と競合する球団を選び、箱から封筒を1通引いて、自分の指で紙を開きます。出るのは「交渉権確定」か白紙。友だちの名前で引く「みんなでくじ引き」もあり、開ける様子は動画で送れます。">
+<meta property="og:url" content="https://tooldock.github.io/draft-kuji/">
+<meta property="og:image" content="https://tooldock.github.io/ogp/draft-kuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <!-- /OGP -->
 <script> const CURRENT_TOOL = "draft-kuji"; </script>
 <script src="/js/tool-data.js"></script>
@@ -58,7 +68,7 @@ td.num{ text-align:right; white-space:nowrap; }
 #names{ width:100%; min-height:9.5em; line-height:1.7; } #word{ width:100%; }
 .chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; } .chips button{ min-height:40px; padding:4px 14px; border:1px solid #b9b5aa; border-radius:20px; background:#fff; color:#1c1d1f; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
 #pA[hidden], #pB[hidden]{ display:none; }
-.ph{ width:100%; height:auto; aspect-ratio:1/1; max-height:60vh; object-fit:cover; object-position:50% 48%; display:block; margin:0 0 16px; }
+.ph{ width:100%; height:auto; aspect-ratio:4/5; max-height:60vh; object-fit:cover; object-position:50% 57%; display:block; margin:0 0 16px; }
 dialog#st{ font-family:"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
 .fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
@@ -88,6 +98,8 @@ dialog#st::backdrop{ background:#05070f; }
 
 <body>
 <!-- BREADCRUMB: scripts/static_html.py が書く。手で書き換えない -->
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ToolDock</a> <span class="bc-sep">›</span> <a href="/category/?cat=baseball">野球</a> <span class="bc-sep">›</span> <span>ドラフト抽選シミュレーター</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ToolDock", "item": "https://tooldock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "野球", "item": "https://tooldock.github.io/category/?cat=baseball"}, {"@type": "ListItem", "position": 3, "name": "ドラフト抽選シミュレーター", "item": "https://tooldock.github.io/draft-kuji/"}]}</script>
 <!-- /BREADCRUMB -->
 
 <div class="container">
@@ -142,7 +154,7 @@ A. お使いのブラウザの中だけに残ります。入力した名前も�
 <script>
 "use strict";
 const T = [["阪神", "阪神"], ["DeNA", "横浜DeNA"], ["巨人", "読売"], ["中日", "中日"], ["広島", "広島東洋"], ["ヤクルト", "東京ヤクルト"], ["ソフトバンク", "福岡ソフトバンク"], ["日本ハム", "北海道日本ハム"], ["オリックス", "オリックス"], ["楽天", "東北楽天"], ["西武", "埼玉西武"], ["ロッテ", "千葉ロッテ"]], $ = (i) => document.getElementById(i), IMG = "/draft-kuji/img/", KEY = "td-draft-kuji";
-const TAKE = 7, OPEN = 14, FLY = 12;
+const TAKE = 7, OPEN = 14, FLY = 7;
 let S = { me: 1, vs: [2, 0], rec: {}, mode: "draft", names: "", word: "" };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) { /* 保存できない設定 */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 同上 */ } };
@@ -263,7 +275,7 @@ async function play() {
     const [bx, fly, hole, blur] = await Promise.all([load("box"), seq("f", FLY), load("hole"), load("sprb"), load("spr"), load("t00")]); if (!alive()) return;
     show(bx); take = seq("t", TAKE); take.catch(() => {});
     await wait(800); if (!alive()) return;
-    for (const i of fly) { show(i); await wait(75); if (!alive()) return; }
+    for (const i of fly) { show(i); await wait(100); if (!alive()) return; }
     $("pile").replaceChildren(...pos.map((q, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${i + 1}通目の封筒`); place(b, q); b.innerHTML = `<img src="${IMG}spr.webp" alt="" draggable="false">`; return b; }));
     redraw = () => { show(hole); haze(c, blur, pos.filter((_, i) => left.includes(i))); };
     for (let i = 0; i < 6; i++) { c.globalAlpha = .4; c.drawImage(hole, 0, 0, 600, 1170); c.globalAlpha = 1; await wait(25); if (!alive()) return; }
@@ -406,6 +418,23 @@ $("vc").onclick = stopVideo; $("st").addEventListener("close", stopVideo);
 </script>
 
 <div id="related-tools"><!-- RELATED: scripts/static_related.py が書く。手で書き換えない -->
+<section class="related-tools-section">
+<h2>同じカテゴリのツール</h2>
+<div class="related-tools-grid">
+<a href="/magic/" class="related-tool-card"><h3>プロ野球 マジックナンバー・クリンチナンバー</h3><p>セ・パの順位表と、優勝マジック・CS進出のクリンチナンバー・自力優勝の有無を毎日自動で計算します。</p></a>
+<a href="/war/" class="related-tool-card"><h3>WAR計算ツール（セイバーメトリクス計算機）</h3><p>成績を入れるだけでWARを途中式つきで計算。wOBA・wRC+・FIP・OPSも同時に出し、WARの仕組みも解説します。</p></a>
+<a href="/saber/" class="related-tool-card"><h3>プロ野球 セイバーメトリクス ランキング</h3><p>全選手のwOBA・wRC+・FIP・K−BB%・簡易WARを毎日計算。リーグ・球団・守備位置で絞り込んで並べ替えられます。</p></a>
+<a href="/hensachi/" class="related-tool-card"><h3>プロ野球選手の成績を偏差値で測ってみた（1936-2026）</h3><p>本塁打・打率・防御率などを同じ年・同じリーグの規定到達者の中での偏差値で比較。1936年以降の歴代ランキングも。</p></a>
+<a href="/draft/" class="related-tool-card"><h3>ドラフト答え合わせ</h3><p>2005年以降のドラフト指名選手のその後を、一軍の通算成績と簡易WARで年ごとに振り返ります。</p></a>
+<a href="/geneki-draft/" class="related-tool-card"><h3>現役ドラフト答え合わせ</h3><p>現役ドラフトで移籍した選手の、移籍前と移籍後の一軍成績・簡易WARを比べ、当たりの移籍と球団別の損得を振り返ります。</p></a>
+<a href="/pythagorean/" class="related-tool-card"><h3>ピタゴラス勝率ランキング（プロ野球の運）</h3><p>得点と失点から「実力どおりなら何勝か」を計算し、どの球団が運で勝っているかを毎日更新で並べます。</p></a>
+<a href="/player/" class="related-tool-card"><h3>プロ野球 歴代選手一覧・選手検索</h3><p>1936年からのプロ野球選手7,653人の年度別成績・通算成績とWAR。年代・球団・ポジション・WAR順やしりとりで探せます。</p></a>
+<a href="/milestone/" class="related-tool-card"><h3>プロ野球 記録達成カウントダウン</h3><p>2000本安打・200勝・250セーブ（名球会）や300本塁打など、現役選手の節目の記録まであと何本かを毎日更新します。</p></a>
+<a href="/nichibei/" class="related-tool-card"><h3>日米通算 安打・本塁打・勝利数ランキング</h3><p>日本とメジャーの成績を足した歴代順位。安打・本塁打・勝利・奪三振・打率・防御率など全12部門を内訳つきで。</p></a>
+<a href="/kings/" class="related-tool-card"><h3>プロ野球 裏タイトル・逆タイトル 1936-2026</h3><p>三振王・併殺打王・犠打王・死球王・失策王・守備機会王などタイトルにならない部門も含めて、年ごとのセ・パ上位5人を並べます。</p></a>
+<a href="/standings/" class="related-tool-card"><h3>動くプロ野球順位推移グラフ</h3><p>▶を押すと開幕から最終戦まで順位の移り変わりが動くグラフ。その日の順位と連勝・連敗も一緒に動きます。</p></a>
+</div>
+</section>
 <!-- /RELATED --></div>
 <script src="/js/related.js"></script>
 
