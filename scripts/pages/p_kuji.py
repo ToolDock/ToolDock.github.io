@@ -21,7 +21,7 @@ CSS = '''
 #names{ width:100%; min-height:9.5em; line-height:1.7; } #word{ width:100%; }
 .chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; } .chips button{ min-height:40px; padding:4px 14px; border:1px solid #b9b5aa; border-radius:20px; background:#fff; color:#1c1d1f; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
 #pA[hidden], #pB[hidden]{ display:none; }
-.ph{ width:100%; height:auto; aspect-ratio:4/5; max-height:60vh; object-fit:cover; object-position:50% 57%; display:block; margin:0 0 16px; }
+.ph{ width:100%; height:auto; aspect-ratio:16/9; max-width:640px; display:block; margin:0 auto 16px; }
 dialog#st{ font-family:"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
 .fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
@@ -52,7 +52,7 @@ BODY = f'''<div class="td-banner">
     <p>1位指名が重なったときの、あの抽選を引けます。封筒を選び、自分の指で紙を開いてください。</p>
 </div>
 <div class="tab" id="tab"><button type="button" data-m="draft" aria-pressed="true">ドラフト</button><button type="button" data-m="all" aria-pressed="false">みんなでくじ引き</button></div>
-<img class="ph" src="/draft-kuji/img/box.webp" alt="封筒が入った半透明の抽選箱" width="600" height="1170">
+<img class="ph" src="/draft-kuji/img/wide.webp" alt="封筒が入った半透明の抽選箱" width="1280" height="720">
 <div id="pA"><span class="lb">あなたの球団</span><div class="teams" id="me">{btn()}</div>
 <span class="lb">競合する球団（いくつでも）</span><div class="teams" id="vs">{btn()}</div>
 <span class="lb">指名する選手（空欄でも引けます）</span>
