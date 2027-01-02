@@ -62,7 +62,7 @@ window.SUBGROUPS = {
   "baseball": [
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
     ["選手・成績", ["player", "saber", "hensachi", "war", "milestone", "nichibei", "kings"]],
-    ["ドラフト", ["draft", "geneki-draft"]]
+    ["ドラフト", ["draft", "geneki-draft", "draft-kuji"]]
   ],
   "blog": [
     ["管理人のブログ", ["blog"]]
@@ -1330,6 +1330,16 @@ window.TOOLS = [
     themeColor: "#111827",
     category: "baseball",
     url: "/draft/"
+  },
+
+  {
+    id: "draft-kuji",
+    title: "ドラフト抽選シミュレーター",
+    desc: "競合1位のくじを自分で引けるシミュレーター。封筒を選び、指で紙を開くと「交渉権確定」か白紙が出ます。",
+    seoTitle: "ドラフト抽選シミュレーター｜競合1位のくじを引いて交渉権確定をねらう",
+    seoDesc: "プロ野球ドラフト会議の1位抽選を体験できる無料シミュレーター。ひいき球団と競合する球団を選び、箱から封筒を1通引いて、自分の指で紙を開きます。出るのは「交渉権確定」か白紙。好きな名前の選手を指名でき、くじの通算成績も残ります。",
+    category: "baseball",
+    url: "/draft-kuji/"
   },
 
   {
