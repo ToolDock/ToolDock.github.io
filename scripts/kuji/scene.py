@@ -51,7 +51,7 @@ def paper(n,f=None,col=(.9,.885,.85)):
     return m
 def cloth(col):
     m,b=mat('cloth',col,.9,Sheen_Weight=.5);t=m.node_tree;w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=420;w2=t.nodes.new('ShaderNodeTexWave');w2.inputs['Scale'].default_value=420;w2.bands_direction='Y';a=t.nodes.new('ShaderNodeMath');t.links.new(w.outputs[1],a.inputs[0]);t.links.new(w2.outputs[1],a.inputs[1]);c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Object'],w.inputs[0]);t.links.new(c.outputs['Object'],w2.inputs[0]);u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.5;u.inputs['Distance'].default_value=.0005;t.links.new(a.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal']);return m
-if which in('box','fly','hole'):
+if which in('box','fly','hole','wide'):
     world((.01,.015,.04),.6);cl=cloth((.012,.03,.12))
     box('table',(0,0,-.03),(1.5,.9,.06),cl,.01);box('front',(0,-.44,-.45),(1.5,.02,.84),cl,.004)
     ac,b=mat('acr',(.95,.98,1),.17,Transmission_Weight=1,IOR=1.35);edge,_=mat('edge',(.85,.93,1),.15,Transmission_Weight=.6,IOR=1.45)
@@ -72,7 +72,7 @@ if which in('box','fly','hole'):
     area((-.9,-1.1,1.6),(0,0,.2),.5,42,(1,.95,.88));area((1.1,.3,1.0),(0,0,.2),.4,26,(.75,.85,1));area((0,.9,.7),(0,0,.2),.6,18,(.5,.65,1))
     if which=='box':cam((.34,-1.5,.72),(0,0,.17),62,2.2)
 
-if which in('fly','hole'):
+if which in('fly','hole','wide'):
     # 箱に近づき、上の穴からのぞき込む。最後の位置（q=1）は p_kuji.py の HOLE と合わせてある
     A0,T0,A1,T1=Vector((.34,-1.5,.72)),Vector((0,0,.17)),Vector((0,-.145,.885)),Vector((0,-.008,.348))
     fl,fb=mat('floor',(.9,.9,.92),.8);box('f',(0,0,.0125),(.352,.352,.001),fl,0)
@@ -84,6 +84,9 @@ if which in('fly','hole'):
         for o in list(S.objects):
             if o.name.startswith('e.') or o.name=='e':bpy.data.objects.remove(o)
         cam(A1,T1,48);S.camera.data.shift_y=-.10
+    elif which=='wide':
+        # ページの上に置く横長の写真（タブレット・パソコン用）
+        dim(.34);cam((.16,-1.32,1.02),(0,0,.15),40,4.5)
     else:
         N=12
         for k in range(N):
