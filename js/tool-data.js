@@ -21,7 +21,7 @@ window.CATEGORY_NAMES = {
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
   "life": [
-    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds"]],
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds", "baken-tensu"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
     ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette", "sekigae"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
@@ -80,6 +80,7 @@ window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "sh
 window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
 window.UPDATES = [
+  { date: "2027-01-02", id: "baken-tensu", kind: "new", text: "馬券の点数計算を公開しました。馬番を塗ると点数と金額がわかり、買い目を馬券風の画像にして送れます" },
   { date: "2027-01-02", id: "sekigae", kind: "new", text: "席替えメーカーを公開しました。名前を貼り付けて押すだけで席が決まり、隣にしない2人や前の席にしたい人も指定できます" },
   { date: "2027-01-02", id: "10byo", kind: "new", text: "ぴったり10秒チャレンジを公開しました。途中で数字が消えるストップウォッチゲームで、友だちとの対戦もできます" },
   { date: "2027-01-02", id: "draft-kuji", text: "ドラフト抽選の箱を実物に近い透明な箱に変え、上の穴から封筒を引き抜けるようにしました" },
@@ -1354,6 +1355,16 @@ window.TOOLS = [
     seoDesc: "名前を貼り付けて押すだけで席替えができる無料ツール。出席番号だけでも使えます。前の席にしたい人、隣にしない2人、動かさない人を指定でき、前回と同じ席も避けられます。座席表は画像で保存でき、先生側・生徒側の向きも切り替えられます。",
     category: "life",
     url: "/sekigae/"
+  },
+
+  {
+    id: "baken-tensu",
+    title: "馬券の点数計算",
+    desc: "3連単・3連複などのボックス・フォーメーション・ながしが何点でいくらかを、馬番を塗るだけで計算します。資金配分にも対応。",
+    seoTitle: "馬券の点数計算｜3連単・3連複のボックス・フォーメーション・ながしは何点？【早見表】",
+    seoDesc: "馬番を塗るだけで馬券の点数と金額がわかる無料の計算ツール。3連単・3連複・馬単・馬連・ワイドのボックス、フォーメーション、ながし（マルチ）に対応。元が取れるオッズと買い目の一覧、予算を振り分ける資金配分、早見表、買い目を馬券風の画像にする機能つき。",
+    category: "life",
+    url: "/baken-tensu/"
   },
 
   {

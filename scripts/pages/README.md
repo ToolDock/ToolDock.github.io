@@ -34,6 +34,7 @@
 | p_kuji.py | /draft-kuji/（画像は scripts/kuji/ で作る） |
 | p_byo.py | /10byo/（ぴったり10秒チャレンジ） |
 | p_sekigae.py | /sekigae/（席替えメーカー） |
+| p_baken.py | /baken-tensu/（馬券の点数計算と馬券の画像） |
 | p_odds.py | /odds/ |
 | p_otoshi.py | /otoshidama/ |
 | p_tanabata.py | /eikan-tanabata/ |
