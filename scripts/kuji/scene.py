@@ -20,7 +20,7 @@ def cam(loc,to,lens,fs=None,fd=None):
     c=bpy.data.cameras.new('c');c.lens=lens;o=bpy.data.objects.new('c',c);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();S.camera=o
     if fs:c.dof.use_dof=True;c.dof.aperture_fstop=fs;c.dof.focus_distance=fd or (Vector(to)-Vector(loc)).length
 def box(n,loc,dim,m,bev=.0015,rot=(0,0,0)):
-    bpy.ops.mesh.primitive_cube_add(size=1,location=loc,rotation=rot);o=bpy.context.object;o.scale=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m)
+    bpy.ops.mesh.primitive_cube_add(size=1,location=loc,rotation=rot);o=bpy.context.object;o.name=n;o.scale=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m)
     if bev:
         d=o.modifiers.new('b','BEVEL');d.width=bev;d.segments=3
     return o
@@ -51,7 +51,7 @@ def paper(n,f=None,col=(.9,.885,.85)):
     return m
 def cloth(col):
     m,b=mat('cloth',col,.9,Sheen_Weight=.5);t=m.node_tree;w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=420;w2=t.nodes.new('ShaderNodeTexWave');w2.inputs['Scale'].default_value=420;w2.bands_direction='Y';a=t.nodes.new('ShaderNodeMath');t.links.new(w.outputs[1],a.inputs[0]);t.links.new(w2.outputs[1],a.inputs[1]);c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Object'],w.inputs[0]);t.links.new(c.outputs['Object'],w2.inputs[0]);u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.5;u.inputs['Distance'].default_value=.0005;t.links.new(a.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal']);return m
-if which=='box':
+if which in('box','fly','hole'):
     world((.01,.015,.04),.6);cl=cloth((.012,.03,.12))
     box('table',(0,0,-.03),(1.5,.9,.06),cl,.01);box('front',(0,-.44,-.45),(1.5,.02,.84),cl,.004)
     ac,b=mat('acr',(.95,.98,1),.17,Transmission_Weight=1,IOR=1.35);edge,_=mat('edge',(.85,.93,1),.15,Transmission_Weight=.6,IOR=1.45)
@@ -59,8 +59,9 @@ if which=='box':
     for x in(-1,1):box('w',(x*s/2,0,h/2+.004),(t,s,h),ac,.001).visible_shadow=False
     for y in(-1,1):box('w',(0,y*s/2,h/2+.004),(s,t,h),ac,.001).visible_shadow=False
     base,_=mat('base',(.9,.9,.92),.3);box('b',(0,0,.006),(s+.03,s+.03,.012),base,.003)
-    top=box('top',(0,0,h+.008),(s+.03,s+.03,.01),base,.002);bpy.ops.mesh.primitive_cylinder_add(radius=.085,depth=.1,location=(0,0,h+.008),vertices=96);cy=bpy.context.object;cy.hide_render=True;q=top.modifiers.new('h','BOOLEAN');q.object=cy;q.operation='DIFFERENCE'
-    bpy.ops.mesh.primitive_torus_add(major_radius=.087,minor_radius=.005,location=(0,0,h+.013),major_segments=96);bpy.context.object.data.materials.append(mat('ring',(.75,.76,.8),.2,Metallic=1)[0])
+    lid,_=mat('lid',(.95,.98,1),.2,Transmission_Weight=.84,IOR=1.3);top=box('top',(0,0,h+.008),(s+.006,s+.006,.008),lid,.0012);top.visible_shadow=False;bpy.ops.mesh.primitive_cylinder_add(radius=.085,depth=.1,location=(0,0,h+.008),vertices=96);cy=bpy.context.object;cy.hide_render=True;q=top.modifiers.new('h','BOOLEAN');q.object=cy;q.operation='DIFFERENCE'
+    # 切り口は光を集めて明るく見える
+    bpy.ops.mesh.primitive_cylinder_add(radius=.0856,depth=.0078,location=(0,0,h+.008),vertices=128,end_fill_type='NOTHING');ring=bpy.context.object;ring.data.materials.append(mat('cut',(.9,.95,1),.5,Emission_Strength=.35,Emission_Color=(.75,.87,1,1))[0]);d=ring.modifiers.new('t','SOLIDIFY');d.thickness=.0012;ring.visible_shadow=False
     pe=paper('env')
     for i,(x,y,z,r,a) in enumerate([(-.06,-.03,.03,.35,.12),(.07,-.06,.034,-.5,.1),(-.02,.06,.045,1.2,.2),(.05,.05,.06,-.15,.35)]):box('e',(x,y,z),(.1,.19,.0025),pe,.0008,(a,.1*(-1)**i,r))
     # 奥のLEDパネルと照明
@@ -69,7 +70,27 @@ if which=='box':
     for i in range(7):
         m,_=mat('sp',(0,0,0),1,Emission_Strength=60);m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.9,.75,1);bpy.ops.mesh.primitive_uv_sphere_add(radius=.045,location=(-1.8+i*.6,3.2,1.75));bpy.context.object.data.materials.append(m)
     area((-.9,-1.1,1.6),(0,0,.2),.5,42,(1,.95,.88));area((1.1,.3,1.0),(0,0,.2),.4,26,(.75,.85,1));area((0,.9,.7),(0,0,.2),.6,18,(.5,.65,1))
-    cam((.34,-1.5,.72),(0,0,.17),62,2.2)
+    if which=='box':cam((.34,-1.5,.72),(0,0,.17),62,2.2)
+
+if which in('fly','hole'):
+    # 箱に近づき、上の穴からのぞき込む。最後の位置（q=1）は p_kuji.py の HOLE と合わせてある
+    A0,T0,A1,T1=Vector((.34,-1.5,.72)),Vector((0,0,.17)),Vector((0,-.145,.885)),Vector((0,-.008,.348))
+    fl,fb=mat('floor',(.9,.9,.92),.8);box('f',(0,0,.0125),(.352,.352,.001),fl,0)
+    def dim(q):
+        # のぞき込むほど、底の色と明るさを落として封筒を見やすくする
+        fb.inputs['Base Color'].default_value=(*[a+(b-a)*min(1,q*1.5) for a,b in zip((.9,.9,.92),(.03,.055,.16))],1);S.view_settings.exposure=-1.15*q
+    dim(1)
+    if which=='hole':
+        for o in list(S.objects):
+            if o.name.startswith('e.') or o.name=='e':bpy.data.objects.remove(o)
+        cam(A1,T1,48);S.camera.data.shift_y=-.10
+    else:
+        N=12
+        for k in range(N):
+            if len(sys.argv)>6 and str(k) not in sys.argv[6].split(','):continue
+            q=(k+1)/N;q=q*q*(3-2*q);P=A0.lerp(A1,q)+Vector((0,0,.42*math.sin(q*math.pi)));cam(P,T0.lerp(T1,min(1,q*1.25)),62+(48-62)*q,2.2+6*q);S.camera.data.shift_y=-.10*q
+            dim(q);S.render.filepath=f"{out}{k:02d}.png";bpy.ops.render.render(write_still=True)
+        sys.exit()
 
 def cam2():cam((.0,-.20,.64),(0,.004,0),35,9)
 def light2():
