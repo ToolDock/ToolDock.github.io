@@ -32,7 +32,6 @@
 | p_nobi.py | /mylife-nobi/ |
 | p_nokori.py | /nokori/ |
 | p_kuji.py | /draft-kuji/（画像は scripts/kuji/ で作る） |
-| p_baken.py | /baken-tensu/（馬券の点数計算） |
 | p_byo.py | /10byo/（ぴったり10秒チャレンジ） |
 | p_sekigae.py | /sekigae/（席替えメーカー） |
 | p_odds.py | /odds/ |
