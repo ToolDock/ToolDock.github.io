@@ -12,6 +12,7 @@ def bump(m,b,scale,st,detail=8,typ='NOISE'):
     t=m.node_tree;n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=detail;u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=st;u.inputs['Distance'].default_value=.0006;c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Object'],n.inputs['Vector']);t.links.new(n.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal'])
 def tex(m,b,f):
     t=m.node_tree;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(f);t.links.new(i.outputs[0],b.inputs['Base Color'])
+AKA=(.62,.022,.014)
 def area(loc,to,size,e,col=(1,1,1),sy=None):
     l=bpy.data.lights.new('a','AREA');l.energy=e;l.size=size;l.color=col
     if sy:l.shape='RECTANGLE';l.size_y=sy
@@ -52,8 +53,16 @@ def paper(n,f=None,col=(.9,.885,.85)):
 def cloth(col):
     m,b=mat('cloth',col,.9,Sheen_Weight=.5);t=m.node_tree;w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=420;w2=t.nodes.new('ShaderNodeTexWave');w2.inputs['Scale'].default_value=420;w2.bands_direction='Y';a=t.nodes.new('ShaderNodeMath');t.links.new(w.outputs[1],a.inputs[0]);t.links.new(w2.outputs[1],a.inputs[1]);c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Object'],w.inputs[0]);t.links.new(c.outputs['Object'],w2.inputs[0]);u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.5;u.inputs['Distance'].default_value=.0005;t.links.new(a.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal']);return m
 if which in('box','fly','hole','wide'):
-    world((.01,.015,.04),.6);cl=cloth((.012,.03,.12))
-    box('table',(0,0,-.03),(1.5,.9,.06),cl,.01);box('front',(0,-.44,-.45),(1.5,.02,.84),cl,.004)
+    world((.01,.015,.04),.6);
+    wh,_=mat('dai',(.86,.86,.88),.45,Emission_Strength=.34,Emission_Color=(.93,.95,1,1));V=[];Fc=[];N=24
+    for z,rx,ry in((0,.50,.40),(-.95,.36,.28)):
+        for i in range(N):
+            a=(i+.5)/N*2*math.pi;k=1 if i%2 else .94;V.append((rx*k*math.cos(a),ry*k*math.sin(a),z))
+    Fc=[(i,(i+1)%N,N+(i+1)%N,N+i) for i in range(N)]+[tuple(range(N))]
+    me=bpy.data.meshes.new('dai');me.from_pydata(V,[],Fc);o=bpy.data.objects.new('dai',me);S.collection.objects.link(o);o.data.materials.append(wh);d=o.modifiers.new('b','BEVEL');d.width=.004;d.segments=2
+    rd,rb=mat('aka',AKA,.95);bump(rd,rb,700,.6);box('yuka',(0,2,-.97),(14,12,.04),rd,0)
+    wl,_=mat('kabe',(.30,.25,.19),.9);box('kabe',(0,5.2,1.2),(14,.1,4.6),wl,0)
+    for x in(-2.0,1.9):box('tsukue',(x,3.0,-.62),(1.7,.6,.7),wh,.01)
     ac,b=mat('acr',(.95,.98,1),.17,Transmission_Weight=1,IOR=1.35);edge,_=mat('edge',(.85,.93,1),.15,Transmission_Weight=.6,IOR=1.45)
     s,h,t=.36,.34,.006
     for x in(-1,1):box('w',(x*s/2,0,h/2+.004),(t,s,h),ac,.001).visible_shadow=False
@@ -64,11 +73,9 @@ if which in('box','fly','hole','wide'):
     bpy.ops.mesh.primitive_cylinder_add(radius=.0856,depth=.0078,location=(0,0,h+.008),vertices=128,end_fill_type='NOTHING');ring=bpy.context.object;ring.data.materials.append(mat('cut',(.9,.95,1),.5,Emission_Strength=.35,Emission_Color=(.75,.87,1,1))[0]);d=ring.modifiers.new('t','SOLIDIFY');d.thickness=.0012;ring.visible_shadow=False
     pe=paper('env')
     for i,(x,y,z,r,a) in enumerate([(-.06,-.03,.03,.35,.12),(.07,-.06,.034,-.5,.1),(-.02,.06,.045,1.2,.2),(.05,.05,.06,-.15,.35)]):box('e',(x,y,z),(.1,.19,.0025),pe,.0008,(a,.1*(-1)**i,r))
-    # 奥のLEDパネルと照明
-    for i in range(-4,5):
-        m,_=mat('led',(0,0,0),1,Emission_Strength=3.2 if i%2 else 1.6);m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.03,.13,.75,1);box('p',(i*.55,3.6,.9),(.42,.02,2.2),m,0)
-    for i in range(7):
-        m,_=mat('sp',(0,0,0),1,Emission_Strength=60);m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.9,.75,1);bpy.ops.mesh.primitive_uv_sphere_add(radius=.045,location=(-1.8+i*.6,3.2,1.75));bpy.context.object.data.materials.append(m)
+    # 奥のスクリーンと、会場の明かり
+    m,_=mat('led',(0,0,0),1,Emission_Strength=1.5);m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.62,.74,1,1);box('p',(0,5.0,1.75),(3.0,.02,2.3),m,0)
+    area((0,1.5,3.2),(0,1.5,-1),3.5,150,(1,.95,.9))
     area((-.9,-1.1,1.6),(0,0,.2),.5,42,(1,.95,.88));area((1.1,.3,1.0),(0,0,.2),.4,26,(.75,.85,1));area((0,.9,.7),(0,0,.2),.6,18,(.5,.65,1))
     if which=='box':cam((.34,-1.5,.72),(0,0,.17),62,2.2)
 
@@ -78,7 +85,7 @@ if which in('fly','hole','wide'):
     fl,fb=mat('floor',(.9,.9,.92),.8);box('f',(0,0,.0125),(.352,.352,.001),fl,0)
     def dim(q):
         # のぞき込むほど、底の色と明るさを落として封筒を見やすくする
-        fb.inputs['Base Color'].default_value=(*[a+(b-a)*min(1,q*1.5) for a,b in zip((.9,.9,.92),(.03,.055,.16))],1);S.view_settings.exposure=-1.15*q
+        fb.inputs['Base Color'].default_value=(*[a+(b-a)*min(1,q*1.5) for a,b in zip((.9,.9,.92),(.10,.11,.135))],1);S.view_settings.exposure=-.3-.95*q
     dim(1)
     if which=='hole':
         for o in list(S.objects):
@@ -86,7 +93,7 @@ if which in('fly','hole','wide'):
         cam(A1,T1,48);S.camera.data.shift_y=-.10
     elif which=='wide':
         # ページの上に置く横長の写真（タブレット・パソコン用）
-        dim(.34);cam((.16,-1.32,1.02),(0,0,.15),40,4.5)
+        dim(.15);cam((.2,-1.95,.86),(0,0,.045),47,4.5)
     else:
         N=12
         for k in range(N):
@@ -102,16 +109,17 @@ import os
 AB=os.path.abspath('t_win.png')
 if which.startswith('seq'):
     # 1回の起動で開く途中を全部撮る
-    cl=cloth((.012,.03,.12));box('t',(0,0,-.03),(3,3,.06),cl,0);light2();cam2()
+    cl=cloth(AKA);box('t',(0,0,-.03),(3,3,.06),cl,0);light2();cam2()
     kind=which[3:];pm=paper('p',AB) if kind=='w' else paper('p',None,(.93,.92,.885))
     A=[176,170,160,147,132,116,100,84,68,52,38,26,16,9]
     for k,a in enumerate(A):
+        if len(sys.argv)>6 and str(k) not in sys.argv[6].split(','):continue
         if kind=='l' and a>=100 and False: continue
         t=1-a/180;ob=sheet(.28,.17,pm,0,(.07*(1-t)*1.0,0,.002),(0,0,.03),.0005,60,math.radians(a))
         S.render.filepath=f"{out}{k:02d}.png";bpy.ops.render.render(write_still=True);bpy.data.objects.remove(ob)
     sys.exit()
 if which=='take':
-    cl=cloth((.012,.03,.12));box('t',(0,0,-.03),(3,3,.06),cl,0);light2();cam2();pe=paper('env');pp=paper('pp',None,(.95,.94,.91))
+    cl=cloth(AKA);box('t',(0,0,-.03),(3,3,.06),cl,0);light2();cam2();pe=paper('env');pp=paper('pp',None,(.95,.94,.91))
     w,h=.156,.19
     box('bk',(0,-.01,.0006),(w,h,.0006),pe,.0002);box('fr',(0,-.01,.0044),(w,h,.0006),pe,.0002)
     for x in(-1,1):box('sd',(x*(w/2-.0004),-.01,.0025),(.0008,h,.0042),pe,0)
@@ -135,7 +143,7 @@ if which=='spr':
     me=bpy.data.meshes.new('f');me.from_pydata([(-.0775,.0945,0),(.0775,.0945,0),(.058,.047,.0009),(-.058,.047,.0009)],[],[(0,1,2,3)]);f=bpy.data.objects.new('f',me);S.collection.objects.link(f);f.data.materials.append(pe);f.location=(0,0,.0047);d=f.modifiers.new('t','SOLIDIFY');d.thickness=.0006
     area((-.3,.4,.9),(0,0,0),.4,11,(1,.96,.9));area((.5,-.3,.7),(0,0,0),.5,5,(.75,.85,1));cam((0,-.02,1.0),(0,0,0),95)
 if which in('env','half','win','lose'):
-    world((.02,.025,.05),.5);cl=cloth((.012,.03,.12));box('t',(0,0,-.03),(3,3,.06),cl,0)
+    world((.02,.025,.05),.5);cl=cloth(AKA);box('t',(0,0,-.03),(3,3,.06),cl,0)
     area((-.45,.5,.75),(0,0,0),.28,9,(1,.95,.88));area((.6,-.2,.5),(0,0,0),.5,3.2,(.7,.82,1))
     if which=='env':
         pe=paper('env');o=box('e',(0,0,.0016),(.12,.21,.0026),pe,.0009,(0,0,.12))
