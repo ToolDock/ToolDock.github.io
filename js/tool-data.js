@@ -80,6 +80,7 @@ window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "sh
 window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
 window.UPDATES = [
+  { date: "2027-01-02", id: "baken-tensu", kind: "new", text: "馬券の点数計算を公開しました。馬番を塗ると点数と金額がわかり、買い目を馬券風の画像にして送れます" },
   { date: "2027-01-02", id: "sekigae", kind: "new", text: "席替えメーカーを公開しました。名前を貼り付けて押すだけで席が決まり、隣にしない2人や前の席にしたい人も指定できます" },
   { date: "2027-01-02", id: "10byo", kind: "new", text: "ぴったり10秒チャレンジを公開しました。途中で数字が消えるストップウォッチゲームで、友だちとの対戦もできます" },
   { date: "2027-01-02", id: "draft-kuji", text: "ドラフト抽選の箱を実物に近い透明な箱に変え、上の穴から封筒を引き抜けるようにしました" },
