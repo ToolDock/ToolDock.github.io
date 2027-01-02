@@ -100,9 +100,10 @@ if which=='take':
         S.render.filepath=f"{out}{k:02d}.png";bpy.ops.render.render(write_still=True);bpy.data.objects.remove(f);bpy.data.objects.remove(q)
     sys.exit()
 if which=='inside':
-    world((.25,.3,.42),.7);fl,_=mat('fl',(.82,.84,.88),.35);box('f',(0,0,-.01),(.40,.80,.02),fl,0);ac,_=mat('ac',(.55,.66,.85),.3)
-    for x in(-1,1):box('w',(x*.205,0,.17),(.01,.82,.34),ac,0);box('w',(0,x*.405,.17),(.42,.01,.34),ac,0)
-    area((-.3,.4,.9),(0,0,0),.4,11,(1,.96,.9));area((.5,-.3,.7),(0,0,0),.5,5,(.75,.85,1));cam((0,-.02,1.0),(0,0,0),46)
+    # 箱の中を真上から見たところ。底は濃い紺の布、まわりは明るい半透明の壁
+    world((.05,.07,.13),.6);cl=cloth((.014,.035,.14));box('f',(0,0,-.01),(.40,.80,.02),cl,0);ac,b=mat('ac',(.78,.87,1),.3);b.inputs['Emission Color'].default_value=(.35,.5,1,1);b.inputs['Emission Strength'].default_value=.22
+    for x in(-1,1):box('w',(x*.205,0,.13),(.012,.82,.26),ac,.002);box('w',(0,x*.36,.13),(.42,.012,.26),ac,.002)
+    area((-.25,.4,1.1),(0,0,0),.35,15,(1,.96,.9));area((.4,-.3,.9),(0,0,0),.5,5,(.7,.82,1));cam((0,-.02,1.0),(0,0,0),45)
 if which=='spr':
     world((.25,.3,.42),.7);S.render.film_transparent=True;S.render.image_settings.color_mode='RGBA'
     bpy.ops.mesh.primitive_plane_add(size=2);bpy.context.object.is_shadow_catcher=True

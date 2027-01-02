@@ -16,18 +16,18 @@ CSS = '''
 .start{ display:block; width:100%; margin:18px 0 0; padding:16px; border:0; border-radius:8px; background:#0c1b45; color:#fff; font:inherit; font-size:1.15rem; font-weight:700; cursor:pointer; }
 .snd{ display:flex; gap:8px; align-items:center; margin:12px 0 0; font-weight:700; }
 #rec{ margin:14px 0 0; }
-.ph{ width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 62%; display:block; margin:0 0 16px; }
+.ph{ width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:50% 56%; display:block; margin:0 0 16px; }
 dialog#st{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#05070f; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
 dialog#st::backdrop{ background:#05070f; }
 .fr{ position:absolute; left:50%; top:0; height:100%; width:min(100vw, 51.3dvh); transform:translateX(-50%); overflow:hidden; touch-action:none; }
 .fr > canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #pile{ position:absolute; inset:0; } #pile[hidden]{ display:none; }
-#pile button{ position:absolute; width:34%; aspect-ratio:420/520; padding:0; border:0; background:none; cursor:default; transition:transform .5s ease-in, opacity .5s ease-in; }
+#pile button{ position:absolute; width:34%; padding:0; border:0; background:none; cursor:default; transition:transform .5s ease-in, opacity .5s ease-in; }
 #pile img{ width:100%; height:100%; display:block; -webkit-user-drag:none; }
 #pile.mine button{ cursor:pointer; } #pile.mine button:hover img, #pile.mine button:focus-visible img{ filter:brightness(1.08) drop-shadow(0 0 10px #ffe9a8); } #pile button:focus-visible{ outline:0; }
 #pile button.gone{ opacity:0; pointer-events:none; }
 .sb{ position:absolute; left:0; right:0; bottom:0; padding:80px 18px calc(30px + env(safe-area-inset-bottom)); background:linear-gradient(#03060f00, #03060fd9 50%); text-align:center; pointer-events:none; }
-#say{ margin:0; min-height:3em; display:flex; align-items:center; justify-content:center; font-size:clamp(1.15rem, 5.2vw, 1.5rem); font-weight:700; line-height:1.5; text-shadow:0 0 4px #000, 0 2px 6px #000; }
+#say{ margin:0; min-height:3em; display:flex; align-items:center; justify-content:center; font-size:clamp(1.15rem, 5.2vw, 1.5rem); font-weight:700; line-height:1.5; text-shadow:0 0 4px #000, 0 2px 6px #000; word-break:keep-all; overflow-wrap:anywhere; }
 #hint{ margin:8px 0 0; min-height:1.5em; font-size:.9rem; color:#dbe4f7; }
 #big{ position:absolute; left:0; right:0; top:11%; text-align:center; font-size:clamp(2.2rem, 11.5vw, 3.6rem); font-weight:900; letter-spacing:.03em; text-shadow:0 0 3px #000, 0 4px 14px #000; pointer-events:none; }
 #big.win{ color:#e01525; text-shadow:0 0 1px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 18px #000; }
@@ -103,7 +103,7 @@ async function fade(i, ms = 350) { const t0 = performance.now(); for (;;) { cons
 /* 司会 */
 let run = 0;
 function say(t, read) {
-  $("say").textContent = t;
+  $("say").replaceChildren(...t.split(/(?<=、|.が)/).flatMap((x) => [x, document.createElement("wbr")]));
   if (!$("snd").checked || !window.speechSynthesis) return wait(1500);
   return new Promise((ok) => {
     const u = new SpeechSynthesisUtterance(read || t.replace(/[「」]/g, "")); u.lang = "ja-JP"; u.rate = .95; u.pitch = .9;
@@ -123,7 +123,9 @@ function layout(n) {
 
 async function play() {
   const me = ++run, alive = () => me === run && $("st").open;
-  const teams = shuffle([S.me, ...S.vs]), n = teams.length, win = ri(n), pos = layout(n);
+  const teams = shuffle([...S.vs]), n = teams.length + 1;
+  teams.splice(ri(Math.max(1, n - 1)), 0, S.me);          // 最後に呼ばれると選べないので、残りが2通以上あるうちに順番が来るようにする
+  const win = ri(n), pos = layout(n);
   $("big").textContent = ""; $("big").className = ""; $("ac").hidden = true; $("hint").textContent = ""; $("say").textContent = ""; $("pile").hidden = true; $("pile").className = "";
   let take;
   try {
@@ -132,7 +134,7 @@ async function play() {
     await wait(1100); if (!alive()) return;
     show(ins);
   } catch (e) { $("say").textContent = "画像を読み込めませんでした。通信を確かめて、もう一度どうぞ"; $("ac").hidden = false; return; }
-  const w = n > 9 ? 23 : n > 4 ? 28 : 34;
+  const w = n > 9 ? 20 : n > 4 ? 25 : 32;
   $("pile").replaceChildren(...pos.map(([x, y, r], i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${i + 1}通目の封筒`); b.style.cssText = `left:${x - w / 2}%;top:${y}%;width:${w}%;transform:translateY(-50%) rotate(${r}deg)`; b.innerHTML = `<img src="${IMG}spr.webp" alt="" draggable="false">`; return b; }));
   $("pile").hidden = false;
   const left = [...Array(n).keys()], got = {}, bs = [...$("pile").children];
@@ -185,9 +187,9 @@ function pull(op, alive) {
   });
 }
 
-function open() { if (!$("st").open) $("st").showModal(); if (window.speechSynthesis && $("snd").checked) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } play(); }
-$("go").onclick = open; $("again").onclick = play; $("quit").onclick = () => $("st").close();
-$("st").addEventListener("close", () => { run++; if (window.speechSynthesis) speechSynthesis.cancel(); });
+function begin() { if (!$("st").open) $("st").showModal(); if (window.speechSynthesis && $("snd").checked) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } play(); }
+$("go").onclick = begin; $("again").onclick = play; $("quit").onclick = () => { run++; $("st").close(); };
+$("st").addEventListener("close", () => { if ($("st").open) return; run++; if (window.speechSynthesis) speechSynthesis.cancel(); });
 
 $("img").onclick = async () => {
   if (!last) return; const { hit, winner, n, img } = last, W = 1080, H = 1350, k = document.createElement("canvas"); k.width = W; k.height = H; const g = k.getContext("2d");
