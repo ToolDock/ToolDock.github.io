@@ -1,4 +1,5 @@
 https://tooldock.github.io/
+https://tooldock.github.io/10byo/
 https://tooldock.github.io/about/
 https://tooldock.github.io/ai-checker/
 https://tooldock.github.io/bingo5/
@@ -92,6 +93,7 @@ https://tooldock.github.io/saber/
 https://tooldock.github.io/satei/
 https://tooldock.github.io/seiki/
 https://tooldock.github.io/seiza/
+https://tooldock.github.io/sekigae/
 https://tooldock.github.io/shippo/
 https://tooldock.github.io/stamen/
 https://tooldock.github.io/standings/

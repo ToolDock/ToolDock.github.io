@@ -23,7 +23,7 @@ window.SUBGROUPS = {
   "life": [
     ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
-    ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
+    ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette", "sekigae"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
     ["暮らしの便利ツール", ["whichcheap", "mojibake"]]
   ],
@@ -57,7 +57,7 @@ window.SUBGROUPS = {
     ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "eikan-tensei", "eikan-kokusai", "eikan-kintoku-hon", "eikan-tanabata", "kintoku-list", "satei"]],
     ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
     ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
-    ["そのほかのゲーム", ["gacha", "kyudan-clicker"]]
+    ["そのほかのゲーム", ["gacha", "kyudan-clicker", "10byo"]]
   ],
   "baseball": [
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
@@ -80,6 +80,8 @@ window.POPULAR_ALL = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "sh
 window.POPULAR_MONTH = ["takarakuji", "nenmatsu-jumbo", "kintoku", "nouryoku", "shippo", "i_roulette", "prospi", "satei", "kotoshi-kanji", "mylife-start"];
 
 window.UPDATES = [
+  { date: "2027-01-02", id: "sekigae", kind: "new", text: "席替えメーカーを公開しました。名前を貼り付けて押すだけで席が決まり、隣にしない2人や前の席にしたい人も指定できます" },
+  { date: "2027-01-02", id: "10byo", kind: "new", text: "ぴったり10秒チャレンジを公開しました。途中で数字が消えるストップウォッチゲームで、友だちとの対戦もできます" },
   { date: "2027-01-02", id: "draft-kuji", text: "ドラフト抽選の箱を実物に近い透明な箱に変え、上の穴から封筒を引き抜けるようにしました" },
   { date: "2027-01-02", id: "draft-kuji", kind: "new", text: "ドラフト抽選シミュレーターを公開しました。封筒を選んで紙を開き、交渉権確定をねらえます。友だちの名前でのくじ引きや動画の送信もできます" },
   { date: "2027-01-01", id: "blog", kind: "new", text: "ブログ7本目「暇なベイスターズファンが5年後のベイスターズをロマン盛り盛りで語る」（2032年の妄想スタメンと投手陣、村田監督の胴上げ）" },
@@ -1332,6 +1334,26 @@ window.TOOLS = [
     themeColor: "#111827",
     category: "baseball",
     url: "/draft/"
+  },
+
+  {
+    id: "10byo",
+    title: "ぴったり10秒チャレンジ",
+    desc: "10秒ちょうどで止められるかを試すストップウォッチゲーム。途中で数字が消えます。友だちとの対戦もできます。",
+    seoTitle: "10秒チャレンジ｜ぴったり10秒で止めるストップウォッチゲーム【数字が消える】",
+    seoDesc: "ぴったり10秒で止められるかを試す無料のストップウォッチゲーム。3秒たつと数字が消えるので体内時計だけが頼りです。5秒・30秒や数字が見えるモード、友だちと順番に挑戦して順位を決める対戦モードつき。結果は画像で送れます。",
+    category: "game",
+    url: "/10byo/"
+  },
+
+  {
+    id: "sekigae",
+    title: "席替えメーカー",
+    desc: "名前を貼り付けて押すだけの席替えツール。隣にしない2人や前の席にしたい人を決められ、座席表を画像で保存できます。",
+    seoTitle: "席替えメーカー｜名前を入れるだけの座席表作成・シャッフル【隣にしない・前の席の指定も】",
+    seoDesc: "名前を貼り付けて押すだけで席替えができる無料ツール。出席番号だけでも使えます。前の席にしたい人、隣にしない2人、動かさない人を指定でき、前回と同じ席も避けられます。座席表は画像で保存でき、先生側・生徒側の向きも切り替えられます。",
+    category: "life",
+    url: "/sekigae/"
   },
 
   {

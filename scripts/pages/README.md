@@ -32,6 +32,8 @@
 | p_nobi.py | /mylife-nobi/ |
 | p_nokori.py | /nokori/ |
 | p_kuji.py | /draft-kuji/（画像は scripts/kuji/ で作る） |
+| p_byo.py | /10byo/（ぴったり10秒チャレンジ） |
+| p_sekigae.py | /sekigae/（席替えメーカー） |
 | p_odds.py | /odds/ |
 | p_otoshi.py | /otoshidama/ |
 | p_tanabata.py | /eikan-tanabata/ |
