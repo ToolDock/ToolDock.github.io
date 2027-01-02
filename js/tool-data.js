@@ -21,9 +21,9 @@ window.CATEGORY_NAMES = {
    ここに無い id は、そのカテゴリの最後のまとまりに入る。JSON の形で書く（scripts/build_index.py が読む） */
 window.SUBGROUPS = {
   "life": [
-    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds"]],
+    ["宝くじ・くじ", ["takarakuji", "nenmatsu-jumbo", "tsukaikiri", "valentine-jumbo", "loto7", "loto6", "numbers", "bingo5", "nenga-kuji", "odds", "baken-tensu"]],
     ["年末年始・季節の行事", ["otoshidama", "kotoshi-kanji", "hatsuyume", "kakizome", "yakudoshi", "ehou"]],
-    ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette"]],
+    ["ルーレット・抽選", ["roulette", "i_roulette", "h_roulette", "sekigae"]],
     ["占い・おみくじ・人生", ["seiza", "omikuji", "nokori"]],
     ["暮らしの便利ツール", ["whichcheap", "mojibake"]]
   ],
@@ -57,7 +57,7 @@ window.SUBGROUPS = {
     ["パワプロ2026-2027 栄冠ナイン・特殊能力・査定", ["eikan-kintoku", "eikan-tensei", "eikan-kokusai", "eikan-kintoku-hon", "eikan-tanabata", "kintoku-list", "satei"]],
     ["パワプロ風・プロスピ風の画像づくり", ["nouryoku", "nouryoku-pitcher", "order", "prospi"]],
     ["麻雀", ["mahjong-yaku", "mahjong-words", "nanikiru"]],
-    ["そのほかのゲーム", ["gacha", "kyudan-clicker"]]
+    ["そのほかのゲーム", ["gacha", "kyudan-clicker", "10byo"]]
   ],
   "baseball": [
     ["順位・優勝争い", ["magic", "standings", "pythagorean"]],
@@ -1332,6 +1332,36 @@ window.TOOLS = [
     themeColor: "#111827",
     category: "baseball",
     url: "/draft/"
+  },
+
+  {
+    id: "baken-tensu",
+    title: "馬券の点数計算",
+    desc: "3連単・3連複などのボックス・フォーメーション・ながしが何点でいくらかを、馬番を塗るだけで計算します。資金配分にも対応。",
+    seoTitle: "馬券の点数計算｜3連単・3連複のボックス・フォーメーション・ながしは何点？【早見表】",
+    seoDesc: "馬番を塗るだけで馬券の点数と金額がわかる無料の計算ツール。3連単・3連複・馬単・馬連・ワイドのボックス、フォーメーション、ながし（マルチ）に対応。元が取れるオッズと買い目の一覧、予算を振り分ける資金配分、ボックスの点数早見表つき。",
+    category: "life",
+    url: "/baken-tensu/"
+  },
+
+  {
+    id: "10byo",
+    title: "ぴったり10秒チャレンジ",
+    desc: "10秒ちょうどで止められるかを試すストップウォッチゲーム。途中で数字が消えます。友だちとの対戦もできます。",
+    seoTitle: "10秒チャレンジ｜ぴったり10秒で止めるストップウォッチゲーム【数字が消える】",
+    seoDesc: "ぴったり10秒で止められるかを試す無料のストップウォッチゲーム。3秒たつと数字が消えるので体内時計だけが頼りです。5秒・30秒や数字が見えるモード、友だちと順番に挑戦して順位を決める対戦モードつき。結果は画像で送れます。",
+    category: "game",
+    url: "/10byo/"
+  },
+
+  {
+    id: "sekigae",
+    title: "席替えメーカー",
+    desc: "名前を貼り付けて押すだけの席替えツール。隣にしない2人や前の席にしたい人を決められ、座席表を画像で保存できます。",
+    seoTitle: "席替えメーカー｜名前を入れるだけの座席表作成・シャッフル【隣にしない・前の席の指定も】",
+    seoDesc: "名前を貼り付けて押すだけで席替えができる無料ツール。出席番号だけでも使えます。前の席にしたい人、隣にしない2人、動かさない人を指定でき、前回と同じ席も避けられます。座席表は画像で保存でき、先生側・生徒側の向きも切り替えられます。",
+    category: "life",
+    url: "/sekigae/"
   },
 
   {
